@@ -108,6 +108,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Freigabe:** Eigentümer „Ja, mach den Fix“ (2026-11-26). Kein Freigabe-Fall nach Abschnitt 4 (Patch innerhalb der Linie).
 - **Ergebnis:** CI auf #241 zu `21dc264`: Pre-Commit, TypeScript, Python (Audit ohne Befund) und End-to-End grün (4 von 4), PR mergebar. D.29 ✅ ERLEDIGT. Zusammenführen steht beim Eigentümer.
 
+### 2026-11-09 – [BEOBACHTUNG] 11.7 verschoben auf 11.16
+
+- Vor der Vorlage zu 11.7 (V.52: Knopf, der die Beschreibung in Schlagworte für Pony/Illustrious umsetzt) am Server nachgesehen: 5 Grundmodelle (FLUX.2 dev, Z-Image-Turbo, HiDream-I1 Dev, epiCRealism XL, Krea 2 Turbo), kein Pony oder Illustrious; LoRAs: 25 Krea 2, 1 Z-Image-Turbo. Der Knopf hätte keinen Abnehmer und keine Probe mit echtem Bild.
+- `ENTSCHEIDUNG ERFORDERLICH` mit Auswahlfrage: verschieben auf 11.16 (Empfehlung) / verwerfen / jetzt bauen. Eigentümer: „Später vielleicht – auf 11.16“. 11.7 ⏸️ VERSCHOBEN → 11.16, 11.16 nennt 11.7 im „Zu tun“. Kein ADR (Verschiebung mit Schritt-ID, `CLAUDE.md` Abschnitt 6).
+- Nächster Schritt: 11.8.
+
 ### 2026-11-09 – [BEOBACHTUNG] 11.6 erledigt
 
 - Eigentümer nach der Probe (zwei Bilder, ein Rezept, zwei Welten): „Passt – 11.6 abschließen“. Der Hinweis bei fehlender Bildbeschreibung wurde angeboten und nicht gewählt; Bildbeschreibungen legt der Eigentümer über „✨ Aussehen festlegen“ an.

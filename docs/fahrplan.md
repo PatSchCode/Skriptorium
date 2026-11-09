@@ -35,7 +35,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.5 | Figuren-Assistent für das Aussehen (V.58) | erledigt 2026-11-09 (ADR-123, ADR-124; eingespielt `f4f8b29`) | – |
 | ✅ | 11.17 | Krea 2 und geprüfte LoRAs in die Runware-Liste (vor 11.6) | erledigt 2026-11-09 (ADR-125) | – |
 | ✅ | 11.6 | Bildrezepte (V.57) | erledigt 2026-11-09 (ADR-126) | – |
-| ⚪ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | offen | KI |
+| ⏸️ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | verschoben → 11.16 (2026-11-09) | – |
 | ⚪ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | offen | KI |
 | ⚪ | 11.9 | Großansicht und Meldungen bei Bildern (V.49, V.50) | offen | KI |
 | ⚪ | 11.10 | Obergrenze der Antwortlänge (V.51) | offen | KI |
@@ -332,7 +332,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.7: Prompt in Schlagworte umsetzen (V.52)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 11.16 (2026-11-09, Eigentümer: „Später vielleicht – auf 11.16“)
+- **Landeplatz (nur VERSCHOBEN):** 11.16
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.5
 - **Freigabepflichtig:** ja – neue Anfrage an ein Textmodell (Kategorie 1 prüfen)
@@ -344,7 +345,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Betroffene Module:** context, api, ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Vorlage, ADR, Code, Tests
-- **Notizen:** Aus V.52.
+- **Notizen:** Aus V.52. Verschoben 2026-11-09: In der Runware-Liste am Server steht kein Pony- oder Illustrious-Modell (5 Grundmodelle, alle für Fließtext; 25 von 26 LoRAs für Krea 2) – der Knopf hätte keinen Abnehmer und keine Probe mit echtem Bild. Vision-Frage „Willst du in absehbarer Zeit Bilder im Anime- oder Comic-Stil (Pony/Illustrious) erzeugen?“ → „Später vielleicht“.
 
 #### 11.8: Erkenntnisse aus der Bildmodell-Erkundung übernehmen (V.56)
 
@@ -483,7 +484,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Empfohlene Klasse:** Entscheidung – inhaltliche Neuplanung mit Vision-Abgleich.
 - **Eingangskriterien:** Vision-Abgleich an der Phasengrenze nach Phase 11
 - **Anforderungen (ab Klasse M):** keine
-- **Zu tun:** V.21, V.54, V.55 (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
+- **Zu tun:** V.21, V.54, V.55, 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
 - **Akzeptanzkriterien:** Jeder verschobene Schritt hat einen neuen Schritt mit ID oder `[VERWORFEN]` mit ADR.
 - **Betroffene Module:** keine (Planung)
 - **Reifegrad-Wirkung:** keine
