@@ -108,6 +108,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Freigabe:** Eigentümer „Ja, mach den Fix“ (2026-11-26). Kein Freigabe-Fall nach Abschnitt 4 (Patch innerhalb der Linie).
 - **Ergebnis:** CI auf #241 zu `21dc264`: Pre-Commit, TypeScript, Python (Audit ohne Befund) und End-to-End grün (4 von 4), PR mergebar. D.29 ✅ ERLEDIGT. Zusammenführen steht beim Eigentümer.
 
+### 2026-11-09 – [BEOBACHTUNG] #240 gemergt und eingespielt (`2fab455`)
+
+- Eigentümer: „Grün“ – vier Pflicht-Checks von [#240](https://github.com/PatSchCode/Skriptorium/pull/240) grün, `CLEAN`; gemergt von der KI („anlegen nach grüner CI Mergen und dann auf Server einspielen“), Baum des Merge-Commits gleich dem geprüften Stand.
+- Ablauf nach Runbook Abschnitt 7 in einem SSH-Aufruf (Stand vorher `f4f8b29`). `/api/health` 200 nach rund 65 s, Anmeldeseite 200. SSH-Prüfung: `healthy`, `REVISION` `2fab455`, noch keine `system/bildrezepte.md` (entsteht beim ersten Speichern), `ImageRecipes` liest 0 Rezepte ohne Fehler.
+- Offen: Probe mit echten Bildern (ein Rezept für zwei Figuren aus verschiedenen Welten) und Abnahme.
+
 ### 2026-11-09 – [ADR] 11.6 Bildrezepte: Vorlage freigegeben, gebaut (ADR-126)
 
 - #239 gemergt (4 Pflicht-Checks grün, „Du mergst“; automatisches Mergen im Repo nicht erlaubt).
