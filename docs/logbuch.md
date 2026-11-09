@@ -108,6 +108,19 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Freigabe:** Eigentümer „Ja, mach den Fix“ (2026-11-26). Kein Freigabe-Fall nach Abschnitt 4 (Patch innerhalb der Linie).
 - **Ergebnis:** CI auf #241 zu `21dc264`: Pre-Commit, TypeScript, Python (Audit ohne Befund) und End-to-End grün (4 von 4), PR mergebar. D.29 ✅ ERLEDIGT. Zusammenführen steht beim Eigentümer.
 
+### 2026-11-09 – [BEOBACHTUNG] 11.6 erledigt
+
+- Eigentümer nach der Probe (zwei Bilder, ein Rezept, zwei Welten): „Passt – 11.6 abschließen“. Der Hinweis bei fehlender Bildbeschreibung wurde angeboten und nicht gewählt; Bildbeschreibungen legt der Eigentümer über „✨ Aussehen festlegen“ an.
+- DoD: pytest 1.412 grün, 99,91 %; vitest 656 grün, 98,83 / 94,81 % (Mindestwerte eingehalten); Playwright 17/17; CI von #240 grün; CHANGELOG, README, Architektur (Datenmodell, verworfene Alternativen), FR-035 und Projektkontext nachgezogen.
+- Phase 11: 11.1 bis 11.6 und 11.17 erledigt (7 von 17); nächster Schritt 11.7.
+
+### 2026-11-09 – [BEOBACHTUNG] 11.6: Probe mit echten Bildern – ein Rezept, zwei Welten
+
+- Auf Wunsch des Eigentümers („KI probiert im Container“): Testrezept nur im Skript, nichts in `/data` geschrieben. Szene „[Figur], mature adult, sitting upright on a wooden chair in a dim stone cellar, wrists bound behind the back with rough hemp rope, wearing a plain black dress, single torch light from the side, full body visible, camera at eye level“, Krea 2 Turbo, Rope Bondage 0,6, Startwert 404, Hochformat. Eingesetzt wie in der Oberfläche (`entryPrompt`, im Skript nachgebildet).
+- Figur aus Welt 1 mit Bildbeschreibung aus 11.5 (21 Jahre, „adult“): eine Frau, wie beschrieben, Szene umgesetzt (0,026 $). Figur aus Welt 2 ohne Bildbeschreibung – eingesetzt wird „Name: Aussehen“ auf Deutsch samt Kleidungsfolge aus der Geschichte: zwei Frauen im Bild, Blazer und Jeansrock aus dem Aussehen statt des Kleids (0,0074 $). Das Seil liegt in beiden Bildern um den Oberkörper, nicht nur an den Handgelenken.
+- Befund: Das Rezept wirkt in beiden Welten gleich (Modell, LoRA, Szene, Format); die Bildqualität hängt an der Bildbeschreibung der Figur. Bisher hat nur 1 Figur am Server eine (Stand 2026-11-09).
+- Kosten zusammen 0,0334 $ Runware-Guthaben.
+
 ### 2026-11-09 – [BEOBACHTUNG] #240 gemergt und eingespielt (`2fab455`)
 
 - Eigentümer: „Grün“ – vier Pflicht-Checks von [#240](https://github.com/PatSchCode/Skriptorium/pull/240) grün, `CLEAN`; gemergt von der KI („anlegen nach grüner CI Mergen und dann auf Server einspielen“), Baum des Merge-Commits gleich dem geprüften Stand.

@@ -34,7 +34,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.4 | Fester Startwert und vollständige Herkunft (V.53) | erledigt 2026-11-08 (ADR-121) | – |
 | ✅ | 11.5 | Figuren-Assistent für das Aussehen (V.58) | erledigt 2026-11-09 (ADR-123, ADR-124; eingespielt `f4f8b29`) | – |
 | ✅ | 11.17 | Krea 2 und geprüfte LoRAs in die Runware-Liste (vor 11.6) | erledigt 2026-11-09 (ADR-125) | – |
-| 🟠 | 11.6 | Bildrezepte (V.57) | in Arbeit (ADR-126) | KI |
+| ✅ | 11.6 | Bildrezepte (V.57) | erledigt 2026-11-09 (ADR-126) | – |
 | ⚪ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | offen | KI |
 | ⚪ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | offen | KI |
 | ⚪ | 11.9 | Großansicht und Meldungen bei Bildern (V.49, V.50) | offen | KI |
@@ -316,7 +316,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.6: Bildrezepte – Szene, Modell und LoRAs als Vorlage, Figur als Lücke (V.57)
 
-- **Status:** 🟠 IN ARBEIT (Vorlage freigegeben 2026-11-09, ADR-126)
+- **Status:** ✅ ERLEDIGT (2026-11-09) – gemergt (#240), CI grün, eingespielt `2fab455`, Probe mit echten Bildern (ein Rezept, zwei Welten), Abnahme des Eigentümers „Passt – 11.6 abschließen“. Verlauf: 🟠 IN ARBEIT seit 2026-11-09 (Vorlage freigegeben, ADR-126)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.4, 11.5, 11.17
 - **Freigabepflichtig:** ja – wie V.57 (neue Ablage, Ort der Bild-Fachlogik: Kategorie 1/2/4)
