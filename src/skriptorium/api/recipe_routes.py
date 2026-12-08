@@ -2,8 +2,9 @@
 
 A recipe is saved from "Bild erzeugen" by its name; the settings change names, scenes and the
 order or remove one. Applying a recipe happens in the browser, which fills "Bild erzeugen" with it,
-so nothing here generates an image. On saving, the model must be selectable and every LoRA must
-be in the Runware list and fit the model, as when generating (ADR-115).
+so nothing here generates an image. On saving, the model must be selectable as when generating.
+LoRAs came only with Runware, which was removed (ADR-129): a new recipe takes none, recipes
+stored with LoRAs keep them for reading.
 """
 
 from typing import Annotated
@@ -21,7 +22,6 @@ from skriptorium.api.image_recipes import (
     RecipeLora,
 )
 from skriptorium.api.image_routes import AspectRatio
-from skriptorium.api.runware_models import fits, is_runware
 from skriptorium.storage import InvalidInput
 
 router = APIRouter(prefix="/api/images/recipes", dependencies=[Depends(current_session)])
@@ -31,7 +31,7 @@ _Level = Annotated[str, Field(min_length=1, max_length=20)]
 
 
 class RecipeLoraIo(BaseModel):
-    """A LoRA of the Runware list with its weight."""
+    """A LoRA with its weight (stored ones only, ADR-129)."""
 
     id: _Id
     weight: Annotated[float, Field(ge=-2, le=2)]
@@ -121,21 +121,8 @@ async def _check_model(body: RecipeIn, found: Services) -> None:
     Raises:
         InvalidInput: What does not fit, in words for the author.
     """
-    if is_runware(body.model):
-        model = found.runware_models.model(body.model)
-        if model is None:
-            raise InvalidInput(f"Bildmodell nicht in der Runware-Liste: {body.model}")
-        if body.resolution is not None or body.quality is not None:
-            raise InvalidInput("Runware-Modelle haben keine Auflösung oder Qualität zur Wahl")
-        for choice in body.loras:
-            lora = found.runware_models.lora(choice.id)
-            if lora is None:
-                raise InvalidInput(f"LoRA nicht in der Liste: {choice.id}")
-            if not fits(lora, model):
-                raise InvalidInput(f"{lora.name} passt nicht zu {model.name}")
-        return
     if body.loras:
-        raise InvalidInput("LoRAs gibt es nur bei Modellen der Runware-Liste")
+        raise InvalidInput("LoRAs bietet zurzeit kein Bildanbieter an")
     await found.image_catalog.refresh()
     known = found.image_catalog.model(body.model)
     if known is None:

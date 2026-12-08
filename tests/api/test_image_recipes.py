@@ -11,12 +11,11 @@ from fastapi.testclient import TestClient
 from skriptorium.api.image_recipes import PATH, ImageRecipes, Recipe, RecipeLora, check
 from skriptorium.storage import DocumentStore, HeaderValue, InvalidInput
 from skriptorium.storage.origins import ImageOrigin, origin_from_mapping, origin_to_mapping
-from tests.api.conftest import FakeRunware
 from tests.image_samples import png
 
 EPIC = "civitai:277058@1405120"
 CUFFS = "civitai:536201@596079"
-FLUX_LORA = "civitai:1@2"
+SEEDREAM = "bytedance-seed/seedream-4.5"
 SCENE = "[Figur], kneeling in a dim cellar, torch light"
 WORLD = "/api/worlds/die-salzmark"
 ENTRY = f"{WORLD}/entries/gunda"
@@ -178,9 +177,8 @@ def test_a_broken_file_is_reported(tmp_path: Path, header: dict[str, HeaderValue
 def _save(client: TestClient, **change: object) -> dict[str, object]:
     body: dict[str, object] = {
         "name": "Kerker",
-        "model": EPIC,
+        "model": SEEDREAM,
         "aspect_ratio": "2:3",
-        "loras": [{"id": CUFFS, "weight": 0.6}],
         "scene": SCENE,
     }
     body.update(change)
@@ -189,15 +187,12 @@ def _save(client: TestClient, **change: object) -> dict[str, object]:
     return result
 
 
-def test_save_list_and_edit_recipes(logged_in: TestClient, runware_server: FakeRunware) -> None:
+def test_save_list_and_edit_recipes(logged_in: TestClient) -> None:
     assert logged_in.get("/api/images/recipes").json() == {"recipes": []}
-    assert logged_in.post("/api/images/runware", json={"reference": CUFFS}).status_code == 200
     saved = _save(logged_in)
     assert saved["status"] == 200
-    assert saved["loras"] == [{"id": CUFFS, "weight": 0.6}]
-    flux = _save(
-        logged_in, name="Studio", model="bytedance-seed/seedream-4.5", loras=[], resolution="2K"
-    )
+    assert saved["loras"] == []
+    flux = _save(logged_in, name="Studio", resolution="2K")
     assert (flux["status"], flux["resolution"], flux["quality"]) == (200, "2K", None)
     listed = logged_in.get("/api/images/recipes").json()["recipes"]
     assert [r["name"] for r in listed] == ["Kerker", "Studio"]
@@ -210,7 +205,7 @@ def test_save_list_and_edit_recipes(logged_in: TestClient, runware_server: FakeR
         {
             "id": flux["id"],
             "name": "Atelier",
-            "model": "bytedance-seed/seedream-4.5",
+            "model": SEEDREAM,
             "aspect_ratio": "2:3",
             "resolution": "2K",
             "quality": None,
@@ -218,34 +213,23 @@ def test_save_list_and_edit_recipes(logged_in: TestClient, runware_server: FakeR
             "scene": "[Figur], studio",
         }
     ]
-    assert len(runware_server.tasks) == 1
 
 
 @pytest.mark.parametrize(
     ("change", "message"),
     [
-        ({"model": "civitai:9@9"}, "nicht in der Runware-Liste"),
-        ({"resolution": "2K"}, "keine Auflösung"),
-        ({"loras": [{"id": "civitai:3@4", "weight": 1}]}, "LoRA nicht in der Liste"),
-        ({"loras": [{"id": FLUX_LORA, "weight": 1}]}, "passt nicht"),
-        ({"model": "black-forest-labs/flux.2-pro"}, "nur bei Modellen der Runware-Liste"),
-        ({"model": "a/unknown", "loras": []}, "Unbekanntes Bildmodell"),
-        (
-            {"model": "bytedance-seed/seedream-4.5", "loras": [], "resolution": "8K"},
-            "Auflösung",
-        ),
-        (
-            {"model": "bytedance-seed/seedream-4.5", "loras": [], "quality": "low"},
-            "Qualität",
-        ),
+        # Runware was removed (ADR-129): its models are unknown, LoRAs are not taken.
+        ({"model": EPIC}, "Unbekanntes Bildmodell"),
+        ({"loras": [{"id": CUFFS, "weight": 0.6}]}, "kein Bildanbieter"),
+        ({"model": "a/unknown"}, "Unbekanntes Bildmodell"),
+        ({"resolution": "8K"}, "Auflösung"),
+        ({"quality": "low"}, "Qualität"),
         ({"scene": "no figure"}, "[Figur]"),
     ],
 )
 def test_save_refuses_what_does_not_fit(
-    logged_in: TestClient, runware_server: FakeRunware, change: dict[str, object], message: str
+    logged_in: TestClient, change: dict[str, object], message: str
 ) -> None:
-    logged_in.post("/api/images/runware", json={"reference": CUFFS})
-    logged_in.post("/api/images/runware", json={"reference": FLUX_LORA})
     saved = _save(logged_in, **change)
     assert saved["status"] == 422
     assert message in str(saved["detail"])

@@ -29,7 +29,7 @@ def test_route_list_is_complete(client: TestClient) -> None:
     app = client.app
     assert isinstance(app, FastAPI)
     routes = _routes(app)
-    assert len(routes) == 96  # +3 for the image recipes (step 11.6, ADR-126)
+    assert len(routes) == 94  # -2 for the Runware list (ADR-129)
     assert set(routes) >= PUBLIC
 
 
@@ -45,7 +45,7 @@ def test_every_protected_endpoint_refuses_without_session(client: TestClient) ->
         response = client.request(method, url, json={})
         assert response.status_code == 401, (method, path, response.status_code)
         checked += 1
-    assert checked == 93
+    assert checked == 91
 
 
 def test_invalid_session_cookie_is_refused(client: TestClient) -> None:
