@@ -109,6 +109,7 @@ Oberfläche bauen (`npx vite build`) und Server starten; dann `http://localhost:
 - ⚪ **Phase 11** (ADR-118): Figuren und Bilder – fester Startwert, Figuren-Assistent für das Aussehen, Bildrezepte, Schlagwort-Prompts, Einstellungen aus der Bild-Erkundung (11.4–11.8); Großansicht und Bildmeldungen (11.9); Längengrenze, Favoriten, „Wesen:“ im Fließtext (11.10–11.11); Weltenbauer mit gesperrten Antworten, Fragenliste, Recherche und Namenshilfe (11.12–11.15).
 - ⚪ **D.11:** Zugangsdaten der Sicherung außerhalb des Servers ablegen (spätestens 2026-10-31).
 - ⚪ **D.33:** Token der Pangolin-API rotieren (bis 2026-12-15).
+- ⚪ **D.36:** Neuen Runware-Schlüssel auf dem Server eintragen.
 
 Ergebnisse der Erkundung: [Modell-Eignungstest](docs/research/modell-eignungstest.md) – damals Startmodell grok-4.7, Zweitmodell grok-4.6; seit 5.7 ist grok-4.6 voreingestellt (ADR-044).
 

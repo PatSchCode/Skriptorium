@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 22:45 – [BEOBACHTUNG] Eingespielt `ee2e1d9`; D.5 erledigt; Runware-Schlüssel ungültig (D.36)
+
+- **Einspielen** auf Anweisung des Eigentümers („Ja, jetzt einspielen“, im Faden bestätigt), vom Mac nach Runbook Abschnitt 7: vorher `2fab455` (der Stand im Logbuch war `f4f8b29` – zwischenzeitlich anderer Stand eingespielt), Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Unterbrechung ca. 1 min, healthy ab 22:42; `/api/health` und Startseite von außen 200.
+- **D.5-Nachweise** im Container mit httpx2: Pwned Passwords 200; OpenRouter Modellliste 200, Streaming 200 (8 Datenzeilen), Abbruch ohne Fehler; Runware 401 `invalidApiKey` – Schlüssel gesetzt, aber ungültig → D.36 (Eigentümer). Protokoll ohne Warnung. D.5 ✅.
+- **Reibung:** Die Session auf dem Mac wollte die Freigabe des Eigentümers selbst sehen, nicht die weitergereichte Antwort auf die Auswahlfrage – ein „ok“ des Eigentümers im Faden reichte. Der Branch des gemergten PR ließ sich nicht neu aufsetzen (Force-Push abgelehnt) – neuer Branch.
+
 ### 2026-12-08 22:45 – [SESSIONENDE] Cloud-Session: Nachprüfungen D.2, D.3, D.5, D.9; PR #243
 
 - **Dauer:** 22:08 bis 22:45 (MEZ), rund 40 Minuten.
