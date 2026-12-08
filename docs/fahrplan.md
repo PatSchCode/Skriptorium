@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, PR offen; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
-- **Aktiver Schritt:** 11.6 Bildrezepte – Vorlage freigegeben (ADR-126), Umsetzung läuft auf `feat/11.6-bildrezepte`. 11.5 (ADR-123, ADR-124) und 11.17 (ADR-125) erledigt 2026-11-09 nach Abnahme des Eigentümers am Server (`f4f8b29`). In Phase 11 sind 11.1 bis 11.5 und 11.17 erledigt. D.28 (ADR-122) erledigt, Nachweis auf dem Mac erbracht.
-- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR #243 offen, mit D.34 und D.35). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Aktiver Schritt:** 11.18 Runware entfernen (ADR-129) – gebaut auf `claude/project-thread-1ey0op`, PR offen; Merge und Einspielen beim Eigentümer. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6 und 11.17 erledigt.
+- **Nächster Schritt:** 11.18 abschließen (CI, getrennte Prüfung, Merge und Einspielen auf Anweisung); danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR #243 offen, mit D.34 und D.35). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 6 von 17 erledigt.**
+**Phase 11: 7 von 18 erledigt.**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.17 | Krea 2 und geprüfte LoRAs in die Runware-Liste (vor 11.6) | erledigt 2026-11-09 (ADR-125) | – |
 | ✅ | 11.6 | Bildrezepte (V.57) | erledigt 2026-11-09 (ADR-126) | – |
 | ⏸️ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | verschoben → 11.16 (2026-11-09) | – |
-| ⚪ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | offen | KI |
+| ⏸️ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | verschoben → 11.16 (2026-12-08, ADR-129: Runware entfernt) | – |
 | ⚪ | 11.9 | Großansicht und Meldungen bei Bildern (V.49, V.50) | offen | KI |
 | ⚪ | 11.10 | Obergrenze der Antwortlänge (V.51) | offen | KI |
 | ⚪ | 11.11 | Favoriten ohne Anbieter, „Wesen:“ im Fließtext (V.47, V.48) | offen | KI |
@@ -45,6 +45,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 11.14 | Recherche im Weltenbauer (V.44) | offen | KI |
 | ⚪ | 11.15 | Namenshilfe (V.45) | offen | KI |
 | ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
+| 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), PR offen | KI – CI, Prüfung; du: Merge, Einspielen |
 
 **Querschnitt (offen):**
 
@@ -60,6 +61,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128, vom Eigentümer bestätigt) | – |
 | ✅ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | erledigt 2026-12-08 – echte Adresse kommt an, gefälschter Kopf ohne Wirkung | – |
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
+| ⚪ | D.37 | Runware-Reste im Betrieb entfernen (ADR-129) | offen – nach dem Einspielen von 11.18 | du |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
@@ -349,7 +351,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.8: Erkenntnisse aus der Bildmodell-Erkundung übernehmen (V.56)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 11.16 (2026-12-08, ADR-129) – alle sechs Wünsche aus V.56 betreffen Runware (LoRA-Gewicht ±4, Negativ-Prompt und Voreinstellungen je Grundmodell, Gewichte aus den Tests, Prompt-Aufbau für Krea/Z-Image, eigener Checkpoint bei Runware); mit einem neuen Bildanbieter (V.59) neu zu prüfen
+- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-129)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.2
 - **Freigabepflichtig:** teils – wie V.56
@@ -484,12 +487,28 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Empfohlene Klasse:** Entscheidung – inhaltliche Neuplanung mit Vision-Abgleich.
 - **Eingangskriterien:** Vision-Abgleich an der Phasengrenze nach Phase 11
 - **Anforderungen (ab Klasse M):** keine
-- **Zu tun:** V.21, V.54, V.55, 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
+- **Zu tun:** V.21, V.55, V.59 (neuer Bildanbieter, vor 11.8 und V.55), 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09), 11.8 (V.56, verschoben 2026-12-08, ADR-129) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
 - **Akzeptanzkriterien:** Jeder verschobene Schritt hat einen neuen Schritt mit ID oder `[VERWORFEN]` mit ADR.
 - **Betroffene Module:** keine (Planung)
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Logbuch-Eintrag, ADR
 - **Notizen:** Angelegt 2026-11-08 (ADR-118).
+
+#### 11.18: Runware entfernen, Bildanbieter offen (ADR-129)
+
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-08) – gebaut auf `claude/project-thread-1ey0op`: Server ohne Runware-Adapter, -Liste und -Routen (94 Routen), Oberfläche ohne Einstellungsseite, Gruppe und LoRA-Auswahl; Doku nachgezogen. Lokal: pytest 1.316 grün (10 Fälle scheitern in der Cloud-Session wie auf `main`, D.32), Abdeckung 99 %; vitest 644 grün, 98,8 / 94,9 / 98,36 / 98,94 %; ruff, `mypy --strict`, eslint, tsc grün. Offen: getrennte Prüfung (Kategorie 6), CI, Merge, Einspielen (nur auf Anweisung, ADR-039)
+- **Phasentyp-Kontext:** UMSETZUNG (reaktiv, ADR-129)
+- **Abhängigkeiten:** 11.6
+- **Freigabepflichtig:** ja – entschieden 2026-12-08 (ADR-129, Auswahl des Eigentümers „Runware-Code raus, Schnittstelle bleibt“)
+- **Empfohlene Klasse:** Entscheidung – ADR mit Kategorien 1–6 (Eskalations-Auslöser 1).
+- **Eingangskriterien:** Entscheidung des Eigentümers (2026-12-08)
+- **Anforderungen (ab Klasse M):** FR-025, FR-035
+- **Zu tun:** Runware aus `ai_gateway`, `api` und `ui` entfernen; Schnittstelle `ImageProvider` und Bilder über OpenRouter behalten; gespeicherte Herkünfte und Rezepte mit LoRAs lesbar halten; Doku (Architektur, Projektkontext, `.env.example`, Runbook, README, CHANGELOG); Fahrplan-Folgen (11.8, V.54, V.55, V.59, D.37).
+- **Akzeptanzkriterien:** keine Runware-Routen und -Felder mehr (Test `test_runware_is_gone`); Runware-Kennung beim Erzeugen, beim Preis und im Rezept 422; älteres Rezept mit LoRAs füllt das Fenster ohne sie mit Hinweis; alle Prüfungen grün; getrennte Prüfung ohne offenen Befund hoch/mittel.
+- **Betroffene Module:** ai_gateway, api, ui
+- **Reifegrad-Wirkung:** keine (Bestandteil fällt weg)
+- **Artefakte:** ADR-129, Code, Tests, Doku
+- **Notizen:** Angelegt 2026-12-08. Phasenumfang: 18 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt.
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 
@@ -929,6 +948,23 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Sperrdatei, Logbuch-Eintrag
 - **Notizen:** Gleiches Muster wie D.23 und D.29.
+
+#### D.37: Runware-Reste im Betrieb entfernen (ADR-129)
+
+- **Status:** ⚪ OFFEN
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** 11.18 eingespielt
+- **Frist:** nach dem Einspielen von 11.18
+- **Freigabepflichtig:** nein für (1) und (2) (Eigentümer am eigenen Konto); (3) ist ein Löschen von Daten und geschieht nur auf ausdrückliche Anweisung
+- **Empfohlene Klasse:** Routine – festgelegter Ablauf.
+- **Eingangskriterien:** 11.18 eingespielt
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** (1) Eigentümer: im Runware-Dashboard („API Keys“) den Schlüssel des Skriptoriums löschen (am 2026-12-08 ohnehin ungültig, 401); Restguthaben nach Wunsch. (2) Zeile `RUNWARE_API_KEY` aus `/opt/docker/skriptorium/.env` entfernen (Befehl in `docs/onboarding-runbook.md` Abschnitt 7, zeigt keinen Wert) und aus der Cloud-Umgebung des Coding-Agents. (3) Entscheidung: `system/runware-modelle.md` im Datenverzeichnis behalten (harmlos, ungelesen) oder löschen.
+- **Akzeptanzkriterien:** Schlüssel bei Runware gelöscht; `RUNWARE_API_KEY` weder auf dem Server noch in der Cloud-Umgebung gesetzt (nur Vorhandensein geprüft); Entscheidung zu (3) im Logbuch.
+- **Betroffene Module:** keine (Betrieb)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Logbuch
+- **Notizen:** Angelegt 2026-12-08 mit ADR-129.
 
 #### D.35: Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08)
 
@@ -1792,6 +1828,23 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
 
+#### V.59: Neuen Bildanbieter wählen (nach dem Ende von Runware)
+
+- **Status:** ⏸️ VERSCHOBEN → 11.16 (angelegt 2026-12-08, ADR-129)
+- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-129)
+- **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
+- **Abhängigkeiten:** 11.18
+- **Freigabepflichtig:** ja – neuer externer Dienst (Kategorie 3), Schlüssel und gegebenenfalls Inhaltsvorgabe (Kategorie 6)
+- **Empfohlene Klasse:** Entscheidung – neuer Dienst (Eskalations-Auslöser 1).
+- **Eingangskriterien:** Wunsch des Eigentümers, die Bilderzeugung wieder aufzunehmen
+- **Anforderungen (ab Klasse M):** FR-025, FR-035
+- **Zu tun:** Kandidaten neu prüfen (`docs/research/bildanbieter.md`: Replicate, fal.ai, weitere; Stand dort 2026-11-07), Vorlage mit Optionen und Bedrohungsmodell; als Adapter von `ImageProvider` anbinden. Danach 11.8 (V.56) und V.55 für den neuen Anbieter prüfen.
+- **Akzeptanzkriterien:** Vorlage, ADR; bei Umsetzung Tests, getrennte Prüfung und Probe mit echtem Bild; Eigentümer bestätigt.
+- **Betroffene Module:** ai_gateway, api, ui (bei Umsetzung)
+- **Reifegrad-Wirkung:** keine (voraussichtlich)
+- **Artefakte:** Recherche, ADR
+- **Notizen:** Eigentümer 2026-12-08: „Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“ Nachfolger von V.24 (in 10.8 mit Runware umgesetzt).
+
 #### V.58: Figuren-Assistent für das Aussehen
 
 - **Status:** ⏸️ VERSCHOBEN → 11.5 (in Phase 11 übernommen 2026-11-08, ADR-118)
@@ -1841,7 +1894,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ai_gateway, api, ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Vorlage, ADR, Code, Tests
-- **Notizen:** Grundlage: Erkundung vom 2026-11-07 (Testavatare, Joschek-LoRAs, Checkpoint-Vergleich).
+- **Notizen:** Grundlage: Erkundung vom 2026-11-07 (Testavatare, Joschek-LoRAs, Checkpoint-Vergleich). 2026-12-08: mit 11.8 weiter auf 11.16 (ADR-129, Runware entfernt).
 
 #### V.55: MOSS Image nutzbar machen
 
@@ -1858,12 +1911,11 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ai_gateway, api, ui (nur bei Umsetzung)
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Recherche, ADR
-- **Notizen:** Angelegt 2026-11-07 in 10.8. Dazu passt die MOSS-Version von Plastic Zip-Cuffs (`2964163@3427755`).
+- **Notizen:** Angelegt 2026-11-07 in 10.8. Dazu passt die MOSS-Version von Plastic Zip-Cuffs (`2964163@3427755`). Seit ADR-129 (2026-12-08) entfallen die Runware-Wege (Verzeichnis, Model Serving, Serverless); MOSS hängt an der Wahl eines neuen Bildanbieters (V.59).
 
 #### V.54: Weitere LoRAs aufnehmen (u. a. Shibari im passenden Format)
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (Planung der nächsten Ausbaustufe; bei 10.11 erneut zurückgestellt 2026-11-08, ADR-118)
-- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-118)
+- **Status:** ❌ VERWORFEN (2026-12-08, ADR-129) – Runware ist entfernt; LoRAs bei einem künftigen Anbieter gehören zu V.59. Vorher: verschoben → 11.16 (ADR-118)
 - **Phasentyp-Kontext:** UMSETZUNG (ohne Code; Betrieb des Runware-Kontos)
 - **Abhängigkeiten:** 10.8
 - **Freigabepflichtig:** ja – Ablage einer Datei außerhalb des Projekts bzw. Zugangsschlüssel (Kategorie 6)

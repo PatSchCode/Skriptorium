@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen werden hier festgehalten. Format angelehnt an 
 
 ## [Unreleased]
 
+### Entfernt (nach v1.0.0)
+
+- Bildanbieter Runware (2026-12-08, Schritt 11.18, ADR-129): Die Gruppe „Runware“ im Fenster „Bild erzeugen“, die LoRA-Auswahl mit Gewicht und der Bereich „Bildmodelle bei Runware“ in den Einstellungen sind weg; `RUNWARE_API_KEY` wird nicht mehr gelesen. Bilder über OpenRouter, Bild zu Bild, Startwert und Bildrezepte bleiben. Ein älteres Rezept mit LoRAs füllt das Fenster ohne sie und sagt das; ein Rezept oder eine Voreinstellung mit einem Runware-Modell meldet, dass das Modell nicht mehr verfügbar ist. Gespeicherte Bilder zeigen ihre Herkunft samt LoRAs weiter an. Ein neuer Bildanbieter steht noch nicht fest.
+
 ### Hinzugefügt (nach v1.0.0)
 
 - Bildrezepte (2026-11-09, Schritt 11.6, ADR-126; eingespielt 2026-11-09): Im Fenster „Bild erzeugen“ einer Figur speichert „Als Rezept speichern …“, was gerade eingestellt ist – Modell, Format, Auflösung und Qualität, Zusätze (LoRAs) mit Gewicht und die Beschreibung als Szene; die Bildbeschreibung der Figur wird darin durch [Figur] ersetzt. Oben im Fenster wählst du ein Rezept: Es füllt alles aus und setzt die Bildbeschreibung der jeweiligen Figur an der Stelle [Figur] ein, auch bei Figuren anderer Welten; vor dem Erzeugen bleibt alles änderbar. Gleicher Name ersetzt ein Rezept. Unter „Einstellungen“ → „Bildrezepte“ benennst du Rezepte um, änderst ihre Szene oder entfernst sie. Die Herkunft eines Bildes nennt das Rezept.

@@ -86,13 +86,13 @@ Entwicklung erfolgt durch den Coding-Agent; der Eigentümer entwickelt nicht sel
 **Umgebungsprüfung zu Sessionbeginn (Regel des Eigentümers, 2026-11-26):** Zu Beginn jeder Session stellt die KI fest, ob sie auf dem Mac oder in einer Cloud-Session läuft, sagt dem Eigentümer ohne Aufforderung, was in dieser Umgebung möglich ist und was nicht, und trägt das Ergebnis in den `[SESSIONSTART]`-Eintrag ein. Das geschieht vor der Arbeit am ersten Schritt. Die Befehle geben nur Namen, Statuscodes und „gesetzt/nicht gesetzt“ aus, nie Secret-Werte.
 
 - **Feststellung:** `uname -sm` und die Variable `CLAUDE_CODE_REMOTE` (dieselbe Unterscheidung wie in `scripts/session-start.sh`). `Linux x86_64` mit `CLAUDE_CODE_REMOTE=true` ist die Cloud-Session; `Darwin arm64` ohne `CLAUDE_CODE_REMOTE=true` ist der Mac; alles andere ist unbestimmbar – dann fragt die KI nach.
-- **Fähigkeitsprüfung:** `command -v ssh` und `ls ~/.ssh` (SSH zum VPS möglich?), `RUNWARE_API_KEY` und `OPENROUTER_API_KEY` gesetzt oder nicht, Statuscode von `api.runware.ai` und `openrouter.ai`. Ist ein Zugang nur behauptet und nicht geprüft, sagt die KI das ausdrücklich.
+- **Fähigkeitsprüfung:** `command -v ssh` und `ls ~/.ssh` (SSH zum VPS möglich?), `OPENROUTER_API_KEY` gesetzt oder nicht, Statuscode von `openrouter.ai` (Runware seit ADR-129 entfernt, 2026-12-08). Ist ein Zugang nur behauptet und nicht geprüft, sagt die KI das ausdrücklich.
 
 | Möglichkeit | Cloud-Session | Mac |
 |---|---|---|
 | Code, Tests, CI, Doku, Pull Requests | ja | ja |
 | SSH zum VPS, Deployment, Messungen auf dem Server (z. B. D.25, D.26) | **nein** – Stand 2026-11-26: kein SSH-Client, `~/.ssh` leer (ADR-025) | ja laut ADR-025, zu Sessionbeginn zu bestätigen; Deployment nur auf Anweisung (ADR-039) |
-| Proben mit echten Bildern (Runware, OpenRouter) | abhängig von Schlüsseln und Netz – Stand 2026-11-26: Schlüssel gesetzt, Hosts erreichbar, Gültigkeit des Runware-Schlüssels nicht belegt | zu Sessionbeginn zu prüfen |
+| Proben mit echten Bildern (OpenRouter; Runware entfernt, ADR-129) | abhängig von Schlüssel und Netz – zu Sessionbeginn zu prüfen; Bilderzeugung ruht laut Eigentümer (2026-12-08), bis ein Bildanbieter feststeht | zu Sessionbeginn zu prüfen |
 | Abnahme am Server, Schritte mit „Nächster Zug: du“ | Eigentümer | Eigentümer |
 
 <!-- ANCHOR:architektur-grobstruktur -->
@@ -120,7 +120,7 @@ Modularer Monolith (ADR-003): ein Python-Server (FastAPI) liefert die React-Ober
 | Service | Zweck | Authentifizierung | Ausfallverhalten |
 |---|---|---|---|
 | OpenRouter | Zugang zu KI-Modellen verschiedener Anbieter, freie Modellwahl (FR-018) | API-Schlüssel, nur serverseitig, nie im Browser | Text des Autors geht nie verloren; Fehlermeldung statt stillem Abbruch; Wiederholen mit anderem Modell (`docs/architecture.md` Abschnitt 5) |
-| Runware | zweiter Bildanbieter neben OpenRouter: offene und Community-Modelle (Civitai) mit LoRAs, Inhaltsprüfung fest aus (ADR-114, ADR-115, 10.8) | `RUNWARE_API_KEY`, nur serverseitig; Kosten-Bremse ist das Vorab-Guthaben ohne automatisches Nachladen (keine Ausgabengrenze je Schlüssel) | Bilder über Runware gehen nicht, Fehlermeldung im Dialog; ohne Schlüssel keine Runware-Gruppe; Bilder über OpenRouter unberührt |
+| Runware (entfernt 2026-12-08, ADR-129) | war zweiter Bildanbieter neben OpenRouter (10.8 bis 2026-12-08, ADR-114, ADR-115); Code entfernt, Bildanbieter offen (V.24, 11.16) | – (Schlüssel bei Runware löschen, `RUNWARE_API_KEY` aus `.env` und Cloud-Umgebung entfernen: D.37) | – |
 | weitere KI-Anbieter | künftig parallel zu OpenRouter (FR-025) | je Anbieter | wie OpenRouter |
 | MEGA S4 (Objektspeicher) | Ziel der täglichen Sicherung des Datenverzeichnisses per Duplicati (ADR-036) | Zugangsschlüssel eines eigenen IAM-Benutzers, per Bucket-Richtlinie nur auf den Sicherungs-Bucket; nur auf dem Server und beim Eigentümer; Inhalt vor dem Hochladen verschlüsselt | Sicherung schlägt fehl, Betrieb unberührt; Wiederherstellung nur mit Passphrase, die der Eigentümer auch außerhalb des Servers verwahrt |
 | Have I Been Pwned – Pwned Passwords | Prüfung neuer Passwörter gegen geleakte Passwörter (ADR-017); Daten CC BY 4.0, Namensnennung am Passwortfeld und in der README | keine; nur 5 Hex-Zeichen des SHA-1-Hashes verlassen den Server | Festlegen oder Ändern des Passworts wird abgelehnt, bis der Dienst erreichbar ist; Anmeldung unberührt |
@@ -300,7 +300,7 @@ Default „Warnungen sind Fehler". Benannte Ausnahmen:
 | Posten | Art (laufend / einmalig / KI-Verbrauch) | Betrag je Monat | Stand vom | Entscheidung nötig ab |
 |---|---|---|---|---|
 | KI-Anfragen über OpenRouter | KI-Verbrauch | gemessen Oktober 2026: 1.094 Anfragen, 38,31 $ (Verbrauchsdateien, 2026-11-05; ursprüngliche Schätzung 400 Anfragen, 6–36 $ – `docs/architecture.md` Abschnitt 6); gemessen in 1.1 (Testwelt, bis 17.600 Token): Startmodell grok-4.7 ca. 12 $ je Monat, hochgerechnet auf die Obergrenze 30.000 Token ca. 21 $ (ADR-010, `docs/research/modell-eignungstest.md`) | 2026-09-26 | Summe über 50 € |
-| Bilder über Runware | KI-Verbrauch | Vorab-Guthaben (Stand 2026-11-07: 21,07 $ nach 3,99 $ Probe im Playground); gemessen 0,0025–0,0037 $ je Bild mit epiCRealism XL (mit LoRA) | 2026-11-07 | Summe über 50 € |
+| Bilder über Runware (entfernt, ADR-129) | KI-Verbrauch | keiner mehr seit 2026-12-08; Restguthaben beim Eigentümer (Stand 2026-11-07: 21,07 $, seitdem Proben) | 2026-12-08 | – |
 | Hosting | laufend | vorhandener netcup-VPS (ADR-025), mitgenutzt; kein Betrag – laut Eigentümer nicht Sache des Projekts | 2026-09-27 | – |
 | Sicherungsziel MEGA S4 | laufend | vorhandener Mega-Tarif des Eigentümers mit S4 (ADR-036); kein zusätzlicher Betrag | 2026-09-30 | – |
 

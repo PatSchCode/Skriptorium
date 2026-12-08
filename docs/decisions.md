@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-12-08 (ADR-001 bis ADR-128). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-08 (ADR-001 bis ADR-129). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -133,27 +133,28 @@ Stand 2026-12-08 (ADR-001 bis ADR-128). Aus welchem Schritt ein ADR stammt, steh
 | 111 | 2026-11-05 | Aktiv | OPERATIV | SCHNITTSTELLE | Anfrage, API | Hauptbilder genannter Einträge beim Schreiben auf Knopfdruck mitschicken |
 | 112 | 2026-11-05 | Aktiv | OPERATIV | STACK | Externe Abh. | Build der Oberfläche auf Node.js 26.12.1 LTS (npm 11.20.0) |
 | 113 | 2026-11-06 | Aktiv | ERKENNTNIS | PERFORMANCE | – (Ergebnis Schritt 10.10) | Hermes 4 bleibt wie heute: Denken nicht nutzbar, keine Einstellung mit Wirkung; Längengrenze als V.51 |
-| 114 | 2026-11-07 | Aktiv | OPERATIV | ABHÄNGIGKEIT | Externe Abh. | Runware als zweiter Bildanbieter (10.8) |
-| 115 | 2026-11-07 | Aktiv | OPERATIV | SECURITY, DATENMODELL, SCHNITTSTELLE | Sicherheit, Datenmodell, Architektur, API | Runware: Erwachseneninhalte ohne Prüfung, Modelle und LoRAs in den Einstellungen (10.8) |
+| 114 | 2026-11-07 | Abgelöst durch ADR-129 | OPERATIV | ABHÄNGIGKEIT | Externe Abh. | Runware als zweiter Bildanbieter (10.8) |
+| 115 | 2026-11-07 | Abgelöst durch ADR-129 | OPERATIV | SECURITY, DATENMODELL, SCHNITTSTELLE | Sicherheit, Datenmodell, Architektur, API | Runware: Erwachseneninhalte ohne Prüfung, Modelle und LoRAs in den Einstellungen (10.8) |
 | 116 | 2026-11-08 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE | Datenmodell | Schreib-Anfragen im Wortlaut festhalten: letzte 50 je Geschichte, mit Antwort, eigener Reiter (10.9) |
 | 117 | 2026-11-08 | Aktiv | STRATEGISCH | MODUL, SECURITY, METHODIK | Architektur | Pflichtfrage nach Phase 10: klein umbauen (11.1–11.3), danach weiterbauen |
 | 118 | 2026-11-08 | Aktiv | STRATEGISCH | METHODIK | Planung | Phase 11 geplant: Figuren und Bilder, Bild-Kleinigkeiten, Schreiben, Weltenbauer; V.21, V.54, V.55 weiter verschoben |
-| 119 | 2026-11-08 | Aktiv | OPERATIV | SECURITY | Sicherheit | Bedrohungsmodell nach dem Nachtrag zu Runware bleibt belastbar (11.1) |
+| 119 | 2026-11-08 | Aktiv (Runware-Teil hinfällig durch ADR-129) | OPERATIV | SECURITY | Sicherheit | Bedrohungsmodell nach dem Nachtrag zu Runware bleibt belastbar (11.1) |
 | 120 | 2026-11-08 | Aktiv | OPERATIV | DATENMODELL | Datenmodell | Schreib-Anfragen nicht im Suchindex, Trennzeilen im Text gekennzeichnet (11.3) |
 | 121 | 2026-11-08 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Fester Startwert beim Bilderzeugen und vollständige Herkunft (11.4) |
 | 122 | 2026-11-08 | Aktiv | OPERATIV | STACK | Build-Pipeline | Pre-Commit-Hook markdownlint nutzt das Node aus dem PATH (D.28) |
 | 123 | 2026-11-08 | Aktiv (Regel „nichts erfunden“ geändert durch ADR-124) | OPERATIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, Architektur, API | Figuren-Assistent: „Aussehen“ als Zeilen, englische „Bildbeschreibung“ im Eintrag, grok-4.6 (11.5) |
 | 124 | 2026-11-08 | Aktiv | REAKTIV | SCHNITTSTELLE | API, KI-Aufgabe | Figuren-Assistent schlägt das Aussehen aus Eintrag und Welt vor, du wählst (11.5) |
-| 125 | 2026-11-09 | Aktiv | OPERATIV | SECURITY | Sicherheit | Krea 2 Turbo und 26 geprüfte LoRAs in die Runware-Liste, Eintragen vom Mac, Stichprobe (11.17) |
-| 126 | 2026-11-09 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, API, Architektur | Bildrezepte: weltübergreifend unter `system/`, füllen das Fenster „Bild erzeugen“, Code neben der Runware-Liste (11.6) |
+| 125 | 2026-11-09 | Abgelöst durch ADR-129 | OPERATIV | SECURITY | Sicherheit | Krea 2 Turbo und 26 geprüfte LoRAs in die Runware-Liste, Eintragen vom Mac, Stichprobe (11.17) |
+| 126 | 2026-11-09 | Aktiv (LoRAs und Runware-Liste hinfällig durch ADR-129) | OPERATIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, API, Architektur | Bildrezepte: weltübergreifend unter `system/`, füllen das Fenster „Bild erzeugen“, Code neben der Runware-Liste (11.6) |
 | 127 | 2026-12-08 | Aktiv | OPERATIV | STACK | Externe Abh. | httpx2 2.18.1 statt httpx im Server und in den Tests, mypy 2.4.1 (D.5); D.3 entfällt |
 | 128 | 2026-12-08 | Aktiv | ERKENNTNIS | DEPLOYMENT, SECURITY | Deploy | Reverse Proxy dauerhaft Traefik 3.7.20 im Pangolin-Stack des Eigentümers, seit 2026-12-04 (D.9); Folgeschritte D.30, D.31, D.33 |
+| 129 | 2026-12-08 | Aktiv | REAKTIV | ABHÄNGIGKEIT, SCHNITTSTELLE, SECURITY | Externe Abh., Architektur, API, Sicherheit | Runware entfernt, Bildanbieter offen; Schnittstelle `ImageProvider` bleibt (11.18) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 1 / 10 (10 %) über ADR-119 bis ADR-128 – reaktiv: ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-128 Erkenntnis zum Betrieb (Umstieg des Eigentümers auf Pangolin, Kategorie 7, keine Architekturentscheidung im Sinne der Kategorien 1, 2, 4, 5); ADR-127 neue Abhängigkeit zu D.5 (Kategorie 3, datiert seit ADR-015 vorgesehen); ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7); ADR-121 Datenmodell und API zu 11.4, als Vorlage vorgesehen (ADR-118); ADR-120 Datenmodell zu 11.3, als Vorlage vorgesehen (ADR-117); ADR-119 Sicherheitsentscheidung zum Reifegrad, in 11.1 vorgesehen (ADR-117). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
+- **Aktueller Wert:** 2 / 10 (20 %) über ADR-120 bis ADR-129 – reaktiv: ADR-129 (Runware entfernt, 11.18: Entscheidung des Eigentümers, den Anbieter fallen zu lassen, in der Planung nicht vorgesehen; Ursache ist der Anbieter, nicht die Architektur – die Schnittstelle `ImageProvider` trug die Entfernung ohne Umbau), ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-128 Erkenntnis zum Betrieb (Umstieg des Eigentümers auf Pangolin, Kategorie 7, keine Architekturentscheidung im Sinne der Kategorien 1, 2, 4, 5); ADR-127 neue Abhängigkeit zu D.5 (Kategorie 3, datiert seit ADR-015 vorgesehen); ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7); ADR-121 Datenmodell und API zu 11.4, als Vorlage vorgesehen (ADR-118); ADR-120 Datenmodell zu 11.3, als Vorlage vorgesehen (ADR-117). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -2707,7 +2708,7 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 
 - **Datum:** 2026-11-07
 - **Entscheider:** Eigentümer („Runware“, nach Vorlage mit Optionen Runware / Replicate / fal.ai / keiner und Nachfrage zur Freischaltung bei fal.ai)
-- **Status:** Aktiv
+- **Status:** Abgelöst durch ADR-129 (2026-12-08, Runware entfernt)
 - **Tags:** `[OPERATIV]` `[ABHÄNGIGKEIT]`
 - **Phasentyp-Kontext:** UMSETZUNG (Phase 10, Schritt 10.8 – Vorlage zu Beginn vorgesehen, ADR-105) – nicht reaktiv
 - **Reifegrad-Wirkung:** keine
@@ -2726,7 +2727,7 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 
 - **Datum:** 2026-11-07
 - **Entscheider:** Eigentümer (zweite Vorlage zu 10.8, Auswahlfragen: Inhalte „Erlauben, Prüfung aus“; Schlagworte „Fließtext, ich passe an“; Technik „Ja, so bauen“; nach Klärung zu Civitai: Probebild „Ja“, LoRAs „Gleich in 10.8“, Modell-Liste „Ja, so bauen“)
-- **Status:** Aktiv
+- **Status:** Abgelöst durch ADR-129 (2026-12-08, Runware entfernt)
 - **Tags:** `[OPERATIV]` `[SICHERHEIT]` `[DATENMODELL]` `[SCHNITTSTELLE]`
 - **Phasentyp-Kontext:** UMSETZUNG (Phase 10, Schritt 10.8 – zweite Vorlage vor dem Bau vorgesehen, ADR-114) – nicht reaktiv
 - **Reifegrad-Wirkung:** keine
@@ -2818,7 +2819,7 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 
 - **Datum:** 2026-11-08
 - **Entscheider:** Eigentümer (Auswahlfrage: „Bleibt belastbar“ – Empfehlung der KI und der getrennten Instanz; optionale Hinweise „Nein, nicht nötig“)
-- **Status:** Aktiv
+- **Status:** Aktiv – Runware-Teil hinfällig durch ADR-129 (2026-12-08)
 - **Tags:** `[OPERATIV]` `[SECURITY]`
 - **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.1 – Prüfung des Reifegrads im Schritt vorgesehen, ADR-117) – nicht reaktiv
 - **Reifegrad-Wirkung:** keine – „Bedrohungsmodell Gesamtsystem“ bleibt `[BELASTBAR]`, jetzt mit Nachtrag Runware
@@ -2950,7 +2951,7 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 
 - **Datum:** 2026-11-09
 - **Entscheider:** Eigentümer (Vorlage als `ENTSCHEIDUNG ERFORDERLICH` mit Auswahlfragen in der Cloud-Session zu 11.17: Grundmodell „Nur Krea 2 Turbo“, LoRAs „26: bestätigt + stimmig“, Probe „Stichprobe: Turbo + 3 LoRAs“ – jeweils Empfehlung der KI; Weg nach zwei Rückfragen „Lieber Mac-Session“ – Empfehlung war das Eintragen durch den Eigentümer über die Einstellungen)
-- **Status:** Aktiv
+- **Status:** Abgelöst durch ADR-129 (2026-12-08, Runware entfernt)
 - **Tags:** `[SECURITY]`
 - **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.17, Vorlage im Schritt vorgesehen) – nicht reaktiv, keine Architekturentscheidung
 - **Reifegrad-Wirkung:** keine (nur Daten unter `system/`, kein Code)
@@ -2974,7 +2975,7 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 
 - **Datum:** 2026-11-09
 - **Entscheider:** Eigentümer (Vorlage als `ENTSCHEIDUNG ERFORDERLICH` mit Vergleichsseite vorher/nachher und Auswahlfragen: „Füllt das Fenster“, „Neben Runware-Liste“, „Mit 11.8 nachrüsten“, Mockup „Passt so“ – jeweils Empfehlung der KI)
-- **Status:** Aktiv
+- **Status:** Aktiv – LoRAs und Runware-Liste hinfällig durch ADR-129 (2026-12-08); gespeicherte LoRAs bleiben lesbar
 - **Tags:** `[DATENMODELL]` `[SCHNITTSTELLE]` `[MODUL]`
 - **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.6, Vorlage im Schritt vorgesehen, ADR-118) – nicht reaktiv
 - **Reifegrad-Wirkung:** keine – neue Ablage additiv neben `system/runware-modelle.md`, kein neues Modul, keine neue Kante der Modul-Karte
@@ -3031,6 +3032,24 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Vision-Frage, die entschied:** „Soll der Traefik deines Pangolin-Stacks dauerhaft der Eingang für alle Dienste sein, auch für das Skriptorium?“ → ja.
 - **Konfidenz zum Zeitpunkt:** hoch für den Stand (Version, Container-Zustand, Labels, Netze; Protokoll ohne Fehler; 3 Hosts von außen mit gültigem Zertifikat, `/api/health` ok); offen: ob die echte Absenderadresse ankommt (D.30), ob alle früher angebundenen Dienste erreichbar sind.
 - **Konsequenzen:** D.9 erledigt (3.7.20 läuft). **D.30:** Weiterleitung der Absenderadresse am Access-Log belegen. **D.31:** Nachprüfung 2027-02-01 – 3.8 ist erst 2027-05-23 mindestreif, die Sicherheitsupdates für 3.7 enden voraussichtlich früher. **D.33:** Bei der Prüfung gelangte das Token, mit dem der Traefik die Pangolin-API abfragt, ins Gesprächsprotokoll → Rotation. Notfall-Handbuch (`docs/onboarding-runbook.md` Abschnitt 7) um den Eingang ergänzt; die lokale Notfall-Notiz des Eigentümers ggf. ebenso. Hinweis: seit 3.7.18 lehnt basicAuth Passwörter über 1.024 Byte ab. Server-Details nur lokal.
+- **Abgeleitete Regel:** keine
+
+#### ADR-129: Runware entfernt – Bilderzeugung ruht, Bildanbieter offen, Schnittstelle bleibt (11.18)
+
+- **Datum:** 2026-12-08
+- **Entscheider:** Eigentümer („Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“; auf die Frage nach dem Aufräumen „Erstmal aufräumen.“; Umfang per Auswahlfrage: „Runware-Code raus, Schnittstelle bleibt“)
+- **Status:** Aktiv – löst ADR-114, ADR-115 und ADR-125 ab; macht den Runware-Teil von ADR-119 und die LoRAs und die Runware-Liste in ADR-126 hinfällig
+- **Tags:** `[REAKTIV]` `[ABHÄNGIGKEIT]` `[SCHNITTSTELLE]` `[SICHERHEIT]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.18) – reaktiv: in der Planung (ADR-118) nicht vorgesehen
+- **Reifegrad-Wirkung:** keine Herabstufung – ein Bestandteil fällt weg, der Rest bleibt wie geprüft; Bedrohungsmodell ohne Runware (zweiter Empfänger ohne Inhaltsprüfung, zweiter Schlüssel entfallen)
+- **Kategorie:** Externe Dienste (3), Architektur (1/2: Adapter und Liste fallen weg), API (5: Routen und Felder entfallen, nicht rückwärtskompatibel), Sicherheit (6: Schlüssel und Datenfluss entfallen)
+- **Kontext:** Seit 10.8 (ADR-114, ADR-115) lief Runware als zweiter Bildanbieter mit eigener Modell- und LoRA-Liste (`system/runware-modelle.md`), LoRA-Auswahl im Dialog und in den Bildrezepten (11.6, ADR-126). Am 2026-12-08 lehnte Runware den Schlüssel auf dem Server mit 401 ab (Befund zu D.5, D.36 verworfen); der Eigentümer hat Runware danach fallen gelassen, ohne schon einen Nachfolger zu wählen.
+- **Optionen:** A Runware-Code entfernen, die neutrale Schnittstelle `ImageProvider` und die Bilder über OpenRouter behalten (Empfehlung der KI); B nur Doku und Fahrplan anpassen, Code bleibt (ohne Schlüssel ohnehin aus); C wie A, zusätzlich die Bilderzeugung über OpenRouter abschalten.
+- **Entscheidung:** A. Entfernt: Adapter `RunwareImageProvider` (`ai_gateway/runware.py`) mit `RunwareModelInfo`, `full_prompt`, `RUNWARE_KEY_VARIABLE`; `LoraChoice` und `ImageOrder.loras`; `api/runware_models.py` mit `Services.runware`, `Services.runware_models`; Routen `POST`/`PUT /api/images/runware` (94 statt 96 Routen); in `GET /api/images/models` die Felder `runware`, `loras`, `runware_ready`; in `POST /api/images/generate` das Feld `loras` und in der Antwort `appended`. Oberfläche: Bereich „Bildmodelle bei Runware“ in den Einstellungen, Gruppe „Runware“ und LoRA-Auswahl mit Gewicht im Dialog. Bleibt: `ImageProvider` mit `OpenRouterImageProvider`, Bild zu Bild, Startwert, Bildrezepte. **Gespeicherte Daten bleiben lesbar:** Herkünfte behalten `loras` und `angehaengt`, Rezepte ihre `loras`; ein neues Rezept nimmt keine LoRAs an (422), ein älteres Rezept füllt das Fenster ohne sie und sagt das; ein Rezept mit einem Runware-Modell meldet „Modell nicht mehr verfügbar“; ein gespeichertes Runware-Modell als Voreinstellung zeigt „Nicht mehr im Angebot“. `system/runware-modelle.md` auf dem Server liest der Code nicht mehr; sie bleibt liegen (Löschen nur auf Anweisung, D.37). `RUNWARE_API_KEY` liest der Server nicht mehr.
+- **Vision-Frage, die entschied:** „Wie weit soll das Aufräumen von Runware gehen?“ → Code raus, Schnittstelle bleibt.
+- **Konfidenz zum Zeitpunkt:** hoch – die Entfernung ist im Code vollständig (Suche nach `runware` in `src/`, `ui/src/` und den Tests ohne Treffer außer Hinweisen auf ADR-129), Tests grün; per Git umkehrbar.
+- **Umkehrbarkeit:** billig (Commits zurücknehmen; der Schlüssel bei Runware ist ohnehin ungültig).
+- **Konsequenzen:** 11.8 (V.56, durchweg Runware-Wünsche) verschoben → 11.16; V.54 (weitere LoRAs bei Runware) verworfen; V.55 (MOSS Image) bleibt auf 11.16, die Runware-Wege darin entfallen; die Wahl eines neuen Bildanbieters ist V.24 und gehört in die Planung 11.16. D.37: Schlüssel bei Runware löschen, `RUNWARE_API_KEY` aus der `.env` auf dem Server und aus der Cloud-Umgebung entfernen, über `system/runware-modelle.md` entscheiden (Eigentümer). Restguthaben bei Runware liegt beim Eigentümer. Doku: Architektur Abschnitte 1, 3, 6, 7, 9; Projektkontext (Dienste, Kosten, Fähigkeitsprüfung); `.env.example`; Runbook; README; CHANGELOG. Getrennte Prüfung des Diffs (Kategorie 6, `CLAUDE.md` Abschnitt 9).
 - **Abgeleitete Regel:** keine
 
 ---

@@ -29,6 +29,26 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 23:05 – [ADR-ANGELEGT] ADR-129: Runware entfernt, Bildanbieter offen (11.18)
+
+- **Anlass:** Eigentümer: „Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“ und „Erstmal aufräumen.“ Umfang per Auswahlfrage: „Runware-Code raus, Schnittstelle bleibt“ (Empfehlung der KI; Alternativen: nur Doku, oder auch OpenRouter-Bilder abschalten).
+- **Umgesetzt:** Adapter, Liste, Routen (96 → 94), Felder `runware`/`loras`/`runware_ready`/`appended`, Einstellungsseite, Gruppe und LoRA-Auswahl entfernt; `ImageOrder.loras` und `LoraChoice` ebenso. Gespeicherte Herkünfte und Rezepte behalten ihre LoRAs zum Lesen; ein neues Rezept mit LoRAs 422, ein älteres füllt das Fenster ohne sie mit Hinweis.
+- **Fahrplan:** 11.18 angelegt (reaktiv, 18 statt 17 Schritte, Schwelle 32 unberührt); 11.8 → 11.16; V.54 verworfen; V.55 ohne Runware-Wege; V.59 (neuer Bildanbieter) und D.37 (Schlüssel löschen, `.env` und Cloud-Umgebung bereinigen, Entscheidung zu `system/runware-modelle.md`) angelegt. D.36 aus dem parallelen PR #244 nicht berührt.
+- **Reaktiv-Quote:** 2 / 10 (20 %) über ADR-120 bis ADR-129, unter der Schwelle 30 %.
+- **Prüfung:** pytest 1.316 grün, 10 Fälle wie auf `main` (D.32, Pwned Passwords aus der Cloud-Session nicht erreichbar) – Abdeckung 99 %; vitest 644 grün, 98,8 / 94,9 / 98,36 / 98,94 %; ruff, `mypy --strict`, eslint, tsc, markdownlint grün. Reibung: `tests/shared/api-responses.json` wird vom Vertragstest neu geschrieben und muss danach mit prettier formatiert werden (steht im Test, kostete einen Lauf).
+
+### 2026-12-08 23:00 – [BEOBACHTUNG] Drei ungepushte Doku-Commits vom Mac übernommen
+
+- Auf dem Mac lag `docs/11.6-einspielen` mit drei Commits vom 2026-11-09 (Einspielen von #240, 11.6 nach Probe und Abnahme erledigt, 11.7 → 11.16), nie gepusht; auf `main` stand 11.6 deshalb noch „in Arbeit“. Eigentümer: übernehmen („ja“).
+- Weg: `git format-patch` auf dem Mac in `.git/`, in die Cloud-Session geholt, `git am -3`. Konflikte nur in „Aktueller Stand“ (Fahrplan; Stand von `main` behalten, Inhalt im neuen Stand vom 2026-12-08 nachgetragen) und im Logbuch (beide Seiten, zeitlich einsortiert). Die Patch-Datei `.git/einspielen-11.6.patch` liegt noch im Mac-Repository (Löschen dort ist der Session nicht erlaubt; harmlos, außerhalb der Arbeitskopie).
+
+### 2026-12-08 22:47 – [SESSIONSTART] Cloud-Session: Runware entfernen
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`); Mac des Eigentümers mit dem Repository-Ordner als freigegebener Ordner gekoppelt (lesen und schreiben, kein SSH zum VPS aus der Session). Kein Server-Eingriff vorgesehen.
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session. Auftrag mit ADR (Eskalations-Auslöser 1) – Klasse passt.
+- **Nachtrag:** Der Eintrag entstand erst mit der Doku, nicht direkt nach der Mindest-Lektüre (Abweichung von `CLAUDE.md` Abschnitt 2); die Lektüre war vor der ersten Änderung auf Fundstellen und den aktuellen Stand beschränkt.
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
+
 ### 2026-12-08 22:45 – [SESSIONENDE] Cloud-Session: Nachprüfungen D.2, D.3, D.5, D.9; PR #243
 
 - **Dauer:** 22:08 bis 22:45 (MEZ), rund 40 Minuten.
