@@ -29,6 +29,18 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 22:45 – [SESSIONENDE] Cloud-Session: Nachprüfungen D.2, D.3, D.5, D.9; PR #243
+
+- **Dauer:** 22:08 bis 22:45 (MEZ), rund 40 Minuten.
+- **Bearbeitet:** D.5 freigegeben und gebaut (ADR-127: httpx2 2.18.1, mypy 2.4.1); D.3 entfällt; D.2 Vorprüfung (kein Wechsel möglich, typescript-eslint); D.9 erledigt – Proxy seit 2026-12-04 Traefik 3.7.20 im Pangolin-Stack, vom Eigentümer bestätigt (ADR-128); D.30 belegt (echte Absenderadresse); rote Audits behoben (D.34 filelock, D.35 react-router, cross-spawn). Neu: D.31 (2027-02-01), D.32 (Tests ohne Netz), D.33 (Token-Rotation, Eigentümer, bis 2026-12-15). Zähler Phase 11 in Fahrplan und README auf 6 von 17 berichtigt.
+- **Stand:** PR #243 mit allen Änderungen, CI 4 von 4 grün auf `3eb062c`; Zusammenführen und Einspielen beim Eigentümer.
+- **Offen:** Merge #243; Einspielen (nur auf Anweisung, ADR-039), danach echte Aufrufe an OpenRouter, Runware und Pwned Passwords (D.5 bleibt bis dahin in Arbeit); D.33 (Eigentümer); 11.6 (Probe, Abnahme); D.11; D.22.
+- **Nächster Schritt:** nach dem Merge Einspielen vom Mac und D.5 abschließen; dann 11.6.
+- **Modell-Bilanz:** aktive Klasse Entscheidung (Opus 5.5, Quelle Systemkontext). Schritte oberhalb der Empfehlung: 3 (D.3, D.9/D.30, D.34/D.35 sind Routine). Abgegebene Teilarbeiten: keine (Abgabe bis D.22 ausgesetzt).
+- **Kontextgröße:** nicht feststellbar in dieser Umgebung.
+- **Sessionende-Prüfungen:** README-Zähler und Nächste Schritte nachgezogen; Drift: ADR-127/128 in Teil A, Fahrplan-Schritte D.30–D.35 in Übersicht und Detail mit gleichem Status; Reaktiv-Quote 1/10; Ablaufdaten-Register: kein Eintrag ohne Schritt (Proxy → D.31). Logbuch unter 1.600 Zeilen (Klasse-K-Dämpfung gilt nicht; unter 800).
+- **Vorfall:** Pangolin-API-Token im Gesprächsprotokoll (siehe Eintrag 22:45 [GELÖST], D.33).
+
 ### 2026-12-08 22:40 – [GELÖST] Roter Audit-Job TypeScript auf PR #243: react-router, cross-spawn (D.35); D.30 belegt
 
 - **Audit:** `npm audit --audit-level=high` meldete react-router ≤ 7.18.4 (hoch) und cross-spawn ≤ 7.1.0 (kritisch, nur Windows); auf `main` gleich. npm bot nur `--force` (React Router 8) an – die Linie 7.18 hat aber 7.18.7. Lösung: react-router 7.18.7 exakt, `npm audit fix` für cross-spawn 7.1.2. Danach Exit 0; minimatch (mittel) bleibt unter der Schwelle. `tsc`, `eslint`, 656 Tests, Build grün.
