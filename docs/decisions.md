@@ -147,7 +147,7 @@ Stand 2026-12-08 (ADR-001 bis ADR-128). Aus welchem Schritt ein ADR stammt, steh
 | 125 | 2026-11-09 | Aktiv | OPERATIV | SECURITY | Sicherheit | Krea 2 Turbo und 26 geprüfte LoRAs in die Runware-Liste, Eintragen vom Mac, Stichprobe (11.17) |
 | 126 | 2026-11-09 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, API, Architektur | Bildrezepte: weltübergreifend unter `system/`, füllen das Fenster „Bild erzeugen“, Code neben der Runware-Liste (11.6) |
 | 127 | 2026-12-08 | Aktiv | OPERATIV | STACK | Externe Abh. | httpx2 2.18.1 statt httpx im Server und in den Tests, mypy 2.4.1 (D.5); D.3 entfällt |
-| 128 | 2026-12-08 | Aktiv | ERKENNTNIS | DEPLOYMENT, SECURITY | Deploy | Reverse Proxy seit 2026-12-04 Traefik 3.7.20 im Pangolin-Stack des Eigentümers (D.9); dauerhafte Geltung beim Eigentümer angefragt; Folgeschritte D.30, D.31, D.33 |
+| 128 | 2026-12-08 | Aktiv | ERKENNTNIS | DEPLOYMENT, SECURITY | Deploy | Reverse Proxy dauerhaft Traefik 3.7.20 im Pangolin-Stack des Eigentümers, seit 2026-12-04 (D.9); Folgeschritte D.30, D.31, D.33 |
 
 ### Reaktiv-Quote
 
@@ -3019,18 +3019,18 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 #### ADR-128: Reverse Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack des Eigentümers (D.9)
 
 - **Datum:** 2026-12-08
-- **Entscheider:** Eigentümer (Umstieg selbst durchgeführt, außerhalb einer KI-Session); festgehalten von der KI nach lesender Prüfung vom Mac. Ob der Stand dauerhaft gelten soll, ist beim Eigentümer angefragt (Auswahlfrage 2026-12-08) – bis zur Antwort gilt dieser ADR als Feststellung des Ist-Zustands.
+- **Entscheider:** Eigentümer (Umstieg selbst durchgeführt, außerhalb einer KI-Session; auf Nachfrage am 2026-12-08 bestätigt: „Ja, du kannst es auf den neuen Proxy umschalten.“ – das Skriptorium läuft bereits darüber, also bleibt es so); festgehalten von der KI nach lesender Prüfung vom Mac.
 - **Status:** Aktiv – ergänzt ADR-027 und ADR-033 (der dort genannte eigene Proxy-Container 3.7.13 ist gestoppt)
 - **Tags:** `[ERKENNTNIS]` `[DEPLOYMENT]` `[SECURITY]`
 - **Phasentyp-Kontext:** STABILISIERUNG (Schritt D.9) – nicht reaktiv (keine Architekturentscheidung der Kategorien 1, 2, 4, 5)
 - **Reifegrad-Wirkung:** keine sofort; „Netz (nur HTTPS von außen)“ wird mit D.30 erneut belegt
 - **Kategorie:** Deploy (`CLAUDE.md` Abschnitt 4, Kategorie 7)
 - **Kontext:** D.9 sollte den Proxy von 3.7.13 auf 3.7.20 heben (freigegeben 2026-12-08: Sicherheitsversionen 3.7.14–3.7.20, u. a. CVE-2026-137481). Beim Ablesen vom Mac: Der alte Proxy-Container wurde am 2026-12-04 sauber beendet (Exit 0), zwölf Sekunden danach startete der Pangolin-Stack; dessen Container `gerbil` hält 80/443, der Traefik 3.7.20 teilt sich dessen Netz und liest die Docker-Labels der Container wie der alte Proxy (Kommentar in der Konfiguration: „wie im alten Traefik“), hängt am Netz `skriptorium-proxy` und liefert damit **alle Dienste des VPS einschließlich des Skriptoriums** aus. Der Eigentümer kannte Pangolin als Zugang zu Anwendungen auf seinem Android-Server; der zentrale Einsatz war ihm nicht bewusst. Hersteller-Tabelle (doc.traefik.io, 2026-12-08): 3.8 seit 2026-11-23, 3.7 ohne aktive Pflege, aber mit Sicherheitsupdates.
-- **Optionen:** offen beim Eigentümer – A Pangolin-Traefik dauerhaft als Proxy, Betriebsdokumente anpassen (Empfehlung) / B Skriptorium davon trennen / C erst die Umstiegsnotiz auf dem Server lesen.
-- **Entscheidung:** Feststellung: Der Proxy des VPS ist der Traefik im Pangolin-Stack. Middlewares dort (nur Typen): badger (Pangolin), basicAuth, compress, headers, plugin, redirectScheme. `FORWARDED_ALLOW_IPS` des Skriptoriums (ADR-030) umfasst die Adresse des neuen Proxys. Kein Eingriff der KI.
-- **Vision-Frage, die entschied:** offen – „Soll der Traefik deines Pangolin-Stacks dauerhaft der Eingang für alle Dienste sein, auch für das Skriptorium?“
+- **Optionen:** A Pangolin-Traefik dauerhaft als Proxy, Betriebsdokumente anpassen (Empfehlung der KI) / B Skriptorium davon trennen / C erst die Umstiegsnotiz auf dem Server lesen.
+- **Entscheidung:** A. Der Proxy des VPS ist dauerhaft der Traefik im Pangolin-Stack; das Skriptorium bleibt über seine Docker-Labels daran, am Server ändert sich nichts. Middlewares dort (nur Typen): badger (Pangolin), basicAuth, compress, headers, plugin, redirectScheme. `FORWARDED_ALLOW_IPS` des Skriptoriums (ADR-030) umfasst die Adresse des neuen Proxys. Kein Eingriff der KI.
+- **Vision-Frage, die entschied:** „Soll der Traefik deines Pangolin-Stacks dauerhaft der Eingang für alle Dienste sein, auch für das Skriptorium?“ → ja.
 - **Konfidenz zum Zeitpunkt:** hoch für den Stand (Version, Container-Zustand, Labels, Netze; Protokoll ohne Fehler; 3 Hosts von außen mit gültigem Zertifikat, `/api/health` ok); offen: ob die echte Absenderadresse ankommt (D.30), ob alle früher angebundenen Dienste erreichbar sind.
-- **Konsequenzen:** D.9 erledigt (3.7.20 läuft). **D.30:** Weiterleitung der Absenderadresse am Access-Log belegen. **D.31:** Nachprüfung 2027-02-01 – 3.8 ist erst 2027-05-23 mindestreif, die Sicherheitsupdates für 3.7 enden voraussichtlich früher. **D.33:** Bei der Prüfung gelangte das Token, mit dem der Traefik die Pangolin-API abfragt, ins Gesprächsprotokoll → Rotation. Runbook und Notfall-Handbuch nennen noch das alte Proxy-Verzeichnis – Anpassung nach der Antwort des Eigentümers. Hinweis: seit 3.7.18 lehnt basicAuth Passwörter über 1.024 Byte ab. Server-Details nur lokal.
+- **Konsequenzen:** D.9 erledigt (3.7.20 läuft). **D.30:** Weiterleitung der Absenderadresse am Access-Log belegen. **D.31:** Nachprüfung 2027-02-01 – 3.8 ist erst 2027-05-23 mindestreif, die Sicherheitsupdates für 3.7 enden voraussichtlich früher. **D.33:** Bei der Prüfung gelangte das Token, mit dem der Traefik die Pangolin-API abfragt, ins Gesprächsprotokoll → Rotation. Notfall-Handbuch (`docs/onboarding-runbook.md` Abschnitt 7) um den Eingang ergänzt; die lokale Notfall-Notiz des Eigentümers ggf. ebenso. Hinweis: seit 3.7.18 lehnt basicAuth Passwörter über 1.024 Byte ab. Server-Details nur lokal.
 - **Abgeleitete Regel:** keine
 
 ---

@@ -12,7 +12,7 @@
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.6 Bildrezepte – Vorlage freigegeben (ADR-126), Umsetzung läuft auf `feat/11.6-bildrezepte`. 11.5 (ADR-123, ADR-124) und 11.17 (ADR-125) erledigt 2026-11-09 nach Abnahme des Eigentümers am Server (`f4f8b29`). In Phase 11 sind 11.1 bis 11.5 und 11.17 erledigt. D.28 (ADR-122) erledigt, Nachweis auf dem Mac erbracht.
-- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR offen). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Frage an dich: Pangolin-Traefik dauerhaft als Proxy (ADR-128). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR offen). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -57,7 +57,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | D.3 | Nachprüfung httpx | erledigt 2026-12-08 – entfällt, httpx wird durch httpx2 ersetzt (ADR-127) | – |
 | ✅ | D.4 | Prüfung „kein Kontextverlust" beim Referenzumfang | erledigt 2026-10-11 (ADR-057, an „Geschichte des Eigentümers“) | – |
 | 🟠 | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | in Arbeit – freigegeben 2026-12-08 (ADR-127: httpx2 2.18.1 überall, mypy 2.4.1), gebaut, PR offen | KI – CI, danach du: Merge und Einspielen; dann echte Aufrufe |
-| ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128; dauerhafte Geltung beim Eigentümer angefragt) | – |
+| ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128, vom Eigentümer bestätigt) | – |
 | ⚪ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | offen – bis 2026-12-22 | KI – lesend vom Mac |
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
