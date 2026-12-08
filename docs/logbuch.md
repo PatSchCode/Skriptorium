@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 23:10 – [BEOBACHTUNG] Getrennte Prüfung zu 11.18 (Kategorie 6)
+
+- Getrennte Instanz (Unteragent mit Sonnet 5.5, ohne Gesprächsverlauf, nur Diff, Code und Bedrohungsmodell, nur lesend): kein Pfad zu Runware oder zum Schlüssel übrig, alte Runware-Voreinstellung und alte Rezepte enden sauber in 422 bzw. der Voreinstellung, alte Daten gefahrlos lesbar, Bedrohungsmodell stimmt.
+- Befunde: (1) niedrig – Upload-Routen nehmen in `herkunft` weiter `loras` an; bewusst gelassen (Schnittstelle gleich, reine Metadaten), im Bedrohungsmodell vermerkt. (2) niedrig, Doku – README sagte „Bilderzeugung ruht“, obwohl OpenRouter technisch weiter geht; präzisiert.
+
 ### 2026-12-08 23:05 – [ADR-ANGELEGT] ADR-129: Runware entfernt, Bildanbieter offen (11.18)
 
 - **Anlass:** Eigentümer: „Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“ und „Erstmal aufräumen.“ Umfang per Auswahlfrage: „Runware-Code raus, Schnittstelle bleibt“ (Empfehlung der KI; Alternativen: nur Doku, oder auch OpenRouter-Bilder abschalten).

@@ -496,7 +496,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.18: Runware entfernen, Bildanbieter offen (ADR-129)
 
-- **Status:** 🟠 IN ARBEIT (seit 2026-12-08) – gebaut auf `claude/project-thread-1ey0op`: Server ohne Runware-Adapter, -Liste und -Routen (94 Routen), Oberfläche ohne Einstellungsseite, Gruppe und LoRA-Auswahl; Doku nachgezogen. Lokal: pytest 1.316 grün (10 Fälle scheitern in der Cloud-Session wie auf `main`, D.32), Abdeckung 99 %; vitest 644 grün, 98,8 / 94,9 / 98,36 / 98,94 %; ruff, `mypy --strict`, eslint, tsc grün. Offen: getrennte Prüfung (Kategorie 6), CI, Merge, Einspielen (nur auf Anweisung, ADR-039)
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-08) – gebaut auf `claude/project-thread-1ey0op`: Server ohne Runware-Adapter, -Liste und -Routen (94 Routen), Oberfläche ohne Einstellungsseite, Gruppe und LoRA-Auswahl; Doku nachgezogen. Lokal: pytest 1.316 grün (10 Fälle scheitern in der Cloud-Session wie auf `main`, D.32), Abdeckung 99 %; vitest 644 grün, 98,8 / 94,9 / 98,36 / 98,94 %; ruff, `mypy --strict`, eslint, tsc grün. Getrennte Prüfung 2026-12-08 (Sonnet 5.5, nur Diff und Bedrohungsmodell): kein Befund hoch/mittel, 2 niedrig – Absicht zu `herkunft.loras` im Bedrohungsmodell dokumentiert, README-Satz zur ruhenden Bilderzeugung präzisiert. Offen: CI, Merge, Einspielen (nur auf Anweisung, ADR-039)
 - **Phasentyp-Kontext:** UMSETZUNG (reaktiv, ADR-129)
 - **Abhängigkeiten:** 11.6
 - **Freigabepflichtig:** ja – entschieden 2026-12-08 (ADR-129, Auswahl des Eigentümers „Runware-Code raus, Schnittstelle bleibt“)
