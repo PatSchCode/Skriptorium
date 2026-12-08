@@ -12,7 +12,6 @@ from skriptorium.ai_gateway import (
     ImageProvider,
     ModelCatalog,
     ModelProvider,
-    RunwareImageProvider,
 )
 from skriptorium.api.access import (
     CredentialStore,
@@ -23,7 +22,6 @@ from skriptorium.api.access import (
 )
 from skriptorium.api.favorites import Favorites
 from skriptorium.api.image_recipes import ImageRecipes
-from skriptorium.api.runware_models import RunwareModels
 from skriptorium.api.usage import UsageLog
 from skriptorium.canon import CanonService
 from skriptorium.context import ContextBuilder
@@ -53,10 +51,6 @@ class Services:
     # Image models and their provider (step 7.12, ADR-077); None without a key.
     image_catalog: ImageCatalog
     images: ImageProvider | None
-    # The second image provider (step 10.8, ADR-115): Runware, None without its key; which
-    # provider serves a model follows from the form of its identifier (``image_routes``).
-    runware: RunwareImageProvider | None
-    runware_models: RunwareModels
     # The owner's image recipes (step 11.6, ADR-126).
     image_recipes: ImageRecipes
 

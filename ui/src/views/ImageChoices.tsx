@@ -3,23 +3,15 @@ import { FORMATS, nearestFormat } from "./imageGenerateText";
 import type { Basis } from "./ImageOriginPanel";
 import type { OfferedModel } from "./useImageModels";
 
-/** The models, in two groups as soon as the Runware list has any (ADR-115). */
+/** The models to choose from (Runware and its group were removed, ADR-129). */
 export function ModelOptions({ models }: { models: readonly OfferedModel[] }) {
-  const own = models.filter((m) => m.runware === undefined);
-  const runware = models.filter((m) => m.runware !== undefined);
-  const options = (list: readonly OfferedModel[]) =>
-    list.map((entry) => (
-      <option key={entry.id} value={entry.id}>
-        {entry.name}
-      </option>
-    ));
-  if (runware.length === 0) {
-    return <>{options(own)}</>;
-  }
   return (
     <>
-      <optgroup label="OpenRouter">{options(own)}</optgroup>
-      <optgroup label="Runware">{options(runware)}</optgroup>
+      {models.map((entry) => (
+        <option key={entry.id} value={entry.id}>
+          {entry.name}
+        </option>
+      ))}
     </>
   );
 }

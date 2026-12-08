@@ -66,16 +66,16 @@ export function RecipeSettings({
     <section className="card" aria-label="Bildrezepte">
       <h2>Bildrezepte</h2>
       <p className="note">
-        Ein Rezept hält Modell, Zusätze mit Gewicht, Format und eine Szene mit
-        der Stelle [Figur]. Es gilt für jede Figur in allen Welten. Neue Rezepte
-        entstehen im Fenster „Bild erzeugen“ mit „Als Rezept speichern“.
+        Ein Rezept hält Modell, Format und eine Szene mit der Stelle [Figur]. Es
+        gilt für jede Figur in allen Welten. Neue Rezepte entstehen im Fenster
+        „Bild erzeugen“ mit „Als Rezept speichern“.
       </p>
       {recipes !== null && recipes.length === 0 && (
         <p className="note">Noch keine Rezepte.</p>
       )}
       {(recipes ?? []).map((recipe) => (
         <div key={recipe.id} className="recipe-item">
-          <div className="runware-row">
+          <div className="recipe-row">
             <input
               aria-label={`Name des Rezepts ${recipe.name}`}
               value={recipe.name}

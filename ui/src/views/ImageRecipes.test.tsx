@@ -6,7 +6,7 @@ import type { ImageModelList, ImageOrigin, ImageRecipe } from "../api";
 import { ImageGenerate } from "./ImageGenerate";
 import { RecipeSettings, summary } from "./RecipeSettings";
 
-const KREA = "krea:krea@2-turbo";
+const SEEDREAM = "bytedance-seed/seedream-4.5";
 const ROPE = "skriptorium:2742699@3142259";
 const GONE = "skriptorium:1@1";
 const ILKA = "a 27-year-old adult woman, grey eyes";
@@ -25,31 +25,13 @@ const LIST: ImageModelList = {
   ],
   available: true,
   ready: true,
-  runware: [
-    {
-      id: KREA,
-      name: "Krea 2 Turbo",
-      architecture: "krea_oss_2_turbo",
-      addition: "",
-      loras: [ROPE],
-    },
-  ],
-  loras: [
-    {
-      id: ROPE,
-      name: "Rope Bondage",
-      architecture: "krea_oss_2",
-      trigger: "",
-      weight: 0.6,
-    },
-  ],
-  runware_ready: true,
 };
 
 const CELLAR: ImageRecipe = {
   id: "0a1b2c3d",
   name: "Kerker, Seil",
-  model: KREA,
+  // Stored with LoRAs while Runware was there (ADR-115); they are left out now (ADR-129).
+  model: SEEDREAM,
   aspect_ratio: "3:2",
   resolution: null,
   quality: null,
@@ -80,7 +62,7 @@ const IMAGE = ok({
   content: "iVBORw0KGgo=",
   media_type: "image/png",
   cost_usd: 0.003,
-  model: KREA,
+  model: SEEDREAM,
   seed: 7,
 });
 
@@ -129,16 +111,14 @@ describe("recipes in Bild erzeugen (step 11.6, ADR-126)", () => {
     ).toHaveProperty("value", `${ILKA}, kneeling in a dim cellar`);
     expect(screen.getByRole("combobox", { name: "Modell" })).toHaveProperty(
       "value",
-      KREA,
+      SEEDREAM,
     );
+    expect(screen.queryByRole("checkbox")).toBeNull();
     expect(
-      screen.getByRole("checkbox", { name: "Rope Bondage" }),
-    ).toHaveProperty("checked", true);
-    expect(screen.getByLabelText("Gewicht Rope Bondage")).toHaveProperty(
-      "value",
-      "0.8",
-    );
-    expect(screen.getByText(/weggelassen: skriptorium:1@1/)).toBeDefined();
+      screen.getByText(
+        `LoRAs gibt es zurzeit nicht, weggelassen: ${ROPE}, ${GONE}`,
+      ),
+    ).toBeDefined();
     expect(
       screen.getByText(/Bildbeschreibung von Ilka Varn steht an der Stelle/),
     ).toBeDefined();
@@ -146,11 +126,8 @@ describe("recipes in Bild erzeugen (step 11.6, ADR-126)", () => {
     await user.click(screen.getByRole("button", { name: "✨ Erzeugen" }));
     await user.click(await screen.findByRole("button", { name: "Übernehmen" }));
     const order = calls.find((c) => c.method === "POST")?.body;
-    expect(order).toMatchObject({
-      model: KREA,
-      aspect_ratio: "3:2",
-      loras: [{ id: ROPE, weight: 0.8 }],
-    });
+    expect(order).toMatchObject({ model: SEEDREAM, aspect_ratio: "3:2" });
+    expect(order).not.toHaveProperty("loras");
     expect(onTakeOver).toHaveBeenCalledWith(
       expect.any(Blob),
       expect.objectContaining({ recipe: "Kerker, Seil", aspect_ratio: "3:2" }),
@@ -207,7 +184,7 @@ describe("recipes in Bild erzeugen (step 11.6, ADR-126)", () => {
     expect(scene).toHaveProperty("value", SCENE);
     expect(screen.getByText(/Ersetzt das Rezept „Kerker, Seil“/)).toBeDefined();
     expect(
-      screen.getByText(/Krea 2 Turbo, Quer, Rope Bondage 0,8/),
+      screen.getByText(/Gespeichert werden: Seedream 4\.5, Quer\./),
     ).toBeDefined();
     expect(screen.getByText(/durch \[Figur\] ersetzt/)).toBeDefined();
 
@@ -229,9 +206,11 @@ describe("recipes in Bild erzeugen (step 11.6, ADR-126)", () => {
     ).toBeDefined();
     expect(calls.find((c) => c.method === "POST")?.body).toEqual({
       name: "Keller",
-      model: KREA,
+      model: SEEDREAM,
       aspect_ratio: "3:2",
-      loras: [{ id: ROPE, weight: 0.8 }],
+      resolution: "2K",
+      quality: "auto",
+      loras: [],
       scene: "a cellar, [Figur]",
     });
     await waitFor(() => {
@@ -286,7 +265,7 @@ describe("recipes in Bild erzeugen (step 11.6, ADR-126)", () => {
 });
 
 describe("Bildrezepte in the settings (step 11.6, ADR-126)", () => {
-  const MODELS = new Map([[KREA, "Krea 2 Turbo"]]);
+  const MODELS = new Map([[SEEDREAM, "Seedream 4.5"]]);
 
   it("renames, changes a scene, removes and saves", async () => {
     const { calls } = fakeApi({
@@ -302,12 +281,10 @@ describe("Bildrezepte in the settings (step 11.6, ADR-126)", () => {
     const user = userEvent.setup();
     render(<RecipeSettings models={MODELS} />);
     expect(
-      await screen.findByText("Krea 2 Turbo · 2 Zusätze · Quer"),
+      await screen.findByText("Seedream 4.5 · 2 Zusätze · Quer"),
     ).toBeDefined();
     expect(
-      screen.getByText(
-        "bytedance-seed/seedream-4.5 · ohne Zusätze · Hochformat",
-      ),
+      screen.getByText("Seedream 4.5 · ohne Zusätze · Hochformat"),
     ).toBeDefined();
     expect(screen.queryByRole("button", { name: "Speichern" })).toBeNull();
 
@@ -376,6 +353,6 @@ describe("Bildrezepte in the settings (step 11.6, ADR-126)", () => {
   it("names one addition in the singular", () => {
     expect(
       summary({ ...CELLAR, loras: [{ id: ROPE, weight: 1 }] }, new Map()),
-    ).toBe(`${KREA} · 1 Zusatz · Quer`);
+    ).toBe(`${SEEDREAM} · 1 Zusatz · Quer`);
   });
 });

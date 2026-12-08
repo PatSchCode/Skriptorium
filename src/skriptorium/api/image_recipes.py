@@ -5,7 +5,7 @@ figure (``[Figur]``) together with the model, the format, the levels and the LoR
 with. A recipe holds for every figure of every world; the browser puts the figure's image
 description in at ``[Figur]`` and fills "Bild erzeugen" with it, where everything stays
 changeable. Whether the model and the LoRAs can be chosen is checked by the caller, which knows
-the catalog and the Runware list.
+the catalog. LoRAs came only with Runware, removed by ADR-129; stored ones are kept.
 """
 
 import math
@@ -35,7 +35,7 @@ _LEVEL: Final = re.compile(r"[A-Za-z0-9._-]{1,20}")
 
 @dataclass(frozen=True)
 class RecipeLora:
-    """A LoRA of the Runware list that goes along, with its weight."""
+    """A LoRA that goes along, with its weight (only from Runware, removed by ADR-129)."""
 
     id: str
     weight: float

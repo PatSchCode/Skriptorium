@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { formatCost, type ImagePrice, type RunwareLora } from "../api";
+import { formatCost, type ImagePrice } from "../api";
 import {
   BasisPreview,
   FormatChoice,
@@ -12,7 +12,6 @@ import {
   describePrice,
 } from "./imageGenerateText";
 import type { Basis } from "./ImageOriginPanel";
-import { RunwareExtras, type Ticked } from "./RunwareLoras";
 import { SeedField, type useSeedChoice } from "./SeedChoice";
 import type { useImageLevels } from "./useImageLevels";
 import type { useImageModels } from "./useImageModels";
@@ -24,7 +23,7 @@ type PriceOf = (resolution: string | null) => ImagePrice | null;
 
 /**
  * What the author fills in before generating: hint and extra choices of the caller, the basis,
- * the description, format, model, levels, LoRAs and the price beforehand.
+ * the description, format, model, levels and the price beforehand.
  */
 export function ImageGenerateForm({
   hint,
@@ -35,9 +34,6 @@ export function ImageGenerateForm({
   initialModel,
   levels,
   priceOf,
-  loras,
-  ticked,
-  onTick,
   seed,
   busy,
   failed,
@@ -50,16 +46,12 @@ export function ImageGenerateForm({
   initialModel: string | null;
   levels: Levels;
   priceOf: PriceOf;
-  loras: readonly RunwareLora[];
-  ticked: Ticked;
-  onTick: (ticked: Ticked) => void;
   /** The start value; shown only for a model that takes one (step 11.4, ADR-121). */
   seed: ReturnType<typeof useSeedChoice>;
   busy: boolean;
   /** An error is shown already; then no note about missing models. */
   failed: boolean;
 }) {
-  const runware = choice.chosen?.runware;
   return (
     <>
       {hint !== null && <div className="image-generate-hint">{hint}</div>}
@@ -82,18 +74,10 @@ export function ImageGenerateForm({
       />
       {choice.chosen?.seed === true && <SeedField choice={seed} busy={busy} />}
       <LevelFields levels={levels} priceOf={priceOf} busy={busy} />
-      <RunwareExtras
-        runware={runware}
-        loras={loras}
-        ticked={ticked}
-        busy={busy}
-        onTick={onTick}
-      />
       <p className="note">
         <PriceNote
           price={priceOf(levels.resolution)}
           resolution={levels.resolution}
-          runware={runware !== undefined}
           withBasis={basis !== null}
         />
       </p>
@@ -223,23 +207,19 @@ function LevelFields({
   );
 }
 
-/** The price beforehand; Runware bills by compute time, so its cost shows afterwards. */
+/** The price beforehand. */
 function PriceNote({
   price,
   resolution,
-  runware,
   withBasis,
 }: {
   price: ImagePrice | null;
   resolution: string | null;
-  runware: boolean;
   withBasis: boolean;
 }) {
   return (
     <>
-      {runware
-        ? "Abrechnung nach Rechenzeit – die Kosten stehen nach dem Erzeugen da"
-        : describePrice(price, resolution)}
+      {describePrice(price, resolution)}
       {withBasis && price !== null && ` · ${describeBasisPrice(price)}`}
     </>
   );

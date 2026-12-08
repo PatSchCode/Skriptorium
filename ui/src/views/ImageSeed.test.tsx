@@ -2,12 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fakeApi, ok } from "../../fake-api";
-import type {
-  ImageModelList,
-  ImageOrigin,
-  LoraChoice,
-  StoredImageOrigin,
-} from "../api";
+import type { ImageModelList, ImageOrigin, StoredImageOrigin } from "../api";
 import { ImageGenerate } from "./ImageGenerate";
 import { ImageOriginPanel, seedOf } from "./ImageOriginPanel";
 
@@ -24,35 +19,15 @@ const LIST: ImageModelList = {
   ],
   available: true,
   ready: true,
-  runware: [
-    {
-      id: EPIC,
-      name: "epiCRealism XL VXIV",
-      architecture: "sdxl",
-      addition: "raw photo",
-      loras: [CUFFS],
-    },
-  ],
-  loras: [
-    {
-      id: CUFFS,
-      name: "Handcuffs",
-      architecture: "pony",
-      trigger: "handcuffs",
-      weight: 0.8,
-    },
-  ],
-  runware_ready: true,
 };
 
-function image(model: string, seed: number | null, appended: string | null) {
+function image(model: string, seed: number | null) {
   return ok({
     content: "iVBORw0KGgo=",
     media_type: "image/png",
     cost_usd: 0.003,
     model,
     seed,
-    appended,
   });
 }
 
@@ -63,12 +38,10 @@ afterEach(() => {
 function dialog({
   initialModel = null,
   initialSeed = null,
-  initialLoras = [],
   onTakeOver = () => Promise.resolve(),
 }: {
   initialModel?: string | null;
   initialSeed?: number | null;
-  initialLoras?: LoraChoice[];
   onTakeOver?: (image: Blob, origin: ImageOrigin) => Promise<void>;
 } = {}) {
   return render(
@@ -79,7 +52,6 @@ function dialog({
       initialFormat="2:3"
       initialModel={initialModel}
       initialSeed={initialSeed}
-      initialLoras={initialLoras}
       onTakeOver={onTakeOver}
       onClose={() => undefined}
     />,
@@ -95,7 +67,7 @@ describe("start value when generating (step 11.4, ADR-121)", () => {
     const { calls } = fakeApi({
       "GET /api/images/models": ok(LIST),
       "GET /api/images/price": ok({ cost_usd: 0.02, unit: "image" }),
-      "POST /api/images/generate": image(FLEX, 1834072215, null),
+      "POST /api/images/generate": image(FLEX, 1834072215),
     });
     const user = userEvent.setup();
     dialog();
@@ -157,67 +129,34 @@ describe("start value when generating (step 11.4, ADR-121)", () => {
     expect(go).toHaveProperty("disabled", false);
   });
 
-  it("takes over start value, LoRAs and the appended text into the origin", async () => {
+  it("takes over the start value into the origin, no LoRAs (ADR-129)", async () => {
     fakeApi({
       "GET /api/images/models": ok(LIST),
       "GET /api/images/price": ok({ cost_usd: null, unit: null }),
-      "POST /api/images/generate": image(EPIC, 42, "raw photo, handcuffs"),
+      "POST /api/images/generate": image(FLEX, 42),
     });
     const user = userEvent.setup();
     const onTakeOver = vi.fn<
       (image: Blob, origin: ImageOrigin) => Promise<void>
     >(() => Promise.resolve());
-    dialog({
-      initialModel: EPIC,
-      initialSeed: 42,
-      initialLoras: [{ id: CUFFS, weight: 0.6 }],
-      onTakeOver,
-    });
-    const cuffs = await screen.findByRole("checkbox", { name: "Handcuffs" });
-    expect(cuffs).toHaveProperty("checked", true);
-    expect(screen.getByLabelText("Fester Startwert")).toHaveProperty(
+    dialog({ initialModel: FLEX, initialSeed: 42, onTakeOver });
+    expect(await screen.findByLabelText("Fester Startwert")).toHaveProperty(
       "value",
       "42",
     );
+    expect(screen.queryByRole("checkbox")).toBeNull();
     await user.click(screen.getByRole("button", { name: "✨ Erzeugen" }));
     await user.click(await screen.findByRole("button", { name: "Übernehmen" }));
     await waitFor(() => {
       expect(onTakeOver).toHaveBeenCalled();
     });
     expect(onTakeOver.mock.calls[0]?.[1]).toEqual({
-      model: EPIC,
+      model: FLEX,
       prompt: "Mira am Kai",
       aspect_ratio: "2:3",
       cost_usd: 0.003,
       seed: 42,
-      loras: [{ id: CUFFS, name: "Handcuffs", weight: 0.6 }],
-      appended: "raw photo, handcuffs",
     });
-  });
-
-  it("takes over no LoRAs when none went along", async () => {
-    const without = { ...LIST, loras: [] };
-    fakeApi({
-      "GET /api/images/models": ok({
-        ...without,
-        runware: (LIST.runware ?? []).map((m) => ({ ...m, loras: [] })),
-      }),
-      "GET /api/images/price": ok({ cost_usd: null, unit: null }),
-      "POST /api/images/generate": image(EPIC, 7, "raw photo"),
-    });
-    const user = userEvent.setup();
-    const onTakeOver = vi.fn<
-      (image: Blob, origin: ImageOrigin) => Promise<void>
-    >(() => Promise.resolve());
-    dialog({ initialModel: EPIC, onTakeOver });
-    await user.click(
-      await screen.findByRole("button", { name: "✨ Erzeugen" }),
-    );
-    await user.click(await screen.findByRole("button", { name: "Übernehmen" }));
-    await waitFor(() => {
-      expect(onTakeOver).toHaveBeenCalled();
-    });
-    expect(onTakeOver.mock.calls[0]?.[1]).not.toHaveProperty("loras");
   });
 });
 
@@ -241,14 +180,13 @@ describe("full origin (step 11.4, ADR-121)", () => {
     expect(screen.getByText("raw photo, handcuffs")).toBeDefined();
   });
 
-  it("starts anew with the start value fixed and the LoRAs ticked", () => {
+  it("starts anew with the start value fixed, without the LoRAs (ADR-129)", () => {
     expect(seedOf(ORIGIN, "2:3")).toEqual({
       prompt: "Mira am Kai",
       format: "2:3",
       model: EPIC,
       levels: { resolution: null, quality: null },
       seed: 1834072215,
-      loras: [{ id: CUFFS, weight: 0.6 }],
     });
   });
 });

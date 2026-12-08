@@ -29,6 +29,31 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 23:10 – [BEOBACHTUNG] Getrennte Prüfung zu 11.18 (Kategorie 6)
+
+- Getrennte Instanz (Unteragent mit Sonnet 5.5, ohne Gesprächsverlauf, nur Diff, Code und Bedrohungsmodell, nur lesend): kein Pfad zu Runware oder zum Schlüssel übrig, alte Runware-Voreinstellung und alte Rezepte enden sauber in 422 bzw. der Voreinstellung, alte Daten gefahrlos lesbar, Bedrohungsmodell stimmt.
+- Befunde: (1) niedrig – Upload-Routen nehmen in `herkunft` weiter `loras` an; bewusst gelassen (Schnittstelle gleich, reine Metadaten), im Bedrohungsmodell vermerkt. (2) niedrig, Doku – README sagte „Bilderzeugung ruht“, obwohl OpenRouter technisch weiter geht; präzisiert.
+
+### 2026-12-08 23:05 – [ADR-ANGELEGT] ADR-129: Runware entfernt, Bildanbieter offen (11.18)
+
+- **Anlass:** Eigentümer: „Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“ und „Erstmal aufräumen.“ Umfang per Auswahlfrage: „Runware-Code raus, Schnittstelle bleibt“ (Empfehlung der KI; Alternativen: nur Doku, oder auch OpenRouter-Bilder abschalten).
+- **Umgesetzt:** Adapter, Liste, Routen (96 → 94), Felder `runware`/`loras`/`runware_ready`/`appended`, Einstellungsseite, Gruppe und LoRA-Auswahl entfernt; `ImageOrder.loras` und `LoraChoice` ebenso. Gespeicherte Herkünfte und Rezepte behalten ihre LoRAs zum Lesen; ein neues Rezept mit LoRAs 422, ein älteres füllt das Fenster ohne sie mit Hinweis.
+- **Fahrplan:** 11.18 angelegt (reaktiv, 18 statt 17 Schritte, Schwelle 32 unberührt); 11.8 → 11.16; V.54 verworfen; V.55 ohne Runware-Wege; V.59 (neuer Bildanbieter) und D.37 (Schlüssel löschen, `.env` und Cloud-Umgebung bereinigen, Entscheidung zu `system/runware-modelle.md`) angelegt. D.36 aus dem parallelen PR #244 nicht berührt.
+- **Reaktiv-Quote:** 2 / 10 (20 %) über ADR-120 bis ADR-129, unter der Schwelle 30 %.
+- **Prüfung:** pytest 1.316 grün, 10 Fälle wie auf `main` (D.32, Pwned Passwords aus der Cloud-Session nicht erreichbar) – Abdeckung 99 %; vitest 644 grün, 98,8 / 94,9 / 98,36 / 98,94 %; ruff, `mypy --strict`, eslint, tsc, markdownlint grün. Reibung: `tests/shared/api-responses.json` wird vom Vertragstest neu geschrieben und muss danach mit prettier formatiert werden (steht im Test, kostete einen Lauf).
+
+### 2026-12-08 23:00 – [BEOBACHTUNG] Drei ungepushte Doku-Commits vom Mac übernommen
+
+- Auf dem Mac lag `docs/11.6-einspielen` mit drei Commits vom 2026-11-09 (Einspielen von #240, 11.6 nach Probe und Abnahme erledigt, 11.7 → 11.16), nie gepusht; auf `main` stand 11.6 deshalb noch „in Arbeit“. Eigentümer: übernehmen („ja“).
+- Weg: `git format-patch` auf dem Mac in `.git/`, in die Cloud-Session geholt, `git am -3`. Konflikte nur in „Aktueller Stand“ (Fahrplan; Stand von `main` behalten, Inhalt im neuen Stand vom 2026-12-08 nachgetragen) und im Logbuch (beide Seiten, zeitlich einsortiert). Die Patch-Datei `.git/einspielen-11.6.patch` liegt noch im Mac-Repository (Löschen dort ist der Session nicht erlaubt; harmlos, außerhalb der Arbeitskopie).
+
+### 2026-12-08 22:47 – [SESSIONSTART] Cloud-Session: Runware entfernen
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`); Mac des Eigentümers mit dem Repository-Ordner als freigegebener Ordner gekoppelt (lesen und schreiben, kein SSH zum VPS aus der Session). Kein Server-Eingriff vorgesehen.
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session. Auftrag mit ADR (Eskalations-Auslöser 1) – Klasse passt.
+- **Nachtrag:** Der Eintrag entstand erst mit der Doku, nicht direkt nach der Mindest-Lektüre (Abweichung von `CLAUDE.md` Abschnitt 2); die Lektüre war vor der ersten Änderung auf Fundstellen und den aktuellen Stand beschränkt.
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
+
 ### 2026-12-08 22:45 – [BEOBACHTUNG] Eingespielt `ee2e1d9`; D.5 erledigt; Runware-Schlüssel ungültig (D.36)
 
 - **Einspielen** auf Anweisung des Eigentümers („Ja, jetzt einspielen“, im Faden bestätigt), vom Mac nach Runbook Abschnitt 7: vorher `2fab455` (der Stand im Logbuch war `f4f8b29` – zwischenzeitlich anderer Stand eingespielt), Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Unterbrechung ca. 1 min, healthy ab 22:42; `/api/health` und Startseite von außen 200.
@@ -113,6 +138,31 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Lösung:** `uv lock --upgrade-package 'virtualenv==21.14.13'` (Linie 21.14 bleibt, nach Mindestreife-Regel). Der erste Versuch mit `--upgrade-package virtualenv` hob auf 21.15.13 – verworfen, weil das die Linie wechselt; die Fix-Version der Linie reicht. Danach `uv sync --frozen` und `pip-audit --skip-editable`: ohne Befund (Exit 0). Fix auf dem Branch des Doku-PR, weil die Cloud-Session nur dorthin pushen darf (wie bei D.21); als eigener Commit.
 - **Freigabe:** Eigentümer „Ja, mach den Fix“ (2026-11-26). Kein Freigabe-Fall nach Abschnitt 4 (Patch innerhalb der Linie).
 - **Ergebnis:** CI auf #241 zu `21dc264`: Pre-Commit, TypeScript, Python (Audit ohne Befund) und End-to-End grün (4 von 4), PR mergebar. D.29 ✅ ERLEDIGT. Zusammenführen steht beim Eigentümer.
+
+### 2026-11-09 – [BEOBACHTUNG] 11.7 verschoben auf 11.16
+
+- Vor der Vorlage zu 11.7 (V.52: Knopf, der die Beschreibung in Schlagworte für Pony/Illustrious umsetzt) am Server nachgesehen: 5 Grundmodelle (FLUX.2 dev, Z-Image-Turbo, HiDream-I1 Dev, epiCRealism XL, Krea 2 Turbo), kein Pony oder Illustrious; LoRAs: 25 Krea 2, 1 Z-Image-Turbo. Der Knopf hätte keinen Abnehmer und keine Probe mit echtem Bild.
+- `ENTSCHEIDUNG ERFORDERLICH` mit Auswahlfrage: verschieben auf 11.16 (Empfehlung) / verwerfen / jetzt bauen. Eigentümer: „Später vielleicht – auf 11.16“. 11.7 ⏸️ VERSCHOBEN → 11.16, 11.16 nennt 11.7 im „Zu tun“. Kein ADR (Verschiebung mit Schritt-ID, `CLAUDE.md` Abschnitt 6).
+- Nächster Schritt: 11.8.
+
+### 2026-11-09 – [BEOBACHTUNG] 11.6 erledigt
+
+- Eigentümer nach der Probe (zwei Bilder, ein Rezept, zwei Welten): „Passt – 11.6 abschließen“. Der Hinweis bei fehlender Bildbeschreibung wurde angeboten und nicht gewählt; Bildbeschreibungen legt der Eigentümer über „✨ Aussehen festlegen“ an.
+- DoD: pytest 1.412 grün, 99,91 %; vitest 656 grün, 98,83 / 94,81 % (Mindestwerte eingehalten); Playwright 17/17; CI von #240 grün; CHANGELOG, README, Architektur (Datenmodell, verworfene Alternativen), FR-035 und Projektkontext nachgezogen.
+- Phase 11: 11.1 bis 11.6 und 11.17 erledigt (7 von 17); nächster Schritt 11.7.
+
+### 2026-11-09 – [BEOBACHTUNG] 11.6: Probe mit echten Bildern – ein Rezept, zwei Welten
+
+- Auf Wunsch des Eigentümers („KI probiert im Container“): Testrezept nur im Skript, nichts in `/data` geschrieben. Szene „[Figur], mature adult, sitting upright on a wooden chair in a dim stone cellar, wrists bound behind the back with rough hemp rope, wearing a plain black dress, single torch light from the side, full body visible, camera at eye level“, Krea 2 Turbo, Rope Bondage 0,6, Startwert 404, Hochformat. Eingesetzt wie in der Oberfläche (`entryPrompt`, im Skript nachgebildet).
+- Figur aus Welt 1 mit Bildbeschreibung aus 11.5 (21 Jahre, „adult“): eine Frau, wie beschrieben, Szene umgesetzt (0,026 $). Figur aus Welt 2 ohne Bildbeschreibung – eingesetzt wird „Name: Aussehen“ auf Deutsch samt Kleidungsfolge aus der Geschichte: zwei Frauen im Bild, Blazer und Jeansrock aus dem Aussehen statt des Kleids (0,0074 $). Das Seil liegt in beiden Bildern um den Oberkörper, nicht nur an den Handgelenken.
+- Befund: Das Rezept wirkt in beiden Welten gleich (Modell, LoRA, Szene, Format); die Bildqualität hängt an der Bildbeschreibung der Figur. Bisher hat nur 1 Figur am Server eine (Stand 2026-11-09).
+- Kosten zusammen 0,0334 $ Runware-Guthaben.
+
+### 2026-11-09 – [BEOBACHTUNG] #240 gemergt und eingespielt (`2fab455`)
+
+- Eigentümer: „Grün“ – vier Pflicht-Checks von [#240](https://github.com/PatSchCode/Skriptorium/pull/240) grün, `CLEAN`; gemergt von der KI („anlegen nach grüner CI Mergen und dann auf Server einspielen“), Baum des Merge-Commits gleich dem geprüften Stand.
+- Ablauf nach Runbook Abschnitt 7 in einem SSH-Aufruf (Stand vorher `f4f8b29`). `/api/health` 200 nach rund 65 s, Anmeldeseite 200. SSH-Prüfung: `healthy`, `REVISION` `2fab455`, noch keine `system/bildrezepte.md` (entsteht beim ersten Speichern), `ImageRecipes` liest 0 Rezepte ohne Fehler.
+- Offen: Probe mit echten Bildern (ein Rezept für zwei Figuren aus verschiedenen Welten) und Abnahme.
 
 ### 2026-11-09 – [ADR] 11.6 Bildrezepte: Vorlage freigegeben, gebaut (ADR-126)
 

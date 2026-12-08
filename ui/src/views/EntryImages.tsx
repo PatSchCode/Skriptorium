@@ -114,7 +114,6 @@ export function EntryImages({
           initialModel={seed?.model ?? null}
           initialLevels={seed?.levels}
           initialSeed={seed?.seed ?? null}
-          initialLoras={seed?.loras}
           basis={seed?.basis ?? null}
           figure={
             entry.category === "figur"

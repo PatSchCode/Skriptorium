@@ -13,19 +13,10 @@ const MODELS = {
   models: [
     { id: "a/ohne", name: "Ohne Startwert", references: 0 },
     { id: "b/mit", name: "Mit Startwert", references: 0, seed: true },
+    { id: "c/auch", name: "Auch mit Startwert", references: 0, seed: true },
   ],
   available: true,
   ready: true,
-  runware: [
-    {
-      id: "runware:krea",
-      name: "Krea 2 Turbo",
-      architecture: "krea",
-      addition: "",
-      loras: [],
-    },
-  ],
-  runware_ready: true,
 };
 
 function image(seed: number, cost: number | null = 0.004) {
@@ -35,7 +26,6 @@ function image(seed: number, cost: number | null = 0.004) {
     cost_usd: cost,
     model: "b/mit",
     seed,
-    appended: seed === 2 ? ", krea look" : null,
   };
 }
 
@@ -59,7 +49,7 @@ describe("drafts of the figure assistant (step 11.5, ADR-123)", () => {
     const select = await screen.findByRole("combobox", { name: "Bildmodell" });
     expect(
       [...(select as HTMLSelectElement).options].map((o) => o.value),
-    ).toEqual(["b/mit", "runware:krea"]);
+    ).toEqual(["b/mit", "c/auch"]);
     expect(screen.getByRole("textbox")).toHaveProperty("value", DRAFT_ADDITION);
     // Owner 2026-11-09: clothes hid the proportions - skimpy underwear, whole body in frame.
     expect(DRAFT_ADDITION).toContain("skimpy black string thong");
@@ -94,7 +84,6 @@ describe("drafts of the figure assistant (step 11.5, ADR-123)", () => {
         aspect_ratio: "2:3",
         cost_usd: 0.004,
         seed: 2,
-        appended: ", krea look",
       },
     });
     expect(
@@ -103,14 +92,14 @@ describe("drafts of the figure assistant (step 11.5, ADR-123)", () => {
         .getAttribute("aria-checked"),
     ).toBe("true");
 
-    await user.selectOptions(select, "runware:krea");
+    await user.selectOptions(select, "c/auch");
     await user.click(
       screen.getByRole("button", { name: "🎲 4 Entwürfe erzeugen" }),
     );
     await waitFor(() => {
       expect(calls.filter((c) => c.method === "POST")).toHaveLength(8);
     });
-    expect(calls.at(-1)?.body).toMatchObject({ model: "runware:krea" });
+    expect(calls.at(-1)?.body).toMatchObject({ model: "c/auch" });
   });
 
   it("says so without a model that takes a start value, and on a failed list", async () => {
@@ -118,7 +107,6 @@ describe("drafts of the figure assistant (step 11.5, ADR-123)", () => {
       "GET /api/images/models": ok({
         ...MODELS,
         models: [MODELS.models[0]],
-        runware: [],
       }),
     });
     const { unmount } = render(

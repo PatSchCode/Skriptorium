@@ -2166,39 +2166,7 @@
         }
       ],
       "available": true,
-      "ready": true,
-      "runware": [
-        {
-          "id": "runware:400@1",
-          "name": "FLUX.2 [dev]",
-          "architecture": "flux_2_dev",
-          "addition": "",
-          "loras": []
-        },
-        {
-          "id": "runware:z-image@turbo",
-          "name": "Z-Image-Turbo",
-          "architecture": "z_image_turbo",
-          "addition": "",
-          "loras": []
-        },
-        {
-          "id": "runware:97@2",
-          "name": "HiDream-I1 Dev",
-          "architecture": "hidreamdev",
-          "addition": "",
-          "loras": []
-        },
-        {
-          "id": "civitai:277058@1405120",
-          "name": "epiCRealism XL VXIV",
-          "architecture": "sdxl",
-          "addition": "",
-          "loras": []
-        }
-      ],
-      "loras": [],
-      "runware_ready": true
+      "ready": true
     }
   },
   "imagePrice": {
@@ -2219,8 +2187,7 @@
       "media_type": "image/png",
       "cost_usd": 0.03,
       "model": "black-forest-labs/flux.2-pro",
-      "seed": null,
-      "appended": null
+      "seed": null
     }
   },
   "generateImageWithoutCost": {
@@ -2231,8 +2198,7 @@
       "media_type": "image/png",
       "cost_usd": null,
       "model": "black-forest-labs/flux.2-pro",
-      "seed": null,
-      "appended": null
+      "seed": null
     }
   },
   "generateImageFromImage": {
@@ -2243,8 +2209,7 @@
       "media_type": "image/png",
       "cost_usd": null,
       "model": "black-forest-labs/flux.2-pro",
-      "seed": null,
-      "appended": null
+      "seed": null
     }
   },
   "saveImageRecipe": {

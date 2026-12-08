@@ -23,16 +23,16 @@ Das Skriptorium ist eine Web-App, in der ein Autor seine selbst entwickelten Wel
 <!-- Synchronisiert mit docs/project-context.md Abschnitt 1, docs/fahrplan.md „Aktueller Stand",
      docs/architecture.md Abschnitt 9, docs/decisions.md Teil A und docs/blockers.md. -->
 
-- **Projektphase:** Phase 11 – Figuren, Bilder und Feinschliff (Umsetzung), geplant 2026-11-08 (ADR-117, ADR-118); Phase 10 abgeschlossen 2026-11-08. Fortschritt: 6 von 17 Schritten – Übersicht mit Ampel im [Fahrplan](docs/fahrplan.md#übersicht). Seit 2026-09-30 öffentlich unter HTTPS mit Passwortschutz auf dem netcup-VPS, tägliche Sicherung mit erprobter Wiederherstellung (Phase 4)
+- **Projektphase:** Phase 11 – Figuren, Bilder und Feinschliff (Umsetzung), geplant 2026-11-08 (ADR-117, ADR-118); Phase 10 abgeschlossen 2026-11-08. Fortschritt: 7 von 18 Schritten – Übersicht mit Ampel im [Fahrplan](docs/fahrplan.md#übersicht). Seit 2026-09-30 öffentlich unter HTTPS mit Passwortschutz auf dem netcup-VPS, tägliche Sicherung mit erprobter Wiederherstellung (Phase 4)
 - **Version:** v1.0.0 – erstes produktives Release (2026-10-11, ADR-058); davor v0.1.0 als Vorabversion (ADR-043)
 - **Status:** In Betrieb
-- **Letzte Änderung:** 2026-11-08
+- **Letzte Änderung:** 2026-12-08
 - **Architektur-Reife:** Module, Schnittstellen, Datenmodell und Token-Budget BELASTBAR (ADR-013); Reaktionszeit BELASTBAR (grok-4.6 erstes Textstück meist unter 30 s, ADR-052; grok-4.7 denkt zu lange vor und kommt in 5.12 aus der Voreinstellung); Kanon-Treue BELASTBAR (erstes echtes Kapitel des Eigentümers in 4.8: 0 Widersprüche, mit qwen3.8-max); Kontexttreue BELASTBAR bis etwa 30 Kapitel (ADR-103); Sicherheitsniveau und Schutzbedarf BELASTBAR (ADR-006, ADR-007); Observability BELASTBAR (Log-Zeile und Monatskosten, ADR-021, ADR-023); Bedrohungsmodell BELASTBAR (Prüfung 4.5, Nachtrag Runware 11.1, ADR-119); Host BELASTBAR (4.2); Netz BELASTBAR (Prüfungen von außen, 4.7); Backups BELASTBAR (4.3); Secrets im Betrieb VORLÄUFIG (Gate 4.6, BELASTBAR mit D.11)
 - **Aktive Blocker:** 0
 
 ## Quick Start
 
-Stand 2026-11-08 (v1.0.0 plus Phasen 6 bis 10): Server mit Anmeldung und Oberfläche für Welten, Kanon, Import (Markdown und SillyTavern) und Geschichten; KI-Weltenbauer; Export nach SillyTavern; Aufbau wie ein Chat mit Leiste links und eigener Adresse je Ansicht; Schreiben mit KI (Figuren-Schreibweise, `@`-Menü, wählbare Länge, Kapitel-Kurzfassungen, Gast-Figuren aus anderen Welten) mit `OPENROUTER_API_KEY`; markierte Textstellen in den Kanon übernehmen; Modell je Geschichte, Kosten je Anfrage und Monat; Darstellung hell, dunkel oder schwarz (AMOLED); als App installierbar. Aus Phase 7: Zeitstrahl, E-Book mit Titelbild, Aussehen „Buch“, Bilder an Kanon-Einträgen, Karten mit Zoom und Markierungen, Bilder von der KI erzeugen und beschreiben lassen. Aus Phasen 8 und 9: Weltenbauer aus dem Manuskript, Verweise zwischen Einträgen, feste Abschnitte je Art und Beziehungen, Bilder mit Herkunft und Bild zu Bild, Modell je Aufgabe, Archivieren und Löschen, Seite „Verbrauch“, Gast-Figuren mit Weltbezug. Aus Phase 10: Bilder im Manuskript und beim Schreiben, Auflösung und Qualität, zweiter Bildanbieter Runware mit Community-Modellen und LoRAs (optional, `RUNWARE_API_KEY`), Reiter „Anfragen“ mit dem Wortlaut jeder Schreib-Anfrage.
+Stand 2026-11-08 (v1.0.0 plus Phasen 6 bis 10): Server mit Anmeldung und Oberfläche für Welten, Kanon, Import (Markdown und SillyTavern) und Geschichten; KI-Weltenbauer; Export nach SillyTavern; Aufbau wie ein Chat mit Leiste links und eigener Adresse je Ansicht; Schreiben mit KI (Figuren-Schreibweise, `@`-Menü, wählbare Länge, Kapitel-Kurzfassungen, Gast-Figuren aus anderen Welten) mit `OPENROUTER_API_KEY`; markierte Textstellen in den Kanon übernehmen; Modell je Geschichte, Kosten je Anfrage und Monat; Darstellung hell, dunkel oder schwarz (AMOLED); als App installierbar. Aus Phase 7: Zeitstrahl, E-Book mit Titelbild, Aussehen „Buch“, Bilder an Kanon-Einträgen, Karten mit Zoom und Markierungen, Bilder von der KI erzeugen und beschreiben lassen. Aus Phasen 8 und 9: Weltenbauer aus dem Manuskript, Verweise zwischen Einträgen, feste Abschnitte je Art und Beziehungen, Bilder mit Herkunft und Bild zu Bild, Modell je Aufgabe, Archivieren und Löschen, Seite „Verbrauch“, Gast-Figuren mit Weltbezug. Aus Phase 10: Bilder im Manuskript und beim Schreiben, Auflösung und Qualität, Reiter „Anfragen“ mit dem Wortlaut jeder Schreib-Anfrage.
 
 ### Voraussetzungen
 
@@ -41,7 +41,6 @@ Stand 2026-11-08 (v1.0.0 plus Phasen 6 bis 10): Server mit Anmeldung und Oberfl�
 - git; für Sessions des Coding-Agents (Cloud-Session unter Linux, lokal auf macOS arm64) richtet `scripts/session-start.sh` alles ein (SessionStart-Hook)
 - Internetzugang zu `api.pwnedpasswords.com` beim Festlegen oder Ändern des Passworts
 - ein OpenRouter-API-Schlüssel in `OPENROUTER_API_KEY` (siehe `.env.example`) – für KI-Anfragen ab Schritt 3.3; Tests laufen ohne Schlüssel
-- optional ein Runware-API-Schlüssel in `RUNWARE_API_KEY` – zweiter Bildanbieter (Schritt 10.8); ohne ihn nur Bildmodelle von OpenRouter
 
 ### Einrichten und starten
 
@@ -103,9 +102,8 @@ Oberfläche bauen (`npx vite build`) und Server starten; dann `http://localhost:
 
 - ✅ **Phase 9** (abgeschlossen 2026-11-05): gegliederte Einträge und Beziehungen, Bilder vom Bedarf her mit Herkunft und Bild zu Bild, Modell je Aufgabe, Löschen und Archivieren, Seite „Verbrauch“, Gast-Figuren mit Weltbezug.
 - ✅ **Phase 10** (abgeschlossen 2026-11-08): Löschkaskade für Kanon-Einträge, Aussehen herauslösen für Orte und Gegenstände, Auflösung und Qualität bei Bildern, Bilder im Manuskript und E-Book, Bilder beim Schreiben mitschicken, zweiter Bildanbieter Runware mit Community-Modellen und LoRAs, Anfragen an die KI im Wortlaut nachlesen (ADR-106 bis ADR-116).
-- ✅ **Erledigt:** 11.1 Bedrohungsmodell um Runware ergänzt, getrennt geprüft, bleibt belastbar (ADR-119); 11.2 Bildformular in Teile zerlegt (Verhalten unverändert); 11.3 Anfragen aus dem Suchindex, Trennzeilen gekennzeichnet (ADR-120); 11.4 fester Startwert beim Bilderzeugen und vollständige Herkunft (ADR-121); 11.5 Figuren-Assistent für das Aussehen mit Vorschlägen der KI und Entwürfen von Kopf bis Fuß (ADR-123, ADR-124); 11.17 Krea 2 Turbo und 26 geprüfte LoRAs in der Runware-Liste (ADR-125).
-- 🟠 **In Arbeit:** 11.6 Bildrezepte – Szene, Modell und LoRAs als Vorlage für jede Figur (ADR-126; gebaut, Probe mit echten Bildern und Abnahme offen).
-- ⚪ **Danach:** 11.7 Prompt in Schlagworte umsetzen.
+- ✅ **Erledigt:** 11.1 Bedrohungsmodell um Runware ergänzt, getrennt geprüft, bleibt belastbar (ADR-119); 11.2 Bildformular in Teile zerlegt (Verhalten unverändert); 11.3 Anfragen aus dem Suchindex, Trennzeilen gekennzeichnet (ADR-120); 11.4 fester Startwert beim Bilderzeugen und vollständige Herkunft (ADR-121); 11.5 Figuren-Assistent für das Aussehen mit Vorschlägen der KI und Entwürfen von Kopf bis Fuß (ADR-123, ADR-124); 11.6 Bildrezepte – Szene, Modell und LoRAs als Vorlage für jede Figur (ADR-126); 11.17 Krea 2 Turbo und 26 geprüfte LoRAs in der Runware-Liste (ADR-125).
+- 🟠 **In Arbeit:** 11.18 Runware entfernt (ADR-129) – Bilder über OpenRouter gehen technisch weiter, der Eigentümer lässt die Bilderzeugung aber ruhen, bis ein neuer Bildanbieter feststeht (V.59 → 11.16); 11.8 und 11.7 verschoben auf 11.16. **Als Nächstes:** 11.9 Großansicht und Meldungen bei Bildern.
 - ⚪ **Phase 11** (ADR-118): Figuren und Bilder – fester Startwert, Figuren-Assistent für das Aussehen, Bildrezepte, Schlagwort-Prompts, Einstellungen aus der Bild-Erkundung (11.4–11.8); Großansicht und Bildmeldungen (11.9); Längengrenze, Favoriten, „Wesen:“ im Fließtext (11.10–11.11); Weltenbauer mit gesperrten Antworten, Fragenliste, Recherche und Namenshilfe (11.12–11.15).
 - ⚪ **D.11:** Zugangsdaten der Sicherung außerhalb des Servers ablegen (spätestens 2026-10-31).
 - ⚪ **D.33:** Token der Pangolin-API rotieren (bis 2026-12-15).

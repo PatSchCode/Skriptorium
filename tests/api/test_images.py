@@ -129,3 +129,18 @@ def test_too_many_requests_are_named_and_counted(logged_in: TestClient, images: 
     assert "zu viele Anfragen" in response.json()["detail"]
     assert "Wirtin" not in response.text
     assert services_of(logged_in).usage.month().requests == 1
+
+
+def test_runware_is_gone(logged_in: TestClient, images: FakeImages) -> None:
+    """Runware was removed (ADR-129): no list, no routes, its models are unknown."""
+    listed = logged_in.get("/api/images/models").json()
+    assert not {"runware", "loras", "runware_ready"} & listed.keys()
+    assert logged_in.post("/api/images/runware", json={"reference": "x"}).status_code in (404, 405)
+    assert logged_in.put("/api/images/runware", json={}).status_code in (404, 405)
+    epic = {"model": "civitai:277058@1405120", "prompt": "Eine Wirtin", "aspect_ratio": "2:3"}
+    refused = logged_in.post("/api/images/generate", json=epic)
+    assert refused.status_code == 422
+    assert "Unbekanntes Bildmodell" in refused.text
+    price = logged_in.get("/api/images/price", params={"model": "civitai:277058@1405120"})
+    assert price.status_code == 422
+    assert images.orders == []

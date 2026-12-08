@@ -11,7 +11,6 @@ import { useLoad } from "../useLoad";
 import { ErrorText } from "./Common";
 import { ModelManager } from "./ModelManager";
 import { RecipeSettings } from "./RecipeSettings";
-import { RunwareSettings } from "./RunwareSettings";
 
 /** Which models a task can take: text models, text models that read images, image models. */
 type TaskKind = "text" | "reading" | "image";
@@ -84,8 +83,7 @@ export function Settings() {
   const models = useLoad(loadModels);
   const images = useLoad(loadImages);
   const [savedList, setSavedList] = useState<ModelList | null>(null);
-  const [savedImages, setSavedImages] = useState<ImageModelList | null>(null);
-  const imageList = savedImages ?? images.data;
+  const imageList = images.data;
   const [error, setError] = useState<string | null>(null);
   const [managing, setManaging] = useState(false);
   const list = savedList ?? models.data;
@@ -161,17 +159,10 @@ export function Settings() {
         </p>
       </section>
       {imageList !== undefined && (
-        <RunwareSettings list={imageList} onChange={setSavedImages} />
-      )}
-      {imageList !== undefined && (
         <RecipeSettings
           models={
             new Map([
               ...imageList.models.map((m): [string, string] => [m.id, m.name]),
-              ...(imageList.runware ?? []).map((m): [string, string] => [
-                m.id,
-                m.name,
-              ]),
             ])
           }
         />
@@ -272,14 +263,10 @@ function choices(
   images: ImageModelList | undefined,
 ): Choice[] {
   if (kind === "image") {
-    const found = [
-      ...(images?.models ?? []).map((m) => ({ id: m.id, label: m.name })),
-      // The owner's models at Runware (step 10.8, ADR-115).
-      ...(images?.runware ?? []).map((m) => ({
-        id: m.id,
-        label: `${m.name} (Runware)`,
-      })),
-    ];
+    const found = (images?.models ?? []).map((m) => ({
+      id: m.id,
+      label: m.name,
+    }));
     return withSaved(found, saved, (id) => id);
   }
   const label = (id: string) =>
@@ -328,8 +315,7 @@ function isGone(
     return (
       images !== undefined &&
       images.available &&
-      !images.models.some((m) => m.id === saved) &&
-      !(images.runware ?? []).some((m) => m.id === saved)
+      !images.models.some((m) => m.id === saved)
     );
   }
   return list.catalog_available && !list.catalog.some((m) => m.id === saved);

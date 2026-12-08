@@ -2,9 +2,9 @@
 interface and the catalog.
 
 Image providers are a building block of their own, next to the text providers: an adapter
-implements :class:`ImageProvider`, so further providers (V.24) are added without changing the
-callers. The catalog reads OpenRouter's public list of image models (no key needed), keeps it for
-an hour and leaves out vector models, whose SVG output may carry scripts.
+implements :class:`ImageProvider`, so further providers (V.24, ADR-129) are added without
+changing the callers. The catalog reads OpenRouter's public list of image models (no key needed),
+keeps it for an hour and leaves out vector models, whose SVG output may carry scripts.
 """
 
 import logging
@@ -79,19 +79,10 @@ class ImageReference:
 
 
 @dataclass(frozen=True)
-class LoraChoice:
-    """An addition to a base model (LoRA) and how strongly it acts (ADR-115)."""
-
-    model: str
-    weight: float
-
-
-@dataclass(frozen=True)
 class ImageOrder:
     """What the caller asks for: model, prompt, aspect ratio such as ``2:3``, optionally one
-    image as the basis and the resolution and quality the model offers (ADR-109), the
-    additions to the model (LoRAs, only at Runware, ADR-115) and the start value (ADR-121;
-    ``None`` leaves it to the provider)."""
+    image as the basis and the resolution and quality the model offers (ADR-109) and the
+    start value (ADR-121; ``None`` leaves it to the provider)."""
 
     model: str
     prompt: str
@@ -99,7 +90,6 @@ class ImageOrder:
     reference: ImageReference | None = None
     resolution: str | None = None
     quality: str | None = None
-    loras: tuple[LoraChoice, ...] = ()
     seed: int | None = None
 
 

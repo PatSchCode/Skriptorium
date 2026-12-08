@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from skriptorium.api.image_routes import MAX_SEED
-from tests.api.conftest import FakeImages, FakeRunware
+from tests.api.conftest import FakeImages
 from tests.image_samples import png
 
 FLEX = "black-forest-labs/flux.2-flex"
@@ -34,7 +34,7 @@ def test_without_a_start_value_the_server_draws_one(
     (order,) = images.orders
     assert order.seed is not None and 1 <= order.seed <= MAX_SEED
     assert body["seed"] == order.seed
-    assert body["appended"] is None
+    assert "appended" not in body
 
 
 def test_a_fixed_start_value_goes_along(logged_in: TestClient, images: FakeImages) -> None:
@@ -56,31 +56,6 @@ def test_a_model_without_start_value_gets_none(logged_in: TestClient, images: Fa
 def test_the_start_value_is_bounded(logged_in: TestClient, seed: object) -> None:
     response = logged_in.post("/api/images/generate", json=_order(FLEX, seed=seed))
     assert response.status_code == 422
-
-
-def test_runware_always_gets_a_start_value_and_names_the_appended_text(
-    logged_in: TestClient, runware_server: FakeRunware
-) -> None:
-    logged_in.post("/api/images/runware", json={"reference": CUFFS})
-    logged_in.put(
-        "/api/images/runware",
-        json={
-            "models": [{"id": EPIC, "name": "Epic", "addition": "raw photo"}],
-            "loras": [{"id": CUFFS, "name": "Cuffs", "trigger": "handcuffs", "weight": 0.8}],
-        },
-    )
-    drawn = logged_in.post("/api/images/generate", json=_order(EPIC)).json()
-    seed = runware_server.tasks[-1]["seed"]
-    assert isinstance(seed, int) and 1 <= seed <= MAX_SEED
-    assert drawn["seed"] == seed
-    assert drawn["appended"] == "raw photo"
-
-    fixed = logged_in.post(
-        "/api/images/generate",
-        json=_order(EPIC, seed=seed, loras=[{"id": CUFFS, "weight": 0.6}]),
-    ).json()
-    assert runware_server.tasks[-1]["seed"] == seed
-    assert fixed["appended"] == "raw photo, handcuffs"
 
 
 def test_the_origin_keeps_start_value_loras_and_appended_text(logged_in: TestClient) -> None:
