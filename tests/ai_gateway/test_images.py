@@ -6,7 +6,7 @@ import json
 import logging
 from dataclasses import dataclass, field
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import (
@@ -75,19 +75,19 @@ ENDPOINTS = {
 class Server:
     """OpenRouter for images: model list, providers, and generation answers in turn."""
 
-    answers: list[httpx.Response] = field(default_factory=list)
+    answers: list[httpx2.Response] = field(default_factory=list)
     sent: list[dict[str, object]] = field(default_factory=list)
-    headers: list[httpx.Headers] = field(default_factory=list)
+    headers: list[httpx2.Headers] = field(default_factory=list)
     lists: int = 0
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         path = request.url.path
         if path == "/api/v1/images/models":
             self.lists += 1
-            return httpx.Response(200, json=MODELS)
+            return httpx2.Response(200, json=MODELS)
         if path.startswith("/api/v1/images/models/"):
             model = path.removeprefix("/api/v1/images/models/").removesuffix("/endpoints")
-            return httpx.Response(200, json={"endpoints": ENDPOINTS.get(model, [])})
+            return httpx2.Response(200, json={"endpoints": ENDPOINTS.get(model, [])})
         assert path == "/api/v1/images"
         self.sent.append(json.loads(request.content))
         self.headers.append(request.headers)
@@ -96,8 +96,8 @@ class Server:
 
 def image_answer(
     data: bytes = b"\x89PNG", media: str = "image/png", cost: float = 0.03
-) -> httpx.Response:
-    return httpx.Response(
+) -> httpx2.Response:
+    return httpx2.Response(
         200,
         json={
             "data": [{"b64_json": base64.b64encode(data).decode(), "media_type": media}],
@@ -106,9 +106,9 @@ def image_answer(
     )
 
 
-def setup(*answers: httpx.Response) -> tuple[OpenRouterImageProvider, ImageCatalog, Server]:
+def setup(*answers: httpx2.Response) -> tuple[OpenRouterImageProvider, ImageCatalog, Server]:
     server = Server(list(answers))
-    transport = httpx.MockTransport(server)
+    transport = httpx2.MockTransport(server)
     catalog = ImageCatalog(transport=transport)
     asyncio.run(catalog.refresh())
     return OpenRouterImageProvider(KEY, catalog, transport=transport), catalog, server
@@ -143,7 +143,7 @@ def test_prices_come_from_the_providers_base_entry() -> None:
 
 
 def test_catalog_keeps_its_state_when_loading_fails() -> None:
-    catalog = ImageCatalog(transport=httpx.MockTransport(lambda _: httpx.Response(503)))
+    catalog = ImageCatalog(transport=httpx2.MockTransport(lambda _: httpx2.Response(503)))
     asyncio.run(catalog.refresh())
     assert not catalog.available
     assert catalog.models() == []
@@ -193,7 +193,7 @@ def test_gpt_image_gets_low_moderation() -> None:
     ],
 )
 def test_error_answers_become_error_kinds(status: int, kind: type[Exception]) -> None:
-    adapter, _, _ = setup(httpx.Response(status, json={"error": {"message": "x"}}))
+    adapter, _, _ = setup(httpx2.Response(status, json={"error": {"message": "x"}}))
     with pytest.raises(kind):
         asyncio.run(adapter.generate(order()))
 
@@ -201,24 +201,24 @@ def test_error_answers_become_error_kinds(status: int, kind: type[Exception]) ->
 @pytest.mark.parametrize(
     "answer",
     [
-        httpx.Response(200, text="kein json"),
-        httpx.Response(200, json={"data": []}),
-        httpx.Response(200, json={"data": [{"b64_json": "!!kein base64"}]}),
+        httpx2.Response(200, text="kein json"),
+        httpx2.Response(200, json={"data": []}),
+        httpx2.Response(200, json={"data": [{"b64_json": "!!kein base64"}]}),
     ],
 )
-def test_answers_without_an_image_are_errors(answer: httpx.Response) -> None:
+def test_answers_without_an_image_are_errors(answer: httpx2.Response) -> None:
     adapter, _, _ = setup(answer)
     with pytest.raises(ProviderUnavailable):
         asyncio.run(adapter.generate(order()))
 
 
 def test_connection_errors_do_not_keep_the_key(caplog: pytest.LogCaptureFixture) -> None:
-    def broken(request: httpx.Request) -> httpx.Response:
+    def broken(request: httpx2.Request) -> httpx2.Response:
         if request.url.path == "/api/v1/images":
-            raise httpx.ConnectError("weg", request=request)
+            raise httpx2.ConnectError("weg", request=request)
         return Server()(request)
 
-    transport = httpx.MockTransport(broken)
+    transport = httpx2.MockTransport(broken)
     catalog = ImageCatalog(transport=transport)
     asyncio.run(catalog.refresh())
     adapter = OpenRouterImageProvider(KEY, catalog, transport=transport)
@@ -238,7 +238,7 @@ def test_needs_a_key() -> None:
 
 
 def test_a_cost_that_is_not_a_number_is_dropped() -> None:
-    answer = httpx.Response(
+    answer = httpx2.Response(
         200,
         content=b'{"data": [{"b64_json": "iVBORw==", "media_type": "image/png"}],'
         b' "usage": {"cost": NaN}}',
@@ -255,12 +255,12 @@ def catalog_with(
     paths: list[str] = []
     now = clock if clock is not None else [0.0]
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         paths.append(request.url.path)
         body = models if request.url.path == "/api/v1/images/models" else endpoints
-        return httpx.Response(200, json=body)
+        return httpx2.Response(200, json=body)
 
-    return ImageCatalog(transport=httpx.MockTransport(handler), clock=lambda: now[0]), paths
+    return ImageCatalog(transport=httpx2.MockTransport(handler), clock=lambda: now[0]), paths
 
 
 def test_providers_are_kept_for_an_hour_then_loaded_again() -> None:
@@ -291,12 +291,12 @@ def test_unusable_provider_answers_give_no_providers(
 
 
 def test_failing_provider_request_gives_no_providers() -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         if request.url.path == "/api/v1/images/models":
-            return httpx.Response(200, json={"data": [{"id": "a/b", "name": "B"}]})
-        return httpx.Response(500)
+            return httpx2.Response(200, json={"data": [{"id": "a/b", "name": "B"}]})
+        return httpx2.Response(500)
 
-    catalog = ImageCatalog(transport=httpx.MockTransport(handler))
+    catalog = ImageCatalog(transport=httpx2.MockTransport(handler))
     asyncio.run(catalog.refresh())
     assert asyncio.run(catalog.endpoints("a/b")) == ()
 
@@ -369,11 +369,11 @@ def test_a_failed_load_is_not_retried_at_once() -> None:
     now = [0.0]
     calls: list[float] = []
 
-    def handler(_: httpx.Request) -> httpx.Response:
+    def handler(_: httpx2.Request) -> httpx2.Response:
         calls.append(now[0])
-        return httpx.Response(503)
+        return httpx2.Response(503)
 
-    catalog = ImageCatalog(transport=httpx.MockTransport(handler), clock=lambda: now[0])
+    catalog = ImageCatalog(transport=httpx2.MockTransport(handler), clock=lambda: now[0])
     asyncio.run(catalog.refresh())
     asyncio.run(catalog.refresh())
     assert calls == [0.0]

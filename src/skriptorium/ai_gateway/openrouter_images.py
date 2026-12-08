@@ -17,7 +17,7 @@ import time
 from collections.abc import Mapping
 from typing import Final
 
-import httpx
+import httpx2
 
 from skriptorium.ai_gateway.errors import ProviderUnavailable
 from skriptorium.ai_gateway.images import GeneratedImage, ImageCatalog, ImageEndpoint, ImageOrder
@@ -48,16 +48,16 @@ class OpenRouterImageProvider:
         api_key: str,
         catalog: ImageCatalog,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
     ) -> None:
         """Create the adapter; ``transport`` replaces the network in tests."""
         if not api_key:
             raise ProviderUnavailable(f"{KEY_VARIABLE} ist nicht gesetzt")
         self._headers = {"Authorization": f"Bearer {api_key}", "X-Title": "Skriptorium"}
         self._catalog = catalog
-        self._client = httpx.AsyncClient(
+        self._client = httpx2.AsyncClient(
             transport=transport,
-            timeout=httpx.Timeout(
+            timeout=httpx2.Timeout(
                 connect=_CONNECT_TIMEOUT_SECONDS,
                 read=_READ_TIMEOUT_SECONDS,
                 write=_CONNECT_TIMEOUT_SECONDS,
@@ -71,7 +71,7 @@ class OpenRouterImageProvider:
         catalog: ImageCatalog,
         environ: Mapping[str, str] = os.environ,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
     ) -> OpenRouterImageProvider:
         """Create the adapter with the key from ``OPENROUTER_API_KEY``.
 
@@ -98,13 +98,13 @@ class OpenRouterImageProvider:
             failure: str | None = None
             try:
                 response = await self._client.post(_URL, json=payload, headers=self._headers)
-            except httpx.HTTPError as exc:
+            except httpx2.HTTPError as exc:
                 failure = type(exc).__name__
             if failure is not None:
                 # Raised outside the except clause: the httpx error carries the request with its
                 # authorization header and must not stay reachable via __context__.
                 raise ProviderUnavailable(f"Verbindung fehlgeschlagen ({failure})")
-            if response.status_code == httpx.codes.BAD_GATEWAY:
+            if response.status_code == httpx2.codes.BAD_GATEWAY:
                 # OpenRouter's answer when a generation did not complete; nothing is billed.
                 raise ProviderUnavailable(
                     "Das Bild wurde nicht fertig erzeugt (HTTP 502), oft wegen des "
@@ -172,7 +172,7 @@ def _payload(order: ImageOrder, endpoints: tuple[ImageEndpoint, ...]) -> dict[st
     return payload
 
 
-def _image(response: httpx.Response) -> GeneratedImage:
+def _image(response: httpx2.Response) -> GeneratedImage:
     """The first image of the answer.
 
     Raises:

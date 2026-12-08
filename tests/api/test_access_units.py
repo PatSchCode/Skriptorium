@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.api.access import (
@@ -116,13 +116,15 @@ def _suffix(password: str) -> tuple[str, str]:
 
 def test_pwned_sends_only_prefix_with_padding_and_finds_match() -> None:
     prefix, suffix = _suffix(PASSWORD)
-    seen: list[httpx.Request] = []
+    seen: list[httpx2.Request] = []
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         seen.append(request)
-        return httpx.Response(200, text=f"0000000000000000000000000000000000A:0\r\n{suffix}:42\r\n")
+        return httpx2.Response(
+            200, text=f"0000000000000000000000000000000000A:0\r\n{suffix}:42\r\n"
+        )
 
-    assert PwnedPasswords(httpx.MockTransport(handler)).is_breached(PASSWORD)
+    assert PwnedPasswords(httpx2.MockTransport(handler)).is_breached(PASSWORD)
     assert str(seen[0].url) == f"https://api.pwnedpasswords.com/range/{prefix}"
     assert seen[0].headers["Add-Padding"] == "true"
     assert PASSWORD not in str(seen[0].url)
@@ -131,23 +133,23 @@ def test_pwned_sends_only_prefix_with_padding_and_finds_match() -> None:
 def test_pwned_ignores_padding_entries_and_other_suffixes() -> None:
     _, suffix = _suffix(PASSWORD)
 
-    def handler(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(200, text=f"{suffix}:0\nABCDEF:3\n\n")
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(200, text=f"{suffix}:0\nABCDEF:3\n\n")
 
-    assert not PwnedPasswords(httpx.MockTransport(handler)).is_breached(PASSWORD)
+    assert not PwnedPasswords(httpx2.MockTransport(handler)).is_breached(PASSWORD)
 
 
 def test_pwned_unavailable_on_error_status_and_network_error() -> None:
-    def failing(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(503)
+    def failing(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(503)
 
-    def broken(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("down", request=request)
+    def broken(request: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ConnectError("down", request=request)
 
     with pytest.raises(PwnedUnavailable):
-        PwnedPasswords(httpx.MockTransport(failing)).is_breached(PASSWORD)
+        PwnedPasswords(httpx2.MockTransport(failing)).is_breached(PASSWORD)
     with pytest.raises(PwnedUnavailable):
-        PwnedPasswords(httpx.MockTransport(broken)).is_breached(PASSWORD)
+        PwnedPasswords(httpx2.MockTransport(broken)).is_breached(PASSWORD)
 
 
 # --- sessions ------------------------------------------------------------------------------

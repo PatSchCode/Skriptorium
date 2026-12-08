@@ -3,7 +3,7 @@
 import asyncio
 import json
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import ImageCatalog, ImageOrder, ImagePrice, OpenRouterImageProvider
@@ -69,22 +69,22 @@ PRICES: dict[str, list[object]] = {
 }
 
 
-def _setup(*answers: httpx.Response) -> tuple[ImageCatalog, OpenRouterImageProvider, list[object]]:
+def _setup(*answers: httpx2.Response) -> tuple[ImageCatalog, OpenRouterImageProvider, list[object]]:
     sent: list[object] = []
     queue = list(answers)
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         path = request.url.path
         if path == "/api/v1/images/models":
-            return httpx.Response(200, json=MODELS)
+            return httpx2.Response(200, json=MODELS)
         if path.startswith("/api/v1/images/models/"):
             model = path.removeprefix("/api/v1/images/models/").removesuffix("/endpoints")
             endpoint = {"provider_slug": "p", "pricing": PRICES.get(model, [])}
-            return httpx.Response(200, json={"endpoints": [endpoint]})
+            return httpx2.Response(200, json={"endpoints": [endpoint]})
         sent.append(json.loads(request.content))
         return queue.pop(0)
 
-    transport = httpx.MockTransport(handler)
+    transport = httpx2.MockTransport(handler)
     catalog = ImageCatalog(transport=transport)
     asyncio.run(catalog.refresh())
     return catalog, OpenRouterImageProvider(KEY, catalog, transport=transport), sent
@@ -164,7 +164,7 @@ def test_odd_variant_entries_are_left_out() -> None:
 
 
 def test_the_request_names_the_levels_only_when_chosen() -> None:
-    answer = httpx.Response(200, json={"data": [{"b64_json": "iVBORw==", "media_type": "x"}]})
+    answer = httpx2.Response(200, json={"data": [{"b64_json": "iVBORw==", "media_type": "x"}]})
     _, adapter, sent = _setup(answer, answer)
     asyncio.run(adapter.generate(ImageOrder("x-ai/grok-imagine", "Turm", "2:3", None, "2K", "low")))
     asyncio.run(adapter.generate(ImageOrder("black-forest-labs/flux.2-pro", "Turm", "2:3")))
@@ -184,7 +184,7 @@ def test_the_catalog_knows_which_models_take_a_start_value() -> None:
 
 
 def test_the_request_names_the_start_value_only_when_given() -> None:
-    answer = httpx.Response(200, json={"data": [{"b64_json": "iVBORw==", "media_type": "x"}]})
+    answer = httpx2.Response(200, json={"data": [{"b64_json": "iVBORw==", "media_type": "x"}]})
     _, adapter, sent = _setup(answer, answer)
     flux = "black-forest-labs/flux.2-pro"
     asyncio.run(adapter.generate(ImageOrder(flux, "Turm", "2:3", seed=1834072215)))

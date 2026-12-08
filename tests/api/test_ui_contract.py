@@ -34,7 +34,7 @@ from typing import Any, Final
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 from skriptorium.ai_gateway import (
     Completed,

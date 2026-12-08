@@ -7,7 +7,7 @@ Only the first five hex characters of the password's SHA-1 hash leave the server
 import hashlib
 from typing import Final, Protocol
 
-import httpx
+import httpx2
 
 _RANGE_URL: Final = "https://api.pwnedpasswords.com/range/"
 _TIMEOUT_SECONDS: Final = 10.0
@@ -28,7 +28,7 @@ class BreachedPasswordCheck(Protocol):
 class PwnedPasswords:
     """Client for the Pwned Passwords range API."""
 
-    def __init__(self, transport: httpx.BaseTransport | None = None) -> None:
+    def __init__(self, transport: httpx2.BaseTransport | None = None) -> None:
         """Create the client; ``transport`` replaces the network in tests."""
         self._transport = transport
 
@@ -42,14 +42,14 @@ class PwnedPasswords:
         full = digest.hexdigest().upper()
         prefix, suffix = full[:5], full[5:]
         try:
-            with httpx.Client(transport=self._transport, timeout=_TIMEOUT_SECONDS) as client:
+            with httpx2.Client(transport=self._transport, timeout=_TIMEOUT_SECONDS) as client:
                 response = client.get(
                     _RANGE_URL + prefix,
                     headers={"Add-Padding": "true", "User-Agent": "Skriptorium"},
                 )
-        except httpx.HTTPError as error:
+        except httpx2.HTTPError as error:
             raise PwnedUnavailable(type(error).__name__) from error
-        if response.status_code != httpx.codes.OK:
+        if response.status_code != httpx2.codes.OK:
             raise PwnedUnavailable(f"HTTP {response.status_code}")
         for line in response.text.splitlines():
             candidate, _, count = line.strip().partition(":")
