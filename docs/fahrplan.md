@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, PR offen; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
-- **Aktiver Schritt:** 11.18 Runware entfernen (ADR-129) – gebaut auf `claude/project-thread-1ey0op`, PR offen; Merge und Einspielen beim Eigentümer. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6 und 11.17 erledigt.
-- **Nächster Schritt:** 11.18 abschließen (CI, getrennte Prüfung, Merge und Einspielen auf Anweisung); danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR #243 offen, mit D.34 und D.35). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Aktiver Schritt:** 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6 und 11.17 erledigt.
+- **Nächster Schritt:** 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -45,7 +45,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 11.14 | Recherche im Weltenbauer (V.44) | offen | KI |
 | ⚪ | 11.15 | Namenshilfe (V.45) | offen | KI |
 | ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
-| 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), PR offen | KI – CI, Prüfung; du: Merge, Einspielen |
+| 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), gemergt #245 | du: Einspielen |
 
 **Querschnitt (offen):**
 
@@ -57,7 +57,8 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | D.2 | Nachprüfung TypeScript 7 | offen, Vorprüfung 2026-12-08: kein Wechsel möglich (typescript-eslint verlangt `typescript <6.1`) | KI – am 2027-01-08 |
 | ✅ | D.3 | Nachprüfung httpx | erledigt 2026-12-08 – entfällt, httpx wird durch httpx2 ersetzt (ADR-127) | – |
 | ✅ | D.4 | Prüfung „kein Kontextverlust" beim Referenzumfang | erledigt 2026-10-11 (ADR-057, an „Geschichte des Eigentümers“) | – |
-| 🟠 | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | in Arbeit – freigegeben 2026-12-08 (ADR-127: httpx2 2.18.1 überall, mypy 2.4.1), gebaut, PR offen | KI – CI, danach du: Merge und Einspielen; dann echte Aufrufe |
+| ✅ | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | erledigt 2026-12-08 (ADR-127, PR #243, eingespielt `ee2e1d9`, echte Aufrufe ok) | – |
+| ❌ | D.36 | Neuen Runware-Schlüssel auf dem Server eintragen | verworfen 2026-12-08 – Eigentümer: Runware ist raus, Bildanbieter offen | – |
 | ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128, vom Eigentümer bestätigt) | – |
 | ✅ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | erledigt 2026-12-08 – echte Adresse kommt an, gefälschter Kopf ohne Wirkung | – |
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
@@ -65,7 +66,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
-| ✅ | D.35 | Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243; Einspielen offen) | du – Einspielen |
+| ✅ | D.35 | Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243, eingespielt `ee2e1d9`) | – |
 | ⚪ | D.11 | Sicherungs-Zugangsdaten außerhalb des Servers ablegen | offen | du – bis 2026-10-31 |
 | ⚪ | D.13 | Weigerungen der KI im Text erkennen – Erkundung | offen, erste Beispiele 2026-10-22 | du: Wortlaut von Sperren |
 | ⚪ | D.15 | Wechsel React Router 7 → Linie 8 | offen | KI – ab 2026-12-17 |
@@ -584,7 +585,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### D.5: Wechsel auf httpx2 und Nachprüfung mypy 2
 
-- **Status:** 🟠 IN ARBEIT – freigegeben 2026-12-08 (ADR-127, Option A); gebaut auf `claude/project-thread-cjagbk`: httpx2 2.18.1 statt httpx in `ai_gateway`, `api/access/pwned.py` und den Tests, mypy 2.4.1, Warnungs-Ausnahme entfernt; lokal 1.402 Tests grün, Abdeckung 99,69 %, `mypy --strict`, ruff, bandit, pip-audit ohne Befund. Offen: CI, Merge, Einspielen (nur auf Anweisung, ADR-039), danach je ein echter Aufruf an OpenRouter (Streaming und Abbruch), Runware und Pwned Passwords aus dem Container
+- **Status:** ✅ ERLEDIGT (2026-12-08) – ADR-127; PR #243 gemergt (`ee2e1d9`, CI 4 von 4 grün), auf Anweisung des Eigentümers eingespielt 22:41 MEZ (vorher `2fab455`, Unterbrechung ca. 1 min, healthy). Echte Aufrufe aus dem Container mit httpx2: Pwned Passwords 200 (Zertifikate über das System), OpenRouter Modellliste 200, Streaming grok-4.6 200 mit 8 Datenzeilen, Abbruch nach dem ersten Stück ohne Fehler; Runware antwortet über TLS mit 401 `invalidApiKey` – Verbindung und Fehlerauswertung funktionieren, der Schlüssel selbst ist ungültig (unabhängig von D.5, D.36). Protokoll 10 min ohne Warnung
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** 2.1
 - **Frist:** 2026-11-12 (Mindestreife httpx2; mypy 2 ab 2026-11-06)
@@ -966,9 +967,26 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Artefakte:** Logbuch
 - **Notizen:** Angelegt 2026-12-08 mit ADR-129.
 
+#### D.36: Neuen Runware-Schlüssel auf dem Server eintragen
+
+- **Status:** ❌ VERWORFEN (2026-12-08) – Eigentümer: „Bildgenerierung wird aktuell nicht durchgeführt, da der Anbieter noch nicht feststeht. Runware ist raus.“ Kein neuer Schlüssel. Die Folgen für ADR-114/ADR-115 und die Bild-Schritte der Phase 11 (u. a. 11.6, 11.8) brauchen eine eigene Planungsentscheidung mit ADR – noch nicht getroffen, zur Planung an den Eigentümer gegeben
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** vor der nächsten Probe mit Runware-Bildern (11.6)
+- **Freigabepflichtig:** nein (Austausch eines bestehenden Schlüssels); den Schlüssel legt der Eigentümer an
+- **Empfohlene Klasse:** Routine – festgelegter Ablauf.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** Befund 2026-12-08 (D.5): Runware lehnt den Schlüssel auf dem Server mit 401 `invalidApiKey` ab (gesetzt, 32 Zeichen). Bilder über Runware schlagen fehl. Im Runware-Dashboard („API Keys“) neuen Schlüssel anlegen und mit dem Befehl aus `docs/onboarding-runbook.md` Abschnitt 7, „KI-Schlüssel widerrufen“ (`NAME` = `RUNWARE_API_KEY`), eintragen; danach Modellsuche aus dem Container wiederholen.
+- **Akzeptanzkriterien:** Modellsuche aus dem Container 200; ein Bild über Runware im Skriptorium.
+- **Betroffene Module:** keine (Betrieb)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Logbuch
+- **Notizen:** Gültigkeit des Schlüssels war seit 2026-11-26 nicht belegt (Logbuch).
+
 #### D.35: Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08)
 
-- **Status:** ✅ ERLEDIGT (2026-12-08) – react-router 7.18.4 → 7.18.7 (`package.json`, exakt), cross-spawn 7.0.6 → 7.1.2 (`npm audit fix`, transitiv über eslint); `npm audit --audit-level=high` danach ohne Befund (Exit 0); `tsc`, `eslint`, 656 Komponententests und der Build grün. Einspielen offen (react-router ist im Bündel der Oberfläche)
+- **Status:** ✅ ERLEDIGT (2026-12-08, eingespielt `ee2e1d9`) – react-router 7.18.4 → 7.18.7 (`package.json`, exakt), cross-spawn 7.0.6 → 7.1.2 (`npm audit fix`, transitiv über eslint); `npm audit --audit-level=high` danach ohne Befund (Exit 0); `tsc`, `eslint`, 656 Komponententests und der Build grün. Einspielen offen (react-router ist im Bündel der Oberfläche)
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** keine
 - **Frist:** sofort – roter Audit-Job blockiert jeden PR (#243) und `main`
