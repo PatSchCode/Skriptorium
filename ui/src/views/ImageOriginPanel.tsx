@@ -5,7 +5,6 @@ import {
   type AspectRatio,
   type ImageLevels,
   type ImageReference,
-  type LoraChoice,
   type StoredImageOrigin,
 } from "../api";
 
@@ -30,9 +29,8 @@ export interface GenerateSeed {
   basis?: Basis;
   /** Resolution and quality of the origin (step 10.5, ADR-109). */
   levels?: ImageLevels;
-  /** Start value (fixed) and LoRAs of the origin (step 11.4, ADR-121). */
+  /** Start value (fixed) of the origin (step 11.4, ADR-121); LoRAs no longer go along (ADR-129). */
   seed?: number | null;
-  loras?: LoraChoice[];
 }
 
 const FORMATS: readonly string[] = ["2:3", "1:1", "3:2"];
@@ -54,11 +52,6 @@ export function seedOf(
     },
     // Only what the origin has (step 11.4, ADR-121).
     ...(origin.seed == null ? {} : { seed: origin.seed }),
-    ...((origin.loras ?? []).length === 0
-      ? {}
-      : {
-          loras: (origin.loras ?? []).map(({ id, weight }) => ({ id, weight })),
-        }),
   };
 }
 

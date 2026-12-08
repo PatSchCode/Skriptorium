@@ -8,7 +8,6 @@ import {
   type ImageOrigin,
   type ImageRecipe,
   type ImageTarget,
-  type LoraChoice,
 } from "../api";
 import { ErrorText } from "./Common";
 import { GeneratedPreview } from "./ImageChoices";
@@ -17,7 +16,6 @@ import { fillRecipe } from "../imageRecipes";
 import { blobOf, FORMATS, shortLabel } from "./imageGenerateText";
 import type { Basis } from "./ImageOriginPanel";
 import { RecipeField, SaveRecipe, useRecipes } from "./RecipeChoice";
-import { useLoraChoice } from "./RunwareLoras";
 import { useSeedChoice } from "./SeedChoice";
 import { useElapsed } from "./useElapsed";
 import { useImageLevels } from "./useImageLevels";
@@ -45,12 +43,11 @@ const NO_LEVELS: ImageLevels = { resolution: null, quality: null };
  * a basis are offered, and the format follows the basis until the author picks one. The `target`
  * (world, and story for a cover) only files the request in the usage statistics (step 9.11).
  * Where the model offers them, resolution and quality are chosen too (step 10.5, ADR-109).
- * Models of the owner's list at Runware (step 10.8, ADR-115) come in a group of their own; for
- * them LoRAs that fit the model can be added, each with its weight. Models that take a start
- * value offer it random or fixed (step 11.4, ADR-121); the origin keeps it with the LoRAs.
- * For a `figure` (step 11.6, ADR-126) a saved recipe fills the window – model, format, levels,
- * LoRAs and its scene with the figure's text at `[Figur]` – and "Als Rezept speichern" keeps what
- * the window holds as a recipe; the origin names the recipe applied.
+ * Models that take a start value offer it random or fixed (step 11.4, ADR-121); the origin keeps
+ * it. For a `figure` (step 11.6, ADR-126) a saved recipe fills the window – model, format, levels
+ * and its scene with the figure's text at `[Figur]` – and "Als Rezept speichern" keeps what the
+ * window holds as a recipe; the origin names the recipe applied. LoRAs came only with Runware,
+ * which was removed (ADR-129): those of an older recipe are left out with a note.
  */
 export function ImageGenerate({
   title,
@@ -59,7 +56,6 @@ export function ImageGenerate({
   initialModel = null,
   initialLevels = NO_LEVELS,
   initialSeed = null,
-  initialLoras = [],
   takeOverLabel = "Übernehmen",
   hint = null,
   extra = null,
@@ -76,9 +72,8 @@ export function ImageGenerate({
   initialModel?: string | null;
   /** The levels to preselect where the model offers them (step 10.5). */
   initialLevels?: ImageLevels;
-  /** A fixed start value and the LoRAs to preselect, from an origin (step 11.4, ADR-121). */
+  /** A fixed start value to preselect, from an origin (step 11.4, ADR-121). */
   initialSeed?: number | null;
-  initialLoras?: readonly LoraChoice[];
   takeOverLabel?: string;
   /**
    * A note above the description, e.g. that an entry has no looks yet (step 7.16), with a button
@@ -112,9 +107,6 @@ export function ImageGenerate({
   const [recipe, setRecipe] = useState<ImageRecipe | null>(null);
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const runware = choice.chosen?.runware;
-  // Only ticked LoRAs that fit the model go along (ADR-115).
-  const loras = useLoraChoice(runware, initialLoras);
   const seed = useSeedChoice(initialSeed);
   const takesSeed = choice.chosen?.seed === true;
   const levels = useImageLevels(
@@ -135,7 +127,7 @@ export function ImageGenerate({
     ...(levels.quality === null ? {} : { quality: levels.quality }),
   };
 
-  /** Fill the window with `picked` (ADR-126); LoRAs no longer in the list are left out. */
+  /** Fill the window with `picked` (ADR-126); LoRAs of an older recipe are left out (ADR-129). */
   function apply(picked: ImageRecipe | null) {
     setRecipe(picked);
     setNote(null);
@@ -155,16 +147,9 @@ export function ImageGenerate({
       resolution: picked.resolution,
       quality: picked.quality,
     });
-    const known = picked.loras.filter((lora) =>
-      choice.loras.some((l) => l.id === lora.id),
-    );
-    loras.setTicked(
-      Object.fromEntries(known.map((lora) => [lora.id, lora.weight])),
-    );
-    if (known.length < picked.loras.length) {
+    if (picked.loras.length > 0) {
       setNote(
-        `Nicht mehr in der Liste und weggelassen: ${picked.loras
-          .filter((lora) => !known.includes(lora))
+        `LoRAs gibt es zurzeit nicht, weggelassen: ${picked.loras
           .map((lora) => lora.id)
           .join(", ")}`,
       );
@@ -185,7 +170,6 @@ export function ImageGenerate({
           ...chosenLevels,
           ...target,
           ...(basis === null ? {} : { reference: basis.reference }),
-          ...(loras.chosen.length === 0 ? {} : { loras: loras.chosen }),
           ...(takesSeed && seed.seed !== undefined ? { seed: seed.seed } : {}),
         }),
       );
@@ -211,16 +195,6 @@ export function ImageGenerate({
         ...chosenLevels,
         ...(basis === null ? {} : { basis: shortLabel(basis.label) }),
         ...(result.seed == null ? {} : { seed: result.seed }),
-        ...(loras.chosen.length === 0
-          ? {}
-          : {
-              loras: loras.chosen.map((lora) => ({
-                ...lora,
-                name:
-                  choice.loras.find((l) => l.id === lora.id)?.name ?? lora.id,
-              })),
-            }),
-        ...(result.appended == null ? {} : { appended: result.appended }),
         ...(recipe === null ? {} : { recipe: recipe.name }),
       });
       onClose();
@@ -235,9 +209,8 @@ export function ImageGenerate({
       <h3>{title}</h3>
       {!choice.ready && (
         <p className="note">
-          {runware === undefined
-            ? "Der KI-Anbieter ist nicht eingerichtet – Bilder erzeugen geht gerade nicht."
-            : "Runware ist nicht eingerichtet – mit diesem Modell geht es gerade nicht."}
+          Der KI-Anbieter ist nicht eingerichtet – Bilder erzeugen geht gerade
+          nicht.
         </p>
       )}
       {withRecipes && result === null && (
@@ -259,9 +232,6 @@ export function ImageGenerate({
           initialModel={initialModel}
           levels={levels}
           priceOf={prices.priceOf}
-          loras={choice.loras}
-          ticked={loras.ticked}
-          onTick={loras.setTicked}
           seed={seed}
           busy={busy}
           failed={error !== null}
@@ -316,16 +286,12 @@ export function ImageGenerate({
             model: choice.model,
             aspect_ratio: request.format,
             ...chosenLevels,
-            loras: loras.chosen,
+            loras: [],
           }}
           described={[
             choice.chosen?.name ?? choice.model,
             FORMATS.find((f) => f.id === request.format)?.label ??
               request.format,
-            ...loras.chosen.map(
-              (lora) =>
-                `${choice.loras.find((l) => l.id === lora.id)?.name ?? lora.id} ${String(lora.weight).replace(".", ",")}`,
-            ),
           ].join(", ")}
           onSaved={(saved) => {
             setSaving(false);

@@ -115,7 +115,6 @@ export function AddMap({
           initialModel={seed?.model ?? null}
           initialLevels={seed?.levels}
           initialSeed={seed?.seed ?? null}
-          initialLoras={seed?.loras}
           basis={seed?.basis ?? null}
           takeOverLabel="Für diese Karte verwenden"
           onTakeOver={(image, taken) => {

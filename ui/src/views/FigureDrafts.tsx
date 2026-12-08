@@ -107,7 +107,6 @@ export function FigureDrafts({
         aspect_ratio: "2:3",
         cost_usd: image.cost_usd,
         ...(image.seed == null ? {} : { seed: image.seed }),
-        ...(image.appended == null ? {} : { appended: image.appended }),
       },
     });
   }

@@ -87,7 +87,7 @@ export function RecipeField({
 /**
  * "Als Rezept speichern" (ADR-126): what the window holds now, with the figure's text replaced by
  * `[Figur]` in the scene; a recipe of the same name is replaced. `order` gives model, format,
- * levels and LoRAs; `described` names them for the note.
+ * levels and LoRAs (none since ADR-129); `described` names them for the note.
  */
 export function SaveRecipe({
   prompt,

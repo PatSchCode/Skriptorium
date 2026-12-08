@@ -96,8 +96,6 @@ export type {
   ImageTarget,
   LoraChoice,
   RecipeOrder,
-  RunwareLora,
-  RunwareModel,
   StoredImageOrigin,
 } from "./images";
 export type { DescribeEvent } from "./describe";
