@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.6 Bildrezepte – Vorlage freigegeben (ADR-126), Umsetzung läuft auf `feat/11.6-bildrezepte`. 11.5 (ADR-123, ADR-124) und 11.17 (ADR-125) erledigt 2026-11-09 nach Abnahme des Eigentümers am Server (`f4f8b29`). In Phase 11 sind 11.1 bis 11.5 und 11.17 erledigt. D.28 (ADR-122) erledigt, Nachweis auf dem Mac erbracht.
-- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. Datiert: D.5 ab 2026-11-12; D.15 ab 2026-12-17; D.9 2026-12-28. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR offen). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Frage an dich: Pangolin-Traefik dauerhaft als Proxy (ADR-128). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 4 von 16 erledigt.**
+**Phase 11: 6 von 17 erledigt.**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -53,11 +53,15 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | D.28 | Pre-Commit-Hook markdownlint in der Cloud-Session | erledigt 2026-11-08 (ADR-122; Cloud-Session und Mac ohne Behelf grün) | – |
 | ✅ | D.29 | Sicherheitsfund virtualenv PYSEC-2026-4402 (Audit 2026-11-26) | erledigt 2026-11-26 (PR #241, CI 4 von 4 grün) | – |
 | ✅ | D.1 | Wechsel Node.js 24 → Node.js 26 LTS | erledigt 2026-11-05 (ADR-112: 26.12.1, PR #212) | – |
-| ⚪ | D.2 | Nachprüfung TypeScript 7 | offen | KI – am 2027-01-08 |
-| ⚪ | D.3 | Nachprüfung httpx | offen | KI – am 2027-03-26 |
+| ⚪ | D.2 | Nachprüfung TypeScript 7 | offen, Vorprüfung 2026-12-08: kein Wechsel möglich (typescript-eslint verlangt `typescript <6.1`) | KI – am 2027-01-08 |
+| ✅ | D.3 | Nachprüfung httpx | erledigt 2026-12-08 – entfällt, httpx wird durch httpx2 ersetzt (ADR-127) | – |
 | ✅ | D.4 | Prüfung „kein Kontextverlust" beim Referenzumfang | erledigt 2026-10-11 (ADR-057, an „Geschichte des Eigentümers“) | – |
-| ⚪ | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | offen | KI – ab 2026-11-12 |
-| ⚪ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | offen | KI – am 2026-12-28 |
+| 🟠 | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | in Arbeit – freigegeben 2026-12-08 (ADR-127: httpx2 2.18.1 überall, mypy 2.4.1), gebaut, PR offen | KI – CI, danach du: Merge und Einspielen; dann echte Aufrufe |
+| ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128; dauerhafte Geltung beim Eigentümer angefragt) | – |
+| ⚪ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | offen – bis 2026-12-22 | KI – lesend vom Mac |
+| ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
+| ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
+| ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ⚪ | D.11 | Sicherungs-Zugangsdaten außerhalb des Servers ablegen | offen | du – bis 2026-10-31 |
 | ⚪ | D.13 | Weigerungen der KI im Text erkennen – Erkundung | offen, erste Beispiele 2026-10-22 | du: Wortlaut von Sperren |
 | ⚪ | D.15 | Wechsel React Router 7 → Linie 8 | offen | KI – ab 2026-12-17 |
@@ -520,11 +524,11 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** ADR oder Register-Eintrag
-- **Notizen:** Zusatz 2026-09-26 (ADR-015): vitest 5 mitprüfen – mindestreif erst ab 2027-03-03; ist das bei D.2 noch nicht erreicht, eigenes Nachprüf-Datum im Register setzen. Kompatibilität typescript-eslint mit TypeScript 7 prüfen (8.70.1 verlangt `typescript <6.1.0`). Zusatz 2026-09-26 (ADR-019): jsdom 30 ab 2027-01-27 mindestreif – mit prüfen. Zusatz 2026-10-18 (9.2): `ui/src/api/contract.test.ts` nutzt die Compiler-API von TypeScript 6 (`createProgram`, `createCompilerHost`, `getPreEmitDiagnostics`) – bei TypeScript 7 prüfen, ob es sie noch gibt, sonst den Test umbauen.
+- **Notizen:** **Vorprüfung 2026-12-08** (vorgezogen auf Wunsch des Eigentümers, Quelle npm-Registry): TypeScript 7.0.2 neueste Version, Linie seit 2026-07-08 → mindestreif 2027-01-08; **typescript-eslint 8.75.0 (neueste, 2026-12-07) verlangt weiter `typescript >=4.8.4 <6.1.0`** – ohne Unterstützung dort ist kein Wechsel möglich. jsdom: Linie 30 ab 2027-01-27 mindestreif, inzwischen auch Linie 31 (seit 2026-11-05). vitest: Linie 5 seit 2026-09-03 → mindestreif 2027-03-03 (5.1.2). Pflegestand TypeScript 6 am Fälligkeitstag prüfen. Zusatz 2026-09-26 (ADR-015): vitest 5 mitprüfen – mindestreif erst ab 2027-03-03; ist das bei D.2 noch nicht erreicht, eigenes Nachprüf-Datum im Register setzen. Kompatibilität typescript-eslint mit TypeScript 7 prüfen (8.70.1 verlangt `typescript <6.1.0`). Zusatz 2026-09-26 (ADR-019): jsdom 30 ab 2027-01-27 mindestreif – mit prüfen. Zusatz 2026-10-18 (9.2): `ui/src/api/contract.test.ts` nutzt die Compiler-API von TypeScript 6 (`createProgram`, `createCompilerHost`, `getPreEmitDiagnostics`) – bei TypeScript 7 prüfen, ob es sie noch gibt, sonst den Test umbauen.
 
 #### D.3: Nachprüfung httpx
 
-- **Status:** ⚪ OFFEN
+- **Status:** ✅ ERLEDIGT (2026-12-08) – entfällt: httpx wird im Server und in den Tests durch httpx2 ersetzt (D.5, ADR-127); Vorprüfung siehe Notizen
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** 1.3
 - **Frist:** 2027-03-26
@@ -537,7 +541,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ai_gateway
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Register-Eintrag, ggf. ADR
-- **Notizen:** –
+- **Notizen:** **Vorprüfung 2026-12-08** (vorgezogen auf Wunsch des Eigentümers, Quelle PyPI, CHANGELOG encode/httpx): httpx 0.29.0 erschienen 2026-11-26 – erste Version seit 0.28.1 (2024-12-06), Mindest-Python 3.10, `FunctionAuth` öffentlich; **Python 3.14 jetzt deklariert**. Pflege bleibt dünn (eine Version in zwei Jahren; Linie 1.0 nur als Entwicklungsversionen). Nach Regel-001 bliebe es bei 0.28.1 (0.29 ohne Patch-Release). Wird httpx im Server mit D.5 durch httpx2 ersetzt, entfällt D.3.
 
 #### D.4: Prüfung „kein Kontextverlust" beim Referenzumfang
 
@@ -558,7 +562,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### D.5: Wechsel auf httpx2 und Nachprüfung mypy 2
 
-- **Status:** ⚪ OFFEN
+- **Status:** 🟠 IN ARBEIT – freigegeben 2026-12-08 (ADR-127, Option A); gebaut auf `claude/project-thread-cjagbk`: httpx2 2.18.1 statt httpx in `ai_gateway`, `api/access/pwned.py` und den Tests, mypy 2.4.1, Warnungs-Ausnahme entfernt; lokal 1.402 Tests grün, Abdeckung 99,69 %, `mypy --strict`, ruff, bandit, pip-audit ohne Befund. Offen: CI, Merge, Einspielen (nur auf Anweisung, ADR-039), danach je ein echter Aufruf an OpenRouter (Streaming und Abbruch), Runware und Pwned Passwords aus dem Container
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** 2.1
 - **Frist:** 2026-11-12 (Mindestreife httpx2; mypy 2 ab 2026-11-06)
@@ -571,7 +575,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ai_gateway
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** ADR, Register-Eintrag
-- **Notizen:** Herkunft ADR-015 (Befund aus 2.1). Vitest 5 wird mit D.2 (2027-01-08) bzw. ab Mindestreife 2027-03-03 nachgeprüft.
+- **Notizen:** **Prüfung 2026-12-08** (Quelle PyPI, Migrationsseite pydantic.dev/docs/httpx2): httpx2 Linie 2 seit 2026-05-12, nach Regel-001 **2.18.1** (`>=2.18.1,<2.19`), BSD-3-Clause, Python 3.11–3.15 deklariert, Pflege durch Pydantic; Kopie von httpx 0.28.1 mit neuem Namen, eigene Klassen (Ausnahmen von httpx und httpx2 sind nicht austauschbar), Zertifikate aus dem Betriebssystem über `truststore` statt certifi, Logger `httpx2`/`httpcore2`. Starlette 1.7.0 nimmt httpx2 im TestClient bevorzugt. mypy Linie 2 seit 2026-05-06, nach Regel-001 **2.4.1** (`>=2.4.1,<2.5`). **Probelauf** (Wegwerf-Worktree, nichts committet): `mypy --strict` mit 2.4.1 ohne Befund (178 Dateien, inkl. pydantic-Plugin); mit httpx2 statt httpx im Server und in den Tests und ohne Warnungs-Ausnahme 1.402 Tests grün, nachdem `codes.REQUEST_ENTITY_TOO_LARGE` und `codes.UNPROCESSABLE_ENTITY` (in httpx2 abgekündigt, RFC 9110) in `CONTENT_TOO_LARGE` und `UNPROCESSABLE_CONTENT` umbenannt waren; 10 Tests scheitern in der Cloud-Session ebenso auf `main` (echte Anfrage an Pwned Passwords, siehe Logbuch 2026-12-08). Zur Freigabe vorgelegt 2026-12-08: A httpx2 überall (Empfehlung) / B nur Tests / C nicht wechseln. Offen bei A: Image prüft Zertifikate über das System (`ca-certificates` im Image belegen), echter Aufruf an OpenRouter, Runware und Pwned Passwords nach dem Einspielen; Streaming, Timeout und Abbruch wie in 1.3. Herkunft ADR-015 (Befund aus 2.1). Vitest 5 wird mit D.2 (2027-01-08) bzw. ab Mindestreife 2027-03-03 nachgeprüft.
 
 #### D.6: Reaktionszeit bis zum ersten Textstück erkunden
 
@@ -626,7 +630,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### D.9: Nachprüfung Unterstützung des Reverse Proxys
 
-- **Status:** ⚪ OFFEN
+- **Status:** ✅ ERLEDIGT (2026-12-08) – Freigabe zum Update auf 3.7.20 erteilt; beim lesenden Prüfen vom Mac lief bereits Traefik 3.7.20: Der Eigentümer hatte am 2026-12-04 einen Pangolin-Stack eingerichtet, dessen Traefik seither alle Dienste des VPS einschließlich des Skriptoriums ausliefert; der alte Proxy 3.7.13 ist seitdem gestoppt. Kein Eingriff der KI. Protokoll ohne Fehler, 3 Hosts von außen mit gültigem Zertifikat, `/api/health` ok (ADR-128). Folgeschritte D.30, D.31, D.33
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** 4.12
 - **Frist:** 2026-12-28
@@ -639,7 +643,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** keine (Betrieb)
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Ablaufdaten-Register
-- **Notizen:** Herkunft 4.12. Vorgänger 3.6 verlor die Sicherheitsunterstützung gut drei Monate nach Erscheinen von 3.7.
+- **Notizen:** **Prüfung 2026-12-08** (Quelle doc.traefik.io/traefik/deprecation/releases/, Sicherheitsmeldungen im Traefik-Forum): 3.8 erschienen 2026-11-23; **3.7 aktive Pflege beendet 2026-11-23, Sicherheitsupdates weiter „Yes“** ohne Enddatum. Am Server laut ADR-033 **3.7.13** (Stand 2026-09-28, nicht neu abgelesen – kein SSH aus der Cloud-Session). Seither Sicherheitsversionen bis **3.7.20** (2026-11-23), darunter CVE-2026-137481 (Umgehung von Auth-Middlewares, CVSS 3.1 9,3; behoben in 3.7.18), Speichererschöpfung in der Compress-Middleware (behoben 3.7.18 und 3.7.20), Kappung von BasicAuth-Passwörtern auf 1.024 Byte. Zur Freigabe vorgelegt 2026-12-08: A Update auf 3.7.20 vom Mac nach dem Ablauf aus ADR-033 (Empfehlung) / B erst Version und Middlewares ablesen / C bleiben mit ADR. **Absehbarer Konflikt:** 3.8 erst 2027-05-23 mindestreif, Sicherheitsupdates für 3.7 enden nach dem Muster von 3.6 (Ende gut drei Monate nach der Folgelinie) etwa Februar/März 2027 – nächste Nachprüfung 2027-02-01, dann Entscheidung über 3.8 vor der Mindestreife (Abweichung von Regel-001 per ADR). Herkunft 4.12. Vorgänger 3.6 verlor die Sicherheitsunterstützung gut drei Monate nach Erscheinen von 3.7.
 
 #### D.10: Probelauf Routine- und Mechanik-Klasse
 
@@ -837,6 +841,74 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Sperrdateien, Logbuch-Eintrag
 - **Notizen:** Angelegt 2026-10-25 nach dem roten Lauf zu #187. Verbleibend: 3 mittlere Funde in vitest ≤ 4.1.11 (`@vitest/mocker`, `@vitest/coverage-v8`) unter der Schwelle `high`; Behebung nur mit vitest 5 (`--force`), Linie noch nicht mindestreif – Landeplatz D.2 (Nachprüfung vitest 5 am 2027-03-03, Ablaufdaten-Register).
+
+#### D.30: Absenderadresse hinter dem Pangolin-Traefik belegen
+
+- **Status:** ⚪ OFFEN
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** D.9, ADR-128; Antwort des Eigentümers zu ADR-128
+- **Frist:** 2026-12-22
+- **Freigabepflichtig:** Prüfung nein (nur lesend vom Mac und von außen); jede Änderung am Server ja (Kategorien 6 und 7, ADR-039)
+- **Empfohlene Klasse:** Routine – lesende Prüfung nach dem Muster von 4.7; eine Änderung wäre Entscheidung.
+- **Eingangskriterien:** Mac-Session mit SSH
+- **Anforderungen (ab Klasse M):** keine (Sperre nach Fehlversuchen je Adresse, ADR-017)
+- **Zu tun:** `FORWARDED_ALLOW_IPS` (ADR-030) umfasst den neuen Proxy (geprüft 2026-12-08; eine erste Vermutung, die Adresse passe nicht, war falsch). Offen: Kommt die echte Besucheradresse an? Von außen eine Anfrage schicken und im Skriptorium-Protokoll bzw. Access-Log des Traefik prüfen; gefälschtes `X-Forwarded-For` von außen ohne Wirkung (wie 4.7). Dabei nur Statuszeilen lesen, keine Konfiguration mit Secrets anzeigen.
+- **Akzeptanzkriterien:** echte Absenderadresse belegt; Sperre greift je echter Adresse; Befund im Logbuch.
+- **Betroffene Module:** keine (Betrieb)
+- **Reifegrad-Wirkung:** „Netz (nur HTTPS von außen)“ bleibt belastbar oder wird bei Befund zurückgestuft
+- **Artefakte:** Logbuch
+- **Notizen:** Server-Details nur lokal.
+
+#### D.31: Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack)
+
+- **Status:** ⚪ OFFEN
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** D.9, ADR-128
+- **Frist:** 2027-02-01
+- **Freigabepflichtig:** Prüfung nein; ein Update ja (Kategorien 3 und 7); bei einem Wechsel auf 3.8 vor dessen Mindestreife (2027-05-23) Abweichung von Regel-001 per ADR
+- **Empfohlene Klasse:** Routine – Abgleich mit der Hersteller-Tabelle; ein Wechselvorschlag wäre Entscheidung.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** Hersteller-Tabelle und Sicherheitsmeldungen prüfen: Erhält 3.7 noch Sicherheitsupdates, und bis wann? Laufende Version vom Mac ablesen (Pangolin bringt sein Traefik-Image mit). Endet die Versorgung von 3.7 vor der Mindestreife von 3.8, Wechsel als Entscheidung vorlegen.
+- **Akzeptanzkriterien:** Stand mit Quelle im Ablaufdaten-Register; ggf. Folgeschritt.
+- **Betroffene Module:** keine (Betrieb)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Ablaufdaten-Register
+- **Notizen:** 3.6 verlor die Sicherheitsunterstützung am 2026-08-16, gut drei Monate nach Erscheinen von 3.7 – für 3.7 entspräche das etwa Anfang März 2027.
+
+#### D.33: Token der Pangolin-API rotieren (offengelegt 2026-12-08)
+
+- **Status:** ⚪ OFFEN
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** 2026-12-15
+- **Freigabepflichtig:** nein (Rotation bestehender Zugangsdaten); das neue Token erzeugt und setzt der Eigentümer selbst
+- **Empfohlene Klasse:** Routine – festgelegter Ablauf.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** Befund 2026-12-08: Beim lesenden Prüfen der Traefik-Konfiguration des Pangolin-Stacks (D.9) ließ der Filter eine Zeile durch; das Bearer-Token, mit dem der Traefik die Pangolin-API abfragt, gelangte im Klartext ins Gesprächsprotokoll der KI (`CLAUDE.md` Abschnitt 6: gilt als kompromittiert). Die API ist nur im internen Docker-Netz erreichbar. Neues Token in der Pangolin-Konfiguration und gleichlautend in der Traefik-Konfiguration (`providers.http.headers`) eintragen, beide Container neu starten, altes Token nirgends weiterverwenden.
+- **Akzeptanzkriterien:** Traefik lädt die Routen von Pangolin mit dem neuen Token (Protokoll ohne Fehler, Dienste von außen erreichbar); Anfrage mit dem alten Token abgelehnt; Ergebnis im Logbuch ohne Werte.
+- **Betroffene Module:** keine (Betrieb)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Logbuch-Eintrag
+- **Notizen:** Lehre wie bei D.8: Konfiguration mit Secrets nicht anzeigen, sondern nur Schlüsselnamen ausgeben (z. B. `yq 'paths'` oder `grep -o '^[^:]*:'`), statt Zeilen mit Secrets herauszufiltern.
+
+#### D.32: Tests ohne echte Anfrage an Pwned Passwords
+
+- **Status:** ⚪ OFFEN – Vorschlag aus D.5 (2026-12-08)
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** keine – vor der nächsten Arbeit in einer Umgebung ohne Zugang zu Pwned Passwords
+- **Freigabepflichtig:** nein – Testwartung
+- **Empfohlene Klasse:** Routine – Testwartung ohne Architekturwirkung.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** 10 Tests (`tests/api/test_without_provider.py` 6×, je 1× in `test_images.py`, `test_summary.py`, `test_worldbuilder.py`, `test_writing.py`) richten das Passwort ohne den Ersatz für Pwned Passwords ein und fragen den echten Dienst an. In der Cloud-Session (Dienst nicht erreichbar) scheitern sie, in der CI laufen sie. Auf den vorhandenen Ersatz aus `tests/api/conftest.py` umstellen (`CLAUDE.md` Abschnitt 6: Tests deterministisch).
+- **Akzeptanzkriterien:** Testsuite ohne Netz grün; keine echte Anfrage aus Tests.
+- **Betroffene Module:** api (nur Tests)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Tests
+- **Notizen:** Befund beim Probelauf zu D.5, auf `main` gleich.
 
 #### D.29: Sicherheitsfund virtualenv PYSEC-2026-4402 (Audit 2026-11-26)
 

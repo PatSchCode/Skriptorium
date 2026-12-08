@@ -112,9 +112,9 @@ npx playwright test                            # End-to-End in Chromium (nach de
 
 ### Symptom: `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated`
 
-- **Ursache:** Starlette 1.7 empfiehlt httpx2; httpx2 ist erst ab 2026-11-12 mindestreif.
-- **Lösung:** keine nötig – benannte Ausnahme in `pyproject.toml` (`filterwarnings`), Wechsel in Schritt D.5 (ADR-015).
-- **Auftreten:** 2026-09-26 (Schritt 2.1).
+- **Ursache:** Starlette 1.7 empfiehlt httpx2; tritt nur in Ständen vor 2026-12-08 auf.
+- **Lösung:** seit ADR-127 (D.5) nutzt das Projekt httpx2; erscheint die Meldung, ist die Umgebung veraltet – `uv sync --frozen`.
+- **Auftreten:** 2026-09-26 (Schritt 2.1); behoben 2026-12-08.
 
 ### Symptom: `[ERROR] Your pre-commit configuration is unstaged.`
 

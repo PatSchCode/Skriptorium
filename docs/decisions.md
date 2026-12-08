@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-11-09 (ADR-001 bis ADR-126). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-08 (ADR-001 bis ADR-128). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -146,12 +146,14 @@ Stand 2026-11-09 (ADR-001 bis ADR-126). Aus welchem Schritt ein ADR stammt, steh
 | 124 | 2026-11-08 | Aktiv | REAKTIV | SCHNITTSTELLE | API, KI-Aufgabe | Figuren-Assistent schlägt das Aussehen aus Eintrag und Welt vor, du wählst (11.5) |
 | 125 | 2026-11-09 | Aktiv | OPERATIV | SECURITY | Sicherheit | Krea 2 Turbo und 26 geprüfte LoRAs in die Runware-Liste, Eintragen vom Mac, Stichprobe (11.17) |
 | 126 | 2026-11-09 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, API, Architektur | Bildrezepte: weltübergreifend unter `system/`, füllen das Fenster „Bild erzeugen“, Code neben der Runware-Liste (11.6) |
+| 127 | 2026-12-08 | Aktiv | OPERATIV | STACK | Externe Abh. | httpx2 2.18.1 statt httpx im Server und in den Tests, mypy 2.4.1 (D.5); D.3 entfällt |
+| 128 | 2026-12-08 | Aktiv | ERKENNTNIS | DEPLOYMENT, SECURITY | Deploy | Reverse Proxy seit 2026-12-04 Traefik 3.7.20 im Pangolin-Stack des Eigentümers (D.9); dauerhafte Geltung beim Eigentümer angefragt; Folgeschritte D.30, D.31, D.33 |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 1 / 10 (10 %) über ADR-117 bis ADR-126 – reaktiv: ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, im Schritt als Vorlage vorgesehen, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, im Schritt als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7, keine Architekturentscheidung, im Schritt als Vorlage vorgesehen); ADR-121 Datenmodell und API zu 11.4, im Schritt als Vorlage vorgesehen (ADR-118); ADR-120 Datenmodell zu 11.3, im Schritt als Vorlage vorgesehen (ADR-117); ADR-119 Sicherheitsentscheidung zum Reifegrad, in 11.1 vorgesehen (ADR-117), keine Architekturentscheidung; ADR-117 Pflichtfrage an der Phasengrenze (vorgesehen, `CLAUDE.md` Abschnitt 12), ADR-118 Planung in 10.11 (vorgesehen, ADR-105). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
+- **Aktueller Wert:** 1 / 10 (10 %) über ADR-119 bis ADR-128 – reaktiv: ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-128 Erkenntnis zum Betrieb (Umstieg des Eigentümers auf Pangolin, Kategorie 7, keine Architekturentscheidung im Sinne der Kategorien 1, 2, 4, 5); ADR-127 neue Abhängigkeit zu D.5 (Kategorie 3, datiert seit ADR-015 vorgesehen); ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7); ADR-121 Datenmodell und API zu 11.4, als Vorlage vorgesehen (ADR-118); ADR-120 Datenmodell zu 11.3, als Vorlage vorgesehen (ADR-117); ADR-119 Sicherheitsentscheidung zum Reifegrad, in 11.1 vorgesehen (ADR-117). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -2991,6 +2993,44 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Vision-Frage, die entschied:** „Willst du vor jedem Bild sehen und ändern können, was das Rezept einsetzt?“ → ja.
 - **Konfidenz zum Zeitpunkt:** hoch für das Anwenden im Fenster (Muster des Figuren-Assistenten, 11.5); mittel für den Ort (Befund 3 warnt). Umkehrbarkeit billig: Datei additiv, eine spätere Verschiebung im Code ändert keine Daten.
 - **Konsequenzen:** Phase 11 bleibt bei 17 Schritten. 11.8 erhält die Punkte „Schritte/CFG ins Rezept“ und „Ort der Bild-Fachlogik erneut prüfen“. Verworfen (Architektur Abschnitt 8): Anwenden auf dem Server ohne sichtbaren Text; eigenes Modul vorab.
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-127: httpx2 statt httpx im Server und in den Tests, mypy 2.4.1 (D.5)
+
+- **Datum:** 2026-12-08
+- **Entscheider:** Eigentümer (Auswahlfrage mit drei Optionen, Empfehlung der KI gewählt)
+- **Status:** Aktiv
+- **Tags:** `[OPERATIV]` `[STACK]`
+- **Phasentyp-Kontext:** STABILISIERUNG (Schritt D.5, datiert seit ADR-015) – nicht reaktiv
+- **Reifegrad-Wirkung:** keine – gleiche öffentliche Schnittstelle der Bibliothek, Streaming im Modul `ai_gateway` unverändert; Nachweis echter Aufrufe nach dem Einspielen
+- **Kategorie:** Externe Abhängigkeiten (`CLAUDE.md` Abschnitt 4, Kategorie 3; mypy als Major-Update)
+- **Kontext:** Starlette 1.7.0 kündigt httpx im TestClient zugunsten von httpx2 an; seit 2.1 steht dafür eine benannte Ausnahme im Warnungs-Bestand. httpx2 (Linie 2 seit 2026-05-12) ist seit 2026-11-12 mindestreif, mypy 2 (seit 2026-05-06) seit 2026-11-06. httpx selbst erhielt am 2026-11-26 mit 0.29.0 die erste Version seit zwei Jahren (Python 3.14 jetzt deklariert, D.3). Quellen: PyPI, pydantic.dev/docs/httpx2/get-started/migration/, CHANGELOG encode/httpx.
+- **Optionen:** A httpx2 überall – Server (`ai_gateway`, `api/access/pwned.py`) und Tests, httpx entfällt, D.3 entfällt (Empfehlung) / B httpx2 nur für den TestClient, Server bleibt bei httpx 0.28.1, D.3 bleibt / C nicht wechseln, neues Datum.
+- **Entscheidung:** A. Pins nach Regel-001: `httpx2>=2.18.1,<2.19` (BSD-3-Clause; dazu httpcore2 2.18.1 BSD-3-Clause, truststore 0.10.5 MIT – erlaubte Lizenzen), `mypy>=2.4.1,<2.5`. Import als `import httpx2` (kein Alias). Statuscodes nach RFC 9110: `CONTENT_TOO_LARGE`, `UNPROCESSABLE_CONTENT` statt der in httpx2 abgekündigten Namen. Benannte Ausnahme aus `filterwarnings` entfernt – Warnungs-Bestand leer.
+- **Vision-Frage, die entschied:** „Soll das Skriptorium für Verbindungen nach außen nur noch eine gepflegte Bibliothek nutzen statt zwei?“ → ja.
+- **Konfidenz zum Zeitpunkt:** hoch – Probelauf mit vollständiger Testsuite (1.402 grün, 10 netzabhängige Tests scheitern in der Cloud-Session wie auf `main`), `mypy --strict` ohne Befund. Restunsicherheit: httpx2 prüft Zertifikate über das Betriebssystem (`truststore`) statt certifi – im Image `python:3.14.7-slim` über dessen Zertifikatsspeicher; belegt erst durch echte Aufrufe nach dem Einspielen. Umkehrbarkeit billig (Rückweg: Pins und Importe zurück).
+- **Konsequenzen:** D.3 erledigt (entfällt). Ablaufdaten-Register: httpx- und Starlette-Zeilen aufgelöst, mypy-Zeile erledigt. Nach dem Einspielen je ein echter Aufruf an OpenRouter (Streaming, Abbruch), Runware und Pwned Passwords. Logger heißen jetzt `httpx2`/`httpcore2` (das Skriptorium konfiguriert sie nicht eigens).
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-128: Reverse Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack des Eigentümers (D.9)
+
+- **Datum:** 2026-12-08
+- **Entscheider:** Eigentümer (Umstieg selbst durchgeführt, außerhalb einer KI-Session); festgehalten von der KI nach lesender Prüfung vom Mac. Ob der Stand dauerhaft gelten soll, ist beim Eigentümer angefragt (Auswahlfrage 2026-12-08) – bis zur Antwort gilt dieser ADR als Feststellung des Ist-Zustands.
+- **Status:** Aktiv – ergänzt ADR-027 und ADR-033 (der dort genannte eigene Proxy-Container 3.7.13 ist gestoppt)
+- **Tags:** `[ERKENNTNIS]` `[DEPLOYMENT]` `[SECURITY]`
+- **Phasentyp-Kontext:** STABILISIERUNG (Schritt D.9) – nicht reaktiv (keine Architekturentscheidung der Kategorien 1, 2, 4, 5)
+- **Reifegrad-Wirkung:** keine sofort; „Netz (nur HTTPS von außen)“ wird mit D.30 erneut belegt
+- **Kategorie:** Deploy (`CLAUDE.md` Abschnitt 4, Kategorie 7)
+- **Kontext:** D.9 sollte den Proxy von 3.7.13 auf 3.7.20 heben (freigegeben 2026-12-08: Sicherheitsversionen 3.7.14–3.7.20, u. a. CVE-2026-137481). Beim Ablesen vom Mac: Der alte Proxy-Container wurde am 2026-12-04 sauber beendet (Exit 0), zwölf Sekunden danach startete der Pangolin-Stack; dessen Container `gerbil` hält 80/443, der Traefik 3.7.20 teilt sich dessen Netz und liest die Docker-Labels der Container wie der alte Proxy (Kommentar in der Konfiguration: „wie im alten Traefik“), hängt am Netz `skriptorium-proxy` und liefert damit **alle Dienste des VPS einschließlich des Skriptoriums** aus. Der Eigentümer kannte Pangolin als Zugang zu Anwendungen auf seinem Android-Server; der zentrale Einsatz war ihm nicht bewusst. Hersteller-Tabelle (doc.traefik.io, 2026-12-08): 3.8 seit 2026-11-23, 3.7 ohne aktive Pflege, aber mit Sicherheitsupdates.
+- **Optionen:** offen beim Eigentümer – A Pangolin-Traefik dauerhaft als Proxy, Betriebsdokumente anpassen (Empfehlung) / B Skriptorium davon trennen / C erst die Umstiegsnotiz auf dem Server lesen.
+- **Entscheidung:** Feststellung: Der Proxy des VPS ist der Traefik im Pangolin-Stack. Middlewares dort (nur Typen): badger (Pangolin), basicAuth, compress, headers, plugin, redirectScheme. `FORWARDED_ALLOW_IPS` des Skriptoriums (ADR-030) umfasst die Adresse des neuen Proxys. Kein Eingriff der KI.
+- **Vision-Frage, die entschied:** offen – „Soll der Traefik deines Pangolin-Stacks dauerhaft der Eingang für alle Dienste sein, auch für das Skriptorium?“
+- **Konfidenz zum Zeitpunkt:** hoch für den Stand (Version, Container-Zustand, Labels, Netze; Protokoll ohne Fehler; 3 Hosts von außen mit gültigem Zertifikat, `/api/health` ok); offen: ob die echte Absenderadresse ankommt (D.30), ob alle früher angebundenen Dienste erreichbar sind.
+- **Konsequenzen:** D.9 erledigt (3.7.20 läuft). **D.30:** Weiterleitung der Absenderadresse am Access-Log belegen. **D.31:** Nachprüfung 2027-02-01 – 3.8 ist erst 2027-05-23 mindestreif, die Sicherheitsupdates für 3.7 enden voraussichtlich früher. **D.33:** Bei der Prüfung gelangte das Token, mit dem der Traefik die Pangolin-API abfragt, ins Gesprächsprotokoll → Rotation. Runbook und Notfall-Handbuch nennen noch das alte Proxy-Verzeichnis – Anpassung nach der Antwort des Eigentümers. Hinweis: seit 3.7.18 lehnt basicAuth Passwörter über 1.024 Byte ab. Server-Details nur lokal.
 - **Abgeleitete Regel:** keine
 
 ---
