@@ -42,11 +42,11 @@ Auswahl nach der Regel „ausgereifte Linie" (`CLAUDE.md` Abschnitt 15, „Versi
   - FastAPI 0.141 (0.141.1, gepinnt `<0.142`) — Verifiziert: 2026-09-26, Quelle: PyPI
   - Pydantic 2.13 (2.13.5) — Verifiziert: 2026-09-26, Quelle: PyPI, Versionsrichtlinie Pydantic
   - uvicorn 0.52 (0.52.4) — Verifiziert: 2026-09-26, Quelle: PyPI (0.53/0.54 ohne Fehlerkorrektur-Version)
-  - httpx 0.28 (0.28.1) — Verifiziert: 2026-09-26, Quelle: PyPI; Python 3.14 nicht offiziell deklariert; auf 3.14.7 validiert (Schritt 1.3: Streaming, Timeout, Abbruch, sync und async, `-W error`); Nachprüfung im Ablaufdaten-Register
+  - httpx2 2.18 (2.18.1, gepinnt `<2.19`; seit 2026-12-08 statt httpx 0.28.1, ADR-127) — Verifiziert: 2026-12-08, Quelle: PyPI, pydantic.dev/docs/httpx2; Python 3.14 deklariert; Kopie von httpx 0.28.1 mit neuem Namen, Zertifikate über das Betriebssystem (`truststore`)
   - React und react-dom 19.2 (19.2.8) — Verifiziert: 2026-09-26, Quelle: npm-Registry, react.dev/versions
   - Vite 8.3 (8.3.4, seit 2026-10-21 wegen Sicherheitsfund, D.20; vorher 8.3.1) und @vitejs/plugin-react 6.1 (6.1.1) — Verifiziert: 2026-09-26, Quelle: npm-Registry, vite.dev/releases
   - PyYAML 6.0 (6.0.3, gepinnt `<7`) — Verifiziert: 2026-09-26, Quelle: PyPI; Dateikopf in `storage` (ADR-016)
-  - React Router 7.18 (7.18.4, gepinnt `<7.19`) — Verifiziert: 2026-10-08, Quelle: npm-Registry, remix.run-Blog zu v8; Linie 8 erst ab 2026-12-17 mindestreif (ADR-046, D.15)
+  - React Router 7.18 (7.18.7 seit 2026-12-08 wegen Sicherheitsfund, D.35; vorher 7.18.4; gepinnt `<7.19`) — Verifiziert: 2026-10-08, Quelle: npm-Registry, remix.run-Blog zu v8; Linie 8 erst ab 2026-12-17 mindestreif (ADR-046, D.15)
   - CodeMirror 6 (@codemirror/state 6.7.6, view 6.43.13, autocomplete 6.20.3, lang-markdown 6.5.2) — Verifiziert: 2026-09-26, Quelle: npm-Registry
   - @panzoom/panzoom 4.6 (4.6.2), MIT, ohne weitere Pakete — Zoom der Karten (ADR-073); Verifiziert: 2026-10-12, Quelle: npm-Registry
 - **Datenbank / Speicher:** Markdown-Dateien mit YAML-Kopf als Quelle der Wahrheit; SQLite (in Python enthalten, Version folgt Python 3.14) als abgeleiteter, jederzeit neu aufbaubarer Suchindex – ADR-003
@@ -210,7 +210,7 @@ Pflichtkategorien: `CLAUDE.md` Abschnitt 15. Toolwahl nach den Skeletten unter `
 - **Security-Scanner:** nicht anwendbar als eigenes Werkzeug, Begründung: kein etabliertes Standard-Werkzeug für React-Oberflächen; abgedeckt durch `eslint`-Regeln (z. B. Verbot von `dangerouslySetInnerHTML` ohne Begründung) und `npm audit`
 - **Dependency-Audit:** `npm audit --audit-level=high`
 - **Test-Runner:** `vitest` mit Coverage (Komponenten-Tests mit jsdom und Testing Library); End-to-End mit Playwright gegen den echten Server (`npx playwright test`, ADR-019)
-- **Versionen (ADR-015):** Python: ruff 0.16.9, mypy 1.20.2, bandit 1.9.4, pip-audit 2.10.1, pytest 9.1.1, pytest-cov 7.1.0, pre-commit 4.6.2; TypeScript: eslint 10.9.1, typescript-eslint 8.70.1, eslint-plugin-react-hooks 7.1.1, prettier 3.9.9, vitest 4.1.11 – Nachweise in `docs/research/versions-verifikation.md`
+- **Versionen (ADR-015):** Python: ruff 0.16.9, mypy 2.4.1 (seit 2026-12-08, ADR-127), bandit 1.9.4, pip-audit 2.10.1, pytest 9.1.1, pytest-cov 7.1.0, pre-commit 4.6.2; TypeScript: eslint 10.9.1, typescript-eslint 8.70.1, eslint-plugin-react-hooks 7.1.1, prettier 3.9.9, vitest 4.1.11 – Nachweise in `docs/research/versions-verifikation.md`
 - **Naming-Konvention:** camelCase für Variablen und Funktionen, PascalCase für Typen, Klassen und React-Komponenten
 
 #### Bash (Hilfsskripte in `scripts/`)
@@ -229,7 +229,7 @@ Default „Warnungen sind Fehler". Benannte Ausnahmen:
 
 | Warnung | Werkzeug-Schalter | Grund | Fahrplan-Schritt |
 |---|---|---|---|
-| `StarletteDeprecationWarning`: „Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead." | `filterwarnings` in `pyproject.toml` (genau diese Meldung) | httpx2 erst ab 2026-11-12 mindestreif (ADR-015) | D.5 |
+| – (leer seit 2026-12-08: die Ausnahme für `StarletteDeprecationWarning` zu httpx im TestClient entfiel mit httpx2, ADR-127) | – | – | – |
 
 **Warnungsquellen ohne Schalter:** Hinweise der CI-Plattform zu Action-Versionen; Bündelgrößen-Warnungen von Vite.
 
@@ -262,7 +262,7 @@ Default „Warnungen sind Fehler". Benannte Ausnahmen:
 <!-- ANCHOR:betrieb-und-deployment -->
 ## 8. Betrieb und Deployment
 
-- **Deployment-Ziel:** kleiner gemieteter Server (VPS), öffentlich erreichbar mit Passwortschutz (Eigentümer, 2026-09-26); vorhandener VPS des Eigentümers bei netcup (ADR-025, 2026-09-27); Ubuntu 24.04.5 LTS, x86_64, 4 Kerne, 7,8 GB RAM, 251 GB Platte (SSH-Abfrage 2026-09-27); der VPS wird bereits für andere Dienste genutzt (2,4 GB RAM und 39 GB Platte belegt) – für die Härtung in 4.2 zu berücksichtigen; Tarif und Preis nicht Sache des Projekts (Eigentümer, 2026-09-27); Einpassung als Container hinter dem vorhandenen Reverse Proxy (ADR-027, Bestand: `docs/research/vps-bestand.md`). Server-Details (Namen, Ports, Adressen) stehen wegen des öffentlichen Repos nur lokal beim Eigentümer
+- **Deployment-Ziel:** kleiner gemieteter Server (VPS), öffentlich erreichbar mit Passwortschutz (Eigentümer, 2026-09-26); vorhandener VPS des Eigentümers bei netcup (ADR-025, 2026-09-27); Ubuntu 24.04.5 LTS, x86_64, 4 Kerne, 7,8 GB RAM, 251 GB Platte (SSH-Abfrage 2026-09-27); der VPS wird bereits für andere Dienste genutzt (2,4 GB RAM und 39 GB Platte belegt) – für die Härtung in 4.2 zu berücksichtigen; Tarif und Preis nicht Sache des Projekts (Eigentümer, 2026-09-27); Einpassung als Container hinter dem vorhandenen Reverse Proxy (seit 2026-12-04 Traefik im Pangolin-Stack des Eigentümers, festgestellt 2026-12-08, ADR-128; ADR-027, Bestand: `docs/research/vps-bestand.md`). Server-Details (Namen, Ports, Adressen) stehen wegen des öffentlichen Repos nur lokal beim Eigentümer
 - **CI/CD:** GitHub Actions, `.github/workflows/ci.yml`. Deployment: von Hand durch die KI per SSH, nur auf Anweisung des Eigentümers (ADR-039) – Stand von `main` nach grüner CI als Archiv übertragen, Image auf dem VPS bauen, starten, Gesundheitsprüfung; Ablauf und Rückweg in `docs/onboarding-runbook.md` Abschnitt 7. Kein Deployment-Workflow
 - **Umgebungen:** lokal (macOS des Eigentümers, Coding-Agent; zuvor Cloud-Session) → Produktion (VPS)
 - **Monitoring:** keine Erreichbarkeits-Überwachung (ADR-034; die vorhandene Überwachung auf dem VPS hat eine andere Aufgabe) – Ausfälle bemerkt der Eigentümer beim Öffnen; Gesundheitsprüfung des Containers (`healthy`); Kosten je Monat in der Oberfläche
@@ -281,13 +281,13 @@ Default „Warnungen sind Fehler". Benannte Ausnahmen:
 |---|---|---|---|---|
 | Node.js 26 LTS (nur Build, seit 2026-11-05, ADR-112) | 2029-04-30 | 6 Monate | Node-Release-Plan `schedule.json` | – (Schritt bei Erreichen des Vorlaufs 2028-10-30 anlegen: Wechsel auf Node 28 LTS, dessen Mindestreife etwa 2028-10) |
 | Python 3.14 | 2030-10 | 6 Monate | PEP 745 | – (Vorlauf nach Projektdauer) |
-| httpx 0.28 – Python 3.14 nicht offiziell deklariert, Pflege schwach | Nachprüfung 2027-03-26 | – | PyPI; auf 3.14.7 validiert 2026-09-26 (Schritt 1.3, `spikes/httpx-python-314/README.md`) | D.3 – Nachprüfung 2027-03-26 |
-| TypeScript 7 – neue Linie, noch nicht reif | Nachprüfung 2027-01-08 | – | TypeScript-Devblog | D.2 |
-| Starlette-Abkündigung httpx im TestClient; httpx2 mindestreif | 2026-11-12 | – | Starlette 1.7.0, PyPI httpx2 (ADR-015) | D.5 – Wechsel auf httpx2 |
-| mypy 2 – neue Linie, noch nicht reif | Nachprüfung 2026-11-06 | – | PyPI (ADR-015) | D.5 (mit erledigen) |
+| httpx 0.28 – Python 3.14 nicht offiziell deklariert, Pflege schwach | aufgelöst 2026-12-08: durch httpx2 ersetzt (ADR-127) | – | PyPI | D.3 – erledigt 2026-12-08 |
+| TypeScript 7 – neue Linie, mindestreif 2027-01-08; typescript-eslint 8.75.0 verlangt `typescript <6.1` (Vorprüfung 2026-12-08) | Nachprüfung 2027-01-08 | – | npm-Registry | D.2 |
+| Starlette-Abkündigung httpx im TestClient; httpx2 mindestreif | umgestellt 2026-12-08 (ADR-127) | – | Starlette 1.7.0, PyPI httpx2 | D.5 – in Arbeit (Einspielen offen) |
+| mypy 2 – Linie gewählt, 2.4.1 | erledigt 2026-12-08 (ADR-127) | – | PyPI | D.5 |
 | jsdom 30 – neue Linie, noch nicht reif (ADR-019) | Nachprüfung 2027-01-27 | – | npm-Registry | D.2 (mit erledigen) |
 | vitest 5 – neue Linie, noch nicht reif | Nachprüfung 2027-03-03 | – | npm-Registry (ADR-015) | D.2 (mit erledigen) |
-| Reverse Proxy auf dem VPS, Linie 3.7 (seit 2026-09-28, ADR-033; 2.11 ohne Unterstützung seit 2026-09-07) | Nachprüfung 2026-12-28 | – | doc.traefik.io, Release-Tabelle (D.7, 2026-09-28) | D.9 |
+| Reverse Proxy auf dem VPS: Traefik 3.7.20 im Pangolin-Stack des Eigentümers (seit 2026-12-04, festgestellt 2026-12-08, ADR-128; vorher 3.7.13, ADR-033); 3.7 ohne aktive Pflege seit 2026-11-23, Sicherheitsupdates ohne Enddatum; 3.8 mindestreif erst 2027-05-23 | Nachprüfung 2027-02-01 | – | doc.traefik.io, Release-Tabelle (abgerufen 2026-12-08); Sicherheitsmeldungen Traefik-Forum | D.31 (D.9 erledigt 2026-12-08) |
 | React Router 7 – Linie 8 mindestreif, v7 vermutlich bis zu v9 (ca. Mai 2027) gepflegt | 2026-12-17 | – | npm-Registry; remix.run-Blog (ADR-046) | D.15 – Wechsel auf Linie 8 |
 | GitHub-Runner `ubuntu-latest` → Ubuntu 26 | umgestellt, alle vier Jobs grün auf `ubuntu-26.04` (2026-10-21) | – | Lauf zu PR #184; actions/runner-images#14748 | D.19 – erledigt 2026-10-21 |
 | Wochenkontingent der KI | wöchentlich, So 10:00 (MESZ) | – | Sitzungsabfrage 2026-09-26 | – |

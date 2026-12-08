@@ -17,7 +17,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Final
 
-import httpx
+import httpx2
 
 from skriptorium.ai_gateway.errors import (
     InvalidRequest,
@@ -80,7 +80,7 @@ class OpenRouterProvider:
         self,
         api_key: str,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
         models: Mapping[str, ModelConfig] = DEFAULT_MODELS,
         sleep: Sleep = asyncio.sleep,
         first_chunk_timeout: float = _FIRST_CHUNK_TIMEOUT_SECONDS,
@@ -94,9 +94,9 @@ class OpenRouterProvider:
         self._sleep = sleep
         self._first_chunk_timeout = first_chunk_timeout
         self._chunk_timeout = chunk_timeout
-        self._client = httpx.AsyncClient(
+        self._client = httpx2.AsyncClient(
             transport=transport,
-            timeout=httpx.Timeout(
+            timeout=httpx2.Timeout(
                 connect=_CONNECT_TIMEOUT_SECONDS,
                 read=first_chunk_timeout,
                 write=_CONNECT_TIMEOUT_SECONDS,
@@ -109,7 +109,7 @@ class OpenRouterProvider:
         cls,
         environ: Mapping[str, str] = os.environ,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
         models: Mapping[str, ModelConfig] = DEFAULT_MODELS,
     ) -> OpenRouterProvider:
         """Create the adapter with the key from ``OPENROUTER_API_KEY`` (only source of the key).
@@ -163,14 +163,14 @@ class OpenRouterProvider:
                 async with self._client.stream(
                     "POST", _URL, json=payload, headers=self._headers
                 ) as response:
-                    if response.status_code == httpx.codes.TOO_MANY_REQUESTS and attempt == 0:
+                    if response.status_code == httpx2.codes.TOO_MANY_REQUESTS and attempt == 0:
                         delay = _retry_after(response.headers)
                     else:
                         check_status(response.status_code)
                         async for event in self._events(response, outcome, start):
                             yield event
                         return
-            except httpx.HTTPError as exc:
+            except httpx2.HTTPError as exc:
                 failure = type(exc).__name__
             if failure is not None:
                 # Raised outside the except clause: the httpx error carries the request with its
@@ -179,7 +179,7 @@ class OpenRouterProvider:
             await self._sleep(delay)
 
     async def _events(
-        self, response: httpx.Response, outcome: _Outcome, start: float
+        self, response: httpx2.Response, outcome: _Outcome, start: float
     ) -> AsyncIterator[StreamEvent]:
         """Turn the Server-Sent Events of one response into stream events."""
         lines = _bounded_lines(response.aiter_text())
@@ -381,39 +381,39 @@ def _raise_for_stream_error(chunk: Mapping[str, object]) -> None:
     details = error if isinstance(error, dict) else {}
     code = details.get("code")
     message = str(details.get("message", "")).lower()
-    if code == httpx.codes.FORBIDDEN or any(hint in message for hint in _FILTER_HINTS):
+    if code == httpx2.codes.FORBIDDEN or any(hint in message for hint in _FILTER_HINTS):
         raise ModelRefused("Das Modell hat die Anfrage abgelehnt (Inhaltsfilter)")
-    if code == httpx.codes.TOO_MANY_REQUESTS:
+    if code == httpx2.codes.TOO_MANY_REQUESTS:
         raise RateLimited("Zu viele Anfragen beim Anbieter")
     raise ProviderUnavailable(f"Fehler im Strom des Anbieters (Code {code})")
 
 
 def check_status(status: int) -> None:
     """Map an HTTP status before the stream to an error kind (OpenRouter error codes)."""
-    if status == httpx.codes.OK:
+    if status == httpx2.codes.OK:
         return
-    if status == httpx.codes.TOO_MANY_REQUESTS:
+    if status == httpx2.codes.TOO_MANY_REQUESTS:
         raise RateLimited("Zu viele Anfragen beim Anbieter, auch nach einer Wiederholung")
-    if status == httpx.codes.FORBIDDEN:
+    if status == httpx2.codes.FORBIDDEN:
         # OpenRouter answers 403 when the moderation of a model flags the input.
         raise ModelRefused(
             "Die Eingabe wurde von der Moderation des Anbieters abgelehnt (HTTP 403)"
         )
-    if status in (httpx.codes.UNAUTHORIZED, httpx.codes.PAYMENT_REQUIRED):
+    if status in (httpx2.codes.UNAUTHORIZED, httpx2.codes.PAYMENT_REQUIRED):
         raise ProviderUnavailable(
             f"Schlüssel abgelehnt oder Guthaben bzw. Ausgabengrenze erschöpft (HTTP {status})"
         )
     if status in (
-        httpx.codes.BAD_REQUEST,
-        httpx.codes.NOT_FOUND,
-        httpx.codes.REQUEST_ENTITY_TOO_LARGE,
-        httpx.codes.UNPROCESSABLE_ENTITY,
+        httpx2.codes.BAD_REQUEST,
+        httpx2.codes.NOT_FOUND,
+        httpx2.codes.CONTENT_TOO_LARGE,
+        httpx2.codes.UNPROCESSABLE_CONTENT,
     ):
         raise InvalidRequest(f"Der Anbieter hat die Anfrage zurückgewiesen (HTTP {status})")
     raise ProviderUnavailable(f"Der Anbieter ist nicht erreichbar (HTTP {status})")
 
 
-def _retry_after(headers: httpx.Headers) -> float:
+def _retry_after(headers: httpx2.Headers) -> float:
     """Wait time the provider asks for, bounded; a default if it names none."""
     try:
         seconds = float(headers.get("retry-after", _DEFAULT_RETRY_AFTER_SECONDS))

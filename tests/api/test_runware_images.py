@@ -3,7 +3,7 @@
 import base64
 from pathlib import Path
 
-import httpx
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 
@@ -39,8 +39,8 @@ CUFFS = "civitai:536201@596079"
 FLUX_LORA = "civitai:1@2"
 
 
-def _add(client: TestClient, reference: str) -> httpx.Response:
-    response: httpx.Response = client.post("/api/images/runware", json={"reference": reference})
+def _add(client: TestClient, reference: str) -> httpx2.Response:
+    response: httpx2.Response = client.post("/api/images/runware", json={"reference": reference})
     return response
 
 

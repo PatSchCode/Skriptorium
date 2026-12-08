@@ -3,7 +3,7 @@
 import asyncio
 from dataclasses import dataclass, field
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import DEFAULT_MODELS, ModelCatalog, ModelConfig
@@ -28,14 +28,14 @@ class Server:
     """OpenRouter's model list; ``answer`` replaces the body or the status."""
 
     models: list[object] = field(default_factory=lambda: [GROK])
-    answer: httpx.Response | None = None
+    answer: httpx2.Response | None = None
     calls: int = 0
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         self.calls += 1
         assert str(request.url) == "https://openrouter.ai/api/v1/models"
         assert "authorization" not in request.headers
-        return self.answer or httpx.Response(200, json={"data": self.models})
+        return self.answer or httpx2.Response(200, json={"data": self.models})
 
 
 @dataclass
@@ -47,7 +47,7 @@ class Clock:
 
 
 def catalog(server: Server, clock: Clock | None = None) -> ModelCatalog:
-    return ModelCatalog(transport=httpx.MockTransport(server), clock=clock or Clock())
+    return ModelCatalog(transport=httpx2.MockTransport(server), clock=clock or Clock())
 
 
 def test_before_loading_only_the_fixed_order_is_selectable() -> None:
@@ -185,9 +185,9 @@ def test_kept_for_an_hour_then_loaded_again() -> None:
 
 @pytest.mark.parametrize(
     "answer",
-    [httpx.Response(503), httpx.Response(200, text="kein json"), httpx.Response(200, json=[1])],
+    [httpx2.Response(503), httpx2.Response(200, text="kein json"), httpx2.Response(200, json=[1])],
 )
-def test_failure_keeps_fixed_order_and_waits_a_minute(answer: httpx.Response) -> None:
+def test_failure_keeps_fixed_order_and_waits_a_minute(answer: httpx2.Response) -> None:
     server, clock = Server(answer=answer), Clock()
     found = catalog(server, clock)
 
@@ -208,7 +208,7 @@ def test_failure_after_a_load_keeps_the_previous_catalog() -> None:
     found = catalog(server, clock)
     asyncio.run(found.refresh())
 
-    server.answer = httpx.Response(500)
+    server.answer = httpx2.Response(500)
     clock.now += 3600
     asyncio.run(found.refresh())
 
@@ -217,10 +217,10 @@ def test_failure_after_a_load_keeps_the_previous_catalog() -> None:
 
 
 def test_network_error_is_logged_without_raising(caplog: pytest.LogCaptureFixture) -> None:
-    def unreachable(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("weg", request=request)
+    def unreachable(request: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ConnectError("weg", request=request)
 
-    found = ModelCatalog(transport=httpx.MockTransport(unreachable))
+    found = ModelCatalog(transport=httpx2.MockTransport(unreachable))
 
     asyncio.run(found.refresh())
 

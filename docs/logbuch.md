@@ -29,6 +29,58 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 22:45 – [SESSIONENDE] Cloud-Session: Nachprüfungen D.2, D.3, D.5, D.9; PR #243
+
+- **Dauer:** 22:08 bis 22:45 (MEZ), rund 40 Minuten.
+- **Bearbeitet:** D.5 freigegeben und gebaut (ADR-127: httpx2 2.18.1, mypy 2.4.1); D.3 entfällt; D.2 Vorprüfung (kein Wechsel möglich, typescript-eslint); D.9 erledigt – Proxy seit 2026-12-04 Traefik 3.7.20 im Pangolin-Stack, vom Eigentümer bestätigt (ADR-128); D.30 belegt (echte Absenderadresse); rote Audits behoben (D.34 filelock, D.35 react-router, cross-spawn). Neu: D.31 (2027-02-01), D.32 (Tests ohne Netz), D.33 (Token-Rotation, Eigentümer, bis 2026-12-15). Zähler Phase 11 in Fahrplan und README auf 6 von 17 berichtigt.
+- **Stand:** PR #243 mit allen Änderungen, CI 4 von 4 grün auf `3eb062c`; Zusammenführen und Einspielen beim Eigentümer.
+- **Offen:** Merge #243; Einspielen (nur auf Anweisung, ADR-039), danach echte Aufrufe an OpenRouter, Runware und Pwned Passwords (D.5 bleibt bis dahin in Arbeit); D.33 (Eigentümer); 11.6 (Probe, Abnahme); D.11; D.22.
+- **Nächster Schritt:** nach dem Merge Einspielen vom Mac und D.5 abschließen; dann 11.6.
+- **Modell-Bilanz:** aktive Klasse Entscheidung (Opus 5.5, Quelle Systemkontext). Schritte oberhalb der Empfehlung: 3 (D.3, D.9/D.30, D.34/D.35 sind Routine). Abgegebene Teilarbeiten: keine (Abgabe bis D.22 ausgesetzt).
+- **Kontextgröße:** nicht feststellbar in dieser Umgebung.
+- **Sessionende-Prüfungen:** README-Zähler und Nächste Schritte nachgezogen; Drift: ADR-127/128 in Teil A, Fahrplan-Schritte D.30–D.35 in Übersicht und Detail mit gleichem Status; Reaktiv-Quote 1/10; Ablaufdaten-Register: kein Eintrag ohne Schritt (Proxy → D.31). Logbuch unter 1.600 Zeilen (Klasse-K-Dämpfung gilt nicht; unter 800).
+- **Vorfall:** Pangolin-API-Token im Gesprächsprotokoll (siehe Eintrag 22:45 [GELÖST], D.33).
+
+### 2026-12-08 22:40 – [GELÖST] Roter Audit-Job TypeScript auf PR #243: react-router, cross-spawn (D.35); D.30 belegt
+
+- **Audit:** `npm audit --audit-level=high` meldete react-router ≤ 7.18.4 (hoch) und cross-spawn ≤ 7.1.0 (kritisch, nur Windows); auf `main` gleich. npm bot nur `--force` (React Router 8) an – die Linie 7.18 hat aber 7.18.7. Lösung: react-router 7.18.7 exakt, `npm audit fix` für cross-spawn 7.1.2. Danach Exit 0; minimatch (mittel) bleibt unter der Schwelle. `tsc`, `eslint`, 656 Tests, Build grün.
+- **D.30:** lesend vom Mac – echte Absenderadresse kommt an, gefälschtes `X-Forwarded-For` ohne Wirkung, 1 absichtlicher Fehlversuch. Reibung: der erste Anmeldeversuch ohne `Origin` wurde mit 403 abgewiesen (Herkunftsprüfung), erst der zweite zählte. Danach kurzzeitig „Connection refused“ auf SSH – nicht wiederholt.
+
+### 2026-12-08 22:30 – [GELÖST] Roter Audit-Job auf PR #243: filelock (D.34)
+
+- **Befund:** Python-Job von #243 scheiterte an `pip-audit`: filelock 4.2.4, 30 CVEs, Fix ab 4.3.0. Auf `main` gleich (lokal Exit 1) – nicht durch den PR verursacht, neu in der Datenbank.
+- **Lösung:** `uv lock --upgrade-package 'filelock==4.3.3'` (Regel-001; Linie 4.2 ohne Fix), `pip-audit` danach ohne Befund. Als eigener Commit im PR, wie bei D.29.
+
+### 2026-12-08 22:45 – [GELÖST] STOPP: Token der Pangolin-API im Gesprächsprotokoll (D.33)
+
+- **Hergang:** Bei der zweiten lesenden Prüfung zu D.9 zeigte die Session auf dem Mac die Traefik-Konfiguration des Pangolin-Stacks mit einem Filter gegen Zeilen mit Secrets an; eine Zeile (Kopfzeile des HTTP-Anbieters) fiel nicht unter das Muster, das Bearer-Token für die Pangolin-API erschien im Klartext.
+- **Folge nach `CLAUDE.md` Abschnitt 6:** Prüfung sofort abgebrochen, Eigentümer gemeldet, Rotationsschritt D.33 mit Frist 2026-12-15. Risiko gering (API nur im internen Docker-Netz).
+- **Lehre:** Bei Konfigurationsdateien mit Secrets nicht Zeilen herausfiltern, sondern nur Schlüsselnamen ausgeben (Positivliste statt Negativliste) – wie schon bei D.8.
+
+### 2026-12-08 22:35 – [ADR-ANGELEGT] ADR-127 (httpx2, mypy 2) und ADR-128 (Proxy im Pangolin-Stack)
+
+- **D.5 / ADR-127:** Freigabe Option A (httpx2 überall, mypy 2.4.1) per Auswahlfrage. Umgesetzt: `httpx2>=2.18.1,<2.19`, `mypy>=2.4.1,<2.5`, `import httpx2` in `ai_gateway`, `api/access/pwned.py` und Tests; `codes.REQUEST_ENTITY_TOO_LARGE`/`UNPROCESSABLE_ENTITY` → `CONTENT_TOO_LARGE`/`UNPROCESSABLE_CONTENT` (in httpx2 als RFC-9110-Altnamen abgekündigt, warf mit `filterwarnings = error`); Warnungs-Ausnahme entfernt. Lock: httpx, httpcore entfallen; neu httpx2, httpcore2 (BSD-3), truststore (MIT). Prüfung: 1.402 Tests grün, Abdeckung 99,69 %; `mypy --strict` 178 Dateien ohne Befund; ruff, bandit, pip-audit ohne Befund. Offen: CI, Merge, Einspielen, echte Aufrufe.
+- **D.9 / ADR-128:** Freigabe zum Update 3.7.13 → 3.7.20 erteilt; Ausführung per Remote-Control-Session auf dem Mac, lesend zuerst. Befund: Der Traefik im Pangolin-Stack des Eigentümers fährt 3.7.20 und liefert seit 2026-12-04 alle Dienste aus, der alte Proxy ist seitdem gestoppt. Kein Eingriff, keine Unterbrechung. Erste Deutung der KI („Pangolin hat den Proxy übernommen, vertraute Adresse passt nicht“) war zu schnell: Der Eigentümer kennt Pangolin nur als Zugang zum Android-Server; eine zweite lesende Prüfung ergab: Umstieg am 2026-12-04 sauber und offenbar gewollt (alter Container Exit 0, zwölf Sekunden später Start von `gerbil`, Labels „wie im alten Traefik“), `FORWARDED_ALLOW_IPS` umfasst den neuen Proxy. Eigentümer bestätigt 2026-12-08: Das Skriptorium bleibt am neuen Proxy (ADR-128 Option A); Notfall-Abschnitt des Runbooks ergänzt.
+- **D.30:** umgewidmet – nur noch belegen, dass die echte Absenderadresse ankommt.
+
+- **Reaktiv-Quote:** 1 / 10 über ADR-119 bis ADR-128.
+
+### 2026-12-08 22:20 – [BEOBACHTUNG] Nachprüfungen D.2, D.3, D.9 vorgezogen; 10 Tests fragen Pwned Passwords echt an
+
+- **D.2:** TypeScript 7.0.2 (Linie seit 2026-07-08, mindestreif 2027-01-08); typescript-eslint 8.75.0 verlangt `typescript <6.1.0` → kein Wechsel möglich. jsdom 30 mindestreif 2027-01-27 (Linie 31 seit 2026-11-05), vitest 5 mindestreif 2027-03-03. D.2 bleibt offen.
+- **D.3:** httpx 0.29.0 (2026-11-26) deklariert Python 3.14; erledigt sich mit ADR-127.
+- **D.9:** Hersteller-Tabelle: 3.8 seit 2026-11-23, 3.7 nur noch Sicherheitsupdates; Sicherheitsversionen seit 3.7.13 bis 3.7.20 (u. a. CVE-2026-137481, CVSS 3.1 9,3). 3.8 erst 2027-05-23 mindestreif – Konflikt absehbar, D.31 am 2027-02-01.
+- **Tests:** 10 Tests scheitern in der Cloud-Session auf `main` wie auf dem Branch: Sie richten das Passwort ohne den Ersatz für Pwned Passwords ein, der Dienst ist von hier nicht erreichbar (`curl` 000). In der CI grün. Landeplatz D.32.
+- **Zähler:** „Phase 11: 4 von 16“ in der Übersicht war falsch (Logbuch 2026-11-09: 6 von 17) – berichtigt.
+
+### 2026-12-08 22:08 – [SESSIONSTART] Cloud-Session: Nachprüfungen aus dem Querschnitt
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`). Kein SSH-Client, `~/.ssh` leer → kein Zugang zum VPS (Server-Arbeit nur über eine Session auf dem Mac). `RUNWARE_API_KEY` und `OPENROUTER_API_KEY` **nicht gesetzt** – keine echten KI- oder Bildaufrufe. Der Mac des Eigentümers ist an den Gesprächsfaden gekoppelt (Remote Control möglich).
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session (keine Sitzungsabfrage verfügbar).
+- **Auftrag des Eigentümers:** Nachprüfungen D.5, D.9, D.2, D.3 (nach Fälligkeit), auch die noch nicht fälligen. D.15 ist ein Wechsel, nicht Teil des Auftrags.
+- **Klasse:** D.5 und D.2 empfehlen Entscheidung; D.3 und D.9 Routine – laufen oberhalb der Empfehlung (knappe Ressource: Wochenkontingent Max 5x). Abgabe an Unteragenten ist bis D.22 ausgesetzt.
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
+
 ### 2026-11-26 02:40 – [SESSIONSTART] Cloud-Session, nur Lesen und Regel zur Umgebungsprüfung
 
 - **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); Quelle: Befehle in der Session. **Modell:** eingestellt und bedient `claude-sonnet-5-5` (Abfrage `get_session`), Klasse Routine (Abschnitt 6; Probelauf D.22 steht aus). Kontext 166.000 von 1.000.000 Token.

@@ -6,7 +6,7 @@ import json
 import logging
 from collections.abc import AsyncIterator, Callable
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import (
@@ -25,20 +25,20 @@ from tests.image_samples import png
 
 KEY = "rw-test-schluessel"
 
-Handler = Callable[[httpx.Request], httpx.Response]
+Handler = Callable[[httpx2.Request], httpx2.Response]
 
 
-def _row(request: httpx.Request, **fields: object) -> httpx.Response:
+def _row(request: httpx2.Request, **fields: object) -> httpx2.Response:
     task = json.loads(request.content)[0]
-    return httpx.Response(200, json={"data": [{"taskUUID": task["taskUUID"], **fields}]})
+    return httpx2.Response(200, json={"data": [{"taskUUID": task["taskUUID"], **fields}]})
 
 
 def _adapter(handler: Handler) -> RunwareImageProvider:
-    return RunwareImageProvider(KEY, transport=httpx.MockTransport(handler))
+    return RunwareImageProvider(KEY, transport=httpx2.MockTransport(handler))
 
 
-def _image_handler(seen: list[httpx.Request], **extra: object) -> Handler:
-    def handler(request: httpx.Request) -> httpx.Response:
+def _image_handler(seen: list[httpx2.Request], **extra: object) -> Handler:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         seen.append(request)
         fields: dict[str, object] = {
             "imageBase64Data": base64.b64encode(png(832, 1216)).decode("ascii"),
@@ -51,7 +51,7 @@ def _image_handler(seen: list[httpx.Request], **extra: object) -> Handler:
 
 
 def test_generate_sends_the_fixed_settings_and_returns_the_image() -> None:
-    seen: list[httpx.Request] = []
+    seen: list[httpx2.Request] = []
     adapter = _adapter(_image_handler(seen))
     order = ImageOrder(
         "civitai:277058@1405120",
@@ -79,7 +79,7 @@ def test_generate_sends_the_fixed_settings_and_returns_the_image() -> None:
 
 
 def test_generate_without_loras_sends_none_and_bounds_the_prompt() -> None:
-    seen: list[httpx.Request] = []
+    seen: list[httpx2.Request] = []
     adapter = _adapter(_image_handler(seen))
     asyncio.run(adapter.generate(ImageOrder("runware:400@1", "x" * 5000, "1:1")))
     task = json.loads(seen[0].content)[0]
@@ -90,7 +90,7 @@ def test_generate_without_loras_sends_none_and_bounds_the_prompt() -> None:
 
 def test_generate_sends_a_given_start_value() -> None:
     # Step 11.4 (ADR-121).
-    seen: list[httpx.Request] = []
+    seen: list[httpx2.Request] = []
     adapter = _adapter(_image_handler(seen))
     asyncio.run(adapter.generate(ImageOrder("runware:400@1", "Kael", "1:1", seed=42)))
     assert json.loads(seen[0].content)[0]["seed"] == 42
@@ -109,7 +109,7 @@ def test_generate_sends_a_given_start_value() -> None:
     ],
 )
 def test_generate_refuses_what_runware_does_not_take_here(order: ImageOrder) -> None:
-    seen: list[httpx.Request] = []
+    seen: list[httpx2.Request] = []
     with pytest.raises(InvalidRequest):
         asyncio.run(_adapter(_image_handler(seen)).generate(order))
     assert seen == []
@@ -120,14 +120,14 @@ def test_generate_refuses_what_runware_does_not_take_here(order: ImageOrder) -> 
     [(0.01, 0.01), (None, None), (float("nan"), None), (-1, None), (True, None), ("1", None)],
 )
 def test_generate_takes_only_a_sensible_cost(cost: object, expected: float | None) -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         task = json.loads(request.content)[0]
         row = {
             "taskUUID": task["taskUUID"],
             "imageBase64Data": base64.b64encode(png()).decode("ascii"),
             "cost": cost,
         }
-        return httpx.Response(200, content=json.dumps({"data": [row]}).encode())
+        return httpx2.Response(200, content=json.dumps({"data": [row]}).encode())
 
     image = asyncio.run(_adapter(handler).generate(ImageOrder("runware:400@1", "x", "1:1")))
     assert image.cost_usd == expected
@@ -157,7 +157,7 @@ def test_generate_without_a_usable_image(fields: dict[str, object], message: str
     ],
 )
 def test_generate_with_an_unreadable_answer(body: bytes) -> None:
-    adapter = _adapter(lambda _: httpx.Response(200, content=body))
+    adapter = _adapter(lambda _: httpx2.Response(200, content=body))
     with pytest.raises(ProviderUnavailable):
         asyncio.run(adapter.generate(ImageOrder("runware:400@1", "x", "1:1")))
 
@@ -176,8 +176,8 @@ def test_generate_with_an_unreadable_answer(body: bytes) -> None:
     ],
 )
 def test_errors_of_the_answer_map_to_kinds(status: int, code: str, kind: type[Exception]) -> None:
-    def handler(_: httpx.Request) -> httpx.Response:
-        return httpx.Response(status, json={"errors": [{"code": code, "message": "Prompt X"}]})
+    def handler(_: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(status, json={"errors": [{"code": code, "message": "Prompt X"}]})
 
     with pytest.raises(kind) as raised:
         asyncio.run(_adapter(handler).generate(ImageOrder("runware:400@1", "geheim", "1:1")))
@@ -187,14 +187,14 @@ def test_errors_of_the_answer_map_to_kinds(status: int, code: str, kind: type[Ex
 
 @pytest.mark.parametrize(("status", "kind"), [(429, RateLimited), (503, ProviderUnavailable)])
 def test_status_without_error_list(status: int, kind: type[Exception]) -> None:
-    adapter = _adapter(lambda _: httpx.Response(status, content=b""))
+    adapter = _adapter(lambda _: httpx2.Response(status, content=b""))
     with pytest.raises(kind):
         asyncio.run(adapter.generate(ImageOrder("runware:400@1", "x", "1:1")))
 
 
 def test_connection_failure_hides_the_request() -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("weg", request=request)
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ConnectError("weg", request=request)
 
     with pytest.raises(ProviderUnavailable) as raised:
         asyncio.run(_adapter(handler).generate(ImageOrder("runware:400@1", "x", "1:1")))
@@ -224,7 +224,7 @@ def test_key_is_required_and_not_shown() -> None:
 def test_lookup_reports_a_lora_with_trigger_words_and_weight() -> None:
     seen: list[dict[str, object]] = []
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         seen.append(json.loads(request.content)[0])
         return _row(
             request,
@@ -254,7 +254,7 @@ def test_lookup_reports_a_lora_with_trigger_words_and_weight() -> None:
 
 
 def test_lookup_reports_a_base_model_without_extras() -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         return _row(
             request,
             results=[
@@ -309,16 +309,16 @@ def test_an_oversized_answer_is_cut_off(monkeypatch: pytest.MonkeyPatch, declare
 
     monkeypatch.setattr(module, "MAX_ANSWER_BYTES", 100)
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         if declared:
-            return httpx.Response(200, content=b"x" * 101)
+            return httpx2.Response(200, content=b"x" * 101)
 
         # Without a declared length the body comes in pieces.
         async def pieces() -> AsyncIterator[bytes]:
             yield b"x" * 60
             yield b"x" * 60
 
-        return httpx.Response(200, content=pieces())
+        return httpx2.Response(200, content=pieces())
 
     with pytest.raises(ProviderUnavailable, match="Verbindung fehlgeschlagen"):
         asyncio.run(_adapter(handler).generate(ImageOrder("runware:400@1", "x", "1:1")))

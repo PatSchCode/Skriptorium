@@ -3,7 +3,7 @@
 import asyncio
 import base64
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import (
@@ -86,14 +86,14 @@ PRICING = {
 
 
 def _catalog() -> ImageCatalog:
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         path = request.url.path
         if path == "/api/v1/images/models":
-            return httpx.Response(200, json=MODELS)
+            return httpx2.Response(200, json=MODELS)
         model = path.removeprefix("/api/v1/images/models/").removesuffix("/endpoints")
-        return httpx.Response(200, json={"endpoints": PRICING.get(model, [])})
+        return httpx2.Response(200, json={"endpoints": PRICING.get(model, [])})
 
-    catalog = ImageCatalog(transport=httpx.MockTransport(handler))
+    catalog = ImageCatalog(transport=httpx2.MockTransport(handler))
     asyncio.run(catalog.refresh())
     return catalog
 
@@ -121,7 +121,7 @@ def test_output_and_basis_are_priced_apart() -> None:
 
 def test_an_adapter_needs_no_change_for_a_basis_with_another_media_type() -> None:
     server = Server([image_answer()])
-    transport = httpx.MockTransport(server)
+    transport = httpx2.MockTransport(server)
     catalog = ImageCatalog(transport=transport)
     asyncio.run(catalog.refresh())
     adapter = OpenRouterImageProvider(KEY, catalog, transport=transport)

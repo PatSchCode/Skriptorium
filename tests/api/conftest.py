@@ -9,7 +9,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import cast
 
-import httpx
+import httpx2
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -167,11 +167,11 @@ class FakeCatalogServer:
     down: bool = False
     calls: int = 0
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         self.calls += 1
         if self.down:
-            return httpx.Response(503)
-        return httpx.Response(200, json=CATALOG)
+            return httpx2.Response(503)
+        return httpx2.Response(200, json=CATALOG)
 
 
 @pytest.fixture
@@ -181,7 +181,7 @@ def catalog_server() -> FakeCatalogServer:
 
 @pytest.fixture
 def catalog(catalog_server: FakeCatalogServer) -> ModelCatalog:
-    return ModelCatalog(transport=httpx.MockTransport(catalog_server))
+    return ModelCatalog(transport=httpx2.MockTransport(catalog_server))
 
 
 IMAGE_MODELS = {
@@ -243,15 +243,15 @@ IMAGE_ENDPOINTS = {
 }
 
 
-def fake_image_server(request: httpx.Request) -> httpx.Response:
+def fake_image_server(request: httpx2.Request) -> httpx2.Response:
     """OpenRouter's lists of image models and their providers."""
     path = request.url.path.removeprefix("/api/v1/images/models")
     if path == "":
-        return httpx.Response(200, json=IMAGE_MODELS)
+        return httpx2.Response(200, json=IMAGE_MODELS)
     model = path.strip("/").removesuffix("/endpoints")
     if model in IMAGE_ENDPOINTS:
-        return httpx.Response(200, json=IMAGE_ENDPOINTS[model])
-    return httpx.Response(404)
+        return httpx2.Response(200, json=IMAGE_ENDPOINTS[model])
+    return httpx2.Response(404)
 
 
 @dataclass
@@ -322,11 +322,11 @@ class FakeRunware:
     image: bytes = field(default_factory=lambda: png(832, 1216))
     cost: object = 0.0025
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         task = json.loads(request.content)[0]
         self.tasks.append(task)
         if self.errors is not None:
-            return httpx.Response(self.status, json={"errors": self.errors})
+            return httpx2.Response(self.status, json={"errors": self.errors})
         row: dict[str, object] = {"taskType": task["taskType"], "taskUUID": task["taskUUID"]}
         if task["taskType"] == "modelSearch":
             found = RUNWARE_MODELS.get(str(task["search"]))
@@ -334,7 +334,7 @@ class FakeRunware:
         else:
             row["imageBase64Data"] = base64.b64encode(self.image).decode("ascii")
             row["cost"] = self.cost
-        return httpx.Response(self.status, json={"data": [row]})
+        return httpx2.Response(self.status, json={"data": [row]})
 
 
 @pytest.fixture
@@ -360,9 +360,9 @@ def client(
         provider_factory=lambda _: provider,
         catalog=catalog,
         image_provider_factory=lambda _: images,
-        image_catalog=ImageCatalog(transport=httpx.MockTransport(fake_image_server)),
+        image_catalog=ImageCatalog(transport=httpx2.MockTransport(fake_image_server)),
         runware_factory=lambda: RunwareImageProvider(
-            "test-key", transport=httpx.MockTransport(runware_server)
+            "test-key", transport=httpx2.MockTransport(runware_server)
         ),
     )
     with TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}) as test_client:

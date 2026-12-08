@@ -25,7 +25,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final, Literal
 
-import httpx
+import httpx2
 
 from skriptorium.ai_gateway.errors import (
     GatewayError,
@@ -84,14 +84,14 @@ class RunwareImageProvider:
 
     name: str = "runware"
 
-    def __init__(self, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
+    def __init__(self, api_key: str, *, transport: httpx2.AsyncBaseTransport | None = None) -> None:
         """Create the adapter; ``transport`` replaces the network in tests."""
         if not api_key:
             raise ProviderUnavailable(f"{RUNWARE_KEY_VARIABLE} ist nicht gesetzt")
         self._headers = {"Authorization": f"Bearer {api_key}"}
-        self._client = httpx.AsyncClient(
+        self._client = httpx2.AsyncClient(
             transport=transport,
-            timeout=httpx.Timeout(
+            timeout=httpx2.Timeout(
                 connect=_CONNECT_TIMEOUT_SECONDS,
                 read=_READ_TIMEOUT_SECONDS,
                 write=_CONNECT_TIMEOUT_SECONDS,
@@ -104,7 +104,7 @@ class RunwareImageProvider:
         cls,
         environ: Mapping[str, str] = os.environ,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
     ) -> RunwareImageProvider:
         """Create the adapter with the key from ``RUNWARE_API_KEY``.
 
@@ -184,7 +184,7 @@ class RunwareImageProvider:
             ) as response:
                 status = response.status_code
                 content = await _bounded(response)
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             failure = type(exc).__name__
         if failure is not None:
             # Raised outside the except clause: the httpx error carries the request with its
@@ -214,11 +214,11 @@ class RunwareImageProvider:
         return row
 
 
-class _TooLarge(httpx.HTTPError):
+class _TooLarge(httpx2.HTTPError):
     """The answer is larger than :data:`MAX_ANSWER_BYTES`; reported like a broken connection."""
 
 
-async def _bounded(response: httpx.Response) -> bytes:
+async def _bounded(response: httpx2.Response) -> bytes:
     """The body of ``response``, read in pieces and refused once it grows too large.
 
     A base64 image up to the size the server takes (40 MB, ``image_routes``) plus the JSON around
@@ -226,7 +226,7 @@ async def _bounded(response: httpx.Response) -> bytes:
     review of 10.8).
 
     Raises:
-        httpx.HTTPError: The answer exceeds the bound, or the connection broke.
+        httpx2.HTTPError: The answer exceeds the bound, or the connection broke.
     """
     declared = response.headers.get("content-length", "")
     if declared.isdigit() and int(declared) > MAX_ANSWER_BYTES:
@@ -364,12 +364,12 @@ def _error(status: int, error: object) -> GatewayError:
     """The error kind of the first error in the answer; its text names no prompt or key."""
     code = error.get("code") if isinstance(error, dict) else None
     code = code if isinstance(code, str) and re.fullmatch(r"[A-Za-z]{1,60}", code) else ""
-    if status == httpx.codes.TOO_MANY_REQUESTS:
+    if status == httpx2.codes.TOO_MANY_REQUESTS:
         return RateLimited("Zu viele Anfragen beim Anbieter")
     lowered = code.lower()
     if "nsfw" in lowered or "content" in lowered or "safety" in lowered:
         return ModelRefused("Der Anbieter hat das Bild abgelehnt")
-    if status in (httpx.codes.UNAUTHORIZED, httpx.codes.PAYMENT_REQUIRED, httpx.codes.FORBIDDEN):
+    if status in (httpx2.codes.UNAUTHORIZED, httpx2.codes.PAYMENT_REQUIRED, httpx2.codes.FORBIDDEN):
         return ProviderUnavailable(f"Schlüssel abgelehnt oder Guthaben erschöpft (HTTP {status})")
     if lowered.startswith(_INVALID_PREFIX):
         return InvalidRequest(f"Der Anbieter hat die Anfrage zurückgewiesen ({code})")
@@ -378,8 +378,8 @@ def _error(status: int, error: object) -> GatewayError:
 
 def _check_status(status: int) -> None:
     """An HTTP status without an error list."""
-    if status == httpx.codes.OK:
+    if status == httpx2.codes.OK:
         return
-    if status == httpx.codes.TOO_MANY_REQUESTS:
+    if status == httpx2.codes.TOO_MANY_REQUESTS:
         raise RateLimited("Zu viele Anfragen beim Anbieter")
     raise ProviderUnavailable(f"Der Anbieter ist nicht erreichbar (HTTP {status})")

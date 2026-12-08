@@ -5,7 +5,7 @@ import json
 import logging
 from collections.abc import AsyncGenerator, AsyncIterator, Mapping, Sequence
 
-import httpx
+import httpx2
 import pytest
 
 from skriptorium.ai_gateway import (
@@ -31,7 +31,7 @@ KEY = "sk-or-test-key-not-real"
 STORY_TEXT = "Ilka zieht die Runenklinge"
 
 
-class Body(httpx.AsyncByteStream):
+class Body(httpx2.AsyncByteStream):
     """Response body sent line by line; a float pauses for that many seconds."""
 
     def __init__(self, parts: Sequence[str | float]) -> None:
@@ -82,11 +82,11 @@ def request(model: str = "x-ai/grok-4.7") -> CompletionRequest:
 class Recorder:
     """Transport answering with prepared responses and remembering the requests."""
 
-    def __init__(self, *responses: httpx.Response | Exception) -> None:
+    def __init__(self, *responses: httpx2.Response | Exception) -> None:
         self._responses = list(responses)
-        self.requests: list[httpx.Request] = []
+        self.requests: list[httpx2.Request] = []
 
-    def __call__(self, req: httpx.Request) -> httpx.Response:
+    def __call__(self, req: httpx2.Request) -> httpx2.Response:
         self.requests.append(req)
         answer = self._responses.pop(0)
         if isinstance(answer, Exception):
@@ -99,12 +99,12 @@ class Recorder:
         return body
 
 
-def ok(parts: Sequence[str | float] = SUCCESS) -> httpx.Response:
-    return httpx.Response(200, stream=Body(parts))
+def ok(parts: Sequence[str | float] = SUCCESS) -> httpx2.Response:
+    return httpx2.Response(200, stream=Body(parts))
 
 
-def status(code: int, headers: dict[str, str] | None = None) -> httpx.Response:
-    return httpx.Response(code, headers=headers, json={"error": {"code": code, "message": "x"}})
+def status(code: int, headers: dict[str, str] | None = None) -> httpx2.Response:
+    return httpx2.Response(code, headers=headers, json={"error": {"code": code, "message": "x"}})
 
 
 def provider(
@@ -121,7 +121,7 @@ def provider(
 
     adapter = OpenRouterProvider(
         KEY,
-        transport=httpx.MockTransport(recorder),
+        transport=httpx2.MockTransport(recorder),
         models=models,
         sleep=sleep,
         first_chunk_timeout=first_chunk_timeout,
@@ -407,7 +407,7 @@ def test_retry_wait_is_bounded(header: str, wait: float) -> None:
 
 
 def test_network_failure_is_provider_unavailable() -> None:
-    adapter, _ = provider(Recorder(httpx.ConnectError("refused")))
+    adapter, _ = provider(Recorder(httpx2.ConnectError("refused")))
 
     _, error = run(adapter)
 
@@ -516,7 +516,7 @@ def test_key_comes_only_from_the_environment() -> None:
 
     recorder = Recorder(ok())
     adapter = OpenRouterProvider.from_environment(
-        {"OPENROUTER_API_KEY": KEY}, transport=httpx.MockTransport(recorder)
+        {"OPENROUTER_API_KEY": KEY}, transport=httpx2.MockTransport(recorder)
     )
     run(adapter)
 
@@ -574,7 +574,7 @@ def test_log_line_names_the_prompt_cache_counts(caplog: pytest.LogCaptureFixture
     ],
 )
 def test_log_line_names_the_error_kind(
-    caplog: pytest.LogCaptureFixture, answer: httpx.Response, result: str
+    caplog: pytest.LogCaptureFixture, answer: httpx2.Response, result: str
 ) -> None:
     caplog.set_level(logging.INFO, logger="skriptorium.ai_gateway")
     adapter, _ = provider(Recorder(answer))
@@ -633,7 +633,7 @@ def chained(error: BaseException) -> list[BaseException]:
 
 
 def test_network_error_does_not_keep_the_key_reachable() -> None:
-    adapter, _ = provider(Recorder(httpx.ConnectError("refused")))
+    adapter, _ = provider(Recorder(httpx2.ConnectError("refused")))
 
     _, error = run(adapter)
 
@@ -660,7 +660,7 @@ def test_timeout_error_has_no_chain() -> None:
     assert chained(error) == [error]
 
 
-class Pieces(httpx.AsyncByteStream):
+class Pieces(httpx2.AsyncByteStream):
     """Response body sent exactly as given, without added line breaks."""
 
     def __init__(self, *pieces: str) -> None:
@@ -675,7 +675,7 @@ class Pieces(httpx.AsyncByteStream):
 def test_overlong_line_is_rejected_without_its_content(line_break: str) -> None:
     half = "A" * (MAX_LINE_CHARS // 2 + 10)
     body = Pieces(text("x"), "data: " + half, half + line_break, finish())
-    adapter, _ = provider(Recorder(httpx.Response(200, stream=body)))
+    adapter, _ = provider(Recorder(httpx2.Response(200, stream=body)))
 
     events, error = run(adapter)
 
@@ -688,13 +688,13 @@ def test_lines_split_across_chunks_and_crlf_are_joined() -> None:
     whole = text("zusammen").rstrip("\n")
     parts: list[str | float] = [whole[:10], whole[10:] + "\r\n", finish(), "data: [DONE]"]
 
-    class Raw(httpx.AsyncByteStream):
+    class Raw(httpx2.AsyncByteStream):
         async def __aiter__(self) -> AsyncIterator[bytes]:
             for part in parts:
                 assert isinstance(part, str)
                 yield part.encode()
 
-    adapter, _ = provider(Recorder(httpx.Response(200, stream=Raw())))
+    adapter, _ = provider(Recorder(httpx2.Response(200, stream=Raw())))
 
     events, error = run(adapter)
 

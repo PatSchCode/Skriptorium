@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Final
 
-import httpx
+import httpx2
 
 from skriptorium.ai_gateway.models import DEFAULT_MODELS, ModelConfig
 
@@ -78,7 +78,7 @@ class ModelCatalog(Mapping[str, ModelConfig]):
     def __init__(
         self,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
         clock: Callable[[], float] = time.monotonic,
         known: Mapping[str, ModelConfig] = DEFAULT_MODELS,
     ) -> None:
@@ -109,13 +109,13 @@ class ModelCatalog(Mapping[str, ModelConfig]):
         if fresh or now < self._next_attempt:
             return
         try:
-            async with httpx.AsyncClient(
+            async with httpx2.AsyncClient(
                 transport=self._transport, timeout=_TIMEOUT_SECONDS
             ) as client:
                 response = await client.get(URL)
                 response.raise_for_status()
                 models = _parse(response.json())
-        except (httpx.HTTPError, ValueError) as error:
+        except (httpx2.HTTPError, ValueError) as error:
             self._next_attempt = now + _RETRY_SECONDS
             _log.warning("modell-katalog nicht geladen fehler=%s", type(error).__name__)
             return

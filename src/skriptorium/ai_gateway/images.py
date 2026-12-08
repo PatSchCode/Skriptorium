@@ -14,7 +14,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Final, Protocol
 
-import httpx
+import httpx2
 
 MODELS_URL: Final = "https://openrouter.ai/api/v1/images/models"
 DEFAULT_IMAGE_MODEL: Final = "black-forest-labs/flux.2-pro"
@@ -136,7 +136,7 @@ class ImageCatalog:
     def __init__(
         self,
         *,
-        transport: httpx.AsyncBaseTransport | None = None,
+        transport: httpx2.AsyncBaseTransport | None = None,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         """``transport`` replaces the network and ``clock`` the time in tests."""
@@ -178,7 +178,7 @@ class ImageCatalog:
         try:
             body = await self._get(MODELS_URL)
             models = _models(body)
-        except (httpx.HTTPError, ValueError) as error:
+        except (httpx2.HTTPError, ValueError) as error:
             self._next_attempt = now + _RETRY_SECONDS
             _log.warning("bildmodell-katalog nicht geladen fehler=%s", type(error).__name__)
             return
@@ -197,7 +197,7 @@ class ImageCatalog:
         try:
             body = await self._get(f"{MODELS_URL}/{model}/endpoints")
             found = _endpoints(body)
-        except (httpx.HTTPError, ValueError) as error:
+        except (httpx2.HTTPError, ValueError) as error:
             _log.warning("bildmodell-anbieter nicht geladen fehler=%s", type(error).__name__)
             return ()
         self._endpoints[model] = (now, found)
@@ -229,7 +229,9 @@ class ImageCatalog:
         return next((e.input_price for e in await self.endpoints(model) if e.input_price), None)
 
     async def _get(self, url: str) -> object:
-        async with httpx.AsyncClient(transport=self._transport, timeout=_TIMEOUT_SECONDS) as client:
+        async with httpx2.AsyncClient(
+            transport=self._transport, timeout=_TIMEOUT_SECONDS
+        ) as client:
             response = await client.get(url)
             response.raise_for_status()
             return response.json()
