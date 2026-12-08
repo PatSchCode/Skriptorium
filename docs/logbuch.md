@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 22:30 – [GELÖST] Roter Audit-Job auf PR #243: filelock (D.34)
+
+- **Befund:** Python-Job von #243 scheiterte an `pip-audit`: filelock 4.2.4, 30 CVEs, Fix ab 4.3.0. Auf `main` gleich (lokal Exit 1) – nicht durch den PR verursacht, neu in der Datenbank.
+- **Lösung:** `uv lock --upgrade-package 'filelock==4.3.3'` (Regel-001; Linie 4.2 ohne Fix), `pip-audit` danach ohne Befund. Als eigener Commit im PR, wie bei D.29.
+
 ### 2026-12-08 22:45 – [GELÖST] STOPP: Token der Pangolin-API im Gesprächsprotokoll (D.33)
 
 - **Hergang:** Bei der zweiten lesenden Prüfung zu D.9 zeigte die Session auf dem Mac die Traefik-Konfiguration des Pangolin-Stacks mit einem Filter gegen Zeilen mit Secrets an; eine Zeile (Kopfzeile des HTTP-Anbieters) fiel nicht unter das Muster, das Bearer-Token für die Pangolin-API erschien im Klartext.

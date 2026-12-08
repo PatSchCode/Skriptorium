@@ -62,6 +62,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
+| ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
 | ⚪ | D.11 | Sicherungs-Zugangsdaten außerhalb des Servers ablegen | offen | du – bis 2026-10-31 |
 | ⚪ | D.13 | Weigerungen der KI im Text erkennen – Erkundung | offen, erste Beispiele 2026-10-22 | du: Wortlaut von Sperren |
 | ⚪ | D.15 | Wechsel React Router 7 → Linie 8 | offen | KI – ab 2026-12-17 |
@@ -909,6 +910,23 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Tests
 - **Notizen:** Befund beim Probelauf zu D.5, auf `main` gleich.
+
+#### D.34: Sicherheitsfunde filelock (Audit 2026-12-08)
+
+- **Status:** ✅ ERLEDIGT (2026-12-08) – filelock 4.2.4 → 4.3.3 (`uv.lock`) auf dem Branch von PR #243; `pip-audit` lokal vorher 30 Befunde (Exit 1, auch auf `main`), nachher ohne Befund (Exit 0)
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** sofort – roter Audit-Job blockiert jeden PR (#243) und `main`
+- **Freigabepflichtig:** nein – Minor-Update eines transitiven Entwicklungswerkzeugs ohne Breaking Changes
+- **Empfohlene Klasse:** Routine – Abhängigkeits-Update mit Audit.
+- **Eingangskriterien:** Befund der CI (Dependency-Audit, PR #243, 2026-12-08)
+- **Anforderungen (ab Klasse M):** keine (Pflichtkategorie Dependency-Audit, `CLAUDE.md` Abschnitt 15)
+- **Zu tun:** 30 CVEs (CVE-2026-1443xx) in filelock 4.2.4, behoben ab 4.3.0; die Linie 4.2 (zuletzt 4.2.12) hat keinen Fix. Nach Regel-001 neueste Unterversion mit Fehlerkorrektur: 4.3.3. filelock kommt nur über `pre-commit`/virtualenv (Entwicklungsgruppe), nicht im Container – kein Einspielen nötig.
+- **Akzeptanzkriterien:** Audit ohne Befund in der CI; alle Jobs grün.
+- **Betroffene Module:** keine (Entwicklungswerkzeug)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Sperrdatei, Logbuch-Eintrag
+- **Notizen:** Gleiches Muster wie D.23 und D.29.
 
 #### D.29: Sicherheitsfund virtualenv PYSEC-2026-4402 (Audit 2026-11-26)
 
