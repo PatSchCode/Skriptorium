@@ -12,7 +12,7 @@
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.6 Bildrezepte – Vorlage freigegeben (ADR-126), Umsetzung läuft auf `feat/11.6-bildrezepte`. 11.5 (ADR-123, ADR-124) und 11.17 (ADR-125) erledigt 2026-11-09 nach Abnahme des Eigentümers am Server (`f4f8b29`). In Phase 11 sind 11.1 bis 11.5 und 11.17 erledigt. D.28 (ADR-122) erledigt, Nachweis auf dem Mac erbracht.
-- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR offen). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** 11.6 fertigstellen (Tests, Probe mit echten Bildern: ein Rezept für zwei Figuren aus verschiedenen Welten, Abnahme), danach 11.7. Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. In Arbeit: D.5 (ADR-127, PR #243 offen, mit D.34 und D.35). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -58,11 +58,12 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | D.4 | Prüfung „kein Kontextverlust" beim Referenzumfang | erledigt 2026-10-11 (ADR-057, an „Geschichte des Eigentümers“) | – |
 | 🟠 | D.5 | Wechsel auf httpx2 und Nachprüfung mypy 2 | in Arbeit – freigegeben 2026-12-08 (ADR-127: httpx2 2.18.1 überall, mypy 2.4.1), gebaut, PR offen | KI – CI, danach du: Merge und Einspielen; dann echte Aufrufe |
 | ✅ | D.9 | Nachprüfung Unterstützung des Reverse Proxys | erledigt 2026-12-08 – Proxy ist seit 2026-12-04 der Traefik 3.7.20 im Pangolin-Stack (ADR-128, vom Eigentümer bestätigt) | – |
-| ⚪ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | offen – bis 2026-12-22 | KI – lesend vom Mac |
+| ✅ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | erledigt 2026-12-08 – echte Adresse kommt an, gefälschter Kopf ohne Wirkung | – |
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
+| ✅ | D.35 | Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243; Einspielen offen) | du – Einspielen |
 | ⚪ | D.11 | Sicherungs-Zugangsdaten außerhalb des Servers ablegen | offen | du – bis 2026-10-31 |
 | ⚪ | D.13 | Weigerungen der KI im Text erkennen – Erkundung | offen, erste Beispiele 2026-10-22 | du: Wortlaut von Sperren |
 | ⚪ | D.15 | Wechsel React Router 7 → Linie 8 | offen | KI – ab 2026-12-17 |
@@ -845,7 +846,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### D.30: Absenderadresse hinter dem Pangolin-Traefik belegen
 
-- **Status:** ⚪ OFFEN
+- **Status:** ✅ ERLEDIGT (2026-12-08, 22:27 MEZ) – lesend vom Mac und von außen: Das Skriptorium protokolliert bei einer Anmeldung die echte öffentliche Adresse des Absenders; ein gefälschtes `X-Forwarded-For` von außen bleibt ohne Wirkung; 1 absichtlicher Fehlversuch (401). Ein erster Versuch ohne `Origin` wurde von der Herkunftsprüfung mit 403 abgewiesen, bevor das Passwort geprüft wurde. „Netz (nur HTTPS von außen)“ bleibt belastbar. Danach lehnte der Server eine weitere SSH-Verbindung kurzzeitig ab (vermutlich Schutz gegen schnelle Wiederholungen) – nicht wiederholt
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** D.9, ADR-128; Antwort des Eigentümers zu ADR-128
 - **Frist:** 2026-12-22
@@ -927,6 +928,23 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Sperrdatei, Logbuch-Eintrag
 - **Notizen:** Gleiches Muster wie D.23 und D.29.
+
+#### D.35: Sicherheitsfunde react-router und cross-spawn (Audit 2026-12-08)
+
+- **Status:** ✅ ERLEDIGT (2026-12-08) – react-router 7.18.4 → 7.18.7 (`package.json`, exakt), cross-spawn 7.0.6 → 7.1.2 (`npm audit fix`, transitiv über eslint); `npm audit --audit-level=high` danach ohne Befund (Exit 0); `tsc`, `eslint`, 656 Komponententests und der Build grün. Einspielen offen (react-router ist im Bündel der Oberfläche)
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** sofort – roter Audit-Job blockiert jeden PR (#243) und `main`
+- **Freigabepflichtig:** nein – Patch innerhalb der gepinnten Linie 7.18 (Regel-001) bzw. transitives Entwicklungswerkzeug
+- **Empfohlene Klasse:** Routine – Abhängigkeits-Update mit Audit.
+- **Eingangskriterien:** Befund der CI (Dependency-Audit, PR #243, 2026-12-08)
+- **Anforderungen (ab Klasse M):** keine (Pflichtkategorie Dependency-Audit)
+- **Zu tun:** react-router 7.0.0–7.18.4: GHSA-2rq8-3rm6-2w8f (DoS beim Server-Rendering – das Skriptorium rendert nicht auf dem Server) und GHSA-qhgm-jj2j-75wj (Prototype Pollution im turbo-stream-Deserializer), hoch; npm schlägt nur `--force` (Linie 8, D.15) vor, die Linie 7.18 hat aber Fehlerkorrekturen bis 7.18.7. cross-spawn bis 7.1.0: drei Befunde nur unter Windows, kritisch. minimatch (mittel, unter der Schwelle `high`) bleibt – Fix nur per `--force`; mit D.15 bzw. dem nächsten eslint-Update erneut prüfen.
+- **Akzeptanzkriterien:** Audit ohne Befund ab `high` in der CI; alle Jobs grün.
+- **Betroffene Module:** ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** `package.json`, `package-lock.json`, Logbuch
+- **Notizen:** Gleiches Muster wie D.20 und D.27.
 
 #### D.29: Sicherheitsfund virtualenv PYSEC-2026-4402 (Audit 2026-11-26)
 

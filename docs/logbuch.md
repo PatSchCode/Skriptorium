@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 22:40 – [GELÖST] Roter Audit-Job TypeScript auf PR #243: react-router, cross-spawn (D.35); D.30 belegt
+
+- **Audit:** `npm audit --audit-level=high` meldete react-router ≤ 7.18.4 (hoch) und cross-spawn ≤ 7.1.0 (kritisch, nur Windows); auf `main` gleich. npm bot nur `--force` (React Router 8) an – die Linie 7.18 hat aber 7.18.7. Lösung: react-router 7.18.7 exakt, `npm audit fix` für cross-spawn 7.1.2. Danach Exit 0; minimatch (mittel) bleibt unter der Schwelle. `tsc`, `eslint`, 656 Tests, Build grün.
+- **D.30:** lesend vom Mac – echte Absenderadresse kommt an, gefälschtes `X-Forwarded-For` ohne Wirkung, 1 absichtlicher Fehlversuch. Reibung: der erste Anmeldeversuch ohne `Origin` wurde mit 403 abgewiesen (Herkunftsprüfung), erst der zweite zählte. Danach kurzzeitig „Connection refused“ auf SSH – nicht wiederholt.
+
 ### 2026-12-08 22:30 – [GELÖST] Roter Audit-Job auf PR #243: filelock (D.34)
 
 - **Befund:** Python-Job von #243 scheiterte an `pip-audit`: filelock 4.2.4, 30 CVEs, Fix ab 4.3.0. Auf `main` gleich (lokal Exit 1) – nicht durch den PR verursacht, neu in der Datenbank.
