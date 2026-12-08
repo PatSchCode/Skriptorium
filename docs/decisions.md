@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-11-09 (ADR-001 bis ADR-126). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-08 (ADR-001 bis ADR-127). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -146,12 +146,13 @@ Stand 2026-11-09 (ADR-001 bis ADR-126). Aus welchem Schritt ein ADR stammt, steh
 | 124 | 2026-11-08 | Aktiv | REAKTIV | SCHNITTSTELLE | API, KI-Aufgabe | Figuren-Assistent schlägt das Aussehen aus Eintrag und Welt vor, du wählst (11.5) |
 | 125 | 2026-11-09 | Aktiv | OPERATIV | SECURITY | Sicherheit | Krea 2 Turbo und 26 geprüfte LoRAs in die Runware-Liste, Eintragen vom Mac, Stichprobe (11.17) |
 | 126 | 2026-11-09 | Aktiv | OPERATIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, API, Architektur | Bildrezepte: weltübergreifend unter `system/`, füllen das Fenster „Bild erzeugen“, Code neben der Runware-Liste (11.6) |
+| 127 | 2026-12-08 | Aktiv | REAKTIV | ABHÄNGIGKEIT, SECURITY, SCHNITTSTELLE | Externe Abh., Sicherheit, Architektur, API | Import von Welt-Material aus Notion-Datenbanken über die offizielle API (11.18) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 1 / 10 (10 %) über ADR-117 bis ADR-126 – reaktiv: ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, im Schritt als Vorlage vorgesehen, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, im Schritt als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7, keine Architekturentscheidung, im Schritt als Vorlage vorgesehen); ADR-121 Datenmodell und API zu 11.4, im Schritt als Vorlage vorgesehen (ADR-118); ADR-120 Datenmodell zu 11.3, im Schritt als Vorlage vorgesehen (ADR-117); ADR-119 Sicherheitsentscheidung zum Reifegrad, in 11.1 vorgesehen (ADR-117), keine Architekturentscheidung; ADR-117 Pflichtfrage an der Phasengrenze (vorgesehen, `CLAUDE.md` Abschnitt 12), ADR-118 Planung in 10.11 (vorgesehen, ADR-105). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
+- **Aktueller Wert:** 2 / 10 (20 %) über ADR-118 bis ADR-127 – reaktiv: ADR-127 (Notion-Import, 11.18: neue Kante `api` → Notion, in der Phasenplanung nicht vorgesehen, Wunsch des Eigentümers vom 2026-12-08); ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7); ADR-121 Datenmodell und API zu 11.4, als Vorlage vorgesehen; ADR-120 Datenmodell zu 11.3, als Vorlage vorgesehen (ADR-117); ADR-119 Sicherheitsentscheidung zum Reifegrad in 11.1; ADR-118 Planung in 10.11 (vorgesehen, ADR-105). Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -2991,6 +2992,32 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Vision-Frage, die entschied:** „Willst du vor jedem Bild sehen und ändern können, was das Rezept einsetzt?“ → ja.
 - **Konfidenz zum Zeitpunkt:** hoch für das Anwenden im Fenster (Muster des Figuren-Assistenten, 11.5); mittel für den Ort (Befund 3 warnt). Umkehrbarkeit billig: Datei additiv, eine spätere Verschiebung im Code ändert keine Daten.
 - **Konsequenzen:** Phase 11 bleibt bei 17 Schritten. 11.8 erhält die Punkte „Schritte/CFG ins Rezept“ und „Ort der Bild-Fachlogik erneut prüfen“. Verworfen (Architektur Abschnitt 8): Anwenden auf dem Server ohne sichtbaren Text; eigenes Modul vorab.
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-127: Import von Welt-Material aus Notion-Datenbanken über die offizielle API (11.18)
+
+- **Datum:** 2026-12-08
+- **Entscheider:** Eigentümer (Vorlage als `ENTSCHEIDUNG ERFORDERLICH` im Gespräch; Auswahl „Welt-Material importieren“ statt „Nach Notion ausgeben“ oder „Laufend abgleichen“, dann „Jetzt, Seiten und Datenbanken“ nach dem Hinweis, dass das Material in Notion-Datenbanken liegt – jeweils Empfehlung der KI bzw. Folge der Befunde)
+- **Status:** Aktiv – Zuordnung der Spalten (unten) als Vorschlag vorgelegt, Bestätigung des Eigentümers offen
+- **Tags:** `[ABHÄNGIGKEIT]` `[SECURITY]` `[SCHNITTSTELLE]` `[REAKTIV]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, neuer Schritt 11.18 auf Wunsch des Eigentümers) – reaktiv: die neue Beziehung `api` → Notion (Kategorie 1) war in der Phasenplanung (ADR-118) nicht vorgesehen
+- **Reifegrad-Wirkung:** keine – neue Kante der Modul-Karte `api` → Notion (HTTPS) nach dem Muster `api` → Pwned Passwords (ADR-018); neues Untermodul `canon.importers.notion` nach dem Muster `canon.importers.sillytavern` (ADR-065)
+- **Kategorie:** Externe Abhängigkeit (3: Dienst Notion, keine neue Bibliothek), Sicherheit (6: neues Secret `NOTION_API_KEY`), Architektur (1: neue externe Kante von `api`), API additiv (5)
+- **Kontext:** V.5 (Import aus Notion) war mit ADR-055 verworfen („kein Bedarf“). Der Eigentümer nimmt ihn am 2026-12-08 wieder auf: „Die derzeitige Anwendung soll Zugriff auf Notion bekommen.“ Sein Welt-Material liegt in der Notion-Bibliothek „LLM RPG – Bibliothek“ in zwei Datenbanken im SillyTavern-Stil: „Lorebook“ (Name, Typ, Keywords, Content, Geschichte, Status, Enabled, Priority) und „Charaktere“ (Name, Kurzbio, Appearance, Persönlichkeit, Speech-Style, Goals, Rolle, Priority, Status, Tags, First Message, Example Dialog, Scenario-Hook, Limits / Safewords, Geschichte). Struktur am 2026-12-08 über den Notion-Zugang der KI gelesen, nicht über die App.
+- **Optionen:** Zweck: A importieren (lesen) / B nach Notion ausgeben (schreiben) / C laufend abgleichen. Anbindung: A interner Token („Internal Connection“) / B OAuth. Umfang: A nur Seiten / B Seiten und Datenbanken / C später (11.16).
+- **Entscheidung:**
+  - **Zweck:** nur Import von Welt-Material. Die Dateien bleiben die einzige Quelle der Wahrheit (ADR-003); nichts wird nach Notion geschrieben. Geschichten, Kapitel und Story-Hubs werden nicht übernommen (FR-006 verworfen, ADR-009).
+  - **Anbindung:** offizielle Notion-API mit einem internen Token (Internal Connection, Recht nur „Read content“), kein OAuth (ein Nutzer, Vision Abschnitt 5). Token als `NOTION_API_KEY` nur in der Umgebung des Servers, nie im Repo, im Browser oder in Logs; ohne Token ist die Funktion aus (wie Runware, ADR-115). Abruf mit httpx, kein Notion-SDK. API-Version fest im Code; gewählt wird nach der Mindestreife-Regel nicht die erst am 2026-12-01 erschienene Version, sondern die davor (Nachweis in 11.18).
+  - **Ort:** Abruf über HTTPS in `api` (eigene Datei neben den Routen, nach dem Muster `api.access.pwned`); Übersetzung der gelesenen Zeilen in das Import-Markdown in `canon.importers.notion` ohne Netzzugriff (nach dem Muster SillyTavern, ADR-065). Das Ergebnis landet im Import-Feld; gespeichert wird erst nach Bestätigung in der vorhandenen Vorschau.
+  - **Ablauf in der Oberfläche:** Im Import-Dialog einer Welt „Aus Notion“: Datenbank wählen (die der Verbindung freigegebenen), optional einen Wert der Spalte „Geschichte“ wählen, Haken „Zeilen ohne Geschichte dazunehmen“.
+  - **Zuordnung Lorebook (Vorschlag):** Name → Name; Keywords → Aliasse; Content plus Seiteninhalt der Zeile → Text; Typ → Kategorie (Ort → ort, Item → gegenstand, Regel → regel, Event → zeitlinie, Organisation und Fraktion → kultur, Person-Ref → figur, Konzept → ohne Kategorie); Status „Archiv“ oder „Enabled“ nicht gesetzt → weggelassen und gemeldet; Priority nicht übernommen.
+  - **Zuordnung Charaktere (Vorschlag):** eine Zeile wird eine Figur; Kurzbio → Text; Appearance → Abschnitt „Aussehen“; Persönlichkeit, Speech-Style und Goals → Abschnitt „Wesen“; für den Chat Gedachtes (First Message, Example Dialog, Scenario-Hook, Limits / Safewords, Tags, Rolle, Priority) weggelassen und gemeldet (wie ADR-065 Regel 1).
+  - **Sicherheit:** Log-Zeile nur mit Zahl der Zeilen, Dauer, Ergebnis, Fehlercode des Anbieters – nie Inhalte oder Token (`docs/project-context.md` Abschnitt 6). Grenzen für Zeilenzahl und Antwortgröße wie beim SillyTavern-Import (`MAX_ENTRIES`). Bedrohungsmodell um Notion ergänzen; getrennte Prüfung des Codes (Kategorie 6, Definition of Done).
+- **Vision-Frage, die entschied:** „Wofür soll das Skriptorium Notion nutzen?“ → „Welt-Material importieren“; „Liegt dein Welt-Material in Seiten oder Datenbanken?“ → „In Notion existiert bereits ein Lore mit Orten, Gegenständen, Personen und Handlungen“ (Datenbanken).
+- **Konfidenz zum Zeitpunkt:** hoch für Zweck und Anbindung (Muster SillyTavern und Pwned Passwords, öffentliche API); mittel für die Zuordnung der Spalten, bis der Eigentümer sie bestätigt. Umkehrbarkeit billig: additive Route und Importer, keine Datenänderung.
+- **Konsequenzen:** V.5 wieder aufgenommen als 11.18; Phase 11 hat 18 Schritte (Schwelle über 32). Modul-Karte und Bedrohungsmodell erhalten die Kante `api` → Notion. Neue Umgebungsvariable in `.env.example`, README und Runbook im selben Commit wie der Code. Reine Seiten-Hierarchien ohne Datenbank sind im Umfang von 11.18 enthalten (Unterseiten als Überschriften, Regeln des Markdown-Imports).
 - **Abgeleitete Regel:** keine
 
 ---

@@ -8,7 +8,7 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-08 (11.18 Notion-Import angelegt, Zuordnung wartet auf Bestätigung, ADR-127; seit 2026-11-09 11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.6 Bildrezepte – Vorlage freigegeben (ADR-126), Umsetzung läuft auf `feat/11.6-bildrezepte`. 11.5 (ADR-123, ADR-124) und 11.17 (ADR-125) erledigt 2026-11-09 nach Abnahme des Eigentümers am Server (`f4f8b29`). In Phase 11 sind 11.1 bis 11.5 und 11.17 erledigt. D.28 (ADR-122) erledigt, Nachweis auf dem Mac erbracht.
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 4 von 16 erledigt.**
+**Phase 11: 6 von 18 erledigt.**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 11.14 | Recherche im Weltenbauer (V.44) | offen | KI |
 | ⚪ | 11.15 | Namenshilfe (V.45) | offen | KI |
 | ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
+| 🔵 | 11.18 | Import von Welt-Material aus Notion (V.5 wieder aufgenommen) | Zuordnung wartet auf Bestätigung (ADR-127) | du |
 
 **Querschnitt (offen):**
 
@@ -205,7 +206,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 **Reifegrad-Erwartung am Phasenende:** unverändert `[BELASTBAR]`; der Nachtrag zum Bedrohungsmodell (11.1) wird getrennt geprüft; Datenmodell-, Ablauf- und Abhängigkeits-Entscheidungen (11.3–11.8, 11.10–11.12, 11.14, 11.15) werden per ADR entschieden, bevor gebaut wird.
 
-**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers): jetzt 17 Schritte, unter der Schwelle.
+**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers): jetzt 17 Schritte, unter der Schwelle. Zusätzlich 11.18 (2026-12-08, Wunsch des Eigentümers, ADR-127): jetzt 18 Schritte, unter der Schwelle.
 
 **Reihenfolge (Eigentümer, 2026-11-08; ADR-117, ADR-118):** Umbau 11.1–11.3, Figuren und Bilder 11.4–11.8 (Seed vor Rezepten, Assistent vor Schlagworten), Bild-Kleinigkeiten 11.9, Schreiben 11.10–11.11, Weltenbauer 11.12–11.15; zuletzt 11.16.
 
@@ -307,6 +308,22 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Logbuch-Eintrag, ggf. Recherche-Nachtrag
 - **Notizen:** Eigentümer-Entscheidung in der Session zu D.28 („Eigener Schritt vor 11.6“), in der Session zu 11.5 bestätigt („Ja, in diesen PR“). Nummer 11.17, damit die übrigen IDs gleich bleiben. Phase 11 damit 17 Schritte (Wucherungs-Schwelle über 32). Berührt V.54 (weitere LoRAs, Landeplatz 11.16) nur für die schon geprüften Uploads.
+
+#### 11.18: Import von Welt-Material aus Notion-Datenbanken (V.5 wieder aufgenommen)
+
+- **Status:** 🔵 WARTET-AUF-FREIGABE (2026-12-08) – Zweck, Anbindung und Umfang entschieden (ADR-127); Zuordnung der Spalten als Vorschlag vorgelegt, Bestätigung des Eigentümers offen
+- **Phasentyp-Kontext:** UMSETZUNG
+- **Abhängigkeiten:** keine (unabhängig von 11.6; eigener Branch)
+- **Freigabepflichtig:** ja – externer Dienst und Secret (Kategorie 3, 6), neue Kante `api` → Notion (Kategorie 1); entschieden in ADR-127
+- **Empfohlene Klasse:** Entscheidung – Freigabe und Sicherheitsbezug (Eskalations-Auslöser 1); der Bau danach ist Routine.
+- **Eingangskriterien:** Zuordnung vom Eigentümer bestätigt
+- **Anforderungen (ab Klasse M):** FR-005 (Import von Welt-Material)
+- **Zu tun:** (1) API-Version nach Mindestreife festlegen und belegen. (2) `api`: Abruf (Liste der freigegebenen Datenbanken, Abfrage einer Datenbank mit Filter auf „Geschichte“, Seiteninhalt je Zeile) mit httpx, Token aus `NOTION_API_KEY`, Grenzen und Zeitlimits, Log nur Metadaten; Routen additiv. (3) `canon.importers.notion`: Zeilen → Import-Markdown nach ADR-127, Schutz des Textes wie bei SillyTavern; reine Seiten mit Unterseiten → Überschriften. (4) Oberfläche: „Aus Notion“ im Import-Dialog. (5) Tests mit nachgebildeten Notion-Antworten (die Cloud-Session erreicht `api.notion.com` nicht). (6) `.env.example`, README (Voraussetzungen), Runbook (Verbindung anlegen, Seiten freigeben, Token eintragen) im selben Commit. (7) Bedrohungsmodell und Modul-Karte ergänzen; getrennte Prüfung. (8) Probe mit der echten Bibliothek vom Mac oder am Server.
+- **Akzeptanzkriterien:** Lorebook- und Charaktere-Zeilen der Notion-Bibliothek erscheinen nach Wahl von Datenbank und Geschichte als Markdown im Import-Feld, die Vorschau zeigt Einträge mit Kategorie, Aliassen und Abschnitten nach ADR-127 und listet Weggelassenes; ohne Token ist „Aus Notion“ nicht angeboten; kein Inhalt und kein Token im Log; Eigentümer bestätigt am Server.
+- **Betroffene Module:** `api`, `canon`, `ui`
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Code, Tests, ADR-127, Logbuch, README, Runbook, `.env.example`
+- **Notizen:** Struktur der Notion-Bibliothek am 2026-12-08 über den Notion-Zugang der KI gelesen. Nummer 11.18, damit die übrigen IDs gleich bleiben.
 
 #### 11.6: Bildrezepte – Szene, Modell und LoRAs als Vorlage, Figur als Lücke (V.57)
 

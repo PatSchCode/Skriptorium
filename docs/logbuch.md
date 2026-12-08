@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-08 21:05 – [SESSIONSTART] Cloud-Session, Notion-Import als neuer Schritt 11.18
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); Quelle: Befehle in der Session. **Modell:** `claude-opus-5-5` laut Systemkontext der Session, Klasse Entscheidung (`docs/project-context.md` Abschnitt 6). Kontextgröße nicht abgefragt (keine Sitzungsabfrage in dieser Umgebung) – Regel zur Sessiongröße entfällt für diese Session.
+- **Zugang geprüft (2026-12-08):** kein SSH-Client – Deployment und Eintragen eines Schlüssels auf dem VPS nur vom Mac (ADR-025). `NOTION_API_KEY` nicht gesetzt; `api.notion.com` aus der Cloud-Session nicht erreichbar (Proxy antwortet 403 auf CONNECT). Folge: Tests mit nachgebildeten Antworten, Probe gegen das echte Notion nur vom Mac oder am Server.
+- **Mindest-Lektüre:** `project-context.md` vollständig, Logbuch ab letztem `[SESSIONENDE]` (2026-11-26), Fahrplan „Aktueller Stand“ und Übersicht Phase 11, Architektur Abschnitte 1, 2 und Modul `canon`, `decisions.md` Teil A. Blocker: keine aktiven laut Fahrplan.
+- **Anlass:** Wunsch des Eigentümers: „Die derzeitige Anwendung soll Zugriff auf Notion bekommen.“ Zweck entschieden: Welt-Material importieren (lesen), aus Notion-Datenbanken (Lorebook, Charaktere). Wiederaufnahme des mit ADR-055 verworfenen V.5 → ADR-127, Schritt 11.18.
+
 ### 2026-11-26 02:40 – [SESSIONSTART] Cloud-Session, nur Lesen und Regel zur Umgebungsprüfung
 
 - **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); Quelle: Befehle in der Session. **Modell:** eingestellt und bedient `claude-sonnet-5-5` (Abfrage `get_session`), Klasse Routine (Abschnitt 6; Probelauf D.22 steht aus). Kontext 166.000 von 1.000.000 Token.
