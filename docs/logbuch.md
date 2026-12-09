@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 20:45 – [GELÖST] 11.22 gebaut: Eintrag in andere Welten kopieren
+
+- **Anlass:** Mockup 11.22 abgenommen („Freigeben, bauen“).
+- **Gebaut:** siehe Fahrplan 11.22, Notizen. Server `canon.links` (Zustände, Kopieren, Nachziehen, bewusst anders), `CanonService.copy_entry` mit Bildern nur in neu angelegte Einträge, vier Routen (eine ersetzt `/accept`); Oberfläche: Kasten „In anderen Welten“ mit Kopier-Fenster, Seite als eine Liste, Seite der Gruppe als „Fassungen“ mit Satz-Unterschied ohne KI.
+- **Reibungen:** (1) Erste Fassung der Zustände nur aus `stand` je Eintrag: Nach Nachziehen in nur eine Welt galten alle als „verschieden“, weil keiner mehr von seinem eigenen Stand abwich – Lösung: Gruppe merkt sich den zuletzt geschriebenen Stand (`stand` der Gruppe). (2) In Oberflächen-Tests lieferte `calls.at(-1)` den Neuladen-Aufruf statt der Änderung → Helfer `lastChange`. (3) `pytest --cov=<modul>` auf Teilmodule bricht mit YAML-Fehlern ab; die Abdeckung über `coverage run` der ganzen Suite messen. (4) Der Kasten steht in der schmalen Spalte des Eintrags (~430 px bei 1280): Knöpfe neben dem Zustand brachen um → Knopf unter den Zustand in dieselbe Spalte gesetzt; auf der Seite der Fassungen feste Spalte für den Zustand (20ch), damit die Knöpfe untereinanderstehen.
+- **Prüfungen:** pytest 1428 grün (die bekannten 4 Fehlschläge und 10 Fehler „ohne Anbieter“ nur in der Sandbox ohne Netz), Abdeckung 99 %; ruff, mypy, bandit grün; vitest 706 grün, Abdeckung über den Schwellen; tsc, eslint, prettier grün; Bildschirmfotos 1280/390 px angesehen. E2E läuft in der CI.
+
 ### 2026-12-09 16:30 – [GELÖST] V.60 Lesbarkeit vorhandener Seiten
 
 - **Anlass:** Eigentümer fand vorhandene Seiten teilweise schwer lesbar (Wunsch „stimmig eingerückt“).
@@ -36,6 +43,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Ursachen im Bestand:** Überschriften und Absätze in Karten mit Browser-Rändern zusätzlich zum `gap` (50 px oben gegen 17 px links); Seitenkopf außerhalb der Karte (17 px Versatz); Zusätze mit „·“ und Klammern am Namen statt in Spalten; Kasten im Kasten beim TypingMind-Import; Konto-Links in Browser-Blau, weil `a` keine Farbe hatte.
 - **Reibungen:** (1) Seiten lassen sich im Browser nur über `/#/…` direkt öffnen (HashRouter), `/welt/…` liefert 404. (2) Getrennte Beschriftung „Schreibweise Kapitel 1:“ (Kurzform auf dem Handy) bricht `findByText` → Matcher über `textContent`. (3) Beim Zusammenführen mit #249 hingen beide Blöcke am Dateiende von `styles.css`; die gemeinsamen schließenden Klammern standen nur einmal da.
 - **Prüfungen:** vitest 668 grün, Playwright 17 grün, eslint, prettier, tsc grün (vor dem Zusammenführen mit #249; danach erneut über die CI).
+
+### 2026-12-09 19:35 – [ADR-ANGELEGT] ADR-132: Eintrag in andere Welten kopieren (11.22); Reflexion 11.23
+
+- **Anlass:** Probe des Eigentümers nach dem Merge von 11.20 (#249): „sehr fummelig … sehr unangenehm zu nutzen“. Neuer Wunsch: bewährten Eintrag anderen Welten verfügbar machen statt später teuer abzugleichen; Idee: Welten per Default geschlossen, optional offen.
+- **Auswahl:** A Kopie in andere Welten, B Eintrag freigeben (Empfehlung der KI; hätte die Vision geändert), C ganze Welt öffnen. Wahl des Eigentümers: A.
+- **Folge:** 11.22 angelegt, Mockup `mockup-11.22.html` (Weg in vier Schritten, feste Spalten, bei 1280 und 390 px angesehen). Reaktiv-Quote 5/10 → Reflexion 11.23 erledigt, kein Umbau; Befund: Mockup 11.20 zeigte Ansichten, nicht den Weg.
+- **Offen:** Was genau fummelig war, hat der Eigentümer noch nicht gesagt; das Mockup vereinfacht alle drei Stellen.
 
 ### 2026-12-09 16:15 – [GELÖST] 11.20 gebaut: Kanon über Welten abgleichen
 

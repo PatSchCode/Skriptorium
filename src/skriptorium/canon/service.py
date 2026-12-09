@@ -36,6 +36,7 @@ from skriptorium.canon.layout import (
 )
 from skriptorium.canon.links import (
     Candidate,
+    CopyTarget,
     EntryRef,
     LinkGroup,
     LinkStore,
@@ -522,13 +523,56 @@ class CanonService:
         """
         return self._links.unlink(group_id, ref)
 
-    def accept_entry(self, group_id: str, ref: EntryRef) -> LinkGroup:
-        """Keep a changed entry as it is; it counts as unchanged until changed again.
+    def keep_entry_own(self, group_id: str, ref: EntryRef) -> LinkGroup:
+        """Keep the entry different on purpose until it is brought in line again (ADR-132).
 
         Raises:
             NotFound: No such group, the entry is not in it or no longer exists.
         """
-        return self._links.accept(group_id, ref)
+        return self._links.keep_own(group_id, ref)
+
+    def take_over_entry(
+        self, group_id: str, source: EntryRef, targets: Sequence[EntryRef] | None = None
+    ) -> LinkGroup:
+        """Write the source entry into the targets of its group (all not kept different, if
+        none are given), without the AI (step 11.22, ADR-132).
+
+        Raises:
+            NotFound: No such group, an entry is not in it or no longer exists.
+            InvalidInput: A target is the source.
+        """
+        return self._links.take_over(group_id, source, targets)
+
+    def copy_targets(self, source: EntryRef) -> list[CopyTarget]:
+        """The other worlds and what copying the entry would do in each (ADR-132).
+
+        Raises:
+            NotFound: The entry does not exist.
+        """
+        return self._links.copy_targets(source)
+
+    def copy_entry(
+        self, source: EntryRef, worlds: Sequence[str], *, images: bool = False
+    ) -> LinkGroup:
+        """Copy the entry into other worlds and link the copies with it (step 11.22, ADR-132).
+
+        With ``images`` the images go along into entries that were newly created; an entry
+        that is replaced keeps its own images. Map points never go along.
+
+        Raises:
+            NotFound: The entry or a world does not exist.
+            InvalidInput: No world, the entry's own or an archived world, a world whose entry
+                of the same name belongs to another group, or too many entries.
+        """
+        group, created = self._links.copy(source, worlds)
+        if images:
+            names = self._entries.get_entry(source.world, source.entry).images
+            for target in created:
+                for name in names:
+                    data, _ = self._images.entry_image(source.world, source.entry, name)
+                    origin = self._images.entry_image_origin(source.world, source.entry, name)
+                    self._images.add_entry_image(target.world, target.entry, data, origin)
+        return group
 
     def align_entries(
         self,

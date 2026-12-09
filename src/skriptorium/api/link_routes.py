@@ -2,8 +2,9 @@
 
 The page "Kanon abgleichen" shows the groups with a difference, the possible doubles and all
 groups; the page of an entry shows its group. Linking, keeping a difference, unlinking and
-saving an aligned entry go to ``canon``; rating and merging ask the AI and store nothing. The
-routes stay thin (ADR-020).
+saving an aligned entry go to ``canon``; rating and merging ask the AI and store nothing. Since
+step 11.22 (ADR-132) an entry is copied into other worlds, a change is taken over without the
+AI and an entry is kept different on purpose. The routes stay thin (ADR-020).
 """
 
 from typing import Annotated, Final
@@ -22,7 +23,14 @@ from skriptorium.api.flows.linking import (
     merge,
     rate,
 )
-from skriptorium.canon import Candidate, Category, EntryRef, InvalidInput, LinkGroup
+from skriptorium.canon import (
+    Candidate,
+    Category,
+    CopyTarget,
+    EntryRef,
+    InvalidInput,
+    LinkGroup,
+)
 from skriptorium.canon.links import MAX_MEMBERS
 from skriptorium.storage import checked_identifier
 
@@ -102,6 +110,28 @@ class ApplyIn(BaseModel):
     body: Annotated[str, Field(max_length=_MAX_TEXT)]
 
 
+class CopyIn(BaseModel):
+    """Copy an entry into ``worlds``; ``images``: its images go along into new entries."""
+
+    world: _Id
+    entry: _Id
+    worlds: Annotated[list[_Id], Field(min_length=1, max_length=MAX_MEMBERS)]
+    images: bool = False
+
+
+class CopyTargets(BaseModel):
+    """The other worlds and what a copy would do there."""
+
+    targets: list[CopyTarget]
+
+
+class TakeOverIn(BaseModel):
+    """Write ``source`` into ``targets``; ``targets`` missing: all not kept different."""
+
+    source: Ref
+    targets: Annotated[list[Ref], Field(min_length=1, max_length=MAX_MEMBERS)] | None = None
+
+
 class GroupOut(BaseModel):
     """A group after a change; ``None`` if it ended."""
 
@@ -137,6 +167,18 @@ def mark_apart(body: Members, found: ServicesDep) -> None:
     found.canon.mark_apart(_refs(body.entries))
 
 
+@router.get("/copy/{world_id}/{entry_id}")
+def copy_targets(world_id: str, entry_id: str, found: ServicesDep) -> CopyTargets:
+    """Where the entry can be copied to, for the dialog "In andere Welten kopieren"."""
+    return CopyTargets(targets=found.canon.copy_targets(_ref(world_id, entry_id)))
+
+
+@router.post("/copy")
+def copy(body: CopyIn, found: ServicesDep) -> LinkGroup:
+    """Copy the entry into the worlds and link the copies with it (ADR-132)."""
+    return found.canon.copy_entry(_ref(body.world, body.entry), body.worlds, images=body.images)
+
+
 @router.get("/{group_id}")
 def group(group_id: str, found: ServicesDep) -> LinkGroup:
     """One group as it stands now."""
@@ -149,10 +191,19 @@ def unlink(group_id: str, body: Member, found: ServicesDep) -> GroupOut:
     return GroupOut(group=found.canon.unlink_entry(group_id, _ref(body.world, body.entry)))
 
 
-@router.post("/{group_id}/accept")
-def accept(group_id: str, body: Member, found: ServicesDep) -> LinkGroup:
-    """Keep a changed entry as it is."""
-    return found.canon.accept_entry(group_id, _ref(body.world, body.entry))
+@router.post("/{group_id}/keep")
+def keep(group_id: str, body: Member, found: ServicesDep) -> LinkGroup:
+    """Keep the entry different on purpose ("Hier bewusst anders lassen")."""
+    return found.canon.keep_entry_own(group_id, _ref(body.world, body.entry))
+
+
+@router.post("/{group_id}/take-over")
+def take_over(group_id: str, body: TakeOverIn, found: ServicesDep) -> LinkGroup:
+    """Take the source entry over into the others of the group, without the AI."""
+    targets = None if body.targets is None else _refs(body.targets)
+    return found.canon.take_over_entry(
+        group_id, _ref(body.source.world, body.source.entry), targets
+    )
 
 
 @router.post("/{group_id}/rate")

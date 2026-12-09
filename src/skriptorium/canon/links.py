@@ -12,8 +12,13 @@ was last brought in line (``stand``). An entry whose fingerprint differs has bee
                  eintraege: - welt, eintrag, stand (16 hex characters or missing)
     getrennt:  - [welt/eintrag, welt/eintrag]   pairs the author marked as not the same
 
-A member without ``stand`` was linked but never brought in line. The file is not indexed (only
+A member without ``stand`` was linked but never brought in line; ``eigen: true`` marks a member
+the author keeps different on purpose (step 11.22, ADR-132). The file is not indexed (only
 ``worlds/`` is) and is part of the backup like everything below the data directory.
+
+Since 11.22 an entry can be copied into other worlds; the copies join its group with the same
+``stand``. A later change shows as a *new state* in the changed entry and an *old state* in the
+others, and is taken over without the AI.
 
 Possible doubles are found without the AI, the same way as the doubles of a chat import
 (ADR-130): two entries of different worlds belong together if a name or alias of one equals a
@@ -26,7 +31,7 @@ import re
 import secrets
 import threading
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Final, Literal
 
 from skriptorium.canon.categories import Category
@@ -51,9 +56,17 @@ MAX_APART: Final = 5000
 _ID: Final = re.compile(r"[0-9a-f]{8}")
 _STAND: Final = re.compile(r"[0-9a-f]{16}")
 
-State = Literal["gleich", "geaendert", "offen", "fehlt"]
-"""``gleich``: unchanged since the group was last brought in line; ``geaendert``: changed since;
-``offen``: linked but never brought in line; ``fehlt``: the entry or its world is gone."""
+State = Literal["gleich", "neu", "alt", "verschieden", "offen", "eigen", "fehlt"]
+"""``gleich``: the same as the other entries; ``neu``: changed since the group was last brought
+in line, the only change in the group; ``alt``: unchanged while another entry was changed;
+``verschieden``: changed while another entry was changed differently; ``offen``: linked but
+never brought in line, and not the same as the others; ``eigen``: kept different on purpose;
+``fehlt``: the entry or its world is gone (ADR-132)."""
+
+TargetState = Literal["neu", "ersetzt", "verknuepft", "andere_gruppe"]
+"""Where a copy would go: ``neu`` a new entry; ``ersetzt`` an entry of the same name or alias,
+replaced and linked; ``verknuepft`` already in the group; ``andere_gruppe`` an entry of the
+same name in another group (cannot be chosen)."""
 
 
 @dataclass(frozen=True)
@@ -112,15 +125,29 @@ class Candidate:
 
 
 @dataclass(frozen=True)
+class CopyTarget:
+    """A world an entry can be copied into, with what would happen there."""
+
+    world: str
+    world_name: str
+    state: TargetState
+    entry: str | None
+    name: str | None
+
+
+@dataclass(frozen=True)
 class _Member:
     ref: EntryRef
     stand: str | None
+    own: bool = False
 
 
 @dataclass(frozen=True)
 class _Group:
     id: str
     members: tuple[_Member, ...]
+    latest: str | None = None
+    """Fingerprint of the content last written into entries of the group (step 11.22)."""
 
 
 @dataclass(frozen=True)
@@ -301,7 +328,7 @@ class LinkStore:
                 group = _find(groups, next(iter(touched)))
                 known = {member.ref for member in group.members}
                 members = (*group.members, *(_Member(r, None) for r in wanted if r not in known))
-                changed = _Group(group.id, members)
+                changed = replace(group, members=members)
                 _check_members(changed.members)
                 groups = [changed if g.id == group.id else g for g in groups]
             else:
@@ -349,33 +376,153 @@ class LinkStore:
             group = _find(groups, group_id)
             if all(member.ref != ref for member in group.members):
                 raise NotFound(f"{ref.world}/{ref.entry} gehört nicht zur Gruppe")
-            rest = _Group(group.id, tuple(m for m in group.members if m.ref != ref))
+            rest = replace(group, members=tuple(m for m in group.members if m.ref != ref))
             keep = len(rest.members) >= MIN_MEMBERS
             groups = [rest if g.id == group_id else g for g in groups if keep or g.id != group_id]
             self._write(groups, apart)
         return self._shown(rest, self._world_names()) if keep else None
 
-    def accept(self, group_id: str, ref: EntryRef) -> LinkGroup:
-        """Keep the entry as it is: it counts as ``gleich`` until it is changed again.
+    def keep_own(self, group_id: str, ref: EntryRef) -> LinkGroup:
+        """Keep the entry different on purpose (``eigen``) until it is brought in line again.
 
         Raises:
             NotFound: No such group, the entry is not in it, or it no longer exists.
             InvalidInput: The file is broken.
         """
-        entry = self._entries.get_entry(ref.world, ref.entry)
+        self._entries.get_entry(ref.world, ref.entry)
         with self._lock:
             groups, apart = self._read()
             group = _find(groups, group_id)
             if all(member.ref != ref for member in group.members):
                 raise NotFound(f"{ref.world}/{ref.entry} gehört nicht zur Gruppe")
-            changed = _Group(
-                group.id,
-                tuple(
-                    _Member(m.ref, fingerprint(entry)) if m.ref == ref else m for m in group.members
+            changed = replace(
+                group,
+                members=tuple(
+                    _Member(m.ref, m.stand, own=True) if m.ref == ref else m for m in group.members
                 ),
             )
             self._write([changed if g.id == group_id else g for g in groups], apart)
         return self._shown(changed, self._world_names())
+
+    def take_over(
+        self, group_id: str, source: EntryRef, targets: Sequence[EntryRef] | None = None
+    ) -> LinkGroup:
+        """Write the source entry into other entries of its group, without the AI: name,
+        aliases, category and text. ``targets`` missing: every other entry not kept different
+        on purpose. Source and targets count as ``gleich`` afterwards.
+
+        Raises:
+            NotFound: No such group, an entry is not in it, or it no longer exists.
+            InvalidInput: A target is the source, or the file is broken.
+        """
+        entry = self._entries.get_entry(source.world, source.entry)
+        with self._lock:
+            groups, _ = self._read()
+            group = _find(groups, group_id)
+            members = {member.ref: member for member in group.members}
+            if source not in members:
+                raise NotFound(f"{source.world}/{source.entry} gehört nicht zur Gruppe")
+            if targets is None:
+                chosen = [
+                    m.ref
+                    for m in group.members
+                    if m.ref != source
+                    and not m.own
+                    and self._entries.find_entry_path(m.ref.world, m.ref.entry) is not None
+                ]
+            else:
+                chosen = _distinct(targets)
+                if source in chosen:
+                    raise InvalidInput("Der Eintrag kann sich nicht selbst übernehmen")
+        return self.apply(
+            group_id,
+            [source, *chosen],
+            name=entry.name,
+            aliases=entry.aliases,
+            category=entry.category,
+            body=entry.body,
+        )
+
+    def copy_targets(self, source: EntryRef) -> list[CopyTarget]:
+        """The other worlds (not archived) and what a copy of the entry would do there.
+
+        Raises:
+            NotFound: The entry does not exist.
+            InvalidInput: The file is broken.
+        """
+        entry = self._entries.get_entry(source.world, source.entry)
+        groups, _ = self._read()
+        group_of = {member.ref: group.id for group in groups for member in group.members}
+        own = group_of.get(source)
+        labels = {_label(text) for text in (entry.name, *entry.aliases)}
+        result = []
+        for world in self._worlds.list_worlds():
+            if world.archived or world.id == source.world:
+                continue
+            in_group = next(
+                (
+                    ref
+                    for ref, group in group_of.items()
+                    if own is not None and group == own and ref.world == world.id
+                ),
+                None,
+            )
+            if in_group is not None:
+                linked = self._entries.find_entry_path(world.id, in_group.entry)
+                name = (
+                    None
+                    if linked is None
+                    else self._entries.get_entry(world.id, in_group.entry).name
+                )
+                result.append(CopyTarget(world.id, world.name, "verknuepft", in_group.entry, name))
+                continue
+            match = _match(self._entries.list_entries(world.id), labels)
+            if match is None:
+                result.append(CopyTarget(world.id, world.name, "neu", None, None))
+            elif EntryRef(world.id, match.id) in group_of:
+                result.append(
+                    CopyTarget(world.id, world.name, "andere_gruppe", match.id, match.name)
+                )
+            else:
+                result.append(CopyTarget(world.id, world.name, "ersetzt", match.id, match.name))
+        return sorted(result, key=lambda target: target.world_name.casefold())
+
+    def copy(self, source: EntryRef, worlds: Sequence[str]) -> tuple[LinkGroup, list[EntryRef]]:
+        """Copy the entry into the worlds and link the copies with it: a new entry where
+        there is none of the same name or alias, else that one is replaced. Returns the group
+        and the entries that were newly created (for copying images).
+
+        Raises:
+            NotFound: The entry or a world does not exist.
+            InvalidInput: No world, the entry's own world, a world whose matching entry is in
+                another group, an archived world, too many entries, or the file is broken.
+        """
+        wanted = list(dict.fromkeys(checked_identifier(world) for world in worlds))
+        if not wanted:
+            raise InvalidInput("Keine Welt gewählt")
+        targets = {target.world: target for target in self.copy_targets(source)}
+        entry = self._entries.get_entry(source.world, source.entry)
+        refs: list[EntryRef] = []
+        created: list[EntryRef] = []
+        for world in wanted:
+            target = targets.get(world)
+            if target is None:
+                self._worlds.get_world(world)
+                raise InvalidInput(f"In die Welt {world} kann nicht kopiert werden")
+            if target.state == "andere_gruppe":
+                raise InvalidInput(
+                    f"„{target.name}“ in {target.world_name} gehört schon zu einer anderen Gruppe"
+                )
+            if target.state == "neu":
+                made = self._entries.create_entry(
+                    world, entry.category, entry.name, aliases=entry.aliases, body=entry.body
+                )
+                created.append(EntryRef(world, made.id))
+                refs.append(EntryRef(world, made.id))
+            else:
+                refs.append(EntryRef(world, target.entry or ""))
+        group = self.link([source, *refs])
+        return self.take_over(group.id, source, refs), created
 
     def apply(
         self,
@@ -420,7 +567,10 @@ class LinkStore:
                 stands[ref] = fingerprint(updated)
             changed = _Group(
                 group.id,
-                tuple(_Member(m.ref, stands.get(m.ref, m.stand)) for m in group.members),
+                tuple(
+                    _Member(m.ref, stands[m.ref]) if m.ref in stands else m for m in group.members
+                ),
+                next(iter(stands.values())),
             )
             self._write([changed if g.id == group_id else g for g in groups], apart)
         return self._shown(changed, self._world_names())
@@ -450,54 +600,42 @@ class LinkStore:
             for group in groups:
                 members = tuple(m for m in group.members if not gone(m.ref))
                 if len(members) >= MIN_MEMBERS:
-                    kept.append(_Group(group.id, members))
+                    kept.append(replace(group, members=members))
             pairs = {pair for pair in apart if not any(gone(ref) for ref in pair)}
             if kept != groups or pairs != apart:
                 self._write(kept, pairs)
 
     def _shown(self, group: _Group, names: Mapping[str, tuple[str, bool]]) -> LinkGroup:
+        present: dict[EntryRef, CanonEntry] = {}
+        for member in group.members:
+            try:
+                present[member.ref] = self._entries.get_entry(member.ref.world, member.ref.entry)
+            except NotFound:
+                continue
+        now = {ref: fingerprint(entry) for ref, entry in present.items()}
+        states = _states(group.members, now, group.latest)
         entries = []
         for member in group.members:
             world_name, archived = names.get(member.ref.world, (member.ref.world, False))
-            try:
-                entry = self._entries.get_entry(member.ref.world, member.ref.entry)
-            except NotFound:
-                entries.append(
-                    LinkedEntry(
-                        member.ref.world,
-                        world_name,
-                        member.ref.entry,
-                        member.ref.entry,
-                        None,
-                        "fehlt",
-                        archived,
-                    )
-                )
-                continue
-            if member.stand is None:
-                state: State = "offen"
-            elif member.stand == fingerprint(entry):
-                state = "gleich"
-            else:
-                state = "geaendert"
+            found = present.get(member.ref)
             entries.append(
                 LinkedEntry(
                     member.ref.world,
                     world_name,
-                    entry.id,
-                    entry.name,
-                    entry.category,
-                    state,
+                    member.ref.entry,
+                    member.ref.entry if found is None else found.name,
+                    None if found is None else found.category,
+                    states[member.ref],
                     archived,
                 )
             )
-        present = next((e for e in entries if e.state != "fehlt"), entries[0])
+        lead = next((e for e in entries if e.state != "fehlt"), entries[0])
         return LinkGroup(
             group.id,
-            present.name,
-            present.category,
+            lead.name,
+            lead.category,
             tuple(entries),
-            any(entry.state != "gleich" for entry in entries),
+            any(entry.state in _DIFFERING for entry in entries),
         )
 
     def _world_names(self) -> dict[str, tuple[str, bool]]:
@@ -524,21 +662,77 @@ class LinkStore:
                 sorted(f"{ref.world}/{ref.entry}" for ref in pair) for pair in apart
             )
         ]
-        stored: list[HeaderValue] = [
-            {
-                "kennung": group.id,
-                "eintraege": [_member_mapping(member) for member in group.members],
-            }
-            for group in groups
-        ]
+        stored: list[HeaderValue] = [_group_mapping(group) for group in groups]
         self._store.write(PATH, {"gruppen": stored, "getrennt": pairs}, "")
+
+
+def _group_mapping(group: _Group) -> HeaderValue:
+    mapping: dict[str, HeaderValue] = {
+        "kennung": group.id,
+        "eintraege": [_member_mapping(member) for member in group.members],
+    }
+    if group.latest is not None:
+        mapping["stand"] = group.latest
+    return mapping
 
 
 def _member_mapping(member: _Member) -> HeaderValue:
     mapping: dict[str, HeaderValue] = {"welt": member.ref.world, "eintrag": member.ref.entry}
     if member.stand is not None:
         mapping["stand"] = member.stand
+    if member.own:
+        mapping["eigen"] = True
     return mapping
+
+
+_DIFFERING: Final = frozenset({"neu", "alt", "verschieden", "offen"})
+
+
+def _states(
+    members: Sequence[_Member], now: Mapping[EntryRef, str], latest: str | None
+) -> dict[EntryRef, State]:
+    """The state of each member from its stand, its fingerprint now and the content last
+    written into the group (ADR-132)."""
+    states: dict[EntryRef, State] = {}
+    active = []
+    for member in members:
+        if member.ref not in now:
+            states[member.ref] = "fehlt"
+        elif member.own:
+            states[member.ref] = "eigen"
+        else:
+            active.append(member)
+    if len({now[member.ref] for member in active}) <= 1:
+        states.update({member.ref: "gleich" for member in active})
+        return states
+    changed = [m for m in active if m.stand is not None and now[m.ref] != m.stand]
+    if changed:
+        newest = {now[m.ref] for m in changed}
+        for member in active:
+            if member in changed:
+                states[member.ref] = "neu" if len(newest) == 1 else "verschieden"
+            elif len(newest) == 1 and now[member.ref] in newest:
+                states[member.ref] = "neu"
+            else:
+                states[member.ref] = "alt"
+        return states
+    current = latest if any(now[m.ref] == latest for m in active) else None
+    for member in active:
+        if current is not None and now[member.ref] == current:
+            states[member.ref] = "neu"
+        elif member.stand is None:
+            states[member.ref] = "offen"
+        else:
+            states[member.ref] = "alt" if current is not None else "verschieden"
+    return states
+
+
+def _match(entries: Sequence[CanonEntry], labels: set[str]) -> CanonEntry | None:
+    """The first entry whose name or one of whose aliases is among ``labels``."""
+    for entry in entries:
+        if labels & {_label(text) for text in (entry.name, *entry.aliases)}:
+            return entry
+    return None
 
 
 def _group(item: object) -> _Group:
@@ -550,7 +744,10 @@ def _group(item: object) -> _Group:
         raise InvalidInput(f"{PATH}: Ungültige Kennung einer Gruppe")
     if not isinstance(members, list):
         raise InvalidInput(f"{PATH}: 'eintraege' muss eine Liste sein")
-    group = _Group(group_id, tuple(_member(member) for member in members))
+    latest = item.get("stand")
+    if latest is not None and (not isinstance(latest, str) or not _STAND.fullmatch(latest)):
+        raise InvalidInput(f"{PATH}: Ungültiger Stand der Gruppe {group_id}")
+    group = _Group(group_id, tuple(_member(member) for member in members), latest)
     _check_members(group.members)
     return group
 
@@ -559,11 +756,14 @@ def _member(item: object) -> _Member:
     if not isinstance(item, dict):
         raise InvalidInput(f"{PATH}: Ein Eintrag einer Gruppe braucht 'welt' und 'eintrag'")
     world, entry, stand = item.get("welt"), item.get("eintrag"), item.get("stand")
+    own = item.get("eigen", False)
+    if not isinstance(own, bool):
+        raise InvalidInput(f"{PATH}: 'eigen' muss wahr oder falsch sein bei {world}/{entry}")
     if not isinstance(world, str) or not isinstance(entry, str):
         raise InvalidInput(f"{PATH}: Ein Eintrag einer Gruppe braucht 'welt' und 'eintrag'")
     if stand is not None and (not isinstance(stand, str) or not _STAND.fullmatch(stand)):
         raise InvalidInput(f"{PATH}: Ungültiger Stand bei {world}/{entry}")
-    return _Member(_ref(world, entry), stand)
+    return _Member(_ref(world, entry), stand, own)
 
 
 def _pair(item: object) -> frozenset[EntryRef]:
