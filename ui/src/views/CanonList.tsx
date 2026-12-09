@@ -5,7 +5,9 @@ import { WorldTimeline } from "./WorldTimeline";
 /**
  * The left side of the canon page: search field, category chips and the entries grouped by
  * category. `loaded` tells the empty-result note apart from a list still loading. With the
- * filter on timelines the entries show as one time line, or as the list (step 7.2).
+ * filter on timelines the entries show as one time line, or as the list (step 7.2). Each entry
+ * shows its name with state (and "Gast") in a column on the right and its aliases on a line
+ * below the name (step V.60).
  */
 export function CanonList({
   world,
@@ -139,19 +141,19 @@ export function CanonList({
                         onChoose(entry.id);
                       }}
                     >
-                      {entry.name}
+                      <span className="canon-name">{entry.name}</span>
+                      {(entry.status !== null || guest(entry)) && (
+                        <small className="canon-state">
+                          {[entry.status, guest(entry) ? "Gast" : null]
+                            .filter((part) => part !== null)
+                            .join(" · ")}
+                        </small>
+                      )}
                       {entry.aliases.length > 0 && (
-                        // Space and dot as separate text, as before step 7.1, so the list renders identically.
-                        <small>
-                          {" "}
-                          {"· "}
+                        <small className="canon-aliases">
                           {entry.aliases.slice(0, 2).join(", ")}
                         </small>
                       )}
-                      {entry.status !== null && (
-                        <small> ({entry.status})</small>
-                      )}
-                      {guest(entry) && <small> · Gast</small>}
                     </button>
                   </li>
                 ))}

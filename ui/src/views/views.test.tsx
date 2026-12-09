@@ -103,7 +103,7 @@ describe("Canon", () => {
     expect(
       await screen.findByRole("heading", { name: "Figuren" }),
     ).toBeDefined();
-    expect(screen.getByText("(tot)")).toBeDefined();
+    expect(screen.getByText("tot")).toBeDefined();
     expect(screen.getByText("3 von 3 Einträgen")).toBeDefined();
     expect(screen.getByText("Einen Eintrag links wählen.")).toBeDefined();
     await user.type(screen.getByLabelText("Kanon durchsuchen"), "zöllner");
