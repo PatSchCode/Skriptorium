@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
-- **Aktiver Schritt:** keiner. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
-- **Nächster Schritt:** 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Aktiver Schritt:** 11.20 Kanon über Welten abgleichen (ADR-131) – gebaut (PR #249), wartet auf die Probe des Eigentümers und sein „merge“. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
+- **Nächster Schritt:** 11.20 nach Probe und „merge“ mergen, einspielen, abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 8 von 19 erledigt.**
+**Phase 11: 9 von 21 erledigt.**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -47,6 +47,8 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
 | 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), gemergt #245 | du: Einspielen |
 | ✅ | 11.19 | TypingMind-Chats als Kanon-Quelle | erledigt 2026-12-09 (ADR-130, #246, eingespielt) | KI |
+| 🟠 | 11.20 | Kanon über Welten abgleichen | gebaut, PR #249; wartet auf deine Probe (ADR-131) | du: Probe mit echten Einträgen aus zwei Welten, dann „merge“ |
+| ✅ | 11.21 | Reflexion zur Reaktiv-Quote | erledigt 2026-12-09 (kein Umbau nötig) | – |
 
 **Querschnitt (offen):**
 
@@ -489,7 +491,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Empfohlene Klasse:** Entscheidung – inhaltliche Neuplanung mit Vision-Abgleich.
 - **Eingangskriterien:** Vision-Abgleich an der Phasengrenze nach Phase 11
 - **Anforderungen (ab Klasse M):** keine
-- **Zu tun:** V.21, V.55, V.59 (neuer Bildanbieter, vor 11.8 und V.55), 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09), 11.8 (V.56, verschoben 2026-12-08, ADR-129) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
+- **Zu tun:** V.21, V.55, V.59 (neuer Bildanbieter, vor 11.8 und V.55) 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09), 11.8 (V.56, verschoben 2026-12-08, ADR-129) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
 - **Akzeptanzkriterien:** Jeder verschobene Schritt hat einen neuen Schritt mit ID oder `[VERWORFEN]` mit ADR.
 - **Betroffene Module:** keine (Planung)
 - **Reifegrad-Wirkung:** keine
@@ -527,6 +529,38 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** ADR-130, Mockup, Code, Tests, Doku
 - **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers („als nächstes“), deshalb als Schritt der laufenden Phase statt als V-Schritt mit Landeplatz 11.16. Phasenumfang: 19 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt. Agenten und Charaktere aus TypingMind sind nicht Teil des Schritts. Nachbesserung 2026-12-09 nach der Abnahme (Rückmeldung des Eigentümers: „die jeweiligen Schritte des Imports sind unübersichtlich“): Fortschritt in fünf Schritten mit laufender Anfrage, Laufzeit und Restzeit (Mockup `mockup-11.19b.html`, genehmigt 2026-12-09); nur Oberfläche (`ui/src/views/ChatProgress.tsx`), keine Änderung an API oder Ablauf. Zweite Nachbesserung 2026-12-09 (Nachtrag ADR-130): Ausweichmodell bei Ablehnung (Aufgabe `chatauslese_ausweich`, Fehlerart `ohne_ergebnis`, nur der abgelehnte Teil wird einmal wiederholt) und Lauf außerhalb der Seite im Speicher des Tabs (übersteht Zurückwischen, Warnung beim Schließen).
+
+#### 11.20: Kanon-Einträge über Welten hinweg abgleichen (ADR-131)
+
+- **Status:** 🟠 IN ARBEIT – Mockup abgenommen 2026-12-09 („Freigeben, bauen“); gebaut, alle lokalen Prüfungen grün, PR #249; offen: CI, Probe des Eigentümers, Merge auf „merge“
+- **Phasentyp-Kontext:** UMSETZUNG (reaktiv, ADR-131)
+- **Abhängigkeiten:** 11.19 (Namensabgleich `group_proposals`, Zusammenführen `build_chat_merge`), 10.1 (Eintrag löschen, ADR-106), 9.9 (Welt löschen, ADR-098), 11.21 (Reflexion zur Reaktiv-Quote)
+- **Freigabepflichtig:** ja – entschieden 2026-12-09 (ADR-131, Wahl des Eigentümers „Dann b“)
+- **Empfohlene Klasse:** Entscheidung – ADR mit Kategorien 2, 4, 5 (Eskalations-Auslöser 1); der Bau danach Routine.
+- **Eingangskriterien:** Mockup vom Eigentümer abgenommen
+- **Anforderungen (ab Klasse M):** FR-040
+- **Zu tun:** `canon.links` (Ablage `system/kanon-verknuepfungen.md`, Prüfsumme, Zustand je Eintrag, mögliche Doppelungen über alle nicht archivierten Welten, `getrennt`, Grenzen) und Methoden an `CanonService`; Aufräumen in `api/flows/removal.py` (Eintrag und Welt löschen); KI-Anfrage zum Bewerten der Fassungen (Vorschlag der besseren als Grundlage mit Begründung, Nachtrag des Eigentümers 2026-12-09) und zum Zusammenführen über Welten in `context` (Grundlage gewinnt, Widersprüche getrennt vom Text) und Ablauf in `api.flows` mit Kostenschätzung, Verbrauchsart `abgleich`, Aufgabe „Kanon abgleichen“; Routen (Gruppen mit Zustand, Doppelungen, verknüpfen, lösen, Abweichung behalten, zusammenführen als Ereignisstrom, speichern); Oberfläche: Seite „Kanon abgleichen“ (`/abgleich`), Hinweis in der Welten-Übersicht, Kasten auf der Eintragsseite; Architektur, README, CHANGELOG.
+- **Akzeptanzkriterien:** Zwei Welten mit je einem Eintrag gleichen Namens (oder gleichen Alias) ergeben eine mögliche Doppelung, Einträge derselben Welt nie; „nicht dasselbe“ blendet das Paar dauerhaft aus; beim Angleichen ist die von der KI als besser bewertete Fassung mit Begründung als Grundlage vorbelegt und änderbar; Verknüpfen und Angleichen (mit und ohne KI) schreibt nach der Vorschau denselben Namen, dieselben Aliasse und denselben Text in alle gewählten Welten, Kennungen, Bilder und Karten bleiben; eine spätere Änderung in einer Welt erscheint als Abweichung auf der Abgleich-Seite und am Eintrag; „Abweichung behalten“ und „Lösen“ wirken wie beschrieben; Löschen eines Eintrags oder einer Welt nimmt die Einträge aus ihren Gruppen; KI-Kontext und `@`-Menü einer Geschichte enthalten weiterhin nur Einträge der eigenen Welt und ihrer Gäste (Test wie `test_other_worlds_never_appear`); nichts wird vor „Speichern“ überschrieben; alle Prüfungen grün; Probe des Eigentümers mit echten Einträgen aus zwei Welten.
+- **Betroffene Module:** canon, context, api, ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** ADR-131, Mockup, Code, Tests, Doku
+- **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers, als Schritt der laufenden Phase wie 11.19. Phasenumfang: 21 Schritte (mit 11.21) bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt.
+
+#### 11.21: Reflexion zur Reaktiv-Quote (ADR-122 bis ADR-131)
+
+- **Status:** ✅ ERLEDIGT 2026-12-09
+- **Phasentyp-Kontext:** UMSETZUNG – Reflexions-Schritt nach `docs/project-context.md` Abschnitt 6 (Reaktiv-Schwellenwert), ausgelöst durch ADR-131
+- **Abhängigkeiten:** keine
+- **Freigabepflichtig:** nein – Ergebnis ohne Architekturänderung; ein Umbau wäre als Entscheidung nach Abschnitt 4 vorgelegt worden
+- **Empfohlene Klasse:** Entscheidung – Eskalations-Auslöser 5 (Reaktiv-Quote überschritten).
+- **Eingangskriterien:** Reaktiv-Quote über 30 % (4 / 10 nach ADR-131)
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** die vier reaktiven ADRs im Fenster auf ihre Ursache prüfen; klären, ob die Architektur umgebaut werden muss.
+- **Akzeptanzkriterien:** Ursache je ADR mit Beleg benannt; Entscheidung „Umbau nötig / nicht nötig“ begründet; Ergebnis hier und im Logbuch.
+- **Betroffene Module:** keine
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** dieser Eintrag, Logbuch
+- **Notizen:** **Ergebnis:** Kein Architektur-Umbau nötig. (1) ADR-124: Nachbesserung nach der Probe des Eigentümers, neue Route im vorhandenen Ablauf `figure_looks`. (2) ADR-129: Anbieter auf Wunsch des Eigentümers entfernt; die Schnittstelle `ImageProvider` (ADR-115) trug das ohne Umbau. (3) ADR-130 und (4) ADR-131: neue Wünsche des Eigentümers, die auf vorhandenen Bausteinen aufsetzen (Import-Vorschau ADR-012, Namensabgleich `group_proposals`, `system/`-Ablage ADR-126, `update_entry`). Keiner der vier ADRs ändert Modulgrenzen oder stuft einen Bestandteil herab. **Muster:** Die Quote steigt, weil neue Wünsche direkt als Schritte der laufenden Phase angelegt werden (11.17, 11.18, 11.19, 11.20) statt als V-Schritte mit Landeplatz 11.16 – auf ausdrücklichen Wunsch des Eigentümers („als nächstes“). Das ist Planungs-, nicht Architekturdruck. **Folge:** keine neue Regel; bei der Planung der nächsten Ausbaustufe (11.16) prüfen, ob die Phase Raum für laufende Wünsche vorsieht. Die Quote sinkt mit den nächsten nicht reaktiven ADRs; ein weiterer reaktiver ADR im Fenster löst die Reflexion erneut aus.
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 
@@ -1862,6 +1896,22 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
+
+#### V.60: Lesbarkeit vorhandener Seiten – stimmige Einrückung und Spalten
+
+- **Status:** ⚪ OFFEN (angelegt 2026-12-09) – wird auf Wunsch des Eigentümers sofort in einer eigenen Session bearbeitet, nicht erst mit 11.16
+- **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
+- **Abhängigkeiten:** keine
+- **Freigabepflichtig:** nein – nur Darstellung; Vorher/Nachher-Vorlage zur Abnahme durch den Eigentümer
+- **Empfohlene Klasse:** Routine – Darstellung ohne Architekturwirkung.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** vorhandene Seiten auf uneinheitliche Einrückung prüfen (Zeilen mit Name, Wert und Zustand nicht untereinander, Unterzeilen nicht bündig mit dem Text darüber), Liste der Stellen mit Bildschirmfotos bei 1280 und 390 Pixel Breite, Vorlage, dann angleichen.
+- **Akzeptanzkriterien:** Vorher/Nachher-Fotos je Seite; Eigentümer bestätigt die Lesbarkeit.
+- **Betroffene Module:** ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Fotos, Code
+- **Notizen:** Eigentümer 2026-12-09 zum Mockup 11.20: „Besser, berücksichtige sowas in Zukunft, auch die vorhandenen Seiten sind teilweise schwer zu Lesen“. Für neue Mockups und Seiten gilt das ab sofort; dieser Schritt betrifft den Bestand.
 
 #### V.59: Neuen Bildanbieter wählen (nach dem Ende von Runware)
 

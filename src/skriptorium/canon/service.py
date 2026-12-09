@@ -34,6 +34,12 @@ from skriptorium.canon.layout import (
     MAX_MAPS_PER_WORLD,
     MAX_MARKERS_PER_MAP,
 )
+from skriptorium.canon.links import (
+    Candidate,
+    EntryRef,
+    LinkGroup,
+    LinkStore,
+)
 from skriptorium.canon.maps import MapStore
 from skriptorium.canon.models import (
     KEEP,
@@ -78,6 +84,7 @@ class CanonService:
         self._maps = MapStore(store, self._worlds, self._entries)
         self._images = ImageStore(store, self._entries)
         self._imports = ImportStore(self._worlds, self._entries)
+        self._links = LinkStore(store, self._worlds, self._entries)
 
     # --- worlds ---------------------------------------------------------------------------
 
@@ -171,6 +178,7 @@ class CanonService:
             StorageError: The folder could not be moved aside; nothing is changed.
         """
         self._worlds.delete_world(world_id, name)
+        self._links.forget_world(world_id)
 
     # --- maps of a world (step 7.10, ADR-073) -----------------------------------------------
 
@@ -313,6 +321,7 @@ class CanonService:
         for image in self._entries.delete_entry(world_id, entry_id):
             self._images.delete_image_file(world_id, image)
         self._maps.drop_markers(world_id, entry_id)
+        self._links.forget_entry(world_id, entry_id)
 
     # --- images of canon entries (step 7.6, ADR-072) ------------------------------------
 
@@ -451,4 +460,92 @@ class CanonService:
         """
         return self._imports.apply_import(
             world_id, markdown, categories=categories, overwrite=overwrite
+        )
+
+    # --- entries linked across worlds (step 11.20, ADR-131) ---------------------------------
+
+    def link_groups(self) -> list[LinkGroup]:
+        """All groups of linked entries, those with a difference first.
+
+        Raises:
+            InvalidInput: The file of the groups is broken.
+        """
+        return self._links.groups()
+
+    def link_group(self, group_id: str) -> LinkGroup:
+        """One group of linked entries.
+
+        Raises:
+            NotFound: No such group.
+            InvalidInput: The file of the groups is broken.
+        """
+        return self._links.group(group_id)
+
+    def link_group_of(self, world_id: str, entry_id: str) -> LinkGroup | None:
+        """The group of an entry, or ``None``.
+
+        Raises:
+            InvalidInput: The file of the groups is broken or an identifier is invalid.
+        """
+        return self._links.group_of(world_id, entry_id)
+
+    def link_candidates(self) -> list[Candidate]:
+        """Entries of different worlds with a common name or alias, not yet linked.
+
+        Raises:
+            InvalidInput: The file of the groups is broken.
+        """
+        return self._links.candidates()
+
+    def link_entries(self, refs: Sequence[EntryRef]) -> LinkGroup:
+        """Link entries of different worlds (into an existing group of one of them, if any).
+
+        Raises:
+            NotFound: An entry or its world does not exist.
+            InvalidInput: Fewer than two, too many, two of one world, or of two groups.
+        """
+        return self._links.link(refs)
+
+    def mark_apart(self, refs: Sequence[EntryRef]) -> None:
+        """Remember that the entries do not mean the same.
+
+        Raises:
+            InvalidInput: Fewer than two entries, or too many pairs.
+        """
+        self._links.mark_apart(refs)
+
+    def unlink_entry(self, group_id: str, ref: EntryRef) -> LinkGroup | None:
+        """Take an entry out of its group; ``None`` if the group ends.
+
+        Raises:
+            NotFound: No such group, or the entry is not in it.
+        """
+        return self._links.unlink(group_id, ref)
+
+    def accept_entry(self, group_id: str, ref: EntryRef) -> LinkGroup:
+        """Keep a changed entry as it is; it counts as unchanged until changed again.
+
+        Raises:
+            NotFound: No such group, the entry is not in it or no longer exists.
+        """
+        return self._links.accept(group_id, ref)
+
+    def align_entries(
+        self,
+        group_id: str,
+        refs: Sequence[EntryRef],
+        *,
+        name: str,
+        aliases: Sequence[str],
+        category: Category,
+        body: str,
+    ) -> LinkGroup:
+        """Write the same name, aliases, category and text into the chosen entries of a group.
+
+        Raises:
+            NotFound: No such group, an entry is not in it or no longer exists.
+            InvalidInput: No entry or an empty name.
+        """
+        return self._links.apply(
+            group_id, refs, name=name, aliases=aliases, category=category, body=body
         )

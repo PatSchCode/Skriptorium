@@ -198,6 +198,64 @@ describe("App", () => {
     expect(window.location.hash).toBe("#/");
   });
 
+  it("opens the canon alignment from the worlds and goes back (step 11.20)", async () => {
+    const member = (world: string, name: string) => ({
+      world,
+      world_name: name,
+      entry: "kael",
+      name: "Kael",
+      category: "figur",
+      state: "geaendert",
+      archived: false,
+    });
+    const group = {
+      id: "a1b2c3d4",
+      name: "Kael",
+      category: "figur",
+      entries: [
+        member("salzmark", "Die Salzmark"),
+        member("nebelland", "Nebelland"),
+      ],
+      differs: true,
+    };
+    fakeApi({
+      ...loggedIn,
+      "GET /api/worlds": ok([
+        WORLD,
+        { ...WORLD, id: "nebelland", name: "Nebelland" },
+      ]),
+      "GET /api/canon-links": ok({
+        groups: [group],
+        candidates: [],
+        differing: 2,
+      }),
+      "GET /api/canon-links/a1b2c3d4": ok(group),
+      "GET /api/models": ok(modelList(["m"])),
+      "GET /api/worlds/*/entries/kael": fail(404, "fehlt"),
+    });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(
+      await screen.findByRole("link", {
+        name: "Kanon abgleichen · 2 Abweichungen",
+      }),
+    );
+    expect(window.location.hash).toBe("#/abgleich");
+    await user.click(
+      await screen.findByRole("button", { name: "Angleichen …" }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Kael angleichen" }),
+    ).toBeDefined();
+    expect(window.location.hash).toBe("#/abgleich/a1b2c3d4");
+    await user.click(
+      screen.getByRole("button", { name: "← Kanon abgleichen" }),
+    );
+    expect(
+      await screen.findByRole("region", { name: "Abweichungen" }),
+    ).toBeDefined();
+  });
+
   it("opens and closes the menu on small screens", async () => {
     fakeApi({ ...loggedIn, "GET /api/worlds/salzmark/stories": ok([STORY]) });
     const user = userEvent.setup();

@@ -115,7 +115,8 @@ export type ModelTask =
   | "figurenassistent"
   | "bilderzeugung"
   | "chatauslese"
-  | "chatauslese_ausweich";
+  | "chatauslese_ausweich"
+  | "abgleich";
 
 /** The saved model per task; `null` means the preset of the program. */
 export type TaskModels = Record<ModelTask, string | null>;

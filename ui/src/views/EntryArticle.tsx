@@ -1,6 +1,7 @@
 import { api, CATEGORIES, type CanonEntry } from "../api";
 import { useState } from "react";
 import { appearanceOf, imageDescriptionOf } from "../imagePrompts";
+import { LinkBox } from "./LinkBox";
 import { AppearanceExtract } from "./AppearanceExtract";
 import { FigureLooks } from "./FigureLooks";
 import { EntryImages } from "./EntryImages";
@@ -111,6 +112,7 @@ export function EntryArticle({
         <EntryText text={current.body} name={current.name} links={links} />
       )}
       {links !== undefined && <IncomingLinks current={current} links={links} />}
+      {!compact && !guest && <LinkBox entry={current} />}
     </article>
   );
 }

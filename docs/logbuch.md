@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 16:15 – [GELÖST] 11.20 gebaut: Kanon über Welten abgleichen
+
+- **Anlass:** Eigentümer hat das Mockup 11.20 freigegeben („Freigeben, bauen“); Nachträge „bessere Fassung vorschlagen“ und „stimmig eingerückt“ eingebaut.
+- **Gebaut:** `canon.links` (Gruppen, Zustand über Prüfsumme, Doppelungen per Union-Find über Namen und Aliasse, „nicht dasselbe“), Methoden an `CanonService` samt Aufräumen beim Löschen; `context.linking` (Bewerten, Zusammenführen); `api.flows.linking`, `api.link_routes` (`/api/canon-links`); Verbrauch und Aufgabe `abgleich`. Oberfläche: Seite „Kanon abgleichen“ (`/abgleich`), Angleich-Seite (`/abgleich/:group`) mit automatischer Bewertung beim Öffnen, Kasten „Verknüpft mit“ am Eintrag, Knopf in der Welten-Übersicht. Feste Spalten je Zeilenart (`.link-row`), Bildschirmfotos bei 1280 und 390 px geprüft.
+- **Abweichungen vom ADR:** kein gestaffeltes Zusammenführen, keine Ereignisströme, Aufräumen im `CanonService` – Nachtrag in ADR-131.
+- **Reibungen:** (1) React-Compiler-Lint verbietet `setState` direkt im Effekt und memoisierte Callbacks mit Zustand → Schätzung mit Schlüssel im Zustand, Bewertung als gewöhnliche Funktion. (2) `useNavigate` außerhalb eines Routers brach 18 vorhandene Tests (Kanon wird in Tests ohne Router gerendert) → Kasten und Welten-Knopf gehen über den Hash. (3) Abdeckungsschwelle (98 % Zeilen, 94 % Zweige) erst nach Fehler- und Randfall-Tests erreicht. (4) Doppelungszeile hatte vier Spalten bei drei im Raster → Alias rutschte unter das Kästchen; Raster auf `1.2em 14ch max-content 1fr`.
+- **Prüfungen:** ruff, mypy, bandit, pytest (1412 grün; 4 Fehlschläge und 10 Fehler nur in der Sandbox ohne Netz zur Passwortprüfung, wie auf `main`), Abdeckung Server 99 %; tsc, eslint, prettier, vitest 684 grün mit Abdeckung über der Schwelle.
+
 ### 2026-12-09 15:40 – [BEOBACHTUNG] Nachbesserung 11.19: Ausweichmodell und Laufschutz
 
 - Rückmeldungen des Eigentümers: Grok lehnt bei langen Chats Teile ab (Erwachseneninhalte), Wechsel von Hand galt für den Rest des Laufs; ein 15-Minuten-Lauf ging durch Zurückwischen verloren. Entscheidungen per Auswahlkarte: „Automatisch, nur für diesen Teil“ und „Weiterlaufen, solange der Tab offen ist“. Festgehalten als Nachtrag zu ADR-130.
@@ -36,6 +44,21 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - Reibung: Der Lauf-Speicher je Welt überlebt zwischen Tests – `forgetRuns()` im `afterEach` der Import-Tests nötig.
 - Server-Tests in der Cloud-Session: 8 Fehler und 4 Ausfälle in Tests mit `create_app` ohne Fake für Pwned Passwords („Passwortprüfung nicht erreichbar“, kein Netz zur Prüfung aus dem Container); unabhängig von dieser Änderung, CI prüft mit Netz.
 - Weltübergreifender Abgleich von Kanon-Einträgen (neuer Wunsch) läuft in einem eigenen Strang.
+
+### 2026-12-09 15:05 – [ADR-ANGELEGT] ADR-131: Kanon über Welten abgleichen (11.20); Reflexion 11.21
+
+- **Anlass:** Eigentümer: „die Kanon Einträge sollen Global abgeglichen werden können, manche Einträge werden in mehreren Welten seperat erfasst und genutzt, die sollen vereinheitlicht werden können“. Datenmodell geprüft: jeder Eintrag ist eine Datei in genau einer Welt; weltübergreifend nur Gäste je Geschichte (FR-017); Vision schließt eine weltübergreifende Ebene aus (FR-001).
+- **Auswahl:** A einmal zusammenführen, B zusammenführen und verknüpft (Empfehlung), C ein gemeinsamer Eintrag (Vision-Pivot). Rückfrage des Eigentümers, ob A und B beliebig wiederholbar sind – ja, Unterschied: B merkt sich die Gruppe und zeigt Abweichungen. Wahl: B.
+- **Festgelegt von der KI im ADR (zur Abnahme mit dem Mockup):** zentrale Ablage `system/kanon-verknuepfungen.md` statt Kopffeld je Eintrag; Abweichung über Prüfsumme aus Name, Aliassen und Text; „nicht dasselbe“ wird gemerkt; Grundlage gewinnt bei Widersprüchen; eigene Seite `/abgleich` und Kasten am Eintrag.
+- **Fahrplan:** 11.20 angelegt (🔵, wartet auf Abnahme des Mockups), FR-040 (Kann).
+- **Reaktiv-Quote:** 4 / 10 (40 %) über ADR-122 bis ADR-131 – erstmals über der Schwelle. Reflexions-Schritt 11.21 angelegt und durchgeführt: Ursache sind neue Wünsche des Eigentümers (130, 131), ein Anbieterwechsel (129) und eine Nachbesserung nach Probe (124), keine Schwäche der Architektur; kein Umbau. Prüfpunkt für 11.16: Raum für laufende Wünsche in der Phasenplanung.
+
+### 2026-12-09 14:27 – [SESSIONSTART] Cloud-Session: Kanon über Welten abgleichen
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`), Mac nicht gekoppelt; kein Server-Eingriff vorgesehen.
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session. Auftrag mit ADR (Eskalations-Auslöser 1) und Reflexion (Auslöser 5) – Klasse passt.
+- **Nachtrag:** Der Eintrag entstand erst mit dem ADR. Gelesen vor der ersten Änderung: aktueller Stand und Phase 11 im Fahrplan, Teil A und ADR-130, Vision Abschnitte 4–5, FR-001/FR-017/FR-024/FR-039, Architektur zu `canon` und `context`, `canon/models.py`, `canon/entries.py`, `canon/importers/proposals.py`, `api/flows/removal.py`, `context/chat_reading.py`, Logbuch ab dem letzten `[SESSIONENDE]`.
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
 
 ### 2026-12-09 13:00 – [BEOBACHTUNG] Nachbesserung 11.19: Fortschrittsanzeige
 

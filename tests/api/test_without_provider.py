@@ -57,3 +57,11 @@ def test_chats_are_not_read_without_a_key(
     response = keyless.post(f"{WORLD}/{path}", json=body)
     assert response.status_code == 503
     assert response.json()["detail"] == "KI-Anbieter nicht eingerichtet"
+
+
+@pytest.mark.parametrize("path", ["rate", "merge"])
+def test_linked_entries_are_not_compared_without_a_key(keyless: TestClient, path: str) -> None:
+    body = {"entries": [{"world": "a", "entry": "b"}, {"world": "c", "entry": "d"}], "basis": 0}
+    response = keyless.post(f"/api/canon-links/0a0a0a0a/{path}", json=body)
+    assert response.status_code == 503
+    assert response.json()["detail"] == "KI-Anbieter nicht eingerichtet"

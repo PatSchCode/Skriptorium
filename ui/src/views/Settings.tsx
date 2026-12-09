@@ -74,6 +74,12 @@ const TASKS: readonly {
     none: "kein Ausweichmodell",
   },
   {
+    task: "abgleich",
+    label: "Kanon abgleichen",
+    note: "ohne eigenes Modell das des Weltenbauers",
+    kind: "text",
+  },
+  {
     task: "bilderzeugung",
     label: "Bilder erzeugen",
     note: "Bildmodelle",

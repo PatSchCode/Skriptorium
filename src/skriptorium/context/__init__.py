@@ -4,6 +4,7 @@ from skriptorium.context.appearance import NO_APPEARANCE
 from skriptorium.context.builder import ContextBuilder
 from skriptorium.context.chat_reading import SECTION_TOKENS, proposal_block
 from skriptorium.context.figure_looks import MIN_AGE, check_answers
+from skriptorium.context.linking import CONTRADICTIONS, LinkVersion
 from skriptorium.context.manuscript_hits import MAX_HITS_TOKENS, HitsQuery, ManuscriptHits
 from skriptorium.context.parts import (
     CHARS_PER_TOKEN,
@@ -28,6 +29,7 @@ from skriptorium.context.writing import (
 __all__ = [
     "CHARS_PER_TOKEN",
     "CONFLICT_MARKER",
+    "CONTRADICTIONS",
     "DEFAULT_LENGTH",
     "LENGTHS",
     "MAX_BUDGET",
@@ -44,6 +46,7 @@ __all__ = [
     "ContextTooLarge",
     "HitsQuery",
     "Length",
+    "LinkVersion",
     "ManuscriptHits",
     "PromptMessage",
     "Role",

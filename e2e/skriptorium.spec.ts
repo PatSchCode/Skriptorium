@@ -122,6 +122,7 @@ async function withImageModel(page: Page) {
         bilderzeugung: null,
         chatauslese: null,
         chatauslese_ausweich: null,
+        abgleich: null,
       },
       catalog: [
         {

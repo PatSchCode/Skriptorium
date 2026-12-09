@@ -44,6 +44,7 @@ Kind = Literal[
     "aussehen",
     "figurenassistent",
     "chatauslese",
+    "abgleich",
 ]
 
 
