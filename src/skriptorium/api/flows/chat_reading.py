@@ -32,6 +32,7 @@ from skriptorium.api.flows.writing import error_kind
 from skriptorium.api.usage import Kind
 from skriptorium.canon import Category, ChatMessage
 from skriptorium.context import (
+    PROPOSAL_FENCE,
     BuiltContext,
     ContextBuilder,
     ContextTooLarge,
@@ -41,6 +42,8 @@ from skriptorium.context import (
 from skriptorium.storage import InvalidInput
 
 KIND: Final[Kind] = "chatauslese"
+# An answer without a proposal block: the model did not do the task, mostly a refusal in words.
+NO_RESULT: Final = "ohne_ergebnis"
 # Room for the proposals of a long section.
 READ_MAX_OUTPUT_TOKENS: Final = 4000
 # One entry, merged from its versions.
@@ -345,10 +348,12 @@ async def _ask(
             record(KIND, request.model, usage, outcome)
     if outcome != "ok" or usage is None:
         return Answer("", 1, 0, 0, None, outcome)
+    text = "".join(parts)
     return Answer(
-        proposal_block("".join(parts)),
+        proposal_block(text),
         1,
         usage.input_tokens or 0,
         usage.output_tokens or 0,
         usage.cost_usd,
+        None if f"```{PROPOSAL_FENCE}" in text else NO_RESULT,
     )

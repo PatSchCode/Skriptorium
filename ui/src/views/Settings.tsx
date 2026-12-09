@@ -20,6 +20,8 @@ const TASKS: readonly {
   label: string;
   note?: string;
   kind: TaskKind;
+  /** Text of the empty choice, if not the preset of the program. */
+  none?: string;
 }[] = [
   {
     task: "schreiben",
@@ -63,6 +65,13 @@ const TASKS: readonly {
     label: "Chats auslesen",
     note: "ohne eigenes Modell das des Weltenbauers",
     kind: "text",
+  },
+  {
+    task: "chatauslese_ausweich",
+    label: "Chats auslesen: Ausweichmodell",
+    note: "nur für Abschnitte und Einträge, die das Modell ablehnt",
+    kind: "text",
+    none: "kein Ausweichmodell",
   },
   {
     task: "bilderzeugung",
@@ -133,7 +142,9 @@ export function Settings() {
                 label={row.label}
                 note={row.note}
                 saved={list.tasks[row.task]}
-                presetLabel={presetLabel(row.kind, list, programImage)}
+                presetLabel={
+                  row.none ?? presetLabel(row.kind, list, programImage)
+                }
                 choices={choices(
                   row.kind,
                   list.tasks[row.task],

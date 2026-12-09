@@ -1558,7 +1558,8 @@
         "aussehen": null,
         "figurenassistent": null,
         "bilderzeugung": null,
-        "chatauslese": null
+        "chatauslese": null,
+        "chatauslese_ausweich": null
       },
       "catalog": [
         {
@@ -1633,7 +1634,8 @@
         "aussehen": null,
         "figurenassistent": null,
         "bilderzeugung": null,
-        "chatauslese": null
+        "chatauslese": null,
+        "chatauslese_ausweich": null
       },
       "catalog": [
         {
@@ -1708,7 +1710,8 @@
         "aussehen": null,
         "figurenassistent": null,
         "bilderzeugung": null,
-        "chatauslese": null
+        "chatauslese": null,
+        "chatauslese_ausweich": null
       },
       "catalog": [
         {

@@ -4,10 +4,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ChatAnswer, ChatList, ImportPreview } from "../api";
 import { fail, fakeApi, modelList, ok } from "../../fake-api";
 import { ChatImport } from "./ChatImport";
+import { anyRunning, forgetRuns, guardUnload } from "./chatRunner";
 import { Import } from "./Import";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  forgetRuns();
 });
 
 const BASE = "/api/worlds/salzmark";
@@ -486,5 +488,211 @@ describe("Import with chats", () => {
     expect(
       within(note as HTMLElement).getByText(/Kosten 0,03 \$/),
     ).toBeDefined();
+  });
+});
+
+describe("ChatImport fallback model", () => {
+  const TASKS = {
+    chatauslese: "x-ai/grok-4.7",
+    chatauslese_ausweich: "qwen/qwen3.8",
+  };
+
+  function identityGroup() {
+    return (body: unknown) =>
+      ok({
+        ready: (body as { proposals: string[] }).proposals
+          .map((part) => part.trim())
+          .join("\n\n"),
+        groups: [],
+      })();
+  }
+
+  it("retries only a refused section with the fallback model", async () => {
+    const onResult = vi.fn();
+    const { calls } = fakeApi({
+      "GET /api/models": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], TASKS),
+      ),
+      [`POST ${BASE}/import/typingmind`]: ok(LIST),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: reading([
+        answer("# Orte\n\n## Riff\n"),
+        answer("", { failure: "ohne_ergebnis" }),
+        answer("# Orte\n\n## Weißes Auge\n"),
+        answer("# Orte\n\n## Leuchtturm\n"),
+      ]),
+      [`POST ${BASE}/chats/group`]: identityGroup(),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledTimes(1);
+    });
+    const models = calls
+      .filter((call) => call.path.endsWith("/chats/read"))
+      .map((call) => (call.body as { model: string }).model);
+    expect(models).toEqual([
+      "x-ai/grok-4.7",
+      "x-ai/grok-4.7",
+      "qwen/qwen3.8",
+      "x-ai/grok-4.7",
+    ]);
+    expect(onResult.mock.calls[0]?.[0]).toBe(
+      "# Orte\n\n## Riff\n\n# Orte\n\n## Weißes Auge\n\n# Orte\n\n## Leuchtturm",
+    );
+    expect(onResult.mock.calls[0]?.[1]).toContain(" 1 mit dem Ausweichmodell.");
+  });
+
+  it("stops when the fallback model refuses as well", async () => {
+    fakeApi({
+      "GET /api/models": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], TASKS),
+      ),
+      [`POST ${BASE}/import/typingmind`]: ok(LIST),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: ok(answer("", { failure: "abgelehnt" })),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={vi.fn()} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    expect(
+      await screen.findByText(
+        "Der Anbieter hat die Anfrage abgelehnt. Auch das Ausweichmodell hat nicht geliefert.",
+      ),
+    ).toBeDefined();
+  });
+
+  it("merges a refused entry with the fallback model", async () => {
+    const onResult = vi.fn();
+    const { calls } = fakeApi({
+      "GET /api/models": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], TASKS),
+      ),
+      [`POST ${BASE}/import/typingmind`]: ok({
+        ...LIST,
+        chats: [LIST.chats[1]],
+      }),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: ok(answer("# Figuren\n\n## Kael\n")),
+      [`POST ${BASE}/chats/group`]: ok({
+        ready: "",
+        groups: [
+          {
+            name: "Kael",
+            category: null,
+            existing: "kael",
+            versions: ["## Kael", "## Kael"],
+          },
+        ],
+      }),
+      [`POST ${BASE}/chats/merge`]: reading([
+        answer("", { failure: "abgelehnt" }),
+        answer("# Figuren\n\n## Kael\n\nNeu."),
+      ]),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledTimes(1);
+    });
+    expect(
+      calls
+        .filter((call) => call.path.endsWith("/chats/merge"))
+        .map((call) => (call.body as { model: string }).model),
+    ).toEqual(["x-ai/grok-4.7", "qwen/qwen3.8"]);
+    expect(onResult.mock.calls[0]?.[0]).toBe("# Figuren\n\n## Kael\n\nNeu.");
+  });
+
+  it("saves the chosen fallback model as the preset of its task", async () => {
+    const { calls } = fakeApi({
+      "GET /api/models": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], {
+          chatauslese: "x-ai/grok-4.7",
+        }),
+      ),
+      "PUT /api/models/aufgaben": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], TASKS),
+      ),
+      [`POST ${BASE}/import/typingmind`]: ok(LIST),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={vi.fn()} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    const select = await screen.findByLabelText("Ausweichmodell bei Ablehnung");
+    await user.selectOptions(select, "qwen/qwen3.8");
+    await waitFor(() => {
+      const put = calls.find((call) => call.path === "/api/models/aufgaben");
+      expect(
+        (put?.body as { tasks: Record<string, unknown> } | undefined)?.tasks
+          .chatauslese_ausweich,
+      ).toBe("qwen/qwen3.8");
+    });
+  });
+});
+
+describe("ChatImport run outside the page", () => {
+  it("goes on after leaving the page and delivers the result on return", async () => {
+    const onResult = vi.fn();
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    fakeApi({
+      "GET /api/models": ok(modelList(["x-ai/grok-4.7"])),
+      [`POST ${BASE}/import/typingmind`]: ok({
+        ...LIST,
+        chats: [LIST.chats[1]],
+      }),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: ok(answer("# Orte\n\n## Riff\n")),
+      [`POST ${BASE}/chats/group`]: ok({
+        ready: "# Orte\n\n## Riff\n",
+        groups: [],
+      }),
+    });
+    const fetchBefore = globalThis.fetch;
+    vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+      if (input.endsWith("/chats/read")) {
+        await held;
+      }
+      return fetchBefore(input, init);
+    });
+    const user = userEvent.setup();
+    const first = render(<ChatImport world="salzmark" onResult={vi.fn()} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    await screen.findByRole("button", { name: "Abbrechen" });
+    first.unmount();
+
+    expect(anyRunning()).toBe(true);
+    const event = new Event("beforeunload", { cancelable: true });
+    guardUnload(event);
+    expect(event.defaultPrevented).toBe(true);
+
+    release();
+    await waitFor(() => {
+      expect(anyRunning()).toBe(false);
+    });
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledWith(
+        "# Orte\n\n## Riff",
+        expect.stringContaining("Aus 1 Chat ausgelesen"),
+      );
+    });
+    const quiet = new Event("beforeunload", { cancelable: true });
+    guardUnload(quiet);
+    expect(quiet.defaultPrevented).toBe(false);
   });
 });
