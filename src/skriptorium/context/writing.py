@@ -100,6 +100,9 @@ class Request:
     included: set[tuple[str, str]] = field(default_factory=set)
     # Led characters without a canon entry.
     missing: list[str] = field(default_factory=list)
+    # Keys of the entries that came in as references of named entries or led characters; the
+    # request keeps them in front of the other filled entries (ADR-133).
+    references: set[tuple[str, str]] = field(default_factory=set)
 
 
 def _frame_parts(request: Request) -> list[Part]:

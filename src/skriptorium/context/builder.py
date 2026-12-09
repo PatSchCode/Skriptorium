@@ -5,8 +5,10 @@ all rules and the timeline; (2) entries named with ``@``, the characters the aut
 the facts of the story; (3) overall
 summary and chapter summaries; (4) the last manuscript pages verbatim, then further canon
 entries of the world until the budget is used (precision before step 3.2,
-docs/architecture.md section 3). If (1)-(3) and the instruction do not fit, the request is
-refused - nothing the author named is left out silently.
+docs/architecture.md section 3). Further entries get a share before the pages (``CANON_SHARE``)
+and passages of earlier chapters another (``FINDINGS_SHARE``); both are chosen by the scene -
+instruction and end of the chapter - in ``relevance`` (step 11.25, ADR-133). If (1)-(3) and
+the instruction do not fit, the request is refused - nothing the author named is left out silently.
 
 A continuation goes on right after the chapter's last words (step 5.8): a short note before the
 instruction quotes the end of the current chapter and asks for no opening that re-introduces
@@ -76,11 +78,11 @@ from skriptorium.context.parts import (
     Role,
     category_rank,
     check_budget,
-    in_category_order,
     render,
     render_known,
 )
 from skriptorium.context.readable import readable
+from skriptorium.context.relevance import Scene, findings, rank_entries, scene
 from skriptorium.context.summaries import (
     build_chapter_summary,
     build_story_summary,
@@ -107,8 +109,11 @@ from skriptorium.context.writing import (
 from skriptorium.manuscript import ManuscriptService, Story
 
 # Share of the capacity that not-named canon entries get before the last pages (step 6.3,
-# ADR-062); what does not fit there fills the rest after the pages, as before.
-CANON_SHARE: Final = 0.3
+# ADR-062; 35 % since ADR-133); what does not fit there fills the rest after the pages.
+CANON_SHARE: Final = 0.35
+# Share reserved for passages of earlier chapters that fit the scene (ADR-133); what they do
+# not use goes to the last pages.
+FINDINGS_SHARE: Final = 0.1
 
 # Private helpers that tests and spikes reach for under these names.
 _opening = opening
@@ -158,12 +163,26 @@ class ContextBuilder:
         state = story_state(request.story, request.chapters, chapter_number)
         closing = closing_parts(request, instruction, length, pictured)
         remaining = remaining_room([*fixed, *state, *closing], budget)
-        canon_room = min(remaining, math.floor(budget / SAFETY_MARGIN * CANON_SHARE))
-        canon = _filler_parts(request, canon_room)
-        remaining -= sum(part.block.tokens for part in canon)
+        at = scene(instruction, request.current)
+        capacity = math.floor(budget / SAFETY_MARGIN)
+        canon_room = min(remaining, math.floor(capacity * CANON_SHARE))
+        canon = _filler_parts(request, canon_room, at)
+        remaining -= sum(part.block.tokens for _, part in canon)
+        # Findings leave out what the last pages could hold at most; what they do not use of
+        # their share goes to the pages.
+        widest, _ = last_pages(request.chapters, request.current, remaining)
+        covered = "\n\n".join(part.text for part in widest)
+        reserve = min(math.floor(capacity * FINDINGS_SHARE), remaining // 2)
+        found = findings(request.chapters, request.current, covered, at, reserve)
+        remaining -= found.block.tokens if found else 0
         pages, remaining = last_pages(request.chapters, request.current, remaining)
-        filler = _filler_parts(request, remaining)
-        return assemble([*fixed, *canon, *filler], [*state, *pages, *closing], request.missing)
+        filler = _filler_parts(request, remaining, at)
+        entries = _in_request_order(request, [*canon, *filler])
+        return assemble(
+            [*fixed, *entries],
+            [*state, *([found] if found else []), *pages, *closing],
+            request.missing,
+        )
 
     def _load_request(
         self, world_id: str, story_id: str, chapter_number: int, references: Sequence[str]
@@ -372,22 +391,37 @@ class ContextBuilder:
         )
 
 
-def _filler_parts(request: Request, remaining: int) -> list[Part]:
-    """Entries the named ones and the led characters refer to, then further entries of the
-    world, then guests, while they fit into ``remaining`` (step 8.11, ADR-088).
+def _filler_parts(request: Request, remaining: int, at: Scene) -> list[tuple[Known, Part]]:
+    """Entries the named ones and the led characters refer to (step 8.11, ADR-088), then the
+    further entries of the world in the order of the scene, then the guests in the same way
+    (owner, step 3.7; ADR-133), while they fit into ``remaining``.
 
     Taken entries count as included, so a second call (after the last pages) adds only the rest.
     """
-    filler: list[Part] = []
+    filler: list[tuple[Known, Part]] = []
     candidates = reference_candidates(request)
-    candidates += [Known(entry) for entry in in_category_order(request.entries)]
-    candidates += sorted(request.guests, key=lambda g: category_rank(g.entry))
+    references = {known.key for known in candidates}
+    candidates += rank_entries([Known(entry) for entry in request.entries], at)
+    candidates += rank_entries(request.guests, at)
     for known in candidates:
         if known.key in request.included:
             continue
         part = Part("auffuellung", known.entry.name, render_known(known))
         if part.block.tokens <= remaining:
-            filler.append(part)
+            filler.append((known, part))
             remaining -= part.block.tokens
             request.included.add(known.key)
+    request.references.update(references)
     return filler
+
+
+def _in_request_order(request: Request, filler: Sequence[tuple[Known, Part]]) -> list[Part]:
+    """Filled entries in a fixed order, so the start of the request stays the same from one
+    request to the next and caches apply (ADR-133): referenced entries in their order first,
+    then entries of the world, then guests, each in category order."""
+    first = [part for known, part in filler if known.key in request.references]
+    rest = sorted(
+        (kp for kp in filler if kp[0].key not in request.references),
+        key=lambda kp: (kp[0].home is not None, category_rank(kp[0].entry)),
+    )
+    return [*first, *(part for _, part in rest)]

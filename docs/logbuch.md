@@ -29,6 +29,15 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 01:00 – [GELÖST] 11.25 gebaut: Kontext-Auswahl nach der Szene (ADR-133)
+
+- **Anlass:** Eigentümer wählte „A einbauen“ (Auswahlkarte nach dem Bericht V.61).
+- **ADR-ANGELEGT:** ADR-133 `[REAKTIV]`; Reaktiv-Quote 6 / 10, Reflexion 11.26: kein Umbau (Änderung nur innerhalb `context`).
+- **Reibung (Nummern):** Der Budget-Versuch hieß auf dem Zweig 11.22, main hatte 11.22/11.23 inzwischen für ADR-132 vergeben – beim Zusammenführen in 11.24 umbenannt (Fahrplan, Logbuch, Bericht, Spike).
+- **Gebaut:** Untermodul `context.relevance` (Rangfolge per SQLite FTS5 im Arbeitsspeicher, Nennung in der Anweisung auch gebeugt, Fundstellen früherer Kapitel); `ContextBuilder.build` mit `CANON_SHARE` 0,35 und `FINDINGS_SHARE` 0,1; Auffüllung in fester Reihenfolge (Verweise, Welt, Gäste, je Kategorie) für den Cache.
+- **Abweichung vom Spike:** Fundstellen meiden alles, was die letzten Seiten ohne Fundstellen erreichen würden; ungenutzter Anteil geht an die Seiten statt an die Auffüllung (ein bestehender Test zum Kanon-Anteil zeigte das). Gäste bleiben nach den Einträgen der Welt (Eigentümer 3.7) – erste Fassung des ADR hatte sie gleichgestellt, berichtigt.
+- **Prüfungen:** pytest 1443 grün (4 Fehlschläge und 10 Fehler „ohne Anbieter“ nur in der Sandbox, wie bekannt), Abdeckung 99 %, `context.relevance` und `context.builder` 100 %; ruff, mypy, bandit grün. Ohne KI am Spike: Ollhafen-Proben in der Anfrage 12 von 16 wie Variante A (heute vorher 7).
+
 ### 2026-12-09 23:30 – [GELÖST] V.61 ausgewertet
 
 - **Läufe:** B nach Parser-Fix wiederholt (Läufer-Strang, 5197261, 3,29 $); Vorauswahl jetzt vollständig, Kanon-Proben in der Anfrage B 30/30.
