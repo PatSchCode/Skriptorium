@@ -370,3 +370,34 @@ def test_an_empty_half_leaves_the_other_and_unknown_cost_stays_unknown(
     assert answer.requests == 2
     assert answer.cost_usd is None
     assert answer.failure is None
+
+
+def test_a_single_version_of_a_half_needs_no_request(builder: ContextBuilder) -> None:
+    provider = _Scripted("```kanon\nB\n```", "```kanon\nC\n```")
+
+    answer = _merge(builder, provider, [BIG * 2] * 3)
+
+    assert (answer.proposals, answer.requests, answer.failure) == ("C", 2, None)
+    assert (BIG * 2).strip() in provider.requests[1].messages[-1].content
+
+
+def test_merging_stops_asking_past_the_limit_and_leaves_the_rest(
+    builder: ContextBuilder, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from skriptorium.api.flows import chat_reading
+
+    monkeypatch.setattr(chat_reading, "MAX_MERGE_REQUESTS", 1)
+    provider = _Scripted("```kanon\nA\n```")
+
+    answer = _merge(builder, provider, [BIG] * 6)
+
+    assert answer.requests == 1
+    assert answer.proposals == "\n\n".join(["A", BIG, BIG, BIG])
+
+
+def test_grouping_refuses_too_much_text(writer: TestClient) -> None:
+    url = "/api/worlds/die-salzmark/chats/group"
+    response = writer.post(url, json={"proposals": ["x" * 20_001]})
+    assert response.status_code == 422
+    response = writer.post(url, json={"proposals": ["x" * 20_000] * 101})
+    assert response.status_code == 422

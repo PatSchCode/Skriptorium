@@ -50,13 +50,20 @@ TEMPERATURE: Final = 0.2
 # Bounds of what the interface may send.
 MAX_SECTION_CHARS: Final = 120_000
 MAX_FOUND: Final = 2000
-MAX_VERSIONS: Final = 200
+MAX_VERSIONS: Final = 64
 MAX_VERSION_CHARS: Final = 40_000
 MAX_PROPOSALS: Final = 2000
+MAX_PROPOSAL_CHARS: Final = 20_000
+# All sections of a run (a 10 MB export) and all proposals of a run together.
+MAX_RUN_CHARS: Final = 12_000_000
+MAX_PROPOSALS_CHARS: Final = 2_000_000
+# Requests for merging one entry at most; beyond, the rest goes unmerged into the preview,
+# which marks it as double.
+MAX_MERGE_REQUESTS: Final = 40
 # Assumptions of the estimate before a run: output per section, and how many merges a section
 # brings at most (each about a version per section plus an entry from the canon).
 ESTIMATED_READ_OUTPUT: Final = 1500
-ESTIMATED_MERGE_INPUT: Final = 3000
+ESTIMATED_MERGE_INPUT: Final = 8000
 ESTIMATED_MERGE_OUTPUT: Final = 800
 ESTIMATED_MERGES_PER_SECTION: Final = 1.5
 
@@ -244,7 +251,14 @@ async def _merge(
     record: UsageRecorder | None,
     totals: _Totals,
 ) -> str:
-    """One request if the versions fit, else the halves first (the stored version stays first)."""
+    """One request if the versions fit, else the halves first (the stored version stays first).
+
+    A single version needs no request; past ``MAX_MERGE_REQUESTS`` the versions stay unmerged.
+    """
+    if len(versions) == 1:
+        return versions[0]
+    if totals.requests >= MAX_MERGE_REQUESTS:
+        return "\n\n".join(versions)
     try:
         built = builder.build_chat_merge(world_id, name, category, versions, stored=stored)
     except ContextTooLarge as error:

@@ -11,14 +11,17 @@ import binascii
 from typing import Annotated, Final
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 
 from skriptorium.ai_gateway import ModelProvider
 from skriptorium.api.context import Services, ServicesDep, current_session
 from skriptorium.api.flows import DEFAULT_MODEL
 from skriptorium.api.flows.chat_reading import (
     MAX_FOUND,
+    MAX_PROPOSAL_CHARS,
     MAX_PROPOSALS,
+    MAX_PROPOSALS_CHARS,
+    MAX_RUN_CHARS,
     MAX_SECTION_CHARS,
     MAX_VERSION_CHARS,
     MAX_VERSIONS,
@@ -42,6 +45,17 @@ _Model = Annotated[str, Field(min_length=1, max_length=200)]
 _Name = Annotated[str, Field(max_length=200)]
 
 
+def _at_most(limit: int) -> AfterValidator:
+    """Bounds the characters of all texts of a list together."""
+
+    def check(texts: list[str]) -> list[str]:
+        if sum(len(text) for text in texts) > limit:
+            raise ValueError(f"Zusammen höchstens {limit} Zeichen")
+        return texts
+
+    return AfterValidator(check)
+
+
 class TypingMindFile(BaseModel):
     """A chat export of TypingMind (JSON), base64-encoded."""
 
@@ -59,7 +73,9 @@ class EstimateIn(BaseModel):
     """The sections of the chats chosen for a run; ``model`` missing: the preset one."""
 
     sections: Annotated[
-        list[Annotated[str, Field(max_length=MAX_SECTION_CHARS)]], Field(max_length=_MAX_SECTIONS)
+        list[Annotated[str, Field(max_length=MAX_SECTION_CHARS)]],
+        Field(max_length=_MAX_SECTIONS),
+        _at_most(MAX_RUN_CHARS),
     ]
     model: _Model | None = None
 
@@ -86,8 +102,9 @@ class ProposalsIn(BaseModel):
     """The proposals of all sections of a run, in the import format."""
 
     proposals: Annotated[
-        list[Annotated[str, Field(max_length=MAX_VERSION_CHARS * 4)]],
+        list[Annotated[str, Field(max_length=MAX_PROPOSAL_CHARS)]],
         Field(max_length=MAX_PROPOSALS),
+        _at_most(MAX_PROPOSALS_CHARS),
     ]
 
 
