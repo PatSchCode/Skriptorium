@@ -12,7 +12,7 @@
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.20 Kanon über Welten abgleichen (ADR-131) – gebaut (PR #249), wartet auf die Probe des Eigentümers und sein „merge“. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
-- **Nächster Schritt:** Entscheidung des Eigentümers zum Bericht 11.22 (Empfehlung: 30k beibehalten, V.61); 11.20 nach Probe und „merge“ mergen, einspielen, abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** V.61 Versuchsplan (Auswahl nach der Szene / Aufteilung des Budgets), 30k bleibt (Eigentümer 2026-12-09); 11.20 nach Probe und „merge“ mergen, einspielen, abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -564,7 +564,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.22: Kontext-Budget 30.000, 40.000 und 50.000 Token erproben (Spike)
 
-- **Status:** ✅ ERLEDIGT 2026-12-09 – Bericht `docs/research/kontext-budget.md`: keine messbare Wirkung von 40k/50k, +33–36 % Kosten je Anfrage in großer Welt; Empfehlung 30k beibehalten, Auswahl verbessern (V.61); Entscheidung des Eigentümers offen
+- **Status:** ✅ ERLEDIGT 2026-12-09 – Bericht `docs/research/kontext-budget.md`: keine messbare Wirkung von 40k/50k, +33–36 % Kosten je Anfrage in großer Welt; Eigentümer 2026-12-09: „30k behalten, Auswahl angehen“ – ADR-010 bleibt, weiter mit V.61
 - **Phasentyp-Kontext:** ERKUNDUNG innerhalb der UMSETZUNG-Phase 11 (Spike ohne Produktcode)
 - **Abhängigkeiten:** Regel-002 (ADR-047), 6.13 (Kanon-Proben, verblindete Bewertung)
 - **Freigabepflichtig:** nein für den Spike – Umfang vom Eigentümer gewählt 2026-12-09 („Nur das Budget“, ca. 8–12 $ plus Testwelt); ein höheres Budget im Produkt wäre eine Entscheidung nach Abschnitt 4 (Kategorie 5, Kosten) mit ADR
@@ -1915,7 +1915,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.61: Kontext-Auswahl nach der Szene statt nach Kategorie (Aufteilung des Budgets, Bedeutungsauswahl)
 
-- **Status:** ⚪ OFFEN – Vorschlag aus 11.22, Landeplatz 11.16 (Planung der nächsten Ausbaustufe)
+- **Status:** ⚪ OFFEN – vom Eigentümer nach 11.22 als nächster Hebel gewählt (2026-12-09); Versuchsplan in Arbeit
 - **Phasentyp-Kontext:** ERKUNDUNG, dann UMSETZUNG
 - **Abhängigkeiten:** 11.22
 - **Freigabepflichtig:** ja – Änderung der Kontext-Zusammenstellung (ADR-010, ADR-062); mit Embeddings zusätzlich Kategorien 3, 4, 6
