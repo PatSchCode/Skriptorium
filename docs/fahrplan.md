@@ -8,10 +8,10 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle angelegt und entschieden, ADR-130). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
-- **Aktiver Schritt:** 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6 und 11.17 erledigt.
+- **Aktiver Schritt:** 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) – Mockup, dann Bau. Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6 und 11.17 erledigt.
 - **Nächster Schritt:** 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 7 von 18 erledigt.**
+**Phase 11: 7 von 19 erledigt.**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 11.15 | Namenshilfe (V.45) | offen | KI |
 | ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
 | 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), gemergt #245 | du: Einspielen |
+| 🟠 | 11.19 | TypingMind-Chats als Kanon-Quelle | in Arbeit – entschieden (ADR-130), Mockup folgt | KI |
 
 **Querschnitt (offen):**
 
@@ -214,7 +215,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 **Reifegrad-Erwartung am Phasenende:** unverändert `[BELASTBAR]`; der Nachtrag zum Bedrohungsmodell (11.1) wird getrennt geprüft; Datenmodell-, Ablauf- und Abhängigkeits-Entscheidungen (11.3–11.8, 11.10–11.12, 11.14, 11.15) werden per ADR entschieden, bevor gebaut wird.
 
-**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers): jetzt 17 Schritte, unter der Schwelle.
+**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers), 11.18 (2026-12-08, ADR-129) und 11.19 (2026-12-09, ADR-130, Wunsch des Eigentümers „als nächstes“): jetzt 19 Schritte, unter der Schwelle.
 
 **Reihenfolge (Eigentümer, 2026-11-08; ADR-117, ADR-118):** Umbau 11.1–11.3, Figuren und Bilder 11.4–11.8 (Seed vor Rezepten, Assistent vor Schlagworten), Bild-Kleinigkeiten 11.9, Schreiben 11.10–11.11, Weltenbauer 11.12–11.15; zuletzt 11.16.
 
@@ -510,6 +511,22 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Reifegrad-Wirkung:** keine (Bestandteil fällt weg)
 - **Artefakte:** ADR-129, Code, Tests, Doku
 - **Notizen:** Angelegt 2026-12-08. Phasenumfang: 18 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt.
+
+#### 11.19: TypingMind-Chats als Kanon-Quelle (ADR-130)
+
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-09) – entschieden (ADR-130); Mockup der Seite zur Abnahme, danach Bau
+- **Phasentyp-Kontext:** UMSETZUNG (reaktiv, ADR-130)
+- **Abhängigkeiten:** 6.7 (Weltenbauer: Import-Format der Vorschläge), 6.8 (Import-Seite mit Datei-Übersetzung)
+- **Freigabepflichtig:** ja – entschieden 2026-12-09 (ADR-130, Auswahl des Eigentümers „Chats nur als Kanon-Quelle“ und „Abschnittsweise, zusammengeführt“)
+- **Empfohlene Klasse:** Entscheidung – ADR mit Kategorien 2, 4, 5, 6 (Eskalations-Auslöser 1); der Bau danach Routine.
+- **Eingangskriterien:** echter Chat-Export liegt vor (2026-12-09, Testinhalt des Eigentümers; nicht im Repository)
+- **Anforderungen (ab Klasse M):** FR-039
+- **Zu tun:** `canon.importers.typingmind` (Datei → Chats mit Nachrichten, Meldung des Nicht-Übernommenen, Grenzen); Abschnitte im Budget; KI-Ablauf „Chat auslesen“ in `context` und `api.flows` (Rahmen, Namensliste, Import-Format) mit Kostenschätzung; Gruppieren ohne KI und Zusammenführen je Eintrag (mit gespeichertem Text vorhandener Einträge); eigene Art im Verbrauch; Oberfläche auf der Import-Seite: Datei wählen, Chat wählen, Modell und Kosten bestätigen, Fortschritt mit Abbruch, Ergebnis in die vorhandene Vorschau; Bedrohungsmodell, Architektur, README, CHANGELOG.
+- **Akzeptanzkriterien:** Die Beispieldatei des Eigentümers (Aufbau nachgebaut mit erfundenem Inhalt) wird ohne Handarbeit in Abschnitte übersetzt, Denk-Inhalte und Systemanweisung fehlen und sind gemeldet; ein langer Chat (Test mit mehreren Abschnitten) ergibt je Figur/Ort genau einen zusammengeführten Vorschlag in der Vorschau; ein Fund zu einem vorhandenen Eintrag wird mit dessen Text zusammengeführt; ungültige oder zu große Datei → 422 ohne Inhalt; nichts wird vor der Bestätigung gespeichert; alle Prüfungen grün; getrennte Prüfung ohne offenen Befund hoch/mittel; Probe des Eigentümers mit einem echten langen Chat.
+- **Betroffene Module:** canon, context, api, ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** ADR-130, Mockup, Code, Tests, Doku
+- **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers („als nächstes“), deshalb als Schritt der laufenden Phase statt als V-Schritt mit Landeplatz 11.16. Phasenumfang: 19 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt. Agenten und Charaktere aus TypingMind sind nicht Teil des Schritts.
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 
@@ -1189,7 +1206,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.3: Weitere KI-Anbieter neben OpenRouter
 
-- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059)
+- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059) – mit neuem Zuschnitt (Chats als Kanon-Quelle) wieder aufgenommen als 11.19 (ADR-130)
 - **Landeplatz (nur VERSCHOBEN):** 5.5
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** 3.1, 5.5
@@ -1206,7 +1223,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.4: Import aus TypingMind (Agenten-JSON)
 
-- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059)
+- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059) – mit neuem Zuschnitt (Chats als Kanon-Quelle) wieder aufgenommen als 11.19 (ADR-130)
 - **Landeplatz (nur VERSCHOBEN):** 5.5 – vorgezogen, falls der 30-Minuten-Test (4.8) am Import scheitert (ADR-012)
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** 2.4
@@ -1223,7 +1240,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.5: Import aus Notion (Markdown-Export mit Unterseiten)
 
-- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059)
+- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059) – mit neuem Zuschnitt (Chats als Kanon-Quelle) wieder aufgenommen als 11.19 (ADR-130)
 - **Landeplatz (nur VERSCHOBEN):** 5.5 – vorgezogen, falls der 30-Minuten-Test (4.8) am Import scheitert (ADR-012)
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** 2.4
@@ -1325,7 +1342,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.11: Kurzfassungen langer Kapitel
 
-- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059)
+- **Status:** ❌ VERWORFEN (2026-10-11, ADR-059) – mit neuem Zuschnitt (Chats als Kanon-Quelle) wieder aufgenommen als 11.19 (ADR-130)
 - **Landeplatz (nur VERSCHOBEN):** 5.5 (Eigentümer, 2026-10-10: „in einer neuen Phase behandeln“)
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** keine

@@ -29,6 +29,20 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 11:20 – [ADR-ANGELEGT] ADR-130: TypingMind-Chats als Kanon-Quelle (11.19)
+
+- **Anlass:** Eigentümer: „als nächstes gehts um typingmind json import“. Umfang per Auswahlfragen: zuerst „Chats nur als Kanon-Quelle“ (Alternativen: Agenten und Charaktere als Kanon – Empfehlung der KI –, Chats als Geschichte, nur Agenten), im Projekt-Chat präzisiert „Ich würde erstmal Chatverläufe nehmen“; dann „Abschnittsweise, zusammengeführt“ (Empfehlung; Alternativen Rohfunde, nur kurze Chats). Entscheidungsvorlage mit Kostenschätzung als Datei im Projekt.
+- **Format:** an einer echten Exportdatei des Eigentümers (ein Chat, Testinhalt, 10,5 KB) geprüft und im ADR beschrieben; die Datei liegt nicht im Repository.
+- **Fahrplan:** 11.19 angelegt (19 Schritte, Schwelle 32 unberührt); V.4 verweist darauf; FR-039 (Kann) angelegt.
+- **Reaktiv-Quote:** 3 / 10 (30 %) über ADR-121 bis ADR-130 – auf der Schwelle, nicht darüber; der nächste reaktive ADR im Fenster löst den Reflexions-Schritt aus.
+
+### 2026-12-09 11:05 – [SESSIONSTART] Cloud-Session: TypingMind-Import
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`); Mac des Eigentümers mit dem Repository-Ordner gekoppelt. Kein Server-Eingriff vorgesehen.
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session. Auftrag mit ADR (Eskalations-Auslöser 1) – Klasse passt.
+- **Nachtrag:** Der Eintrag entstand erst mit dem ADR, nicht direkt nach der Mindest-Lektüre (Abweichung von `CLAUDE.md` Abschnitt 2); vor der ersten Änderung wurden Fundstellen zu TypingMind, ADR-009, ADR-012, ADR-059, ADR-064, ADR-065, der aktuelle Stand und Phase 11 gelesen. Die Klärung mit dem Eigentümer lief über mehrere Stunden (Antworten 03:08 und 11:09 MEZ).
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
+
 ### 2026-12-08 23:10 – [BEOBACHTUNG] Getrennte Prüfung zu 11.18 (Kategorie 6)
 
 - Getrennte Instanz (Unteragent mit Sonnet 5.5, ohne Gesprächsverlauf, nur Diff, Code und Bedrohungsmodell, nur lesend): kein Pfad zu Runware oder zum Schlüssel übrig, alte Runware-Voreinstellung und alte Rezepte enden sauber in 422 bzw. der Voreinstellung, alte Daten gefahrlos lesbar, Bedrohungsmodell stimmt.
