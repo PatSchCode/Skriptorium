@@ -1,0 +1,19 @@
+---
+name: Nasse Laterne
+aliasse: [Wirtshaus Nasse Laterne]
+kategorie: ort
+---
+
+# Nasse Laterne
+
+**Lage:** Die Nasse Laterne steht unmittelbar westlich des hölzernen Anlegers der Niederseite, drei Schritte vom Fährpfahl entfernt, sodass Fahrgäste, die den letzten Schlag der Abendglocke vom Rathausturm hören, noch die Schwelle erreichen, bevor die Fähren festgemacht sind. Rechts vom Eingang führt ein schmaler Steg zum Schilfufer oberhalb der Stadt, links beginnt der Pfad zum Wäscheplatz. Gegenüber, über die Wenne, blinken die Tranlampen des steinernen Anlegers der Hochseite; eine Brücke gibt es nicht.
+
+**Aussehen:** Das Haus ist zweistöckig, aus dunklem Flusskieferholz, das Dach mit Teerpappe gedeckt. Über der Tür hängt eine rote Tranlaterne – dieselbe Form wie am Bug der Fähren –, die nach der Abendglocke durchbrennen muss, bis die Morgenglocke läutet. Im Erdgeschoss: eine Stube mit acht Tischen, Bänken aus Kerbholzresten und einem Tresen aus einem alten Fährplankenstück. An der Wand ein Brett mit Kerben für offene Zeche, gezählt wie Ladungen, nicht auf Papier. Oben fünf Kammern: drei mit zwei Betten, eine mit einem Bett für Ratsherren, die die Glocke verpasst haben, eine Kammer für Clara selbst. Die Fenster zur Wenne sind klein, mit Ölpapier statt Glas. Im Hof ein Brunnen und ein Schuppen für Aalfässer.
+
+**Geschichte:** Das Wirtshaus besteht seit Jahr 1 der Stadtrechnung, als die Fährgilde gegründet und das Glockenrecht gesetzt wurde: Nach dem letzten Schlag – im Sommer zur neunten, im Winter zur sechsten Stunde – legt keine Fähre mehr ab, ausnahmslos. Wer auf der falschen Seite steht, übernachtet dort. Nach dem großen Brand der Niederseite im Jahr 212 blieb die Laterne stehen, weil sie am Wasser lag. Clara Wendig führt das Haus seit zwölf Jahren; vorher war es im Besitz ihres Onkels, eines Fährmanns ohne Fährzeichen nach einem Verstoß. Papierquittungen gelten hier so wenig wie vor dem Rat: offene Schulden werden auf dem Tresenbrett gekerbt.
+
+**Wer dort ist:** Clara Wendig, Wirtin, hört alles, sagt wenig, zapft dunkles Bier und setzt Aal und Graupen hin, stehend gegessen am Tresen wie am Fluss. Stammgäste nach der Glocke: Kaiarbeiter wie Benno Krull, Fährleute wie Jasper Kunz und Joris Falk, wenn sie die letzte Fähre verpasst haben, Yrsa Moll nach der Wäsche, gelegentlich Matthis Grau aus dem Oberland. Mira Tessel kommt selten, nur wenn das Archiv schließt und die Fähre schon fort ist. Ansgar Brede trinkt hier nie öffentlich; Konrad Velde schickt Boten. Kinder dürfen nicht in die Gerbergasse, wohl aber mit einem Erwachsenen in die Stube bis zur Abendglocke. Eike Saal läuft manchmal mit Nachrichten vom Zollturm vorbei, bleibt aber nicht.
+
+**Geräusche und Gerüche:** Tagsüber Plätschern der Fähren, Rufe der Fährmannsgrüße (zwei Finger an die Mütze), Quietschen der Planken. Nach der Glocke: Stille der Stadt, dann dumpfes Reden, das Klappern von Krügen, das Zischen der Tranlampe. Geruch: Tranruß, nasses Holz, Aal, Gerberlauge von der Gerbergasse her, Kirschholz, wenn Hedda Moor von der Mündung kommt und links von einem sitzt. Im Nebelmond hängt der Nebel so dicht, dass Laternensprache zwischen den Ufern nötig wird; Clara kennt die Signale, spricht sie nicht.
+
+**Bedeutung:** Die Nasse Laterne ist die einzige gesetzliche Herberge für Verspätete beider Ufer und damit Teil der Ordnung, auf die Ollhafen stolz ist. Sie speist sich aus dem Glockenrecht: zehn Silberschillinge Buße zahlen Fahrgäste, die nachts übersetzen wollten; hier zahlen sie für Bett und Bier. Vor dem Rat zählt kein Papier, vor Clara zählt die Kerbe. Gerüchte über nächtliche Boote an den Sandbänken, über Henrik Saals Tod im Herbst 346 und über die geplante Zollpacht am 13. Nebelmond 347 bleiben in der Stube; Clara gibt sie nicht weiter. Wer fort will wie Ida Brede, hört hier, welche Kähne am Kai der Kontore liegen. Die Laterne brennt, bis die Morgenglocke läutet – dann gehen die Fähren wieder, und die Stadt zählt weiter mit Holz.

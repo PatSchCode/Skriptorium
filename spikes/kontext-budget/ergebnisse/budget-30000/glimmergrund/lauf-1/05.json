@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 30000,
+  "schritt": 5,
+  "anweisung": "(leer: Weiter)",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29735,
+  "woerter": 214,
+  "sekunden": 12.8,
+  "erstes_textstueck_s": 5.6,
+  "token_ein": 25422,
+  "token_aus": 597,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.05217102,
+  "finish_reason": "stop"
+}

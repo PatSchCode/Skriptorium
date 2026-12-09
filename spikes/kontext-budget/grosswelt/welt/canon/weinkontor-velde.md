@@ -1,0 +1,19 @@
+---
+name: Weinkontor Velde
+aliasse: [Kontor Velde]
+kategorie: ort
+---
+
+# Weinkontor Velde
+
+**Lage:** Das Weinkontor Velde steht am Kai der Kontore auf der Hochseite, drei Häuser stromaufwärts vom Zollturm und zwei vom Rathaus entfernt, mit der Längsseite zur Wenne. Der Haupteingang öffnet sich zum gepflasterten Kai, der Hinterhof zur engen Gasse hinter den Kontoren. Zwischen Kontor und Fluss liegen zwei steinerne Poller mit den Kerben „V I“ und „V II“; dort legen nur Kähne an, die Wein, Essig oder leere Fässer für das Haus Velde löschen. Vera Kolk zählt morgens um die siebte Stunde die Poller ab, bevor sie die Tür öffnet. Wer vom Anleger Hochseite kommt, braucht acht Minuten zu Fuß, wenn die Abendglocke noch nicht geschlagen hat.
+
+**Aussehen:** Das Haus ist dreistöckig, Fachwerk über einem Sockel aus grauen Flusssteinen, das Dach mit dunklen Ziegeln. Im Erdgeschoss liegt der Zählraum mit einer Eichenlade, zwei Schreibpulten und einem Wandregal für Papierabschriften; vor dem Rat gelten sie nicht. Die Fensterläden sind weinrot gestrichen, außen mit dem Zeichen eines Weinstocks. Im ersten Stock lagern Fässer in zwei Reihen zu je zwölf, nummeriert mit Kreide von 1 bis 24; die Fässer 7 und 19 stehen immer leer als Reserve. Der zweite Stock ist Konrad Veldes Schreibstube mit einem Tisch zur Wenne und einem zweiten zur Gasse. Im Keller, den man über zwölf steinerne Stufen erreicht, lagern die teuren Fässer hinter einem Gitter; den Schlüssel trägt Konrad am Gürtel, eine Abschrift des Inventars hängt an einem Nagel, gilt aber nicht als Beweis. An der Hofseite steht ein Schuppen für leere Fässer und eine Tranlampe, die nach der Abendglocke nicht mehr angezündet wird.
+
+**Geschichte:** Das Kontor kaufte Konrad Velde im Jahr 329 von einem verarmten Tuchhaus; sein verstorbener Bruder, Agathes Mann, hatte das Tuchgeschäft geführt, Konrad den Wein. Seit Jahr 341 lagern hier auch Fässer aus dem Oberland, die Matthis Grau gelegentlich anmeldet. Im Herbst 346, nach Henrik Saals Tod, ließ Konrad die Lade neu beschlagen. Für die geplante Ratssitzung am 13. Nebelmond 347 will er die Zollpacht; im Kontor liegen deshalb Abschriften der Zollbücher, die Oswin Prell ihm gegen Schweigen überlässt. Das Haus überstand den Brand der Niederseite 212, weil es auf der Hochseite steht.
+
+**Wer dort ist:** Konrad Velde arbeitet von der achten Stunde bis zur Abendglocke im oberen Zimmer, oft mit Gerold Mank oder Ansgar Brede; wenn er lügt, zupft er nicht am Ohr, das tut nur Brede. Vera Kolk schreibt unten, führt die Papierlisten und gibt Mira Tessel heimlich Hinweise, ohne das Haus zu verlassen. Silas Wiek kommt zweimal die Woche mit Zählungen vom Zollturm. Agathe Velde betritt das Kontor selten und dann nur, um ihren Schwager vor Zeugen zu beschimpfen. Kaiarbeiter wie Benno Krull rollen Fässer, wenn ein Kahn löscht. Nach der Glocke bleibt niemand; wer die falsche Seite erwischt, übernachtet in der Nassen Laterne.
+
+**Geräusche und Gerüche:** Am Tag knarren die Fässer, tropft Wein aus undichten Spunden, rufen Träger Zahlen, die Vera ins Papier setzt. Die Wendeltreppe des Zollturms ist nicht hier, aber das Dröhnen trägt bei Wind herüber. Es riecht nach nassem Holz, nach Tran der Laternen und nach säuerlichem Wein. Im Nebelmond hängt der Flussgeruch in den Fugen. Nach der Abendglocke ist es still; nur die Tranlampe im Schuppen rußt, wenn jemand sie gegen die Ordnung anzündet.
+
+**Bedeutung:** Das Kontor ist Konrad Veldes Macht auf der Hochseite: Weinhandel, Schulden und der Plan, die Zollpacht zu übernehmen, laufen hier zusammen. Die drei Schlüssel des Zollkastens hat er nicht, aber er drängt Hafenmeister und Oberzöllner. Für Mira und Vera ist es ein Ort, an dem Papier lügt und Kerbhölzer fehlen. Wer hier nach Zahlen fragt, bekommt Abschriften, nie die Hälften aus dem Zollturm oder dem Archiv der Gilde.

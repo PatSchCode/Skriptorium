@@ -1,0 +1,19 @@
+---
+name: Wäscheplatz
+aliasse: []
+kategorie: ort
+---
+
+# Wäscheplatz
+
+**Lage:** Der Wäscheplatz liegt am Westufer der Wenne, auf der Niederseite, stromaufwärts der Stadt, zwischen den letzten Fischerkaten und dem Beginn des Schilfufers. Vom hölzernen Anleger der Niederseite sind es zweihundert Schritte den Uferpfad hinauf; die „Nasse Laterne“ bleibt hinter einer Biegung. Gegenüber, auf der Hochseite, sieht man bei klarem Wetter den Kontorkai und den Zollturm, im Herbst nur Nebel. Es gibt keine Brücke; wer von der Hochseite kommt, muss vor der Abendglocke die Fähre nehmen. Kinder aus der Gerbergasse dürfen den Platz betreten, die überdachte Gerbergasse selbst nicht.
+
+**Aussehen:** Eine flache Kiesbank, etwa dreißig Schritte lang und acht breit, die bei Sommerpegel knapp über dem Wasser liegt und im Frühjahrshochwasser der Wenne ganz verschwindet. Drei Eichenpfähle stehen knietief im Ufer, jeder mit einem eisernen Ring; daran hängen die Waschtröge aus Fichtenholz, von Xaver Lind vor zwölf Jahren gezimmert. Zwischen den Pfählen spannen die Frauen Hanfseile für die Wäsche; die Seile werden nach der Abendglocke eingeholt, weil der Nebel sie sonst feucht und schwer macht. Am oberen Rand steht eine Steinbank mit Kerben, in denen die Frauen ihre Kerbhölzer für die Stückzahl ablegen – nicht die Gildenhälften, sondern private Zählstäbe. Eine Tranlampe in einem Blechgehäuse hängt an einem vierten Pfahl; sie rußt und wird von Thea Lorenz mit Tran versorgt. Der Boden ist grau von Seife und Flussschlamm; im Sommer trocknet er zu Rissen.
+
+**Geschichte:** Der Platz gilt seit der Stadtrechnung als gemeinsamer Waschgrund der Niederseite; im Jahr 212, nach dem großen Brand, wurde er neu befestigt, weil die Gerber ihre Felle nicht mehr am Kai spülen durften. 288, als der Zollturm gebaut wurde, zog man die Waschseile weiter stromauf, damit der Zoll die Ladungen am Kontorkai ungestört zählen konnte. Seit Jahr 301 kerben die Wäscherinnen die Stückzahl, obwohl Papierabschriften nichts gelten. Im Frühjahr 341, als das Leuchtfeuer erneuert wurde, lagerten die Maurer Steine am Platz; Hedda Moor kam barfuß den Uferweg herunter und rauchte ihre Tonpfeife, links von den Frauen stehend, weil sie nur auf dem linken Ohr hört. Im Herbst 346, nach Henrik Saals Tod, stellte Frieda Saal vierzig Tage eine Schale Flusswasser ans Fenster und trug den grünen Wollfaden; sie wusch hier nur noch Leinen für fremde Häuser.
+
+**Wer dort ist:** Yrsa Moll wäscht dienstags und freitags vor der Morgenglocke, immer dieselbe Stelle am mittleren Pfahl, und zählt laut bis zwölf, weil sie Zahlen hasst. Lene Tessel kommt selten, meist mit Wäsche von der Hebammenarbeit; Thea Lorenz bringt Tran und bleibt zum Klatsch. Ida Brede hat zweimal im Nebelmond 347 Hemden ihres Vaters gebracht und ist schnell wieder fort. Kinder der Fischerkaten holen Wasser, dürfen aber die Tröge nicht anfassen. Nach der Abendglocke ist der Platz leer; wer die Fähre verpasst, übernachtet in der „Nassen Laterne“, nicht hier.
+
+**Geräusche und Gerüche:** Klopfen der Waschhölzer auf nasses Tuch, das Ziehen der Seile, das leise Schaben der Kiesel, wenn die Wenne steigt. Stimmen der Frauen sind knapp, wie überall in Ollhafen. Geruch von Schmierseife, nassem Hanf, Fisch vom unteren Ufer und, bei Ostwind, dem Lederstank der Gerbergasse. Nachts nur das Plätschern und, wenn Nebel liegt, kein Laut von den Sandbänken.
+
+**Bedeutung:** Hier wird die Wäsche der Niederseite gezählt, nicht der Zoll. Yrsa Moll hat von hier aus nächtliche Boote ohne rote Tranlaterne gesehen; sie fürchtet Ansgar Brede und sagt es Clara Wendig, die wenig weitergibt. Der Platz beweist, dass die Stadt ohne Magie auskommt: Wetter fühlt man nicht im Knie, man sieht den Pegel an den Pfählen. Vor der Ratssitzung am 13. Nebelmond 347 ist er Zeuge der Ordnung und der Gerüchte zugleich.

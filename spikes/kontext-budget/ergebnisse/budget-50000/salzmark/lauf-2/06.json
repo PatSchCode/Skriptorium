@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 50000,
+  "schritt": 6,
+  "anweisung": "Nach der fünften Nacht kommt Pell mit seinem Bericht: vier Männer in der Wachstube, Wachwechsel zur zweiten Glocke nach Mitternacht, und einmal ist Asch nachts mit einem Bündel aus dem Haus gegangen.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 10427,
+  "woerter": 181,
+  "sekunden": 14.7,
+  "erstes_textstueck_s": 7.7,
+  "token_ein": 9933,
+  "token_aus": 706,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.02215026,
+  "finish_reason": "stop"
+}

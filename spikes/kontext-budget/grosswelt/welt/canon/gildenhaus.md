@@ -1,0 +1,19 @@
+---
+name: Gildenhaus
+aliasse: []
+kategorie: ort
+---
+
+# Gildenhaus
+
+**Lage:** Das Gildenhaus steht an der Hochseite, zwei Gassen landeinwärts vom steinernen Fähranleger, zwischen Rathausplatz und Kontorkai. Die Ostwand zeigt zum Zollturm, sodass man vom Versammlungssaal aus den Glockenpfahl und den Kai der Kontore sieht; die Westwand steht zur Wenne hin, ohne eigenes Uferrecht. Der Kellerausgang zur Gasse ist ein eisenbeschlagener Flügel, der nur von innen zu öffnen ist. Wer vom Anleger kommt, zählt dreizehn Pflasterstufen und zwei Laternenpfähle, ehe die Messingplatte mit dem Fährzeichen über der Tür erscheint.
+
+**Aussehen:** Ein dreistöckiger Backsteinbau mit Schieferdach, Fenstern mit bleiverglasten Rauten und einem Giebel, in den das Jahr 1 der Stadtrechnung eingemeißelt ist. Erdgeschoss: Wachstube der Gilde, Schreibpult der Fährschreiberin, Hakenreihe für Mützen und rote Tranlaternen. Erster Stock: der Versammlungssaal mit zwölf Eichenbänken, einer langen Tafel und dem Gildeneid an der Stirnwand in Ölfarbe, nicht in Gold. Zweiter Stock: Kammer des Gildenmeisters und ein kleiner Raum für Lehrlinge. Keller: das Archiv der Gilde, Gewölbe mit Regalen voll gespaltener Kerbholzhälften, gebundenen Büchern und einem eisernen Kasten für unbestrittene Stücke. Die Treppe zum Keller ist Stein, nicht Eisen; sie knarzt nicht. Vor der Haustür hängt ein Glockenpfahl, der nur die Gildenglocke trägt, nie die Stadtglocke.
+
+**Geschichte:** Im Jahr 1 gründete die Fährgilde hier ihren Sitz und ließ das erste Glockenrecht in Stein setzen. Nach dem Brand der Niederseite im Jahr 212 blieb das Haus unversehrt; die Gilde nahm damals keine Gerber auf. Als 288 der Zollturm gebaut wurde, zog man die Ostfenster neu, um den Turm im Blick zu behalten. 301, mit dem Ratsbeschluss zur Kerbholzzählung, entstand das Kellerarchiv; seitdem liegen die Gildenhälften hier, die Zollhälften im Zollkasten des Turms. Im Frühjahr 341 spendete die Gilde Tran für das erneuerte Leuchtfeuer, vermerkt auf einem Brett neben der Tür. Im Herbst 346, nach Henrik Saals Tod in der Wenne, tagte der Vorstand zwei Abende hinter verschlossenen Läden; das Protokoll liegt im Archiv, die Papierabschrift gilt nicht als Beweis.
+
+**Wer dort ist:** Bertram Ohlsen, Gildenmeister, alt und pedantisch, sitzt werktags von der Morgenglocke bis zur neunten Stunde im Saal. Mira Tessel, 29, Fährschreiberin, führt die Gildenhälften und duldet keine Ausreden am Pult. Nele Ohlsen, seine Enkelin, Lehrling im Archiv, klettert die Stein treppe mit Kerze. Joris Falk und Jasper Kunz melden sich hier ab, wenn sie Fährzeichen vorzeigen. Fährmänner grüßen mit zwei Fingern an die Mütze, ehe sie eintreten. Fremde ohne Zeichen bleiben in der Wachstube. Agathe Velde kommt nur zu Streit um Pacht und Fährrecht; Konrad Velde nie allein.
+
+**Geräusche und Gerüche:** Am Tag: Federkiel auf Holz, das Splittern frischer Kerben, dumpfes Reden, draußen Tranlaternen und nasser Stein. Nach der Abendglocke: Stille, außer dem Tropfen im Keller und dem Knarren der Laden, wenn Ohlsen die Tür verriegelt. Geruch: altes Holz, Wachs, Tranruß, nasser Wolltuch, im Keller Schimmel und gespaltenes Eichenholz. Kein Lederstank der Gerbergasse; der weht nicht über die Wenne.
+
+**Bedeutung:** Hier gilt das Fährrecht: nur wer das Messingzeichen trägt – für jedes Dienstjahr ein Loch im Rand – darf Menschen setzen. Hier werden Gildeneid und Glockenrecht wiederholt: nach dem letzten Schlag vom Rathausturm legt keine Fähre ab, Sommer neunte, Winter sechste Stunde, ohne Ausnahme. Wer das Zeichen verliert, verliert das Recht; wer ohne Zeichen übersetzt, kommt an den Pranger am Fischmarkt. Die Kerbhölzer der Gilde sind vor dem Rat Beweis, Papier nicht. Ohne dieses Haus gäbe es keine zweite Macht neben den zwölf Ratsherren, keine Buchführung über jede Ladung gemeinsam mit dem Zoll, und keine Ordnung, auf die Ollhafen stolz ist, wenn der Nebelmond die Ufer trennt.

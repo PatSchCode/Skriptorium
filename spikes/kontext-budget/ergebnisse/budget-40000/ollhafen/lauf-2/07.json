@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 40000,
+  "schritt": 7,
+  "anweisung": "Auf dem Rückweg kommt Mira durch die Gasse der Gerber. Vor dem Haus der Zöllnerwitwe steht der Apotheker und flüstert der trauernden Frieda ein Wort zu, das Mira kennt.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 39615,
+  "woerter": 39,
+  "sekunden": 23.9,
+  "erstes_textstueck_s": 23.3,
+  "token_ein": 34305,
+  "token_aus": 1529,
+  "cache_gelesen": 14464,
+  "kosten_usd": 0.05552712,
+  "finish_reason": "stop"
+}

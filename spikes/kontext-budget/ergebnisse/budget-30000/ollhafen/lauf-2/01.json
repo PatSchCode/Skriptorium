@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 30000,
+  "schritt": 1,
+  "anweisung": "Mira will die alten Zollbücher aus dem Archivschrank holen, bevor der Rat morgen tagt. Im Gildenhaus sitzt noch der Weinhändler Tobit Lass und will mit ihr reden. Er begleitet sie hinunter.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29566,
+  "woerter": 195,
+  "sekunden": 24.1,
+  "erstes_textstueck_s": 17.8,
+  "token_ein": 25851,
+  "token_aus": 1204,
+  "cache_gelesen": 25728,
+  "kosten_usd": 0.02013066,
+  "finish_reason": "stop"
+}

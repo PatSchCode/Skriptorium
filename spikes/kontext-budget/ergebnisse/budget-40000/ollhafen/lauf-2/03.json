@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 40000,
+  "schritt": 3,
+  "anweisung": "Oben fragt Mira den Hafenmeister, warum die Zollhälften vom Dienstag fehlen. Er antwortet ausweichend und behauptet, sie lägen im Zollkasten.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 39588,
+  "woerter": 104,
+  "sekunden": 19.0,
+  "erstes_textstueck_s": 15.8,
+  "token_ein": 34309,
+  "token_aus": 1071,
+  "cache_gelesen": 14464,
+  "kosten_usd": 0.05281452,
+  "finish_reason": "stop"
+}

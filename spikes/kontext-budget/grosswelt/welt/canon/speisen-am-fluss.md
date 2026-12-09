@@ -1,0 +1,17 @@
+---
+name: Speisen am Fluss
+aliasse: [Küche von Ollhafen]
+kategorie: kultur
+---
+
+# Speisen am Fluss
+
+**Inhalt:** Am Fluss isst man in Ollhafen nicht am Tisch, sondern stehend, mit dem Rücken zum Wasser oder zur Kaimauer, den Napf in der linken Hand. Grundspeise ist geräucherter Aal, der in fingerbreiten Stücken vom Holzbrett genommen wird, dazu Graupen aus dem eisernen Kessel, mit Schmalz und Zwiebeln, und dunkles Bier aus dem Steinzeugkrug. Brot gibt es nur als Beilage: grobes Roggenbrot der Hochseite oder das hellere Gerstenbrot der Niederseite, niemals beides auf einmal außer beim Brückenmahl. Salz kommt aus dem Zollturm in kleinen Papiertüten, die vor Gericht nichts gelten, am Kai aber den Geschmack bestimmen. Süßes meidet man am Ufer; wer Honig will, geht ins Wirtshaus. Tranlampen rußen über den Anlegern, der Geruch von Rauch, Fisch und nassem Holz gehört zum Essen.
+
+**Ablauf:** Morgens nach der Morgenglocke stehen die Kaiarbeiter am Kontorkai in Reihen von je acht Mann; Benno Krull reicht den Kessel, Paula Rist verkauft Aal vom Fischmarkt in Portionen zu drei Stücken für einen Wenner Silberschilling. Mittags, wenn die Fähren anlegen, essen Fährleute mit sichtbarem Fährzeichen am Glockenpfahl der Hochseite oder an der Wartebank der Niederseite, nie auf der Fähre selbst. Nach der Abendglocke isst man nur noch in der Nassen Laterne oder in den Kontoren; am offenen Kai gilt das als Unordnung. Wer steht, hebt den Krug nicht über Schulterhöhe, damit nichts in die Wenne fällt. Reste gehen an die Wäscherinnen am Wäscheplatz oder an die Hunde der Gerbergasse, nie ins Wasser. Im Nebelmond wird heißer, sonst kalt gegessen.
+
+**Herkunft:** Die Sitte stammt aus dem Jahr 1 der Stadtrechnung, als die Fährgilde gegründet wurde und niemand Zeit für Bänke hatte. Graupen kamen mit den Oberlandkähnen, Aal aus den Reusen unterhalb der Sandbänke, das dunkle Bier aus den Brauhäusern hinter dem Rathaus. Nach dem Brand der Niederseite im Jahr 212 kochten die Gerber auf der Straße; der Rat duldete das Stehenessen, weil Tische die Gasse versperrt hätten. Seit Jahr 301, als die Kerbhölzer eingeführt wurden, zählt man auch Portionen am Kai: Zöllner und Fährschreiber kerben Mittagsrationen nur, wenn Waren gelöscht werden, nie das Essen selbst. Papierlisten der Speisen gelten wie Zollbücher nicht als Beweis.
+
+**Wer daran teilnimmt:** Kaiarbeiter, Fährleute, Fischer, Zöllner im Dienst und Laufburschen wie Eike Saal. Ratsherren essen stehend nur am Kai der Kontore, nie am Fischmarkt. Kinder unter zwölf dürfen am Anleger essen, die Gerbergasse bleibt ihnen verwehrt. Hedda Moor bringt sich am Leuchtfeuer Aal selbst mit, Joris Falk isst Graupen, weil er den Aalgeruch mit dem Fluss verbindet. Clara Wendig kocht für Verspätete nach der Glocke, Reinhold Brand für die Gerber. Fremde werden belächelt, wenn sie sitzen wollen.
+
+**Bedeutung im Alltag:** Stehenessen spart Zeit zwischen Fähre und Zoll, hält die Hände frei für Kerbholz und Laterne und trennt Hochseite von Niederseite ohne Worte. Wer den Napf abstellt, gilt als faul oder als jemand, der die Abendglocke fürchtet. Das dunkle Bier macht die Zunge schwer, deshalb spricht man am Fluss knapp. In Trauerzeiten steht die Schale Flusswasser am Fenster, das Essen bleibt dasselbe; der grüne Wollfaden stört beim Krughalten nicht. Ordnung am Kai ist Stolz der Stadt: kein Magieglaube, kein Wetter im Knie, nur Aal, Graupen, Bier und der nächste Schlag der Glocke.

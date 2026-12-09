@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 40000,
+  "schritt": 5,
+  "anweisung": "(leer: Weiter)",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 10142,
+  "woerter": 232,
+  "sekunden": 16.1,
+  "erstes_textstueck_s": 6.9,
+  "token_ein": 9698,
+  "token_aus": 760,
+  "cache_gelesen": 8448,
+  "kosten_usd": 0.01117116,
+  "finish_reason": "stop"
+}
