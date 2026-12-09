@@ -57,3 +57,22 @@ Metadaten je Schritt (`kosten_usd`, `cache_gelesen`, `erstes_textstueck_s`).
 Als Wirkung gilt nur, was außerhalb der Spannweite von 30.000 liegt (Regel-002).
 
 Bericht: `docs/research/kontext-budget.md`.
+
+## V.61: Auswahl nach der Szene (heute / A / B)
+
+`auswahl.py` ersetzt im Spike die Auffüllung: **A** teilt das Budget (Kanon 35 %, Fundstellen aus
+früheren Kapiteln 10 %, Rest letzte Seiten) und ordnet Einträge und Stellen per SQLite FTS5/bm25
+nach Anweisung und Seitenende, ohne KI; **B** lässt vor jeder Anfrage grok-4.6 die Einträge und
+Suchwörter wählen. Ablauf:
+
+```bash
+rm -rf spikes/kontext-budget/grosswelt/welt/canon      # Einträge ohne fremde Proben-Details neu
+uv run python spikes/kontext-budget/grosswelt/erzeugen.py
+uv run python spikes/kontext-budget/grosswelt/erzeugen.py --pruefen   # muss leer bleiben
+AUSWAHL=heute GESCHICHTEN=ollhafen uv run python spikes/kontext-budget/lauf.py
+AUSWAHL=A uv run python spikes/kontext-budget/lauf.py
+AUSWAHL=B uv run python spikes/kontext-budget/lauf.py
+```
+
+Salzmark und Glimmergrund „heute“ bei 30k stammen aus 11.22 (`ergebnisse/budget-30000/`), ihre
+Welten sind unverändert. Ohne KI: `BUDGETS=30000 AUSWAHL=A uv run python spikes/kontext-budget/technik.py`.

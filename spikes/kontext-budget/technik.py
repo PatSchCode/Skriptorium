@@ -22,6 +22,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "grosswelt"))
 
+import auswahl  # noqa: E402
 import budget  # noqa: E402
 import geruest as g  # noqa: E402
 from erzeugen import PRUEFWORT  # noqa: E402
@@ -33,8 +34,9 @@ MODEL = "x-ai/grok-4.6"
 CHAPTER_OF = {f"kapitel-{i}": k["titel"] for i, k in enumerate(g.KAPITEL, start=1)}
 
 
-def measure(size: int) -> dict[str, object]:
+def measure(size: int, variant: str = "heute") -> dict[str, object]:
     budget.apply(size)
+    auswahl.apply(variant)
     result: dict[str, object] = {}
     for name, load in ALLE.items():
         steps = []
@@ -45,6 +47,8 @@ def measure(size: int) -> dict[str, object]:
                 order = WriteOrder(
                     story.world, story.story, story.chapter, instruction=instruction, model=MODEL
                 )
+                if variant == "B":
+                    auswahl.STATE["rank"] = []  # ohne KI: B wie A ohne Vorauswahl
                 prepared = prepare_request(story.canon, story.manuscripts, story.builder, order)
                 text = "\n".join(m.content for m in prepared.completion.messages).casefold()
                 built = story.builder.build(
@@ -80,29 +84,31 @@ def measure(size: int) -> dict[str, object]:
     return result
 
 
-def report(budgets: list[int]) -> None:
+def report(budgets: list[int], variant: str = "heute") -> None:
     data = {}
     for size in budgets:
         out = subprocess.run(
-            [sys.executable, __file__, "--eins", str(size)],
+            [sys.executable, __file__, "--eins", str(size), variant],
             check=True,
             capture_output=True,
             text=True,
         ).stdout
         data[size] = json.loads(out)
-    print("# Schritt 11.22 – Anfragen je Budget (ohne KI, Ausgangstext)\n")
+    print(f"# Anfragen je Budget, Auswahl {variant} (ohne KI, Ausgangstext)\n")
     for name in ALLE:
         print(f"## {name}\n")
         print(
-            "| Budget | Token Schritt 1 (geschätzt) | Kanon-Einträge | letzte Seiten | Auffüllung |"
+            "| Budget | Token Schritt 1 (geschätzt) | Kanon-Einträge | letzte Seiten | Auffüllung "
+            "| Fundstellen |"
         )
-        print("|---|---|---|---|---|")
+        print("|---|---|---|---|---|---|")
         for size in budgets:
             first = data[size][name][0]
             arten = first["arten"]
             print(
                 f"| {size} | {first['token']} | {first['eintraege']} | "
-                f"{arten.get('seiten', 0)} | {arten.get('auffuellung', 0)} |"
+                f"{arten.get('seiten', 0)} | {arten.get('auffuellung', 0)} | "
+                f"{arten.get('fundstellen', 0)} |"
             )
         print()
     print("## Ollhafen – Proben in der Anfrage ihres Schritts\n")
@@ -121,7 +127,10 @@ def report(budgets: list[int]) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--eins":
-        print(json.dumps(measure(int(sys.argv[2]))))
+    if len(sys.argv) == 4 and sys.argv[1] == "--eins":
+        print(json.dumps(measure(int(sys.argv[2]), sys.argv[3])))
     else:
-        report([int(b) for b in os.environ.get("BUDGETS", "30000,40000,50000").split(",")])
+        report(
+            [int(b) for b in os.environ.get("BUDGETS", "30000,40000,50000").split(",")],
+            os.environ.get("AUSWAHL", "heute"),
+        )

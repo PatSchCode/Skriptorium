@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 22:00 – [BEOBACHTUNG] V.61 Auswahl nach der Szene: Versuch gebaut
+
+- **Entscheidung des Eigentümers:** „A und B“ (Auswahlkarte) – beide Wege gegen heute bei 30k, nur grok-4.6.
+- **Gebaut:** `spikes/kontext-budget/auswahl.py`. A: Kanon-Anteil 35 %, 10 % für Fundstellen aus früheren Kapiteln (Absätze zu Stellen ab 120 Wörtern), Rangfolge per SQLite FTS5/bm25 (Name zehnfach, Anweisung dreifach, Ende der letzten Seite einfach); in der Anweisung genannte Namen und Aliasse zuerst. B: wie A, Rangfolge und Suchwörter aus einer Vorauswahl durch grok-4.6 vor jeder Anfrage (Kosten in den Metadaten). `lauf.py` mit `AUSWAHL=heute|A|B`, `technik.py` ebenso.
+- **Ohne KI geprüft (Ausgangstext, 30k):** Ollhafen-Proben in der Anfrage ihres Schritts: heute 7 von 16, A 12 von 16 (u. a. Brückenmahl, Zollturm, Fährzeichen, Joris Falk). Unerreicht bleiben umschriebene Proben (Hedda „die Alte am Leuchtfeuer“, Zollkasten, Trauersitte, Schlüssel in Kapitel 3) – genau der Fall für B.
+- **Reibung:** erster Volltext-Wert (Anweisung und Seitenende gleich gewichtet, einzelne Absätze) bevorzugte kurze Absätze und häufige Namen aus dem Seitenende; Brückenmahl fiel heraus. Gelöst durch Gewichtung und Zusammenfassen der Absätze.
+- **Testwelt:** Leck-Prüfung `erzeugen.py --pruefen` meldet fremde Proben-Details in 68 von 70 Einträgen; Einträge werden ohne die festen Fakten anderer neu erzeugt (bis drei Versuche mit Leck-Prüfung). Kapitel bleiben.
+
 ### 2026-12-09 21:10 – [GELÖST] 11.22 Kontext-Budget ausgewertet
 
 - **Läufe:** in der Cloud-Umgebung mit OpenRouter-Schlüssel (Mac-Schlüssel veraltet, 401); Guthaben lief leer (402), nach Aufladen durch den Eigentümer nachgeholt; 27 Ketten, ca. 7,95 $.

@@ -5,7 +5,7 @@ Datenverzeichnis je Kette), zusätzlich mit gewähltem Budget, Ollhafen als drit
 Cache-Token in den Metadaten. Ergebnisse unter ``ergebnisse/budget-<BUDGET>/<geschichte>/lauf-<n>/``.
 
 Aufruf:
-    BUDGET=30000 [LAEUFE=3] [GESCHICHTEN=salzmark,glimmergrund,ollhafen] [MODELL=x-ai/grok-4.6]
+    BUDGET=30000 [AUSWAHL=heute|A|B] [LAEUFE=3] [GESCHICHTEN=salzmark,glimmergrund,ollhafen] [MODELL=x-ai/grok-4.6]
     uv run python spikes/kontext-budget/lauf.py
 Schlüssel aus OPENROUTER_API_KEY. Bereits vorhandene Ketten (kapitel.txt) werden übersprungen.
 """
@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 
+import auswahl  # noqa: E402
 import budget  # noqa: E402
 from testgeschichten import ALLE, Geschichte  # noqa: E402
 
@@ -37,7 +38,12 @@ def accepted(answer: str) -> str:
 
 
 async def chain(
-    g: Geschichte, provider: OpenRouterProvider, model: str, size: int, out: Path
+    g: Geschichte,
+    provider: OpenRouterProvider,
+    model: str,
+    size: int,
+    out: Path,
+    variant: str = "heute",
 ) -> float:
     out.mkdir(parents=True, exist_ok=True)
     start = g.manuscripts.get_chapter(g.world, g.story, g.chapter).text
@@ -47,6 +53,10 @@ async def chain(
         order = WriteOrder(
             g.world, g.story, g.chapter, instruction=instruction, model=model, length="mittel"
         )
+        pre = None
+        if variant == "B":
+            pre = await auswahl.vorauswahl(provider, g.canon, g.manuscripts, g.world, g.story,
+                                           g.chapter, instruction, model)
         prepared = prepare_request(g.canon, g.manuscripts, g.builder, order)
         started = time.monotonic()
         first: float | None = None
@@ -83,8 +93,22 @@ async def chain(
             "cache_gelesen": usage.cache_read_tokens if usage else None,
             "kosten_usd": usage.cost_usd if usage else None,
             "finish_reason": finish,
+            "auswahl": variant,
+            "kanon_im_kontext": [
+                b.label for b in prepared.sent.blocks if b.kind not in ("seiten", "fundstellen")
+            ]
+            if prepared.sent
+            else None,
+            "fundstellen_token": sum(
+                b.tokens for b in prepared.sent.blocks if b.kind == "fundstellen"
+            )
+            if prepared.sent
+            else None,
+            "vorauswahl_kosten_usd": pre.cost_usd if pre else None,
+            "vorauswahl": list(auswahl.STATE["rank"] or []) if variant == "B" else None,
         }
         cost += (usage.cost_usd or 0.0) if usage else 0.0
+        cost += (pre.cost_usd or 0.0) if pre else 0.0
         (out / f"{step:02d}.json").write_text(
             json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -95,8 +119,11 @@ async def chain(
 
 
 async def main() -> None:
-    size = int(os.environ["BUDGET"])
+    size = int(os.environ.get("BUDGET", "30000"))
     budget.apply(size)
+    variant = os.environ.get("AUSWAHL")
+    if variant:
+        auswahl.apply(variant)
     model = os.environ.get("MODELL", "x-ai/grok-4.6")
     runs = int(os.environ.get("LAEUFE", "3"))
     names = os.environ.get("GESCHICHTEN", "salzmark,glimmergrund,ollhafen").split(",")
@@ -105,11 +132,14 @@ async def main() -> None:
     try:
         for name in names:
             for run in range(1, runs + 1):
-                out = ROOT / "ergebnisse" / f"budget-{size}" / name / f"lauf-{run}"
+                folder = f"auswahl-{variant}" if variant else f"budget-{size}"
+                out = ROOT / "ergebnisse" / folder / name / f"lauf-{run}"
                 if (out / "kapitel.txt").exists():
                     continue
                 with tempfile.TemporaryDirectory() as tmp:
-                    total += await chain(ALLE[name](Path(tmp)), provider, model, size, out)
+                    total += await chain(
+                        ALLE[name](Path(tmp)), provider, model, size, out, variant or "heute"
+                    )
     finally:
         await provider.aclose()
     print(f"Kosten gesamt: {total:.3f} $", flush=True)
