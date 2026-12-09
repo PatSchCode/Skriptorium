@@ -38,6 +38,8 @@ export interface Run {
   retrying: string | null;
   /** What the fallback model took over (owner, 2026-12-09). */
   fallbacks: string[];
+  /** Sections and entries the author skipped after a refusal (owner, 2026-12-09). */
+  skipped: string[];
 }
 
 type RowState = "done" | "now" | "stopped" | "waiting";
@@ -208,7 +210,8 @@ function rowsOf(run: Run, now: number): Row[] {
         details: [
           `${count(entries(run), "Eintrag", "Einträge")} · Kosten ${costText(run)}` +
             ` · Dauer ${clock(run.worked)}`,
-          ...fallbackLines(run),
+          ...listLines("Mit Ausweichmodell", run.fallbacks),
+          ...listLines("Übersprungen", run.skipped),
         ],
       }
     : { title: "Ergebnis in die Vorschau", state: "waiting", details: [] };
@@ -225,6 +228,9 @@ function totals(run: Run, now: number): string[] {
   ];
   if (run.fallbacks.length > 0) {
     parts.push(`${String(run.fallbacks.length)} mit Ausweichmodell`);
+  }
+  if (run.skipped.length > 0) {
+    parts.push(`${String(run.skipped.length)} übersprungen`);
   }
   const left = remaining(run, now);
   if (left !== null) {
@@ -256,16 +262,15 @@ function remaining(run: Run, now: number): string | null {
   );
 }
 
-function fallbackLines(run: Run): string[] {
-  if (run.fallbacks.length === 0) {
+/** `label: a; b … und n weitere`, nothing for an empty list. */
+function listLines(label: string, items: readonly string[]): string[] {
+  if (items.length === 0) {
     return [];
   }
-  const shown = run.fallbacks.slice(0, 5).join("; ");
+  const shown = items.slice(0, 5).join("; ");
   const more =
-    run.fallbacks.length > 5
-      ? ` und ${String(run.fallbacks.length - 5)} weitere`
-      : "";
-  return [`Mit Ausweichmodell: ${shown}${more}`];
+    items.length > 5 ? ` und ${String(items.length - 5)} weitere` : "";
+  return [`${label}: ${shown}${more}`];
 }
 
 function afterReading(run: Run): string {

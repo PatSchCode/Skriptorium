@@ -7,7 +7,7 @@ import {
   type ModelList,
 } from "../api";
 import { optionLabel, taskModel } from "../models";
-import { ChatProgress } from "./ChatProgress";
+import { ChatProgress, type Run } from "./ChatProgress";
 import { runnerFor, type LoadedChat } from "./chatRunner";
 import { ErrorText, Field } from "./Common";
 import { ModelManager } from "./ModelManager";
@@ -116,6 +116,38 @@ export function ChatImport({
   const models = { model, fallback };
 
   const total = run?.steps.length ?? 0;
+  const stopped = run !== null && run.phase === "angehalten";
+  // After a stop the model choice stands next to the buttons that go on (owner, 2026-12-09).
+  const modelControls = chats.length > 0 && (
+    <div className="controls">
+      <ModelSelect
+        offered={choice.offered}
+        modelList={choice.modelList}
+        chosenModel={model}
+        onChoose={choice.choose}
+        onManage={() => {
+          choice.setManaging(true);
+        }}
+      />
+      {choice.modelList !== undefined && (
+        <FallbackSelect
+          list={choice.modelList}
+          saved={fallback}
+          disabled={busy}
+          onChoose={(value) => {
+            if (choice.modelList !== undefined) {
+              void chooseFallback(choice.modelList, value);
+            }
+          }}
+        />
+      )}
+      {estimate !== null && (
+        <span className="note" aria-live="polite">
+          {estimateText(estimate)}
+        </span>
+      )}
+    </div>
+  );
 
   return (
     <section className="card chat-import">
@@ -165,36 +197,7 @@ export function ChatImport({
           </ul>
         </div>
       )}
-      {chats.length > 0 && (
-        <div className="controls">
-          <ModelSelect
-            offered={choice.offered}
-            modelList={choice.modelList}
-            chosenModel={model}
-            onChoose={choice.choose}
-            onManage={() => {
-              choice.setManaging(true);
-            }}
-          />
-          {choice.modelList !== undefined && (
-            <FallbackSelect
-              list={choice.modelList}
-              saved={fallback}
-              disabled={busy}
-              onChoose={(value) => {
-                if (choice.modelList !== undefined) {
-                  void chooseFallback(choice.modelList, value);
-                }
-              }}
-            />
-          )}
-          {estimate !== null && (
-            <span className="note" aria-live="polite">
-              {estimateText(estimate)}
-            </span>
-          )}
-        </div>
-      )}
+      {!stopped && modelControls}
       {choice.managing && choice.modelList !== undefined && (
         <ModelManager
           list={choice.modelList}
@@ -205,6 +208,7 @@ export function ChatImport({
         />
       )}
       {run !== null && <ChatProgress run={run} now={now} />}
+      {stopped && modelControls}
       <ErrorText
         message={
           (chats.length > 0 ? (choice.loadError ?? choice.modelError) : null) ??
@@ -222,7 +226,7 @@ export function ChatImport({
           >
             Abbrechen
           </button>
-        ) : run !== null && run.phase === "angehalten" ? (
+        ) : stopped ? (
           <>
             {run.groups === null && !run.skipRest && run.read < total && (
               <button type="button" onClick={() => void runner.go(run, models)}>
@@ -238,6 +242,16 @@ export function ChatImport({
                 ? "Bisherige Funde zusammenführen"
                 : "Zusammenführen fortsetzen"}
             </button>
+            {skippable(run) && (
+              <button
+                type="button"
+                onClick={() => void runner.skip(run, models)}
+              >
+                {run.groups === null
+                  ? "Diesen Abschnitt überspringen"
+                  : "Diesen Eintrag überspringen"}
+              </button>
+            )}
           </>
         ) : run !== null && run.phase === "fertig" ? (
           <button
@@ -264,6 +278,13 @@ export function ChatImport({
 }
 
 /** The fallback model for refused requests, saved as the task "chatauslese_ausweich". */
+/** Whether the run stopped at a section or entry that can be left out. */
+function skippable(run: Run): boolean {
+  return run.groups === null
+    ? !run.skipRest && run.read < run.steps.length
+    : run.merged.length < run.groups.length;
+}
+
 function FallbackSelect({
   list,
   saved,
