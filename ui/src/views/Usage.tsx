@@ -21,6 +21,7 @@ const KINDS: Record<string, string> = {
   bilderzeugung: "Bild erzeugen",
   aussehen: "Aussehen",
   figurenassistent: "Figuren-Assistent",
+  chatauslese: "Chats auslesen",
 };
 
 /** What the details below the table show: a world or one of its stories. */

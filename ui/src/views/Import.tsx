@@ -8,6 +8,7 @@ import {
 } from "../api";
 import { base64 } from "../files";
 import { ErrorText, Field } from "./Common";
+import { ChatImport } from "./ChatImport";
 import { ImportReview } from "./ImportReview";
 
 /** Files from SillyTavern: character cards (PNG, JSON) and lorebooks (JSON), step 6.8. */
@@ -15,7 +16,8 @@ const SILLYTAVERN = /\.(png|json)$/i;
 
 /**
  * Import Markdown world material: preview, adjust categories and conflicts, take over. A file
- * from SillyTavern is translated into Markdown by the server first (step 6.8, ADR-065).
+ * from SillyTavern is translated into Markdown by the server first (step 6.8, ADR-065); chats
+ * from TypingMind are read by the AI into Markdown (step 11.19, ADR-130).
  */
 export function Import({
   world,
@@ -30,9 +32,9 @@ export function Import({
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<ImportResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // What the translation of a SillyTavern file left out, with the file's name.
+  // Where the Markdown came from (a SillyTavern file, TypingMind chats) and what to say about it.
   const [translated, setTranslated] = useState<{
-    file: string;
+    origin: string;
     notes: string[];
   } | null>(null);
 
@@ -65,7 +67,10 @@ export function Import({
       return;
     }
     setMarkdown(material.markdown);
-    setTranslated({ file: file.name, notes: material.not_taken_over });
+    setTranslated({
+      origin: `Aus „${file.name}“ übersetzt.`,
+      notes: material.not_taken_over,
+    });
     await loadPreview(material.markdown);
   }
 
@@ -100,7 +105,7 @@ export function Import({
         </Field>
         {translated !== null && (
           <div className="import-note" role="status">
-            <strong>Aus „{translated.file}“ übersetzt.</strong>
+            <strong>{translated.origin}</strong>
             {translated.notes.length > 0 && (
               <ul>
                 {translated.notes.map((note) => (
@@ -115,6 +120,14 @@ export function Import({
         </button>
       </form>
       <ErrorText message={error} />
+      <ChatImport
+        world={world}
+        onResult={(text, note) => {
+          setMarkdown(text);
+          setTranslated({ origin: note, notes: [] });
+          void loadPreview(text);
+        }}
+      />
       {preview !== null && (
         <ImportReview
           key={round}

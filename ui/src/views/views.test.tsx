@@ -687,8 +687,10 @@ describe("Import", () => {
       "value",
       "# Figuren\n\n## Mira\n",
     );
-    expect(calls[0]?.body).toEqual({ content: "iVBORw==" });
-    expect(calls[1]?.body).toEqual({ markdown: "# Figuren\n\n## Mira\n" });
+    // The chat import below loads the models on its own (step 11.19).
+    const posts = calls.filter((call) => call.method === "POST");
+    expect(posts[0]?.body).toEqual({ content: "iVBORw==" });
+    expect(posts[1]?.body).toEqual({ markdown: "# Figuren\n\n## Mira\n" });
   });
 
   it("shows a refused SillyTavern file and keeps the field", async () => {

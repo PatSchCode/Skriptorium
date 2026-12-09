@@ -9,6 +9,7 @@
 
 import { accountApi } from "./account";
 import { canonApi } from "./canon";
+import { chatsApi } from "./chats";
 import { describeApi } from "./describe";
 import { imagesApi } from "./images";
 import { manuscriptApi } from "./manuscript";
@@ -78,6 +79,14 @@ export type {
   ImportResult,
   TranslatedMaterial,
 } from "./transfer";
+export type {
+  ChatAnswer,
+  ChatEstimate,
+  ChatList,
+  ChatSections,
+  GroupedProposals,
+  ProposalGroup,
+} from "./chats";
 export type { Source } from "./stream";
 export {
   streamDescription,
@@ -119,6 +128,7 @@ export type {
 export const api = {
   ...accountApi,
   ...canonApi,
+  ...chatsApi,
   ...describeApi,
   ...imagesApi,
   ...transferApi,
