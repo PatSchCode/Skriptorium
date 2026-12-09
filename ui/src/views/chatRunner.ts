@@ -6,6 +6,7 @@
  */
 import {
   api,
+  CATEGORIES,
   describeError,
   type ChatAnswer,
   type ChatSections,
@@ -131,6 +132,50 @@ export class ChatRunner {
     return this.stopped;
   }
 
+  /**
+   * Go on after the section or entry the run stopped at, without it (owner, 2026-12-09): a
+   * skipped section gives no findings; a skipped entry goes unmerged into the preview, which
+   * shows its versions as double, without the stored text.
+   */
+  async skip(from: Run, models: RunModels) {
+    if (from.groups === null) {
+      const step = from.steps[from.read];
+      await this.go(
+        {
+          ...from,
+          read: from.read + 1,
+          skipped:
+            step === undefined
+              ? from.skipped
+              : [
+                  ...from.skipped,
+                  `„${step.title}“, Abschnitt ${String(step.part)} von ${String(step.parts)}`,
+                ],
+        },
+        models,
+      );
+      return;
+    }
+    const group = from.groups[from.merged.length];
+    if (group === undefined) {
+      await this.go(from, models);
+      return;
+    }
+    const versions =
+      group.existing === null ? group.versions : group.versions.slice(1);
+    const heading =
+      CATEGORIES.find((category) => category.id === group.category)?.plural ??
+      "Ohne Kategorie";
+    await this.go(
+      {
+        ...from,
+        merged: [...from.merged, `# ${heading}\n\n${versions.join("\n\n")}`],
+        skipped: [...from.skipped, group.name],
+      },
+      models,
+    );
+  }
+
   /** Forget the finished run; the chats stay for another one. */
   reset() {
     this.set({ run: null, error: null });
@@ -177,6 +222,7 @@ export class ChatRunner {
         worked: 0,
         retrying: null,
         fallbacks: [],
+        skipped: [],
       },
       models,
     );
@@ -398,15 +444,21 @@ function resultMarkdown(run: Run): string {
 
 function summary(run: Run): string {
   const groups = run.groups ?? [];
-  const stored = groups.filter((group) => group.existing !== null).length;
+  const merged = groups.filter((group) => !run.skipped.includes(group.name));
+  const stored = merged.filter((group) => group.existing !== null).length;
   const fallback =
     run.fallbacks.length === 0
       ? ""
       : ` ${String(run.fallbacks.length)} mit dem Ausweichmodell.`;
+  const skipped =
+    run.skipped.length === 0
+      ? ""
+      : ` ${String(run.skipped.length)} übersprungen.`;
   return (
     `Aus ${String(run.chats)} ${run.chats === 1 ? "Chat" : "Chats"} ausgelesen: ` +
-    `${String(groups.length - stored)} aus mehreren Abschnitten zusammengeführt, ` +
+    `${String(merged.length - stored)} aus mehreren Abschnitten zusammengeführt, ` +
     `${String(stored)} mit einem vorhandenen Eintrag zusammengeführt. Kosten ${costText(run)}.` +
-    fallback
+    fallback +
+    skipped
   );
 }

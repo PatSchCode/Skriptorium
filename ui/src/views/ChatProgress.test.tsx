@@ -30,6 +30,7 @@ function run(changes: Partial<Run> = {}): Run {
     worked: 0,
     retrying: null,
     fallbacks: [],
+    skipped: [],
     ...changes,
   };
 }

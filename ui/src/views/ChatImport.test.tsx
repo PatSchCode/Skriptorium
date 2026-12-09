@@ -640,6 +640,113 @@ describe("ChatImport fallback model", () => {
   });
 });
 
+describe("ChatImport after a refusal of every model", () => {
+  it("skips the refused entry, keeps its versions and offers the model next to the buttons", async () => {
+    const onResult = vi.fn();
+    const { calls } = fakeApi({
+      "GET /api/models": ok(
+        modelList(["x-ai/grok-4.7", "qwen/qwen3.8"], [], {
+          chatauslese: "x-ai/grok-4.7",
+        }),
+      ),
+      [`POST ${BASE}/import/typingmind`]: ok({
+        ...LIST,
+        chats: [LIST.chats[1]],
+      }),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: ok(answer("# Figuren\n\n## Kael\n")),
+      [`POST ${BASE}/chats/group`]: ok({
+        ready: "",
+        groups: [
+          {
+            name: "Kael",
+            category: "figur",
+            existing: "kael",
+            versions: ["## Kael\n\nGespeichert.", "## Kael\n\nNeu."],
+          },
+          {
+            name: "Tilde",
+            category: null,
+            existing: null,
+            versions: ["## Tilde\n\nA.", "## Tilde\n\nB."],
+          },
+        ],
+      }),
+      [`POST ${BASE}/chats/merge`]: reading([
+        answer("", { failure: "abgelehnt" }),
+        answer("# Figuren\n\n## Tilde\n\nAB."),
+      ]),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    const skip = await screen.findByRole("button", {
+      name: "Diesen Eintrag überspringen",
+    });
+    // The model choice now follows the progress, next to the buttons.
+    expect(
+      progress().compareDocumentPosition(screen.getByLabelText("Modell")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    await user.click(skip);
+
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledTimes(1);
+    });
+    expect(onResult.mock.calls[0]?.[0]).toBe(
+      "# Figuren\n\n## Kael\n\nNeu.\n\n# Figuren\n\n## Tilde\n\nAB.",
+    );
+    expect(onResult.mock.calls[0]?.[1]).toBe(
+      "Aus 1 Chat ausgelesen: 1 aus mehreren Abschnitten zusammengeführt, 0 mit einem vorhandenen Eintrag zusammengeführt. Kosten 0,03 $. 1 übersprungen.",
+    );
+    expect(
+      calls.filter((call) => call.path.endsWith("/chats/merge")),
+    ).toHaveLength(2);
+    expect(progress().textContent).toContain("Übersprungen: Kael");
+  });
+
+  it("skips a refused section and reads on", async () => {
+    const onResult = vi.fn();
+    const { calls } = fakeApi({
+      "GET /api/models": ok(modelList(["x-ai/grok-4.7"])),
+      [`POST ${BASE}/import/typingmind`]: ok(LIST),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: reading([
+        answer("", { failure: "abgelehnt" }),
+        answer("# Orte\n\n## Riff\n"),
+        answer(""),
+      ]),
+      [`POST ${BASE}/chats/group`]: ok({
+        ready: "# Orte\n\n## Riff\n",
+        groups: [],
+      }),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Diesen Abschnitt überspringen",
+      }),
+    );
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledTimes(1);
+    });
+    expect(
+      calls
+        .filter((call) => call.path.endsWith("/chats/read"))
+        .map((call) => (call.body as { number: number }).number),
+    ).toEqual([1, 2, 3]);
+    expect(progress().textContent).toContain(
+      "Übersprungen: „Die Salzinseln“, Abschnitt 1 von 2",
+    );
+  });
+});
+
 describe("ChatImport run outside the page", () => {
   it("goes on after leaving the page and delivers the result on return", async () => {
     const onResult = vi.fn();

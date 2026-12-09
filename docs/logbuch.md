@@ -45,6 +45,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Reibungen:** (1) React-Compiler-Lint verbietet `setState` direkt im Effekt und memoisierte Callbacks mit Zustand → Schätzung mit Schlüssel im Zustand, Bewertung als gewöhnliche Funktion. (2) `useNavigate` außerhalb eines Routers brach 18 vorhandene Tests (Kanon wird in Tests ohne Router gerendert) → Kasten und Welten-Knopf gehen über den Hash. (3) Abdeckungsschwelle (98 % Zeilen, 94 % Zweige) erst nach Fehler- und Randfall-Tests erreicht. (4) Doppelungszeile hatte vier Spalten bei drei im Raster → Alias rutschte unter das Kästchen; Raster auf `1.2em 14ch max-content 1fr`.
 - **Prüfungen:** ruff, mypy, bandit, pytest (1412 grün; 4 Fehlschläge und 10 Fehler nur in der Sandbox ohne Netz zur Passwortprüfung, wie auf `main`), Abdeckung Server 99 %; tsc, eslint, prettier, vitest 684 grün mit Abdeckung über der Schwelle.
 
+### 2026-12-09 17:45 – [BEOBACHTUNG] 11.19: Überspringen nach Ablehnung beider Modelle
+
+- Probe des Eigentümers mit ca. 500.000 Token (24 Abschnitte, 64 Einträge zum Zusammenführen): beim Eintrag 47 lehnten Haupt- und Ausweichmodell ab. Die Modellwahl war nicht gesperrt, stand aber oben über dem Fortschritt und war am Handy nicht zu sehen.
+- Gebaut (Nachtrag ADR-130): Modellwahl nach dem Anhalten unter dem Fortschritt, Knöpfe „Diesen Abschnitt/Eintrag überspringen“; übersprungene Einträge gehen ohne gespeicherten Text unzusammengeführt in die Vorschau.
+
 ### 2026-12-09 15:40 – [BEOBACHTUNG] Nachbesserung 11.19: Ausweichmodell und Laufschutz
 
 - Rückmeldungen des Eigentümers: Grok lehnt bei langen Chats Teile ab (Erwachseneninhalte), Wechsel von Hand galt für den Rest des Laufs; ein 15-Minuten-Lauf ging durch Zurückwischen verloren. Entscheidungen per Auswahlkarte: „Automatisch, nur für diesen Teil“ und „Weiterlaufen, solange der Tab offen ist“. Festgehalten als Nachtrag zu ADR-130.
