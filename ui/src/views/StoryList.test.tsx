@@ -82,7 +82,7 @@ describe("StoryList (step 5.11)", () => {
       within(list).getByRole("button", { name: "Das Hohe Moor aufklappen" }),
     );
     expect(within(list).getByRole("link", { name: "Nebelpfad" })).toBeDefined();
-    expect(within(list).getByText("(Fragment)")).toBeDefined();
+    expect(within(list).getByText("Fragment")).toBeDefined();
     await user.click(
       within(list).getByRole("button", { name: "Die Salzmark zuklappen" }),
     );

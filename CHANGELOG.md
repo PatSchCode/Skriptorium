@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen werden hier festgehalten. Format angelehnt an 
 
 ## [Unreleased]
 
+### Geändert (nach v1.0.0)
+
+- Lesbarkeit aller Seiten (2026-12-09, Schritt V.60; Mockup und Probe an der Kanon-Seite vom Eigentümer abgenommen): Seitentitel, Reiter und Karteninhalt beginnen an einer Kante; Überschriften sitzen ohne Leerraum oben in der Karte; Inhalt höchstens ca. 740 px, Eingabefelder höchstens ca. 540 px breit, Knöpfe in Formularen nicht mehr über die ganze Breite. Im Kanon stehen Zustand und „Gast“ rechts in einer eigenen Spalte und der Alias als Zeile unter dem Namen; Geschichten zeigen ihre Form in einer eigenen Spalte statt in Klammern; in der Seitenleiste stehen Zahlen und Formen rechtsbündig untereinander, Kapitel und „+ Kapitel“ bündig. Beim Schreiben ist die Leiste unten so breit wie das Manuskriptblatt, die Schreibweisen stehen als Bezeichnung und Wert in zwei Spalten (auf dem Handy „Figuren:“ und „Kapitel 1:“), „Weiterschreiben“ steht rechts in der Zeile mit Modell und Länge, „In den Kanon“, „＋ Bild“ und „Kapitel abschließen“ darunter. Der TypingMind-Teil auf der Import-Seite ist kein Kasten im Kasten mehr; Links haben überall die Projektfarbe.
+
 ### Entfernt (nach v1.0.0)
 
 - Bildanbieter Runware (2026-12-08, Schritt 11.18, ADR-129): Die Gruppe „Runware“ im Fenster „Bild erzeugen“, die LoRA-Auswahl mit Gewicht und der Bereich „Bildmodelle bei Runware“ in den Einstellungen sind weg; `RUNWARE_API_KEY` wird nicht mehr gelesen. Bilder über OpenRouter, Bild zu Bild, Startwert und Bildrezepte bleiben. Ein älteres Rezept mit LoRAs füllt das Fenster ohne sie und sagt das; ein Rezept oder eine Voreinstellung mit einem Runware-Modell meldet, dass das Modell nicht mehr verfügbar ist. Gespeicherte Bilder zeigen ihre Herkunft samt LoRAs weiter an. Ein neuer Bildanbieter steht noch nicht fest.

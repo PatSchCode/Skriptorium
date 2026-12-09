@@ -3040,60 +3040,211 @@ li.guest {
   border-radius: 4px;
 }
 
-/* Probe for V.60 on the canon page only: one left edge for title, tabs and card content, a
-   bounded width and headings without the browser margins. */
-.world-page[data-area="kanon"] {
+/* ---------------------------------------------------------------------------------------------
+   Readability (V.60): one left edge, one spacing scale, bounded width, columns in lists, label
+   and value in columns, no box in a box, links in the project colour. Rules for every page.
+   --------------------------------------------------------------------------------------------- */
+
+a {
+  color: var(--link);
+}
+
+/* Bounded width: content at most 46rem, fields at most 34rem (rule 6). */
+main.page > * {
   max-width: 46rem;
 }
 
-.world-page[data-area="kanon"] > .page-title,
-.world-page[data-area="kanon"] > .tabs {
+.card .field > input:not([type="checkbox"], [type="radio"]),
+.card .field > select {
+  box-sizing: border-box;
+  max-width: 34rem;
+}
+
+/* Headings and paragraphs take their spacing from the card's gap, not from the browser. */
+.card h2,
+.card > p {
+  margin: 0;
+}
+
+.card > .row > h2 {
+  margin-right: auto;
+}
+
+/* A form without its own layout inside a card spaces its parts like the card; a note right
+   after a field belongs to that field and sits close to it. */
+.card > form:not([class]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card > form > p {
+  margin: 0;
+}
+
+.card .field + p.note {
+  margin-top: -0.5rem;
+}
+
+/* A form's own button keeps its width and sits on the left edge. */
+.card > button,
+.card > form > button,
+.card > form:not([class]) > button,
+form.card > button {
+  align-self: flex-start;
+}
+
+/* One left edge: the title and tabs of a world line up with the content of the cards. */
+.world-page > .page-title,
+.world-page > .tabs {
   padding-left: 1rem;
   padding-right: 1rem;
 }
 
-.world-page[data-area="kanon"] .card > .row > h2 {
-  margin: 0 auto 0 0;
+/* A section inside a card is set apart by a line, not by a second box (rule 5). */
+.card .card {
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
 }
 
-.world-page[data-area="kanon"] .canon {
+.card .card h2 {
+  font-size: 1.15rem;
+}
+
+/* Lists: name on the left, extra information in its own column before the menu (rule 3). */
+.list li > :first-child {
+  margin-right: auto;
+}
+
+/* Side list: counts and forms right-aligned in their own column. */
+.tree-world > .note {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.tree-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.tree-row > .note {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Chapters: the text of each chapter and "+ Kapitel" on one edge, the mark of the open one in
+   front of it. */
+.tree.chapters a,
+.tree.chapters a[aria-current="true"],
+.tree.chapters button.add {
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  padding-left: 0.5rem;
+}
+
+.tree.chapters a[aria-current="true"] {
+  border-left-color: var(--accent);
+}
+
+/* Canon page: a narrower list column, headings without browser margins. */
+.world-page .canon {
   grid-template-columns: 16rem minmax(0, 1fr);
   gap: 1rem;
 }
 
-.world-page[data-area="kanon"] .canon-detail article > .row > h2 {
+.world-page .canon-detail article > .row > h2 {
   margin: 0 auto 0 0;
   font-size: 1.25rem;
 }
 
-.world-page[data-area="kanon"] .appearance-hint > button {
+.appearance-hint > button {
   padding-left: 0;
   padding-right: 0;
 }
 
+/* Writing: the composer as wide as the manuscript page; label and value in two columns
+   (rule 4); the rarer tools on their own line under the main row. */
+.chat-sheet,
+.composer-sheet {
+  max-width: 46rem;
+}
+
+/* The instruction starts on the edge of the lines above it. */
+.editor.instruction .cm-line {
+  padding-left: 0;
+}
+
+.mode-line {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+}
+
+.controls .tools {
+  order: 20;
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
+.controls .tools button {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+input.chapter-title {
+  font-family: inherit;
+  font-size: inherit;
+}
+
 @media (max-width: 56rem) {
-  .world-page[data-area="kanon"] .canon {
+  .world-page .canon {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .world-page[data-area="kanon"] .card > .row > h2 {
+  .card > .row > h2 {
     flex-basis: 100%;
+  }
+
+  .mode-line {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .mode-line > .note:first-child {
+    display: inline;
+  }
+
+  .controls .tools {
+    order: 0;
+    flex-basis: auto;
   }
 }
 
 /* On a phone the five tabs keep one line inside the shared edge. */
 @media (max-width: 30rem) {
-  .world-page[data-area="kanon"] > .page-title,
-  .world-page[data-area="kanon"] > .tabs {
+  main.page .card {
+    padding: 0.75rem;
+  }
+
+  main.page .card .card {
+    padding: 0.75rem 0 0;
+  }
+
+  .world-page > .page-title,
+  .world-page > .tabs {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
 
-  .world-page[data-area="kanon"] > .card {
-    padding: 0.75rem;
-  }
-
-  .world-page[data-area="kanon"] > .tabs {
+  .world-page > .tabs {
     gap: 0.6rem;
   }
 }

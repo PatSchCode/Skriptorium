@@ -84,7 +84,15 @@ describe("short line of the chapter's style (step 5.6)", () => {
     fakeApi(routes());
     render(<StoryPage story={STORY} />);
 
-    expect(await screen.findByText("Schreibweise Kapitel 1:")).toBeDefined();
+    // The label is split for narrow screens ("Kapitel 1:"); its whole text stays the same.
+    expect(
+      await screen.findByText(
+        (_, element) =>
+          element?.classList.contains("note") === true &&
+          element.textContent.replace(/\s+/g, " ").trim() ===
+            "Schreibweise Kapitel 1:",
+      ),
+    ).toBeDefined();
     expect(screen.getByText("keine")).toBeDefined();
   });
 

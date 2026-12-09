@@ -159,17 +159,21 @@ export function ModeLine({
   );
   return (
     <p className="mode-line">
-      <span className="note">Figuren-Schreibweise:</span>{" "}
-      <ModeText story={story} figures={figures} />
-      {" · "}
-      <button
-        type="button"
-        className="link"
-        aria-label="Figuren-Schreibweise ändern"
-        onClick={onChange}
-      >
-        ändern
-      </button>
+      <span className="note">
+        Figuren<span className="wide-only">-Schreibweise</span>:
+      </span>{" "}
+      <span>
+        <ModeText story={story} figures={figures} />
+        {" · "}
+        <button
+          type="button"
+          className="link"
+          aria-label="Figuren-Schreibweise ändern"
+          onClick={onChange}
+        >
+          ändern
+        </button>
+      </span>
     </p>
   );
 }

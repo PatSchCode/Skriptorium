@@ -77,21 +77,18 @@ export function Stories({
         <ul className="list">
           {active.map((story) => (
             <li key={story.id}>
-              <span>
-                <button
-                  type="button"
-                  className="link"
-                  onClick={() => {
-                    onOpen(story);
-                  }}
-                >
-                  {story.title}
-                </button>
-                <small>
-                  {" "}
-                  ({FORMS.find((f) => f.id === story.form)?.label})
-                </small>
-              </span>
+              <button
+                type="button"
+                className="link"
+                onClick={() => {
+                  onOpen(story);
+                }}
+              >
+                {story.title}
+              </button>
+              <small className="note">
+                {FORMS.find((f) => f.id === story.form)?.label}
+              </small>
               <MoreActions
                 name={story.title}
                 onArchive={async () => {
