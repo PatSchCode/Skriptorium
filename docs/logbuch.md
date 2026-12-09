@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 23:30 – [GELÖST] V.61 ausgewertet
+
+- **Läufe:** B nach Parser-Fix wiederholt (Läufer-Strang, 5197261, 3,29 $); Vorauswahl jetzt vollständig, Kanon-Proben in der Anfrage B 30/30.
+- **Bewertung:** drei getrennte Instanzen (Sonnet 5.5), verblindet (Saat 61), danach entblindet. Kanon-Widersprüche Ollhafen: heute 5, A 0, B 0 (Brückenmahl in allen drei heute-Ketten falsch). Gesamtnoten ohne Wirkung (innerhalb der Spannweite). A/B-Ketten verweigerten Überfahrten nach der Abendglocke und wurden bei „Anweisungen“ abgewertet – Zielkonflikt im Aufbau.
+- **Kosten:** A wie heute in Ollhafen, +29 % in Glimmergrund durch Cache-Verlust (behebbar durch feste Reihenfolge); B +34–52 %. Versuch ca. 10,90 $.
+- **Bericht:** `docs/research/kontext-auswahl.md`; Empfehlung A ins Produkt, B nicht. V.61 wartet auf Freigabe.
+- **Modell-Bilanz:** Opus 5.5 (Entscheidung); Bewertung an Sonnet 5.5 als getrennte Instanz.
+
 ### 2026-12-09 22:40 – [GELÖST] V.61: Vorauswahl B las Namen mit Aliassen nicht
 
 - **Läufe:** Läufer-Strang (API-Access) Commit 1557ee5: Einträge neu (Leck-Prüfung leer; Fehlalarm Ansgar/„linken ohr“ dort in 8ae3c14 behoben), heute 3 Ketten Ollhafen, A und B je 9; 7,59 $.

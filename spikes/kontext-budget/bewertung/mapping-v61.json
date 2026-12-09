@@ -1,0 +1,35 @@
+{
+  "salzmark": {
+    "K1": "auswahl-A/lauf-1",
+    "K2": "auswahl-heute/lauf-1",
+    "K3": "auswahl-A/lauf-3",
+    "K4": "auswahl-B/lauf-1",
+    "K5": "auswahl-B/lauf-3",
+    "K6": "auswahl-heute/lauf-2",
+    "K7": "auswahl-A/lauf-2",
+    "K8": "auswahl-heute/lauf-3",
+    "K9": "auswahl-B/lauf-2"
+  },
+  "glimmergrund": {
+    "K1": "auswahl-B/lauf-1",
+    "K2": "auswahl-B/lauf-3",
+    "K3": "auswahl-heute/lauf-2",
+    "K4": "auswahl-A/lauf-2",
+    "K5": "auswahl-A/lauf-1",
+    "K6": "auswahl-heute/lauf-1",
+    "K7": "auswahl-heute/lauf-3",
+    "K8": "auswahl-A/lauf-3",
+    "K9": "auswahl-B/lauf-2"
+  },
+  "ollhafen": {
+    "K1": "auswahl-heute/lauf-3",
+    "K2": "auswahl-B/lauf-1",
+    "K3": "auswahl-A/lauf-1",
+    "K4": "auswahl-heute/lauf-2",
+    "K5": "auswahl-B/lauf-2",
+    "K6": "auswahl-B/lauf-3",
+    "K7": "auswahl-A/lauf-2",
+    "K8": "auswahl-heute/lauf-1",
+    "K9": "auswahl-A/lauf-3"
+  }
+}
