@@ -1,7 +1,8 @@
 /**
- * Canon entries linked across worlds (step 11.20, ADR-131). Each world keeps its entry; a group
- * remembers how each entry stood when the group was last brought in line and shows a change.
- * Rating and merging ask the AI and store nothing; only saving writes into the worlds.
+ * Canon entries linked across worlds (steps 11.20 and 11.22, ADR-131, ADR-132). Each world keeps
+ * its entry; a group remembers how each entry stood when the group was last brought in line and
+ * shows a change. An entry is copied into other worlds and a change is taken over without the
+ * AI; rating and merging ask the AI and store nothing.
  */
 
 import { request } from "./core";
@@ -9,10 +10,25 @@ import { enc } from "./paths";
 import type { Category } from "./canon";
 
 /**
- * `gleich`: unchanged since the last alignment; `geaendert`: changed since; `offen`: linked
- * but never aligned; `fehlt`: the entry or its world is gone.
+ * `gleich`: the same as the others; `neu`: carries the latest change; `alt`: behind a change
+ * made elsewhere; `verschieden`: changed differently than another entry; `offen`: linked but
+ * never aligned; `eigen`: kept different on purpose; `fehlt`: the entry or its world is gone.
  */
-export type LinkState = "gleich" | "geaendert" | "offen" | "fehlt";
+export type LinkState =
+  "gleich" | "neu" | "alt" | "verschieden" | "offen" | "eigen" | "fehlt";
+
+/**
+ * A world an entry can be copied into: `neu` creates an entry, `ersetzt` replaces the entry of
+ * the same name or alias, `verknuepft` is already in the group, `andere_gruppe` cannot be
+ * chosen (its entry of the same name is linked elsewhere).
+ */
+export interface CopyTarget {
+  world: string;
+  world_name: string;
+  state: "neu" | "ersetzt" | "verknuepft" | "andere_gruppe";
+  entry: string | null;
+  name: string | null;
+}
 
 export interface EntryRef {
   world: string;
@@ -119,8 +135,24 @@ export const linksApi = {
     request("POST", `${BASE}/${enc(group)}/unlink`, ref) as Promise<{
       group: LinkGroup | null;
     }>,
-  acceptEntry: (group: string, ref: EntryRef) =>
-    request("POST", `${BASE}/${enc(group)}/accept`, ref) as Promise<LinkGroup>,
+  keepOwn: (group: string, ref: EntryRef) =>
+    request("POST", `${BASE}/${enc(group)}/keep`, ref) as Promise<LinkGroup>,
+  /** Write `source` into `targets`, or into every entry not kept different. */
+  takeOver: (group: string, source: EntryRef, targets?: EntryRef[]) =>
+    request("POST", `${BASE}/${enc(group)}/take-over`, {
+      source,
+      ...(targets === undefined ? {} : { targets }),
+    }) as Promise<LinkGroup>,
+  copyTargets: (world: string, entry: string) =>
+    request("GET", `${BASE}/copy/${enc(world)}/${enc(entry)}`) as Promise<{
+      targets: CopyTarget[];
+    }>,
+  copyEntry: (source: EntryRef, worlds: string[], images: boolean) =>
+    request("POST", `${BASE}/copy`, {
+      ...source,
+      worlds,
+      images,
+    }) as Promise<LinkGroup>,
   rateLinked: (group: string, entries: EntryRef[], model: string) =>
     request("POST", `${BASE}/${enc(group)}/rate`, {
       entries,

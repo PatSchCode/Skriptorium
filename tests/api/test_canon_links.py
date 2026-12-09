@@ -1,4 +1,4 @@
-"""Canon entries linked across worlds over the API (roadmap step 11.20, ADR-131)."""
+"""Canon entries linked across worlds over the API (steps 11.20 and 11.22, ADR-131, ADR-132)."""
 
 from pathlib import Path
 from typing import Any
@@ -92,13 +92,53 @@ def test_link_align_change_and_keep(linked: TestClient) -> None:
 
     linked.patch("/api/worlds/glimmergrund/entries/oren", json={"body": "Neu."})
     changed = linked.get(f"{BASE}/{group['id']}").json()
-    assert [e["state"] for e in changed["entries"]] == ["gleich", "geaendert"]
-    kept = linked.post(f"{BASE}/{group['id']}/accept", json=GLIM).json()
+    assert [e["state"] for e in changed["entries"]] == ["alt", "neu"]
+    kept = linked.post(f"{BASE}/{group['id']}/keep", json=GLIM).json()
+    assert [e["state"] for e in kept["entries"]] == ["gleich", "eigen"]
     assert not kept["differs"]
 
     left = linked.post(f"{BASE}/{group['id']}/unlink", json=GLIM).json()
     assert left == {"group": None}
     assert linked.get(f"{BASE}/{group['id']}").status_code == 404
+
+
+def test_copy_into_other_worlds_and_take_a_change_over(linked: TestClient) -> None:
+    assert linked.post("/api/worlds", json={"name": "Aschfeld"}).status_code == 201
+
+    targets = linked.get(f"{BASE}/copy/die-salzmark/meister-oren").json()["targets"]
+    assert [(t["world_name"], t["state"], t["name"]) for t in targets] == [
+        ("Aschfeld", "neu", None),
+        ("Glimmergrund", "ersetzt", "Oren"),
+        ("Nebelfurt", "ersetzt", "Meister Oren"),
+    ]
+
+    copied = linked.post(
+        f"{BASE}/copy", json={**SALT, "worlds": ["aschfeld", "glimmergrund"], "images": True}
+    )
+    assert copied.status_code == 200, copied.text
+    group = copied.json()
+    assert [(e["world"], e["state"]) for e in group["entries"]] == [
+        ("die-salzmark", "gleich"),
+        ("aschfeld", "gleich"),
+        ("glimmergrund", "gleich"),
+    ]
+    assert linked.get("/api/worlds/aschfeld/entries/meister-oren").json()["body"] == "Brückenbauer."
+
+    linked.patch("/api/worlds/aschfeld/entries/meister-oren", json={"body": "Neu."})
+    one = linked.post(
+        f"{BASE}/{group['id']}/take-over",
+        json={"source": {"world": "aschfeld", "entry": "meister-oren"}, "targets": [GLIM]},
+    ).json()
+    assert [e["state"] for e in one["entries"]] == ["alt", "neu", "neu"]
+    rest = linked.post(
+        f"{BASE}/{group['id']}/take-over",
+        json={"source": {"world": "aschfeld", "entry": "meister-oren"}},
+    ).json()
+    assert not rest["differs"]
+    assert linked.get("/api/worlds/die-salzmark/entries/meister-oren").json()["body"] == "Neu."
+
+    assert linked.post(f"{BASE}/copy", json={**SALT, "worlds": []}).status_code == 422
+    assert linked.post(f"{BASE}/copy", json={**SALT, "worlds": ["die-salzmark"]}).status_code == 422
 
 
 def test_marking_apart_hides_a_double(linked: TestClient) -> None:
@@ -234,7 +274,7 @@ def test_wrong_input_is_refused(linked: TestClient) -> None:
     group = _group(linked, SALT, GLIM)
     assert (
         linked.post(
-            f"{BASE}/{group['id']}/accept", json={"world": "nebelfurt", "entry": "meister-oren"}
+            f"{BASE}/{group['id']}/keep", json={"world": "nebelfurt", "entry": "meister-oren"}
         ).status_code
         == 404
     )

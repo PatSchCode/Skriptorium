@@ -1,4 +1,4 @@
-# Schritt 11.22 – Kontext-Budget 30.000, 40.000 und 50.000 Token
+# Schritt 11.24 – Kontext-Budget 30.000, 40.000 und 50.000 Token
 
 Frage des Eigentümers (2026-12-09): Bringen 40.000 oder 50.000 Token je Schreib-Anfrage bessere
 Texte als heute 30.000 Token (ADR-010), und was kostet das? Verglichen wird mit der **heutigen
@@ -74,5 +74,5 @@ AUSWAHL=A uv run python spikes/kontext-budget/lauf.py
 AUSWAHL=B uv run python spikes/kontext-budget/lauf.py
 ```
 
-Salzmark und Glimmergrund „heute“ bei 30k stammen aus 11.22 (`ergebnisse/budget-30000/`), ihre
+Salzmark und Glimmergrund „heute“ bei 30k stammen aus 11.24 (`ergebnisse/budget-30000/`), ihre
 Welten sind unverändert. Ohne KI: `BUDGETS=30000 AUSWAHL=A uv run python spikes/kontext-budget/technik.py`.

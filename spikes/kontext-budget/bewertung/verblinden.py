@@ -1,8 +1,8 @@
 """Verblindete Kopie der Ketten: je Geschichte Ordner K1..K9 in zufälliger Folge.
 
 Aufruf: [VERSUCH=v61] uv run python spikes/kontext-budget/bewertung/verblinden.py <ziel> [geschichte ...]
-Ohne ``VERSUCH``: Budgets von 11.22 (``mapping.json``). ``VERSUCH=v61``: Auswahl heute/A/B
-(``mapping-v61.json``); „heute“ für Salzmark und Glimmergrund stammt aus 11.22 (30k, gleiche
+Ohne ``VERSUCH``: Budgets von 11.24 (``mapping.json``). ``VERSUCH=v61``: Auswahl heute/A/B
+(``mapping-v61.json``); „heute“ für Salzmark und Glimmergrund stammt aus 11.24 (30k, gleiche
 Welt). Das Ziel liegt außerhalb des Repos; die Zuordnung erst nach der Bewertung öffnen.
 """
 

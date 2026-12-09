@@ -1,4 +1,4 @@
-"""Budget-Schalter für Schritt 11.22: jede Schreib-Anfrage mit einem festen Budget bauen.
+"""Budget-Schalter für Schritt 11.24: jede Schreib-Anfrage mit einem festen Budget bauen.
 
 Im Produkt liegt die Obergrenze bei 30.000 Token (``MAX_BUDGET``, ADR-010), und
 ``prepare_request`` übergibt kein Budget. Der Spike hebt nur hier die Grenze an und gibt jedem

@@ -3249,7 +3249,7 @@ input.chapter-title {
   }
 }
 
-/* Kanon über Welten abgleichen (11.20, ADR-131): feste Spalten, damit Welten, Kästchen und
+/* Kanon über Welten abgleichen und kopieren (11.20, 11.22, ADR-131, ADR-132): feste Spalten, damit Welten, Kästchen und
    Zustände untereinanderstehen (Patricks Vorgabe „stimmig eingerückt“). */
 .link-group {
   margin: 0 0 16px;
@@ -3271,7 +3271,54 @@ input.chapter-title {
   grid-template-columns: 14ch max-content 1fr;
 }
 .link-row.align {
-  grid-template-columns: 1.2em 14ch 11ch 1fr;
+  grid-template-columns: 1.2em 14ch 11ch 20ch 1fr;
+}
+.link-row.diff {
+  grid-template-columns: 17ch minmax(0, 1fr) max-content;
+  align-items: baseline;
+}
+/* The box stands in the narrow column of the entry: the action goes below the state, so
+   states and buttons share one left edge. */
+.link-row.box {
+  grid-template-columns: 14ch 1fr;
+  align-items: baseline;
+  row-gap: 4px;
+}
+.link-row.box > :last-child {
+  grid-column: 2;
+}
+.link-row.box > :last-child:empty {
+  display: none;
+}
+.link-row.pick {
+  grid-template-columns: 1.2em 1fr;
+  align-items: baseline;
+}
+.link-sub {
+  grid-column: 2;
+  margin-top: -6px;
+}
+.link-dialog {
+  margin-top: 8px;
+}
+.link-dialog h4 {
+  margin: 0 0 8px;
+}
+.link-fold {
+  margin-top: 12px;
+}
+.link-fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.link-row.versions {
+  grid-template-columns: 14ch minmax(0, 1fr);
+  align-items: baseline;
+}
+.link-diff mark {
+  background: var(--warn-bg);
+  color: inherit;
 }
 .link-row.choice {
   grid-template-columns: 1.2em 1fr;
@@ -3305,7 +3352,9 @@ input.chapter-title {
 .link-state.gleich {
   color: var(--muted);
 }
-.link-state.geaendert,
+.link-state.neu,
+.link-state.alt,
+.link-state.verschieden,
 .link-state.offen {
   color: var(--warn);
   background: var(--warn-bg);
@@ -3313,6 +3362,10 @@ input.chapter-title {
 }
 .link-state.fehlt {
   color: var(--danger);
+}
+.link-state.eigen {
+  color: var(--muted);
+  font-style: italic;
 }
 .link-rating {
   background: var(--warn-bg);
@@ -3341,8 +3394,16 @@ input.chapter-title {
     grid-template-columns: 1fr;
     gap: 0;
   }
+  .link-row.diff {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
   .link-row.align {
-    grid-template-columns: 1.2em 1fr max-content;
+    grid-template-columns: 1.2em 1fr 19ch;
+  }
+  .link-row.align > :nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
   }
   .link-row.align > :nth-child(3) {
     display: none;

@@ -1,4 +1,4 @@
-"""Ohne Anbieter: Was steht bei 30k, 40k und 50k in der Anfrage? (Schritt 11.22)
+"""Ohne Anbieter: Was steht bei 30k, 40k und 50k in der Anfrage? (Schritt 11.24)
 
 Baut für jede Testgeschichte und jedes Budget die Anfragen der sieben Schritte über
 ``prepare_request`` am Ausgangstext (ohne KI-Vorschläge) und meldet: geschätzte Token, Token je

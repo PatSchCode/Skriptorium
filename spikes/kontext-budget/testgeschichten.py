@@ -1,4 +1,4 @@
-"""Testgeschichten für Schritt 11.22: Salzmark und Glimmergrund (Regel-002) plus Ollhafen.
+"""Testgeschichten für Schritt 11.24: Salzmark und Glimmergrund (Regel-002) plus Ollhafen.
 
 Ollhafen wird aus ``grosswelt/geruest.py`` und den erzeugten Dateien unter ``grosswelt/welt/``
 geladen: Kapitel 1–9 vollständig mit geprüften Kurzfassungen, Kapitel 10 bis zur Schreibstelle.

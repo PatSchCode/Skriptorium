@@ -1,4 +1,4 @@
-# Kontext-Budget 30.000 / 40.000 / 50.000 Token (Schritt 11.22)
+# Kontext-Budget 30.000 / 40.000 / 50.000 Token (Schritt 11.24)
 
 Stand 2026-12-09. Spike: `spikes/kontext-budget/`. Modell grok-4.6, Länge „mittel“, Regel-002 (3 Ketten × 7 Anweisungen je Geschichte und Budget, 27 Ketten, 189 Anfragen). Kosten des Versuchs: ca. 7,95 $ (Testwelt ca. 1,05 $). Bewertung verblindet durch drei getrennte Instanzen (Sonnet 5.5, je Geschichte eine).
 

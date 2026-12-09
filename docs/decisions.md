@@ -151,12 +151,14 @@ Stand 2026-12-08 (ADR-001 bis ADR-129). Aus welchem Schritt ein ADR stammt, steh
 | 129 | 2026-12-08 | Aktiv | REAKTIV | ABHÄNGIGKEIT, SCHNITTSTELLE, SECURITY | Externe Abh., Architektur, API, Sicherheit | Runware entfernt, Bildanbieter offen; Schnittstelle `ImageProvider` bleibt (11.18) |
 | 130 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE, MODUL, SECURITY | Datenmodell, Architektur, API, Sicherheit | TypingMind-Chats als Kanon-Quelle: abschnittsweise auslesen, Mehrfachfunde zusammenführen, Vorschau vor dem Speichern (11.19) |
 | 131 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, Architektur, API | Kanon-Einträge über Welten abgleichen: Gruppen verknüpfter Einträge unter `system/`, Abweichung angezeigt, Angleichen mit Vorschau (11.20) |
+| 132 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Eintrag in andere Welten kopieren (verknüpft), Änderungen ohne KI nachziehen, Abgleich vereinfachen (11.22) |
+| 133 | 2026-12-09 | Aktiv | REAKTIV | MODUL | Architektur | Kontext-Auswahl nach der Szene: feste Anteile (Kanon 35 %, Fundstellen 10 %), Rangfolge per Volltext ohne KI, feste Reihenfolge für den Cache (11.25, V.61) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 4 / 10 (40 %) über ADR-122 bis ADR-131 – **über der Schwelle** (30 %); Reflexions-Schritt 11.21 angelegt und vor dem Bau von 11.20 durchgeführt (Ergebnis dort: Ursache sind neue Wünsche des Eigentümers und ein Anbieterwechsel, kein Mangel der Architektur; kein Umbau). Reaktiv: ADR-131 (Kanon über Welten abgleichen, 11.20: neuer Wunsch des Eigentümers, in der Planung nicht vorgesehen; setzt auf den Namensabgleich aus ADR-130, die `system/`-Ablage aus ADR-126 und `update_entry` auf, ohne Umbau), ADR-130 (TypingMind-Chats als Kanon-Quelle, 11.19: neuer Wunsch des Eigentümers mit neuem Ablauf, in der Planung nicht vorgesehen; Ursache ist ein neuer Wunsch, kein Mangel der Architektur – der Ablauf setzt auf Import-Format, Vorschau und Verbrauchszählung auf), ADR-129 (Runware entfernt, 11.18: Entscheidung des Eigentümers, den Anbieter fallen zu lassen, in der Planung nicht vorgesehen; Ursache ist der Anbieter, nicht die Architektur – die Schnittstelle `ImageProvider` trug die Entfernung ohne Umbau), ADR-124 (Vorschläge im Figuren-Assistenten, 11.5: neue Route und geänderte KI-Aufgabe nach der Probe des Eigentümers, in der Planung nicht vorgesehen). Nicht reaktiv: ADR-128 Erkenntnis zum Betrieb (Umstieg des Eigentümers auf Pangolin, Kategorie 7, keine Architekturentscheidung im Sinne der Kategorien 1, 2, 4, 5); ADR-127 neue Abhängigkeit zu D.5 (Kategorie 3, datiert seit ADR-015 vorgesehen); ADR-126 Datenmodell, API und Ort der Bild-Fachlogik zu 11.6, im Schritt als Vorlage vorgesehen (ADR-118); ADR-125 Runware-Liste zu 11.17 (Kategorie 6, keine Architekturentscheidung); ADR-123 Datenmodell, KI-Aufgabe und Modell zu 11.5, als Vorlage vorgesehen (ADR-118); ADR-122 Werkzeug-Konfiguration zu D.28 (Kategorie 7). Vorheriger Wert: 3 / 10 (30 %) über ADR-121 bis ADR-130. Verlauf der früheren Werte und Begründungen bis 2026-11-05: [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Beim nächsten ADR: Wert für die letzten 10 neu bilden und nur die Begründungen der ADRs im Fenster nennen.
+- **Aktueller Wert:** 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -3121,6 +3123,56 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Umkehrbarkeit:** billig – die Verknüpfungen stehen in einer eigenen Datei und lassen sich ohne Folgen für die Welten entfernen; Einträge werden nur nach Vorschau überschrieben.
 - **Konsequenzen:** Schritt 11.20 angelegt (20 statt 19 Schritte, Wucherungs-Schwelle 32 unberührt); FR-040 (Kann) angelegt. Mockup vor dem Bau (`mockup-11.20.html`). Reaktiv-Quote 4 / 10 (40 %) über ADR-122 bis ADR-131 – über der Schwelle; Reflexions-Schritt 11.21 vor dem Bau von 11.20.
 - **Nachtrag 2026-12-09 (Bau):** Drei Abweichungen vom Text oben, alle innerhalb der freigegebenen Option B und ohne neue Kategorie: (1) **Kein gestaffeltes Zusammenführen.** Die gewählten Fassungen gehen in eine Anfrage; passt das nicht ins Budget des Modells, meldet der Server „Die Fassungen passen nicht in eine Anfrage“ und der Autor nimmt weniger Einträge oder Weg 1. Begründung: Kanon-Einträge sind kurz, das kleinste eingetragene Modell fasst 160.000 Token; Staffeln hätte bei einem Text, der den Widerspruch je Stufe neu entscheidet, eher geschadet. (2) **Zusammenführen als gewöhnliche Anfrage**, nicht als Ereignisstrom – eine Anfrage, eine Antwort; Bewerten ebenso. (3) **Aufräumen beim Löschen** sitzt in `CanonService.delete_entry` / `delete_world` statt in `api/flows/removal.py`: die Verknüpfungen gehören zum Modul `canon`, und so räumt jeder Weg zum Löschen auf. Kategorie in der Vorschau: Auswahlfeld, vorbelegt mit der Kategorie der Grundlage (Weg 1) bzw. der KI (Weg 2).
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-132: Eintrag in andere Welten kopieren – Kopien verknüpft, Änderungen ohne KI nachziehen; Abgleich vereinfacht (11.22)
+
+- **Datum:** 2026-12-09
+- **Entscheider:** Eigentümer (Rückmeldung nach der Probe von 11.20: „es ist sehr fummelig und es ist sehr unangenehm zu nutzen“; Wunsch: „ein Kanon Eintrag aus der Welt ABC auch in Welten XYZ und 123 verfügbar zu machen … dann könnte man sich auch wieder Tage Abgleich sparen, der auch wieder Ressourcen intensiv ist“; Idee: Welten per Default geschlossen, optional nach außen offen. Wahl auf der Auswahlkarte: „Kopie in andere Welten“ – entgegen der Empfehlung der KI, B „Eintrag freigeben“)
+- **Status:** Aktiv – Bau erst nach Abnahme des Mockups `mockup-11.22.html`
+- **Tags:** `[REAKTIV]` `[DATENMODELL]` `[SCHNITTSTELLE]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.22) – reaktiv: Nachbesserung von 11.20 und neuer Wunsch, in der Planung nicht vorgesehen
+- **Reifegrad-Wirkung:** keine – Erweiterung von `canon.links` (ADR-131)
+- **Kategorie:** Datenmodell (4: Kopie legt Einträge in anderen Welten an, Gruppe merkt sich die Quelle), API (5: neue Routen, additiv; Routen der Angleich-Seite entfallen oder werden vereinfacht). Sicherheit (6) nicht berührt.
+- **Kontext:** 11.20 (ADR-131) gleicht Einträge an, die getrennt entstanden sind. Für den häufigeren Fall – ein bewährter Eintrag soll in weiteren Welten gelten – ist das ein Umweg über Doppelungssuche, KI-Bewertung und Zusammenführen. Die Angleich-Seite mit Häkchen, Grundlage, Weg und automatischer KI-Bewertung empfand der Eigentümer als fummelig.
+- **Optionen:** A Kopie in andere Welten (verknüpft, nachziehen per Klick); B Eintrag freigeben (eine Datei, andere Welten nutzen sie mit Zusatz „In dieser Welt“; hätte den Vision-Grundsatz „Verbindungen nur durch Geschichten“ geändert); C ganze Welt öffnen. Gewählt: A.
+- **Entscheidung:**
+  - **Kopieren:** Am Eintrag „In andere Welten kopieren …“: Welten ankreuzen; je Welt Hinweis, ob es dort einen Eintrag gleichen Namens oder Alias gibt (wird ersetzt und verknüpft) oder nicht (wird neu angelegt). Kopiert werden Name, Aliasse, Kategorie, Text; Bilder auf Wunsch; Kartenpunkte nie. Keine KI. Die Kopien kommen in die Gruppe des Eintrags (neu oder vorhanden) mit `stand` = Prüfsumme des kopierten Inhalts.
+  - **Nachziehen:** Ein Eintrag mit geändertem Inhalt gegenüber seinem `stand` gilt als „neuer Stand“, die übrigen als „alter Stand“. „Änderung übernehmen“ (je Welt) und „In alle übernehmen“ schreiben den neuen Stand ohne KI in die anderen Welten. In einer Welt mit altem Stand: „Von dort übernehmen“ oder „Hier bewusst anders lassen“ (bisher „Abweichung behalten“).
+  - **Verschieden geändert:** Haben mehrere Welten seit dem letzten Stand geändert, zeigt „Unterschied ansehen“ die geänderten Sätze nebeneinander; dann eine Fassung überall übernehmen oder die KI zusammenführen lassen (Bewertung und Zusammenführen aus ADR-131, nur auf Klick, Kosten vorher).
+  - **Seite „Kanon abgleichen“:** eine Liste „Nicht auf gleichem Stand“ mit je einer Hauptaktion; „Gleiche Namen in mehreren Welten“ eingeklappt; Verknüpfen fragt, welche Fassung gilt. Die eigene Angleich-Seite und die automatische Bewertung beim Öffnen entfallen.
+  - Welten bleiben getrennt (FR-001, Vision unverändert): jede Welt hat ihre eigene Datei, Geschichten sehen nur ihre Welt und ihre Gäste.
+- **Vision-Frage, die entschied:** „Soll ein freigegebener Eintrag in der anderen Welt derselbe bleiben oder eigenständig weiterwachsen dürfen?“ → Kopie, die weiterwachsen darf.
+- **Konfidenz zum Zeitpunkt:** hoch für Kopieren und Nachziehen (bekannte Bausteine: `create_entry`, `update_entry`, Bilder kopieren wie Kanon-Bild ins Manuskript, ADR-110); mittel für die Bedienbarkeit – zeigt die Probe.
+- **Umkehrbarkeit:** billig – Kopien sind gewöhnliche Einträge.
+- **Konsequenzen:** Schritt 11.22 und Reflexion 11.23 angelegt (23 Schritte, Schwelle 32 unberührt); FR-040 erweitert. Reaktiv-Quote 5 / 10 (50 %).
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-133: Kontext-Auswahl nach der Szene – feste Anteile, Volltext-Rangfolge, feste Reihenfolge (11.25)
+
+- **Datum:** 2026-12-09
+- **Entscheider:** Eigentümer (Auswahlkarte nach dem Bericht V.61: „A einbauen“; vorher „30k behalten, Auswahl angehen“ nach 11.24 und „A und B“ für den Versuch; Idee der Aufteilung vom Eigentümer: „ob man das Token Gesamtbudget segmentiert“)
+- **Status:** Aktiv
+- **Tags:** `[REAKTIV]` `[MODUL]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.25) – reaktiv: Ergebnis der Erkundung V.61, in der Planung von Phase 11 nicht vorgesehen
+- **Reifegrad-Wirkung:** keine – Änderung innerhalb des Moduls `context` (neues Untermodul `context.relevance`), Schnittstelle `ContextBuilder.build` unverändert
+- **Kategorie:** Architektur (1: geänderte Zusammenstellung der Schreib-Anfrage, ADR-062 und ADR-088 erweitert). Keine neue Abhängigkeit (SQLite FTS5 aus der Standardbibliothek, wie `storage`), kein Datenmodell, keine API, keine Sicherheitswirkung.
+- **Kontext:** Über `@`-Verweise und Verweise der geführten Figuren hinaus füllte die Anfrage Kanon-Einträge in Kategorie-Reihenfolge (Figuren zuerst). In einer großen Welt kam so der Eintrag zur Szene oft nicht mit: Im Versuch 11.24 fehlte das Brückenmahl in allen Anfragen und wurde in allen 9 Ketten verfehlt; mehr Budget half nicht. V.61 (`docs/research/kontext-auswahl.md`): mit Auswahl nach der Szene 0 statt 5 Kanon-Widersprüche, Gesamtnote ohne Wirkung, Kosten gleich bis +29 % (Cache).
+- **Optionen:** A feste Anteile + Volltext-Rangfolge ohne KI; B wie A, Rangfolge durch eine Vorauswahl des Schreibmodells (+34–52 % je Anfrage, im Text kein Unterschied zu A); C wie heute. Gewählt: A.
+- **Entscheidung:**
+  - **Anteile:** weitere Kanon-Einträge bis 35 % der Kapazität vor den letzten Seiten (bisher 30 %, `CANON_SHARE`); bis 10 % (höchstens die Hälfte des Rests) für **Fundstellen** – wörtliche Stellen aus früheren Kapiteln, die die letzten Seiten auch ohne Fundstellen nicht erreichen würden (`FINDINGS_SHARE`); der Rest für die letzten Seiten, danach Auffüllung wie bisher. Was die Fundstellen nicht brauchen, geht an die Seiten.
+  - **Rangfolge der Einträge:** zuerst wie bisher Verweise der genannten Einträge und der geführten Figuren (ADR-088); dann Einträge der Welt: zuerst die, deren Name oder Alias in der Anweisung steht (auch gebeugt), dann nach Volltext-Wert (SQLite FTS5, bm25; Name und Aliasse zehnfach, Anweisung dreifach, Ende der letzten Seite einfach), ohne Treffer zuletzt in Kategorie-Reihenfolge; danach Gäste auf dieselbe Weise (Gäste erst nach den Einträgen der Welt bleibt, Eigentümer 3.7).
+  - **Fundstellen:** Absätze früherer Kapitel, zu Stellen ab 120 Wörtern zusammengefasst, nach demselben Volltext-Wert; in Kapitel-Reihenfolge mit Kapitelnummer vor den letzten Seiten, Überschrift „Frühere Stellen der Geschichte (wörtlich, Auszüge)“.
+  - **Reihenfolge in der Anfrage:** Verweise in ihrer Reihenfolge, dann die übrigen gewählten Einträge der Welt, dann Gäste, je in Kategorie-Reihenfolge – nicht in Rang-Reihenfolge, damit der Anfang der Anfrage gleich bleibt und der Cache greift.
+  - Ohne KI, ohne Speicherung: der Index entsteht je Anfrage im Arbeitsspeicher.
+- **Vision-Frage, die entschied:** „Soll die KI das, was in deiner Welt festgelegt ist, auch in Szenen treffen, in denen du den Eintrag nicht mit @ nennst – zum gleichen Preis?“ → ja.
+- **Konfidenz zum Zeitpunkt:** hoch für die Kanon-Treue (Versuch, außerhalb der Spannweite); mittel für die Gewichte (an einer synthetischen Welt eingestellt) und für die Kosten in echten Geschichten.
+- **Umkehrbarkeit:** billig – Werte und eine Rangfolge im Modul `context`; `FINDINGS_SHARE = 0` und Kategorie-Reihenfolge stellen das Alte her.
+- **Konsequenzen:** Schritte 11.25 und Reflexion 11.26 angelegt (26 Schritte, Schwelle 32 unberührt); V.61 erledigt. Reaktiv-Quote 6 / 10 (60 %).
 - **Abgeleitete Regel:** keine
 
 ---

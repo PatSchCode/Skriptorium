@@ -1,4 +1,4 @@
-"""Gerüst der großen Testwelt „Ollhafen“ für Schritt 11.22 (Kontext-Budget 30k/40k/50k).
+"""Gerüst der großen Testwelt „Ollhafen“ für Schritt 11.24 (Kontext-Budget 30k/40k/50k).
 
 Die beiden Testgeschichten aus Regel-002 sind zu klein: Salzmark braucht ca. 9.300 Token,
 Glimmergrund ca. 28.700 – bei 30.000 Token passt dort schon fast alles. Ollhafen ist so angelegt,

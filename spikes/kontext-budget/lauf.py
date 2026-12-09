@@ -1,4 +1,4 @@
-"""Probeschreiben für Schritt 11.22 nach Regel-002: Budget 30k, 40k oder 50k.
+"""Probeschreiben für Schritt 11.24 nach Regel-002: Budget 30k, 40k oder 50k.
 
 Wie ``spikes/regel-002/lauf.py`` (sieben Anweisungen je Kette, Vorschläge übernommen, frisches
 Datenverzeichnis je Kette), zusätzlich mit gewähltem Budget, Ollhafen als dritter Geschichte und

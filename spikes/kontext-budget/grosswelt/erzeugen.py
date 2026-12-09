@@ -1,4 +1,4 @@
-"""Erzeugt die große Testwelt „Ollhafen“ aus ``geruest.py`` (Schritt 11.22).
+"""Erzeugt die große Testwelt „Ollhafen“ aus ``geruest.py`` (Schritt 11.24).
 
 Kanon-Einträge und Kapiteltext schreibt grok-4.6 über OpenRouter aus den Kurzbeschreibungen; die
 Proben-Details der Einträge hängt das Skript selbst wörtlich als Abschnitt „Besonderheiten“ an.

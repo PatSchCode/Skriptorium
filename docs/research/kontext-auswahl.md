@@ -10,8 +10,8 @@ nach Kategorie auszuwählen? Varianten nach Wahl des Eigentümers („A und B“
 - **B:** wie A, aber Einträge und Suchwörter wählt vor jeder Anfrage grok-4.6 aus dem Verzeichnis.
 
 Aufbau nach Regel-002: drei Geschichten × drei Ketten × sieben Schritte je Variante (Salzmark und
-Glimmergrund „heute“ aus 11.22, gleiche Welten). Testwelt Ollhafen neu erzeugt: Jedes
-Proben-Detail steht nur noch in seinem eigenen Eintrag (Leck-Prüfung leer) – der Fehler aus 11.22
+Glimmergrund „heute“ aus 11.24, gleiche Welten). Testwelt Ollhafen neu erzeugt: Jedes
+Proben-Detail steht nur noch in seinem eigenen Eintrag (Leck-Prüfung leer) – der Fehler aus 11.24
 ist behoben. Bewertung verblindet durch drei getrennte Instanzen (Sonnet 5.5), danach entblindet
 (`spikes/kontext-budget/bewertung/bewertung61-*.md`, `mapping-v61.json`).
 
