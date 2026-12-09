@@ -42,3 +42,18 @@ def test_models_are_not_called_without_a_key(keyless: TestClient, path: str) -> 
     response = keyless.post(path, json={"model": "x-ai/grok-4.6", "answers": {}})
     assert response.status_code == 503
     assert response.json()["detail"] == "KI-Anbieter nicht eingerichtet"
+
+
+@pytest.mark.parametrize(
+    ("path", "body"),
+    [
+        ("chats/read", {"section": "Text", "number": 1, "total": 1}),
+        ("chats/merge", {"name": "Kael", "versions": ["## Kael", "## Kael"]}),
+    ],
+)
+def test_chats_are_not_read_without_a_key(
+    keyless: TestClient, path: str, body: dict[str, object]
+) -> None:
+    response = keyless.post(f"{WORLD}/{path}", json=body)
+    assert response.status_code == 503
+    assert response.json()["detail"] == "KI-Anbieter nicht eingerichtet"

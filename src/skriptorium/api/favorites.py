@@ -26,6 +26,7 @@ Task = Literal[
     "aussehen",
     "figurenassistent",
     "bilderzeugung",
+    "chatauslese",
 ]
 TASKS: Final[tuple[Task, ...]] = get_args(Task)
 

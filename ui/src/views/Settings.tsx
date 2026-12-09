@@ -59,6 +59,12 @@ const TASKS: readonly {
     kind: "text",
   },
   {
+    task: "chatauslese",
+    label: "Chats auslesen",
+    note: "ohne eigenes Modell das des Weltenbauers",
+    kind: "text",
+  },
+  {
     task: "bilderzeugung",
     label: "Bilder erzeugen",
     note: "Bildmodelle",

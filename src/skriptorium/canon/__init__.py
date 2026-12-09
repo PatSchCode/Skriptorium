@@ -1,7 +1,17 @@
 """Worlds and their canon entries (module ``canon``)."""
 
 from skriptorium.canon.categories import CATEGORIES, Category
-from skriptorium.canon.importers import TranslatedMaterial
+from skriptorium.canon.importers import (
+    GROUP_NAMES,
+    Chat,
+    ChatExport,
+    ChatMessage,
+    GroupedProposals,
+    ProposalGroup,
+    TranslatedMaterial,
+    entry_markdown,
+    material_markdown,
+)
 from skriptorium.canon.names import name_pattern
 from skriptorium.canon.sections import (
     APPEARANCE,
@@ -44,6 +54,7 @@ from skriptorium.storage import (
 __all__ = [
     "APPEARANCE",
     "CATEGORIES",
+    "GROUP_NAMES",
     "IMAGE_DESCRIPTION",
     "LOCATION",
     "LOOKS_LABELS",
@@ -54,6 +65,10 @@ __all__ = [
     "CanonEntry",
     "CanonService",
     "Category",
+    "Chat",
+    "ChatExport",
+    "ChatMessage",
+    "GroupedProposals",
     "ImageOrigin",
     "ImportItem",
     "ImportPreview",
@@ -62,6 +77,7 @@ __all__ = [
     "MapMarker",
     "NotFound",
     "OriginLora",
+    "ProposalGroup",
     "StorageError",
     "TranslatedMaterial",
     "World",
@@ -70,6 +86,8 @@ __all__ = [
     "drop_empty_sections",
     "drop_sections",
     "drop_world_sections",
+    "entry_markdown",
+    "material_markdown",
     "name_pattern",
     "nest_headings",
     "put_section",

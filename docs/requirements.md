@@ -7,12 +7,12 @@
 <!-- ANCHOR:uebersicht -->
 ## 1. Übersicht (Stand vom 2026-10-18)
 
-**Status:** bestätigt vom Eigentümer am 2026-09-26 (Modus 2 Schritt 1a abgeschlossen). Nachtrag FR-025 am selben Tag (Schritt 2, Quelle: Eigentümer); FR-026 bis FR-035 nachgetragen 2026-10-08 bis 2026-10-12, FR-036 und FR-037 am 2026-11-04, FR-038 am 2026-11-05 (Quellen je Zeile).
+**Status:** bestätigt vom Eigentümer am 2026-09-26 (Modus 2 Schritt 1a abgeschlossen). Nachtrag FR-025 am selben Tag (Schritt 2, Quelle: Eigentümer); FR-026 bis FR-035 nachgetragen 2026-10-08 bis 2026-10-12, FR-036 und FR-037 am 2026-11-04, FR-038 am 2026-11-05, FR-039 am 2026-12-09 (Quellen je Zeile).
 
 | Kennzahl | Wert |
 |---|---|
-| Anforderungen gesamt | 38 (FR-001 bis FR-038) |
-| davon Muss / Soll / Kann | 19 / 11 / 7 (dazu FR-006 verworfen) |
+| Anforderungen gesamt | 39 (FR-001 bis FR-039) |
+| davon Muss / Soll / Kann | 19 / 11 / 8 (dazu FR-006 verworfen) |
 | Muss-Anforderungen ohne Fahrplan-Schritt | 0 (alle Muss-Anforderungen erledigt; geprüft beim Vision-Abgleich 8.13, 2026-10-18) |
 | Muss-Anforderungen ohne Test (Pflicht ab Klasse G) | nicht anwendbar (Klasse M) |
 | Verworfen (mit ADR) | 1 (FR-006, ADR-009) |
@@ -115,6 +115,7 @@
 | FR-036 | Welten und Geschichten archivieren und zurückholen; Archiviertes endgültig löschen (mit Folgenliste und Eintippen des Namens); Kapitel einzeln löschen, folgende Kapitel rücken nach | UC-001, UC-011 | Soll (Eigentümer, 2026-11-04, ADR-098, Mockup 9.9) | Archivierte Welt bzw. Geschichte erscheint nur im Archiv und kommt unverändert zurück; nach endgültigem Löschen sind Ordner, Indexzeilen und Gast-Verbindungen anderer Welten zu ihr entfernt, Verbrauch bleibt; nach Löschen eines mittleren Kapitels sind Nummern, Verlauf und Kurzfassungs-Status der folgenden Kapitel nachgezogen | 9.9 | `tests/storage/test_store.py` (`delete_tree`), `tests/canon/test_archive.py`, `tests/manuscript/test_archive.py`, `tests/api/test_archive.py`, `tests/context/test_guests.py::test_guest_from_an_archived_world_still_comes_along`, `ui/src/views/Archive.test.tsx` | ERLEDIGT 2026-11-04 (9.9; Prüfung des Eigentümers); erweitert in 10.1: Löschen eines Kanon-Eintrags nimmt seine Spuren in Geschichten mit (ADR-106, `tests/api/test_entry_deletion.py`; Abnahme des Eigentümers offen) |
 | FR-037 | Verbrauch der KI je Welt und je Geschichte sehen: Anfragen, Token, Kosten, Anteil aus dem Zwischenspeicher, Aufteilung nach Art und nach Modell (sortierbar nach Anzahl oder Token-Menge), je Monat oder über alle Monate | UC-011, UC-012 | Kann (Wunsch des Eigentümers 2026-10-18, V.37; ADR-100, Mockup 9.11) | Summen je Welt plus „ohne Zuordnung“ ergeben die Monatssumme; Anfragen werden der Welt bzw. Geschichte nach ADR-100 zugeordnet; gelöschte Welten und Geschichten bleiben mit Vermerk | 9.11 | `tests/api/test_usage_stats.py`, `tests/storage/test_frontmatter.py` (beide Leser), `ui/src/views/Usage.test.tsx` | ERLEDIGT 2026-11-04 (9.11; Bestätigung des Eigentümers) |
 | FR-038 | Namenshilfe im Weltenbauer: glaubwürdige Namen nach einem Vorbild (z. B. „klingt wie eine kanadische Stadt“) aus mitgelieferten offenen Namenslisten, ohne Dienst zur Laufzeit | UC-001, UC-002 | Kann (Wunsch des Eigentümers 2026-10-18, V.35 H1; ADR-101) | Zu einem Land aus der Auswahl liefert der Weltenbauer neue, ähnlich klingende Orts- bzw. Personennamen; Quellen (GeoNames, Wikidata) sind im Programm genannt | V.45 → 11.15 | – | OFFEN |
+| FR-039 | Aus exportierten TypingMind-Chats Welt-Material gewinnen: die KI liest einen oder mehrere Chats abschnittsweise aus und schlägt Kanon-Einträge vor, Mehrfachfunde zusammengeführt; ein späterer Lauf ergänzt den vorhandenen Kanon, Doppelungen werden über Name und Aliasse erkannt; übernommen wird erst nach Prüfung in der Vorschau. Geschichten werden nicht übernommen (FR-006 bleibt verworfen) | UC-001 | Kann (Wunsch des Eigentümers 2026-12-09; ADR-130) | Ein exportierter Chat ergibt je Figur und Ort genau einen Vorschlag in der Import-Vorschau; vor dem Start stehen Zahl der Anfragen und geschätzte Kosten; ohne Bestätigung wird nichts gespeichert | 11.19 | – | OFFEN |
 
 **Regeln:**
 

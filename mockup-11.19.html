@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup 11.19</title>
+    <style>
+      :root {
+        --page: #efeae0;
+        --surface: #fffdf8;
+        --text: #1f2328;
+        --muted: #5c5647;
+        --line: #ddd5c6;
+        --accent: #8a6d3b;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 1.2rem;
+        margin: 16px 16px 4px;
+      }
+      h3.view {
+        margin: 24px 16px 8px;
+        font-size: 1rem;
+      }
+      .legend {
+        margin: 0 16px 10px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 1150px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 16px 8px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+      .new {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+      }
+      .import-note {
+        background: #f6efe0;
+        border-radius: 6px;
+        padding: 6px 10px;
+        margin-top: 8px;
+      }
+      .new-inline {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .field {
+        margin: 8px 0;
+      }
+      .input {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 8px 10px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 6px 0 0;
+      }
+      .radios {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .radios span {
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        border-right: 1px solid var(--line);
+        background: #fff;
+      }
+      .radios span:last-child {
+        border-right: 0;
+      }
+      .radios .on {
+        background: var(--accent);
+        color: #fff;
+      }
+      .sel {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font-size: 0.85rem;
+        display: inline-block;
+      }
+      .num {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font:
+          13px ui-monospace,
+          Menlo,
+          monospace;
+        display: inline-block;
+        min-width: 9ch;
+      }
+      .num.off {
+        color: #aaa;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .ghost {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 4px 12px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .preview {
+        height: 150px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #7b8fa6, #e7d7b5);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 2px 10px;
+        margin: 6px 0 0;
+        font-size: 0.85rem;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+      }
+      summary {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>11.19 TypingMind-Chats als Kanon-Quelle</h1>
+    <p class="legend">
+      Auf der Seite „Welt-Material importieren“ kommt unter dem bisherigen
+      Formular ein zweiter Kasten dazu. Die KI liest einen exportierten Chat
+      abschnittsweise aus, führt Mehrfachfunde zusammen und legt das Ergebnis in
+      die bekannte Vorschau. Gespeichert wird erst dort, nach deiner
+      Bestätigung. Namen, Zahlen und Kosten sind erfunden. Gestrichelt: neu.
+    </p>
+
+    <h3 class="view">1 · Datei gewählt, Chat auswählen</h3>
+    <div class="cols">
+      <section>
+        <p class="tag">Import-Seite, unter dem bisherigen Formular</p>
+        <div class="card new">
+          <h2 style="margin: 0 0 6px; font-size: 1.05rem">
+            Aus einem TypingMind-Chat auslesen
+          </h2>
+          <div class="field">
+            Datei
+            <div class="input">typingmind_chats.json ✓</div>
+          </div>
+          <p class="note">
+            Export aus TypingMind (Chat → Export → JSON, auch mehrere Chats in
+            einer Datei). Die KI zieht Figuren, Orte, Regeln usw. heraus; die
+            Geschichte selbst wird nicht übernommen.
+          </p>
+          <div class="field">
+            Chats für diesen Lauf (ein gemeinsamer Kanon)
+            <div class="input">
+              ☑ Hafenstadt Veldmark · 14.03.2026 · 412 Nachrichten · ca. 612.000
+              Token<br />
+              ☑ Die Nebelfürstin · 02.02.2026 · 38 Nachrichten · ca. 21.000
+              Token<br />
+              ☐ Einkaufsliste · 05.01.2026 · 4 Nachrichten · ca. 300 Token
+            </div>
+          </div>
+          <div class="row">
+            <button class="ghost">Weitere Datei hinzufügen</button>
+          </div>
+          <div class="import-note" style="font-size: 0.85rem">
+            <strong>Nicht übernommen:</strong> Denk-Inhalte der KI (412),
+            Systemanweisung, Modell-Einstellungen, 3 Bilder.
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Frage 1</p>
+        <div class="card">
+          Eigener Kasten statt derselben Dateiauswahl wie für Markdown und
+          SillyTavern: Hier kostet der Import Geld und dauert, deshalb soll er
+          nicht aus Versehen starten. Passt das so, oder lieber alles über ein
+          Dateifeld?
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">2 · Modell wählen, Kosten sehen, starten</h3>
+    <div class="cols">
+      <section>
+        <div class="card new">
+          <div class="row">
+            Modell <span class="sel">Gemini 3 Flash ▾</span>
+            <span class="note" style="margin: 0">(deine Favoriten zuerst)</span>
+          </div>
+          <dl>
+            <dt>Abschnitte</dt>
+            <dd>32 Anfragen zum Auslesen (2 Chats)</dd>
+            <dt>Zusammenführen</dt>
+            <dd>
+              je mehrfach gefundenem oder schon vorhandenem Eintrag eine
+              Anfrage, geschätzt 20 bis 40
+            </dd>
+            <dt>Kosten</dt>
+            <dd>geschätzt 0,90 $ bis 1,20 $</dd>
+            <dt>Dauer</dt>
+            <dd>einige Minuten, die Seite muss offen bleiben</dd>
+          </dl>
+          <div class="row">
+            <button class="primary">Auslesen starten</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Frage 2</p>
+        <div class="card">
+          Als Modell schlage ich das vor, das du zuletzt im Weltenbauer benutzt
+          hast. Ein günstiges, schnelles Modell genügt fürs Herausziehen meist.
+          Soll ich ein bestimmtes Modell voreinstellen?
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">3 · Während des Auslesens</h3>
+    <div class="cols">
+      <section>
+        <div class="card new">
+          <div>Abschnitt 12 von 32 ausgelesen · bisher 0,38 $</div>
+          <div
+            style="
+              height: 8px;
+              background: var(--line);
+              border-radius: 4px;
+              margin: 8px 0;
+            "
+          >
+            <div
+              style="
+                width: 39%;
+                height: 8px;
+                background: var(--accent);
+                border-radius: 4px;
+              "
+            ></div>
+          </div>
+          <p class="note">
+            Gefunden bisher: 17 Figuren, 9 Orte, 3 Regeln, 2 Gegenstände, 6
+            Ereignisse der Zeitlinie
+          </p>
+          <div class="row">
+            <button class="ghost">Abbrechen</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Frage 3</p>
+        <div class="card">
+          Brichst du ab (oder scheitert eine Anfrage), bleiben die bisherigen
+          Funde erhalten: Du kannst sie zusammenführen und in die Vorschau holen
+          oder ab dem nächsten Abschnitt weitermachen. Ein Neuladen der Seite
+          verwirft den Zwischenstand, gespeichert wird ja nichts.
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">4 · Zusammengeführt, in der bekannten Vorschau</h3>
+    <div class="cols">
+      <section>
+        <div class="card">
+          <div class="import-note new" style="font-size: 0.85rem">
+            <strong>Aus 2 Chats ausgelesen:</strong> 37 Vorschläge, 24 davon aus
+            mehreren Abschnitten zusammengeführt, 3 mit dem Text eines
+            vorhandenen Eintrags zusammengeführt. Kosten 1,04 $.
+          </div>
+          <dl style="margin-top: 10px">
+            <dt>Figur</dt>
+            <dd>Sera Kett · neu</dd>
+            <dt>Figur</dt>
+            <dd>
+              Fürstin Aelira Veld · <strong>vorhanden</strong> ·
+              <span class="sel">überschreiben ☐</span>
+            </dd>
+            <dt>Ort</dt>
+            <dd>Veldmark · neu</dd>
+            <dt>Regel</dt>
+            <dd>Ankerregel · neu</dd>
+            <dt>Zeitlinie</dt>
+            <dd>Nebeljahr · neu</dd>
+          </dl>
+          <div class="row">
+            <button class="primary">Übernehmen</button>
+          </div>
+          <p class="note">
+            Alles wie heute bei der Vorschau: Kategorie ändern, Text im Feld
+            darüber anpassen, vorhandene nur auf Wunsch überschreiben.
+          </p>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Hinweis</p>
+        <div class="card">
+          Doppelungen erkennt der Abgleich an Name und Aliassen, über alle
+          gewählten Chats und gegen deinen gespeicherten Kanon. Bei „vorhanden“
+          ist der Vorschlag schon der zusammengeführte Text aus deinem
+          gespeicherten Eintrag und den Funden in den Chats. Überschreiben
+          ersetzt den Eintrag also durch eine ergänzte Fassung, nicht durch
+          einen Bruchstück-Text.
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

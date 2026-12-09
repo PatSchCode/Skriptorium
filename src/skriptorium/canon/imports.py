@@ -1,14 +1,19 @@
-"""Import of world material and the SillyTavern formats (ADR-012, ADR-065, ADR-066)."""
+"""Import of world material, the SillyTavern formats and TypingMind chats (ADR-012, ADR-065,
+ADR-066, ADR-130)."""
 
-from collections.abc import Mapping, Set
+from collections.abc import Mapping, Sequence, Set
 
 from skriptorium.canon.categories import Category
 from skriptorium.canon.entries import EntryStore
 from skriptorium.canon.importers import (
+    ChatExport,
+    GroupedProposals,
     TranslatedMaterial,
     card_for,
+    group_proposals,
     lorebook_for,
     parse_markdown,
+    read_typingmind,
     translate_sillytavern,
 )
 from skriptorium.canon.models import ImportItem, ImportPreview, ImportResult
@@ -29,6 +34,16 @@ class ImportStore:
         """Import Markdown from a SillyTavern card or lorebook; nothing is stored."""
         self._worlds.get_world(world_id)
         return translate_sillytavern(data)
+
+    def read_typingmind(self, world_id: str, data: bytes) -> ChatExport:
+        """The chats of a TypingMind export (ADR-130); nothing is stored."""
+        self._worlds.get_world(world_id)
+        return read_typingmind(data)
+
+    def group_proposals(self, world_id: str, proposals: Sequence[str]) -> GroupedProposals:
+        """Group proposals of the AI by name and alias, against the world's entries (ADR-130)."""
+        self._worlds.get_world(world_id)
+        return group_proposals(proposals, self._entries.list_entries(world_id))
 
     def sillytavern_lorebook(self, world_id: str) -> dict[str, object]:
         """All entries of the world as a SillyTavern lorebook."""

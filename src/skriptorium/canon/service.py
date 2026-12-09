@@ -27,7 +27,7 @@ from collections.abc import Mapping, Sequence, Set
 from skriptorium.canon.categories import Category
 from skriptorium.canon.entries import EntryStore
 from skriptorium.canon.images import ImageStore
-from skriptorium.canon.importers import TranslatedMaterial
+from skriptorium.canon.importers import ChatExport, GroupedProposals, TranslatedMaterial
 from skriptorium.canon.imports import ImportStore
 from skriptorium.canon.layout import (
     MAX_IMAGES_PER_ENTRY,
@@ -381,6 +381,26 @@ class CanonService:
             InvalidInput: Not a SillyTavern file, broken or larger than 10 MB.
         """
         return self._imports.translate_sillytavern(world_id, data)
+
+    def read_typingmind(self, world_id: str, data: bytes) -> ChatExport:
+        """The chats of a TypingMind export, read as a source of world material (ADR-130).
+
+        Nothing is stored.
+
+        Raises:
+            NotFound: The world does not exist.
+            InvalidInput: Not a TypingMind export, broken, larger than 10 MB or without text.
+        """
+        return self._imports.read_typingmind(world_id, data)
+
+    def group_proposals(self, world_id: str, proposals: Sequence[str]) -> GroupedProposals:
+        """Group the entries of several proposals (import Markdown) by name and alias, and
+        match them to the world's entries (ADR-130); nothing is stored.
+
+        Raises:
+            NotFound: The world does not exist.
+        """
+        return self._imports.group_proposals(world_id, proposals)
 
     def sillytavern_lorebook(self, world_id: str) -> dict[str, object]:
         """All entries of the world as a SillyTavern lorebook (ADR-066).

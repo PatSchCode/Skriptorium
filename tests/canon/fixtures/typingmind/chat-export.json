@@ -1,0 +1,179 @@
+{
+  "data": {
+    "chats": [
+      {
+        "id": "K1",
+        "chatID": "K1",
+        "chatTitle": "Die Salzinseln",
+        "createdAt": "2026-03-01T10:00:00.000Z",
+        "model": "x-ai/grok-4.6",
+        "modelInfo": {
+          "title": "Grok",
+          "id": "x-ai/grok-4.6"
+        },
+        "character": null,
+        "chatParams": {
+          "temperature": null,
+          "systemMessage": "Du bist ein Erzähler. Heute ist {local_date}.",
+          "streaming": true
+        },
+        "tokenUsage": {
+          "totalCostUSD": 0.01,
+          "totalTokens": 5000
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Erfinde eine Inselgruppe namens Salzinseln mit einer Fährfrau."
+              }
+            ],
+            "uuid": "u",
+            "createdAt": "2026-03-01T10:00:00.000Z",
+            "outputSettings": {}
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Die **Salzinseln** sind sieben flache Inseln im Grauen Meer. Die Fährfrau **Tilde Marr** bringt Reisende zwischen ihnen hin und her; man nennt sie die Alte Tilde.",
+                "id": "t1",
+                "output_item_id": "o1"
+              }
+            ],
+            "uuid": "a",
+            "createdAt": "2026-03-01T10:00:10.000Z",
+            "model": "x-ai/grok-4.6",
+            "provider": "xai",
+            "otherOutputs": [],
+            "usage": {
+              "completion_tokens": 100,
+              "prompt_tokens": 2000,
+              "total_tokens": 2100
+            },
+            "reasoning_content": "",
+            "reasoning_summary": [
+              {
+                "id": "rs",
+                "summary": [],
+                "type": "reasoning",
+                "status": "completed",
+                "encrypted_content": "QUJD"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Welche Regel gilt dort für Salz?"
+              }
+            ],
+            "uuid": "u",
+            "createdAt": "2026-03-01T10:00:00.000Z",
+            "outputSettings": {}
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Das **Salzgebot**: Wer Salz ins Meer schüttet, schuldet den Inseln einen Tag Arbeit."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,AAAA"
+                }
+              }
+            ],
+            "reasoning_content": "Ich überlege mir eine Regel.",
+            "reasoning_summary": []
+          },
+          {
+            "role": "system",
+            "content": "Werkzeug-Hinweis"
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Danke!"
+              }
+            ],
+            "uuid": "u",
+            "createdAt": "2026-03-01T10:00:00.000Z",
+            "outputSettings": {}
+          }
+        ]
+      },
+      {
+        "chatID": "K2",
+        "chatTitle": "Leerer Chat",
+        "createdAt": "2026-03-02T09:00:00.000Z",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "chatID": "K3",
+        "chatTitle": "Der Leuchtturm",
+        "createdAt": "2026-03-03T09:00:00.000Z",
+        "character": {
+          "id": "c1",
+          "title": "Erzähler"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Wer wohnt im Leuchtturm?"
+              }
+            ],
+            "uuid": "u",
+            "createdAt": "2026-03-01T10:00:00.000Z",
+            "outputSettings": {}
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Dort wohnt **Tilde Marr** im Winter; der Leuchtturm heißt **Weißes Auge**.",
+                "id": "t1",
+                "output_item_id": "o1"
+              }
+            ],
+            "uuid": "a",
+            "createdAt": "2026-03-01T10:00:10.000Z",
+            "model": "x-ai/grok-4.6",
+            "provider": "xai",
+            "otherOutputs": [],
+            "usage": {
+              "completion_tokens": 100,
+              "prompt_tokens": 2000,
+              "total_tokens": 2100
+            },
+            "reasoning_content": "",
+            "reasoning_summary": []
+          }
+        ]
+      }
+    ]
+  }
+}

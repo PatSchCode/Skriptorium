@@ -50,7 +50,7 @@ _GROUP_NAMES: Final[dict[Category, str]] = {
     "regel": "Regeln",
     "kultur": "Kultur",
 }
-_GROUPS: Final = ", ".join(_GROUP_NAMES.values())
+GROUPS: Final = ", ".join(_GROUP_NAMES.values())
 
 
 def build_worldbuilder(
@@ -148,7 +148,7 @@ def entry_index(entries: Sequence[CanonEntry]) -> str:
     return "# Einträge der Welt (nur Namen)\n\n" + "\n".join(lines)
 
 
-def _section_rules() -> str:
+def section_rules() -> str:
     """The sections of each category as the frame asks for them, from ``SECTIONS`` (ADR-092).
 
     Relations stand on both sides, one line with one ``@Name`` each (ADR-093).
@@ -192,11 +192,11 @@ def _frame(world_name: str) -> str:
         "Schlägst du Einträge vor, die der Autor in den Kanon übernehmen kann (neu oder "
         "überarbeitet), setze sie ans Ende deiner Antwort in genau einen Block, der mit "
         f"```{PROPOSAL_FENCE} beginnt und mit ``` endet. Im Block gilt:\n\n"
-        f"- Gruppen-Überschriften der Ebene 1, nur diese Wörter: {_GROUPS}.\n"
+        f"- Gruppen-Überschriften der Ebene 1, nur diese Wörter: {GROUPS}.\n"
         "- Jeder Eintrag ist eine Überschrift der Ebene 2 mit seinem Namen; bei einer "
         "Überarbeitung genau der vorhandene Name.\n"
         "- Gibt es andere Namen, folgt direkt darunter eine Zeile `Aliasse: Name2, Name3`.\n"
-        f"{_section_rules()}"
+        f"{section_rules()}"
         "- Sachlich, im Präsens, etwa 80 bis 250 Wörter je Eintrag; bei einer Überarbeitung der "
         "vollständige neue Text, nicht nur die Änderung.\n"
         "- Keine Tabellen, kein HTML.\n"

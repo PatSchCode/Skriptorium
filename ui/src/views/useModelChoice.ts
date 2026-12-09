@@ -6,12 +6,14 @@ import { useLoad } from "../useLoad";
 /**
  * Model of a request (steps 3.9, 5.12, 9.7): the loaded list, favorites saved in "Modelle
  * verwalten …" which replace it, and the chosen model, preselected from the story, else from the
- * model of `task` in the settings (ADR-096). A new choice is passed on through `onModelChange`.
+ * model of `task` in the settings (ADR-096), else from that of `fallbackTask` (step 11.19). A new
+ * choice is passed on through `onModelChange`.
  */
 export function useModelChoice(
   storyModel: string | null,
   task: ModelTask,
   onModelChange?: (model: string) => Promise<void>,
+  fallbackTask?: ModelTask,
 ) {
   const loadModels = useCallback(() => api.models(), []);
   const models = useLoad(loadModels);
@@ -24,7 +26,11 @@ export function useModelChoice(
     storyModel ??
     (modelList === undefined
       ? undefined
-      : (taskModel(modelList, task) ?? modelList.default));
+      : (taskModel(modelList, task) ??
+        (fallbackTask === undefined
+          ? null
+          : taskModel(modelList, fallbackTask)) ??
+        modelList.default));
   const chosenModel = model ?? preset ?? "";
   const offered = offeredModels(modelList, chosenModel);
 
