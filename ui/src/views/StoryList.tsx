@@ -117,20 +117,21 @@ export function StoryList({
                 <ul className="tree">
                   {shown.map((s) => (
                     <li key={s.id}>
-                      <Link
-                        to={storyPath(w.id, s.id)}
-                        className="tree-story"
-                        aria-current={w.id === world && s.id === story}
-                        onClick={onGo}
-                      >
-                        {s.title}
-                      </Link>
-                      {s.form !== "roman" && (
-                        <small className="note">
-                          {" "}
-                          ({FORMS.find((f) => f.id === s.form)?.label})
-                        </small>
-                      )}
+                      <div className="tree-row">
+                        <Link
+                          to={storyPath(w.id, s.id)}
+                          className="tree-story"
+                          aria-current={w.id === world && s.id === story}
+                          onClick={onGo}
+                        >
+                          {s.title}
+                        </Link>
+                        {s.form !== "roman" && (
+                          <small className="note">
+                            {FORMS.find((f) => f.id === s.form)?.label}
+                          </small>
+                        )}
+                      </div>
                       {w.id === world && s.id === story && (
                         <Chapters
                           story={s}

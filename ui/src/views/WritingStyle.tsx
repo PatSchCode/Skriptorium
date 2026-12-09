@@ -91,19 +91,24 @@ export function StyleLine({
   const parts = styleParts(effectiveStyle(story, chapter));
   return (
     <p className="mode-line">
-      <span className="note">Schreibweise Kapitel {chapter.number}:</span>{" "}
       <span className="note">
-        {parts.length === 0 ? "keine" : parts.join(" · ")}
+        <span className="wide-only">Schreibweise </span>Kapitel {chapter.number}
+        :
+      </span>{" "}
+      <span>
+        <span className="note">
+          {parts.length === 0 ? "keine" : parts.join(" · ")}
+        </span>
+        {" · "}
+        <button
+          type="button"
+          className="link"
+          aria-label={`Schreibweise Kapitel ${String(chapter.number)} ändern`}
+          onClick={onChange}
+        >
+          ändern
+        </button>
       </span>
-      {" · "}
-      <button
-        type="button"
-        className="link"
-        aria-label={`Schreibweise Kapitel ${String(chapter.number)} ändern`}
-        onClick={onChange}
-      >
-        ändern
-      </button>
     </p>
   );
 }

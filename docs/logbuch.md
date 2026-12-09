@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 16:30 – [GELÖST] V.60 Lesbarkeit vorhandener Seiten
+
+- **Anlass:** Eigentümer fand vorhandene Seiten teilweise schwer lesbar (Wunsch „stimmig eingerückt“).
+- **Ablauf:** Sichtung aller Seiten per Bildschirmfoto bei 1280 und 390 px mit Testwelt; Mockup `lesbarkeit/mockup-v60.html` mit fünf Regeln; erste Fassung „zu breit“ → Regel 6 (Inhalt 46rem, Felder 34rem); Eigentümer unsicher → Probe nur an der Kanon-Seite in der echten App, abgenommen („Gefällt mir“); dann alle Seiten (PR #250), Merge auf „Merge“/„Beide“ nach PR #249.
+- **Ursachen im Bestand:** Überschriften und Absätze in Karten mit Browser-Rändern zusätzlich zum `gap` (50 px oben gegen 17 px links); Seitenkopf außerhalb der Karte (17 px Versatz); Zusätze mit „·“ und Klammern am Namen statt in Spalten; Kasten im Kasten beim TypingMind-Import; Konto-Links in Browser-Blau, weil `a` keine Farbe hatte.
+- **Reibungen:** (1) Seiten lassen sich im Browser nur über `/#/…` direkt öffnen (HashRouter), `/welt/…` liefert 404. (2) Getrennte Beschriftung „Schreibweise Kapitel 1:“ (Kurzform auf dem Handy) bricht `findByText` → Matcher über `textContent`. (3) Beim Zusammenführen mit #249 hingen beide Blöcke am Dateiende von `styles.css`; die gemeinsamen schließenden Klammern standen nur einmal da.
+- **Prüfungen:** vitest 668 grün, Playwright 17 grün, eslint, prettier, tsc grün (vor dem Zusammenführen mit #249; danach erneut über die CI).
+
 ### 2026-12-09 16:15 – [GELÖST] 11.20 gebaut: Kanon über Welten abgleichen
 
 - **Anlass:** Eigentümer hat das Mockup 11.20 freigegeben („Freigeben, bauen“); Nachträge „bessere Fassung vorschlagen“ und „stimmig eingerückt“ eingebaut.

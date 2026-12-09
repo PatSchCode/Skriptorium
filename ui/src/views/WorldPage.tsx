@@ -42,7 +42,7 @@ export function WorldPage({
   const [canonRound, setCanonRound] = useState(0);
 
   return (
-    <div className="stack">
+    <div className="stack world-page" data-area={area}>
       <h1 className="page-title">{current.name}</h1>
       <nav className="tabs" aria-label="Bereiche der Welt">
         {AREAS.map(({ id, label }) => (

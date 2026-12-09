@@ -103,7 +103,7 @@ describe("Canon", () => {
     expect(
       await screen.findByRole("heading", { name: "Figuren" }),
     ).toBeDefined();
-    expect(screen.getByText("(tot)")).toBeDefined();
+    expect(screen.getByText("tot")).toBeDefined();
     expect(screen.getByText("3 von 3 Einträgen")).toBeDefined();
     expect(screen.getByText("Einen Eintrag links wählen.")).toBeDefined();
     await user.type(screen.getByLabelText("Kanon durchsuchen"), "zöllner");
@@ -774,7 +774,7 @@ describe("Stories and chapters", () => {
     const onOpen = vi.fn();
     const user = userEvent.setup();
     render(<Stories world="salzmark" onOpen={onOpen} />);
-    expect(await screen.findByText("(Roman)")).toBeDefined();
+    expect(await screen.findByText("Roman")).toBeDefined();
     await user.type(screen.getByLabelText("Titel"), "Neu");
     await user.selectOptions(screen.getByLabelText("Form"), "fragment");
     await user.click(
@@ -936,7 +936,7 @@ describe("Stories and chapters", () => {
     });
     renderShell("/welt/salzmark/geschichte/ueberfahrt");
     expect(await screen.findByDisplayValue("Aufbruch")).toBeDefined();
-    expect(await screen.findByText("(Kurzgeschichte)")).toBeDefined();
+    expect(await screen.findByText("Kurzgeschichte")).toBeDefined();
     expect(screen.queryByRole("button", { name: "+ Kapitel" })).toBeNull();
   });
 });

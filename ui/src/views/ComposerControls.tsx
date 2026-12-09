@@ -110,7 +110,7 @@ export function ComposerControls({
           />
           Neue Szene
         </label>
-        {tools}
+        <span className="tools">{tools}</span>
       </span>
       <span className="spacer" />
       {phase === "thinking" && (

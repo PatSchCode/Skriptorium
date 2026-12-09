@@ -1899,7 +1899,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.60: Lesbarkeit vorhandener Seiten – stimmige Einrückung und Spalten
 
-- **Status:** ⚪ OFFEN (angelegt 2026-12-09) – wird auf Wunsch des Eigentümers sofort in einer eigenen Session bearbeitet, nicht erst mit 11.16
+- **Status:** ✅ ERLEDIGT 2026-12-09 (PR #250; Mockup `lesbarkeit/mockup-v60.html` und Probe an der Kanon-Seite vom Eigentümer abgenommen, Merge auf seine Anweisung)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** nein – nur Darstellung; Vorher/Nachher-Vorlage zur Abnahme durch den Eigentümer
@@ -1911,7 +1911,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Fotos, Code
-- **Notizen:** Eigentümer 2026-12-09 zum Mockup 11.20: „Besser, berücksichtige sowas in Zukunft, auch die vorhandenen Seiten sind teilweise schwer zu Lesen“. Für neue Mockups und Seiten gilt das ab sofort; dieser Schritt betrifft den Bestand.
+- **Notizen:** Eigentümer 2026-12-09 zum Mockup 11.20: „Besser, berücksichtige sowas in Zukunft, auch die vorhandenen Seiten sind teilweise schwer zu Lesen“. Für neue Mockups und Seiten gilt das ab sofort; dieser Schritt betrifft den Bestand. Umsetzung 2026-12-09: sechs Regeln (eine linke Kante, Abstände aus dem `gap` der Karte, Listen in Spalten, Bezeichnung und Wert in zwei Spalten, kein Kasten im Kasten und Links in Projektfarbe, Inhalt höchstens 46rem und Felder höchstens 34rem). Erste Mockup-Fassung war dem Eigentümer „zu breit“, daher Regel 6. Abschnitt „Readability (V.60)“ in `ui/src/styles.css`; Prüfung aller Seiten bei 1280 und 390 px, 668 Komponenten- und 17 Ende-zu-Ende-Tests grün.
 
 #### V.59: Neuen Bildanbieter wählen (nach dem Ende von Runware)
 

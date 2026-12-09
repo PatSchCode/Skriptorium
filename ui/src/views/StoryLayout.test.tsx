@@ -51,7 +51,7 @@ describe("canon in the bar of a story (finding 2026-10-10 on step 5.11)", () => 
     const user = userEvent.setup();
     const { container } = render(<Bar />);
     const king = await screen.findByRole("button", { name: /Nebelkönig/ });
-    expect(king.textContent).toContain("· Gast");
+    expect(king.textContent).toContain("Gast");
     expect(screen.getByRole("heading", { name: "Figuren" })).toBeDefined();
     expect(screen.getByRole("button", { name: /^Orte/ })).toBeDefined();
     expect(container.querySelector(".canon.compact")).not.toBeNull();
