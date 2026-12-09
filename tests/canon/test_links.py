@@ -1,4 +1,4 @@
-"""Canon entries linked across worlds (step 11.20, ADR-131)."""
+"""Canon entries linked across worlds (steps 11.20 and 11.22, ADR-131, ADR-132)."""
 
 from pathlib import Path
 
@@ -7,6 +7,7 @@ import pytest
 from skriptorium.canon import CanonService, EntryRef, InvalidInput, NotFound, fingerprint
 from skriptorium.canon.links import MAX_MEMBERS, PATH
 from skriptorium.storage import DocumentStore, HeaderValue
+from tests.image_samples import png
 
 SALT = "die-salzmark"
 GLIM = "glimmergrund"
@@ -112,19 +113,20 @@ def test_aligning_writes_the_same_entry_into_each_world_and_keeps_identifiers(
     assert canon.link_candidates()[0].name == "Gezeitengesetz"
 
 
-def test_a_later_change_shows_as_a_difference_until_it_is_kept(canon: CanonService) -> None:
+def test_a_later_change_shows_as_new_and_old_until_taken_over(canon: CanonService) -> None:
     group = canon.link_entries([ref(SALT, "meister-oren"), ref(GLIM, "oren")])
     refs = [ref(SALT, "meister-oren"), ref(GLIM, "oren")]
     canon.align_entries(group.id, refs, name="Oren", aliases=[], category="figur", body="A")
 
     canon.update_entry(GLIM, "oren", body="B")
     changed = canon.link_group(group.id)
-    assert [e.state for e in changed.entries] == ["gleich", "geaendert"]
+    assert [e.state for e in changed.entries] == ["alt", "neu"]
     assert changed.differs
     assert canon.link_groups()[0].id == group.id
 
-    kept = canon.accept_entry(group.id, ref(GLIM, "oren"))
-    assert [e.state for e in kept.entries] == ["gleich", "gleich"]
+    taken = canon.take_over_entry(group.id, ref(GLIM, "oren"))
+    assert [e.state for e in taken.entries] == ["gleich", "gleich"]
+    assert canon.get_entry(SALT, "meister-oren").body == "B"
 
     # Category and status do not count.
     canon.update_entry(SALT, "meister-oren", category="kultur", status="entwurf")
@@ -174,7 +176,7 @@ def test_an_entry_gone_by_hand_shows_as_missing(canon: CanonService, store: Docu
     store.delete("worlds/glimmergrund/canon/figur/oren.md")
 
     shown = canon.link_group(group.id)
-    assert [e.state for e in shown.entries] == ["offen", "fehlt"]
+    assert [e.state for e in shown.entries] == ["gleich", "fehlt"]
     assert shown.name == "Meister Oren"
 
 
@@ -201,7 +203,11 @@ def test_wrong_input_is_refused(canon: CanonService) -> None:
         canon.mark_apart([ref(SALT, "meister-oren")])
     group = canon.link_entries([ref(SALT, "meister-oren"), ref(GLIM, "oren")])
     with pytest.raises(NotFound):
-        canon.accept_entry(group.id, ref(NEBEL, "meister-oren"))
+        canon.keep_entry_own(group.id, ref(NEBEL, "meister-oren"))
+    with pytest.raises(NotFound):
+        canon.take_over_entry(group.id, ref(NEBEL, "meister-oren"))
+    with pytest.raises(InvalidInput, match="selbst"):
+        canon.take_over_entry(group.id, ref(GLIM, "oren"), [ref(GLIM, "oren")])
     with pytest.raises(NotFound):
         canon.unlink_entry(group.id, ref(NEBEL, "meister-oren"))
     with pytest.raises(NotFound):
@@ -245,6 +251,26 @@ def test_a_group_holds_at_most_max_members(canon: CanonService) -> None:
         },
         {"gruppen": [{"kennung": "0a0a0a0a", "eintraege": [{"welt": "a", "eintrag": "b"}]}]},
         {"gruppen": ["x"]},
+        {
+            "gruppen": [
+                {
+                    "kennung": "0a0a0a0a",
+                    "eintraege": [
+                        {"welt": "a", "eintrag": "b", "eigen": "ja"},
+                        {"welt": "c", "eintrag": "b"},
+                    ],
+                }
+            ]
+        },
+        {
+            "gruppen": [
+                {
+                    "kennung": "0a0a0a0a",
+                    "stand": "x",
+                    "eintraege": [{"welt": "a", "eintrag": "b"}, {"welt": "c", "eintrag": "b"}],
+                }
+            ]
+        },
         {"getrennt": [["a/b"]]},
         {"getrennt": [["a/b", "a-b"]]},
         {"getrennt": [["a/b", "a/b"]]},
@@ -278,3 +304,173 @@ def test_the_fingerprint_covers_name_aliases_and_text_only(canon: CanonService) 
     assert fingerprint(canon.get_entry(SALT, "meister-oren")) == before
     canon.update_entry(SALT, "meister-oren", aliases=["Orenmeister"])
     assert fingerprint(canon.get_entry(SALT, "meister-oren")) != before
+
+
+def aligned(canon: CanonService) -> str:
+    """Oren of three worlds, linked and brought in line with the text "A"."""
+    refs = [ref(SALT, "meister-oren"), ref(GLIM, "oren"), ref(NEBEL, "meister-oren")]
+    group = canon.link_entries(refs)
+    canon.align_entries(group.id, refs, name="Oren", aliases=[], category="figur", body="A")
+    return group.id
+
+
+def test_two_different_changes_show_as_different(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    canon.update_entry(SALT, "meister-oren", body="B")
+    canon.update_entry(GLIM, "oren", body="C")
+
+    states = [e.state for e in canon.link_group(group_id).entries]
+    assert states == ["verschieden", "verschieden", "alt"]
+
+    # The same change in two worlds is one change.
+    canon.update_entry(GLIM, "oren", body="B")
+    assert [e.state for e in canon.link_group(group_id).entries] == ["neu", "neu", "alt"]
+
+
+def test_an_entry_that_caught_up_by_hand_counts_as_equal(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    canon.update_entry(SALT, "meister-oren", body="B")
+    canon.update_entry(NEBEL, "meister-oren", body="C")
+    canon.update_entry(NEBEL, "meister-oren", body="A")
+
+    assert [e.state for e in canon.link_group(group_id).entries] == ["neu", "alt", "alt"]
+
+
+def test_an_entry_written_alone_is_new_against_open_ones(canon: CanonService) -> None:
+    group = canon.link_entries([ref(SALT, "meister-oren"), ref(GLIM, "oren")])
+    canon.align_entries(
+        group.id, [ref(SALT, "meister-oren")], name="O", aliases=[], category="figur", body="A"
+    )
+
+    states = [e.state for e in canon.link_group(group.id).entries]
+    assert states == ["neu", "offen"]
+
+
+def test_keeping_an_entry_different_ends_the_difference(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    canon.update_entry(GLIM, "oren", body="Hier anders.")
+
+    kept = canon.keep_entry_own(group_id, ref(GLIM, "oren"))
+    assert [e.state for e in kept.entries] == ["gleich", "eigen", "gleich"]
+    assert not kept.differs
+
+    # A take-over to all leaves it alone; one aimed at it brings it back in line.
+    canon.update_entry(SALT, "meister-oren", body="B")
+    everyone = canon.take_over_entry(group_id, ref(SALT, "meister-oren"))
+    assert [e.state for e in everyone.entries] == ["gleich", "eigen", "gleich"]
+    assert canon.get_entry(GLIM, "oren").body == "Hier anders."
+    back = canon.take_over_entry(group_id, ref(SALT, "meister-oren"), [ref(GLIM, "oren")])
+    assert [e.state for e in back.entries] == ["gleich", "gleich", "gleich"]
+
+
+def test_copy_targets_tell_what_a_copy_would_do(canon: CanonService) -> None:
+    canon.create_world("Aschfeld", "")
+    canon.create_world("Alt", "")
+    canon.archive_world("alt")
+
+    targets = canon.copy_targets(ref(SALT, "meister-oren"))
+    assert [(t.world_name, t.state, t.entry) for t in targets] == [
+        ("Aschfeld", "neu", None),
+        ("Glimmergrund", "ersetzt", "oren"),
+        ("Nebelfurt", "ersetzt", "meister-oren"),
+    ]
+
+    canon.link_entries([ref(SALT, "meister-oren"), ref(GLIM, "oren")])
+    canon.create_world("Moor", "")
+    canon.create_entry("moor", "figur", "Oren", body="")
+    canon.link_entries([ref(NEBEL, "meister-oren"), ref("moor", "oren")])
+    states = [(t.world, t.state) for t in canon.copy_targets(ref(SALT, "meister-oren"))]
+    assert states == [
+        ("aschfeld", "neu"),
+        (GLIM, "verknuepft"),
+        ("moor", "andere_gruppe"),
+        (NEBEL, "andere_gruppe"),
+    ]
+
+
+def test_copying_creates_or_replaces_entries_and_links_them(canon: CanonService) -> None:
+    canon.create_world("Aschfeld", "")
+
+    group = canon.copy_entry(ref(SALT, "meister-oren"), ["aschfeld", GLIM])
+
+    assert [(e.world, e.entry, e.state) for e in group.entries] == [
+        (SALT, "meister-oren", "gleich"),
+        ("aschfeld", "meister-oren", "gleich"),
+        (GLIM, "oren", "gleich"),
+    ]
+    for world, entry_id in (("aschfeld", "meister-oren"), (GLIM, "oren")):
+        copy = canon.get_entry(world, entry_id)
+        assert (copy.name, copy.aliases, copy.body) == ("Meister Oren", ("Oren",), "Brückenbauer.")
+
+    # A later change in the source shows in the copies and is taken over in one go.
+    canon.update_entry(SALT, "meister-oren", body="Neu.")
+    assert [e.state for e in canon.link_group(group.id).entries] == ["neu", "alt", "alt"]
+    canon.take_over_entry(group.id, ref(SALT, "meister-oren"))
+    assert canon.get_entry("aschfeld", "meister-oren").body == "Neu."
+
+    # Copying again into a linked world brings it in line, too.
+    canon.update_entry(GLIM, "oren", body="Kai.")
+    again = canon.copy_entry(ref(SALT, "meister-oren"), [GLIM])
+    assert not again.differs
+
+
+def test_copying_refuses_wrong_worlds(canon: CanonService) -> None:
+    canon.link_entries([ref(NEBEL, "meister-oren"), ref(GLIM, "oren")])
+    canon.create_world("Alt", "")
+    canon.archive_world("alt")
+
+    with pytest.raises(InvalidInput, match="Keine Welt"):
+        canon.copy_entry(ref(SALT, "meister-oren"), [])
+    with pytest.raises(InvalidInput, match="anderen Gruppe"):
+        canon.copy_entry(ref(SALT, "meister-oren"), [NEBEL])
+    with pytest.raises(InvalidInput, match="kann nicht kopiert"):
+        canon.copy_entry(ref(SALT, "meister-oren"), [SALT])
+    with pytest.raises(InvalidInput, match="kann nicht kopiert"):
+        canon.copy_entry(ref(SALT, "meister-oren"), ["alt"])
+    with pytest.raises(NotFound):
+        canon.copy_entry(ref(SALT, "meister-oren"), ["gibt-es-nicht"])
+    with pytest.raises(NotFound):
+        canon.copy_targets(ref(SALT, "fehlt"))
+
+
+def test_images_go_along_only_into_new_entries(canon: CanonService) -> None:
+    canon.create_world("Aschfeld", "")
+    canon.add_entry_image(SALT, "meister-oren", png())
+
+    canon.copy_entry(ref(SALT, "meister-oren"), ["aschfeld", GLIM], images=True)
+
+    assert len(canon.get_entry("aschfeld", "meister-oren").images) == 1
+    assert canon.get_entry(GLIM, "oren").images == ()
+    canon.create_world("Moor", "")
+    canon.copy_entry(ref(SALT, "meister-oren"), ["moor"])
+    assert canon.get_entry("moor", "meister-oren").images == ()
+
+
+def test_a_take_over_into_some_leaves_the_rest_old(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    canon.update_entry(SALT, "meister-oren", body="B")
+
+    some = canon.take_over_entry(group_id, ref(SALT, "meister-oren"), [ref(GLIM, "oren")])
+    assert [e.state for e in some.entries] == ["neu", "neu", "alt"]
+
+
+def test_entries_brought_in_line_apart_are_different(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    for world, entry_id, body in ((SALT, "meister-oren", "B"), (NEBEL, "meister-oren", "C")):
+        canon.align_entries(
+            group_id, [ref(world, entry_id)], name="Oren", aliases=[], category="figur", body=body
+        )
+    canon.keep_entry_own(group_id, ref(NEBEL, "meister-oren"))
+
+    states = [e.state for e in canon.link_group(group_id).entries]
+    assert states == ["verschieden", "verschieden", "eigen"]
+
+
+def test_an_entry_that_already_holds_the_change_counts_as_new(canon: CanonService) -> None:
+    group_id = aligned(canon)
+    canon.align_entries(
+        group_id, [ref(SALT, "meister-oren")], name="Oren", aliases=[], category="figur", body="B"
+    )
+    canon.update_entry(GLIM, "oren", body="B")
+
+    assert [e.state for e in canon.link_group(group_id).entries] == ["neu", "neu", "alt"]

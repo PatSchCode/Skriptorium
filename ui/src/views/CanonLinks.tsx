@@ -9,15 +9,17 @@ import {
   type LinkCandidate,
   type LinkGroup,
   type LinkState,
+  type LinkedEntry,
 } from "../api";
 import { linkPath } from "../paths";
 import { useLoad } from "../useLoad";
 import { ErrorText } from "./Common";
 
 /**
- * Page "Kanon abgleichen" (step 11.20, ADR-131): groups of linked entries whose entries differ,
- * possible doubles across the worlds (same name or alias), and all groups. Rows keep fixed
- * columns, so worlds, check boxes and states stand under each other.
+ * Page "Kanon abgleichen" (steps 11.20 and 11.22, ADR-131, ADR-132): one list of the linked
+ * entries that are not on the same state, each with the one step that helps; below, folded,
+ * the same names in several worlds and all groups. Rows keep fixed columns, so names, worlds
+ * and buttons stand under each other. Nothing here asks the AI.
  */
 export function CanonLinks({ onAlign }: { onAlign: (group: string) => void }) {
   const load = useCallback(() => api.linkOverview(), []);
@@ -40,109 +42,147 @@ export function CanonLinks({ onAlign }: { onAlign: (group: string) => void }) {
       <section className="card">
         <h2>Kanon abgleichen</h2>
         <p className="note">
-          Einträge, die in mehreren Welten getrennt geführt werden, lassen sich
-          verknüpfen und angleichen. Jede Welt behält ihren eigenen Eintrag und
-          darf bewusst abweichen; Geschichten sehen weiterhin nur ihre eigene
-          Welt.
+          Einträge, die in mehreren Welten geführt werden, bleiben verknüpft.
+          Jede Welt behält ihren eigenen Eintrag und darf bewusst abweichen;
+          Geschichten sehen weiterhin nur ihre eigene Welt.
         </p>
         <ErrorText message={error} />
         <ErrorText message={actionError} />
-      </section>
-      {data !== undefined && (
-        <>
-          <section className="card" aria-label="Abweichungen">
-            <h3>Abweichungen ({differing.length})</h3>
+        {data !== undefined && (
+          <>
+            <h3>Nicht auf gleichem Stand ({differing.length})</h3>
             {differing.length === 0 && (
-              <p className="note">
-                Alle verknüpften Einträge sind angeglichen.
-              </p>
+              <p className="note">Alle verknüpften Einträge sind gleich.</p>
             )}
-            {differing.map((group) => (
-              <div key={group.id} className="link-group">
-                <GroupHeading group={group} />
-                {group.entries.map((entry) => (
-                  <div key={entry.world} className="link-row plain">
-                    <span className="link-world">{entry.world_name}</span>
-                    <StateBadge state={entry.state} />
-                    <span />
-                  </div>
-                ))}
-                <div className="row">
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() => {
-                      onAlign(group.id);
-                    }}
-                  >
-                    Angleichen …
-                  </button>
-                  {group.entries
-                    .filter((entry) => entry.state === "geaendert")
-                    .map((entry) => (
+            {differing.map((group) => {
+              const source = newest(group);
+              return (
+                <div key={group.id} className="link-row diff">
+                  <b className="link-span">{group.name}</b>
+                  <span className="note">{summary(group)}</span>
+                  <span className="row">
+                    {source === null ? (
                       <button
-                        key={entry.world}
+                        type="button"
+                        onClick={() => {
+                          onAlign(group.id);
+                        }}
+                      >
+                        Ansehen …
+                      </button>
+                    ) : (
+                      <button
                         type="button"
                         onClick={() =>
                           void act(() =>
-                            api.acceptEntry(group.id, {
-                              world: entry.world,
-                              entry: entry.entry,
+                            api.takeOver(group.id, {
+                              world: source.world,
+                              entry: source.entry,
                             }),
                           )
                         }
                       >
-                        Abweichung behalten ({entry.world_name})
+                        Überall übernehmen
                       </button>
-                    ))}
+                    )}
+                  </span>
                 </div>
-              </div>
-            ))}
-          </section>
-          <section className="card" aria-label="Mögliche Doppelungen">
-            <h3>Mögliche Doppelungen ({data.candidates.length})</h3>
-            <p className="note">
-              Gleicher Name oder Alias in verschiedenen Welten.
-            </p>
-            {data.candidates.map((candidate) => (
-              <CandidateRows
-                key={candidate.entries
-                  .map((entry) => `${entry.world}/${entry.entry}`)
-                  .join(" ")}
-                candidate={candidate}
-                onLink={(entries, align) =>
-                  void act(async () => {
-                    const group = await api.linkEntries(entries);
-                    if (align) {
+              );
+            })}
+            <details className="link-fold">
+              <summary>
+                Gleiche Namen in mehreren Welten ({data.candidates.length})
+              </summary>
+              {data.candidates.length === 0 && (
+                <p className="note">Keine gefunden.</p>
+              )}
+              {data.candidates.map((candidate) => (
+                <CandidateRows
+                  key={candidate.entries
+                    .map((entry) => `${entry.world}/${entry.entry}`)
+                    .join(" ")}
+                  candidate={candidate}
+                  onLink={(entries) =>
+                    void act(async () => {
+                      const group = await api.linkEntries(entries);
                       onAlign(group.id);
-                    }
-                  })
-                }
-                onApart={(entries) => void act(() => api.markApart(entries))}
-              />
-            ))}
-          </section>
-          <section className="card" aria-label="Verknüpfte Gruppen">
-            <h3>Verknüpfte Gruppen ({data.groups.length})</h3>
-            {data.groups.length === 0 && (
-              <p className="note">Noch keine Einträge verknüpft.</p>
-            )}
-            {data.groups.map((group) => (
-              <div key={group.id} className="link-row wide">
-                <Link to={linkPath(group.id)}>{group.name}</Link>
-                <span className="note">
-                  {group.entries.map((entry) => entry.world_name).join(" · ")}
-                </span>
-                <span>
-                  <GroupBadge group={group} />
-                </span>
-              </div>
-            ))}
-          </section>
-        </>
-      )}
+                    })
+                  }
+                  onApart={(entries) => void act(() => api.markApart(entries))}
+                />
+              ))}
+            </details>
+            <details className="link-fold">
+              <summary>
+                Alle verknüpften Einträge ({data.groups.length})
+              </summary>
+              {data.groups.length === 0 && (
+                <p className="note">Noch keine Einträge verknüpft.</p>
+              )}
+              {data.groups.map((group) => (
+                <div key={group.id} className="link-row diff">
+                  <Link className="link-span" to={linkPath(group.id)}>
+                    {group.name}
+                  </Link>
+                  <span className="note">
+                    {group.entries.map((entry) => entry.world_name).join(" · ")}
+                  </span>
+                  <span>
+                    <GroupBadge group={group} />
+                  </span>
+                </div>
+              ))}
+            </details>
+            <p className="note">
+              Einen Eintrag kopierst du auf seiner Seite in andere Welten.
+              „Verknüpfen …“ verbindet gleichnamige Einträge und zeigt ihre
+              Fassungen; die KI hilft dort nur auf Klick.
+            </p>
+          </>
+        )}
+      </section>
     </div>
   );
+}
+
+/** The entry whose change the others can take over, if there is exactly one such change. */
+function newest(group: LinkGroup): LinkedEntry | null {
+  const states = group.entries.map((entry) => entry.state);
+  if (states.includes("verschieden") || states.includes("offen")) {
+    return null;
+  }
+  return group.entries.find((entry) => entry.state === "neu") ?? null;
+}
+
+/** One line on where the entries stand, such as "neu in A · alt in B, C". */
+function summary(group: LinkGroup): string {
+  const worlds = (state: LinkState) =>
+    group.entries
+      .filter((entry) => entry.state === state)
+      .map((entry) => entry.world_name);
+  const parts: string[] = [];
+  const different = worlds("verschieden");
+  if (different.length > 0) {
+    parts.push(`verschieden geändert in ${joined(different)}`);
+  }
+  for (const [state, label] of [
+    ["neu", "neu in"],
+    ["alt", "alt in"],
+    ["offen", "noch nicht angeglichen in"],
+    ["fehlt", "fehlt in"],
+  ] as const) {
+    const names = worlds(state);
+    if (names.length > 0) {
+      parts.push(`${label} ${names.join(", ")}`);
+    }
+  }
+  return parts.join(" · ");
+}
+
+function joined(names: string[]): string {
+  return names.length < 2
+    ? names.join("")
+    : `${names.slice(0, -1).join(", ")} und ${names[names.length - 1] ?? ""}`;
 }
 
 function CandidateRows({
@@ -151,7 +191,7 @@ function CandidateRows({
   onApart,
 }: {
   candidate: LinkCandidate;
-  onLink: (entries: EntryRef[], align: boolean) => void;
+  onLink: (entries: EntryRef[]) => void;
   onApart: (entries: EntryRef[]) => void;
 }) {
   // One entry per world: the first of each world is chosen at the start.
@@ -214,27 +254,15 @@ function CandidateRows({
       <div className="row">
         <button
           type="button"
-          className="primary"
           disabled={!ready}
           onClick={() => {
-            onLink(refs, true);
+            onLink(refs);
           }}
         >
           {candidate.group === null
-            ? "Verknüpfen und angleichen …"
-            : "Zur Gruppe hinzufügen und angleichen …"}
+            ? "Verknüpfen …"
+            : "Zur Gruppe hinzufügen …"}
         </button>
-        {candidate.group === null && (
-          <button
-            type="button"
-            disabled={!ready}
-            onClick={() => {
-              onLink(refs, false);
-            }}
-          >
-            Nur verknüpfen
-          </button>
-        )}
         <button
           type="button"
           disabled={refs.length < 2}
@@ -249,22 +277,13 @@ function CandidateRows({
   );
 }
 
-function GroupHeading({ group }: { group: LinkGroup }) {
-  return (
-    <p className="link-heading">
-      <b>{group.name}</b>{" "}
-      <span className="note">
-        {group.category === null ? "" : `${categoryLabel(group.category)} · `}
-        {group.entries.length} Welten
-      </span>
-    </p>
-  );
-}
-
 const STATES: Record<LinkState, string> = {
   gleich: "gleich",
-  geaendert: "geändert",
+  neu: "neuer Stand",
+  alt: "alter Stand",
+  verschieden: "verschieden geändert",
   offen: "noch nicht angeglichen",
+  eigen: "bewusst anders",
   fehlt: "fehlt",
 };
 
@@ -275,14 +294,9 @@ export function StateBadge({ state }: { state: LinkState }) {
 
 function GroupBadge({ group }: { group: LinkGroup }) {
   if (!group.differs) {
-    return <span className="link-state gleich">alle gleich</span>;
+    return <span className="link-state gleich">auf gleichem Stand</span>;
   }
-  const open = group.entries.filter((entry) => entry.state !== "gleich").length;
-  return (
-    <span className="link-state geaendert">
-      {open === 1 ? "1 abweichend" : `${String(open)} abweichend`}
-    </span>
-  );
+  return <span className="link-state alt">nicht gleich</span>;
 }
 
 export function categoryLabel(category: Category): string {

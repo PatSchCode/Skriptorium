@@ -112,7 +112,14 @@ export function EntryArticle({
         <EntryText text={current.body} name={current.name} links={links} />
       )}
       {links !== undefined && <IncomingLinks current={current} links={links} />}
-      {!compact && !guest && <LinkBox entry={current} />}
+      {!compact && !guest && (
+        <LinkBox
+          // A change of the entry can change its state against the other worlds.
+          key={`${current.name}\u0000${current.aliases.join(",")}\u0000${current.body}`}
+          entry={current}
+          onChanged={onSaved}
+        />
+      )}
     </article>
   );
 }

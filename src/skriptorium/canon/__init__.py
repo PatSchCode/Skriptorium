@@ -15,6 +15,7 @@ from skriptorium.canon.importers import (
 from skriptorium.canon.links import (
     Candidate,
     CandidateEntry,
+    CopyTarget,
     EntryRef,
     LinkedEntry,
     LinkGroup,
@@ -80,6 +81,7 @@ __all__ = [
     "Chat",
     "ChatExport",
     "ChatMessage",
+    "CopyTarget",
     "EntryRef",
     "GroupedProposals",
     "ImageOrigin",

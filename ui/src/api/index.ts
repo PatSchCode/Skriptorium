@@ -91,6 +91,7 @@ export type {
 export type {
   AlignedEntry,
   CandidateEntry,
+  CopyTarget,
   EntryRef,
   LinkCandidate,
   LinkCost,

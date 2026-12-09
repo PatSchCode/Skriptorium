@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   api,
   CATEGORIES,
@@ -33,10 +33,11 @@ interface Rated {
 const key = (ref: EntryRef) => `${ref.world}/${ref.entry}`;
 
 /**
- * Bring one group of linked entries in line (step 11.20, ADR-131): choose the entries, let the
- * AI propose the better version as the basis (done on opening, changeable), merge with the AI or
- * take the basis over, check and change the preview, save into each chosen world. Single
- * entries can keep their difference or leave the group.
+ * The versions of one group of linked entries (steps 11.20 and 11.22, ADR-131, ADR-132): where
+ * each stands, the sentences in which they differ, and one click to make a version count
+ * everywhere, without the AI. Below, on request only: let the AI propose the better version,
+ * merge with the AI or take a version over into a preview, check it and save it. Single entries
+ * can be kept different on purpose or leave the group.
  */
 export function LinkAlign({
   groupId,
@@ -72,7 +73,6 @@ export function LinkAlign({
   const [working, setWorking] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const autoRated = useRef(false);
   const refKeys = refs.map(key).join(" ");
 
   useEffect(() => {
@@ -119,16 +119,6 @@ export function LinkAlign({
       setRating(false);
     }
   }
-
-  // The rating runs once on opening, as soon as model and entries are known.
-  useEffect(() => {
-    if (autoRated.current || model === "" || refs.length < 2) {
-      return;
-    }
-    autoRated.current = true;
-    void Promise.resolve().then(() => rate(refs));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, with the entries then chosen
-  }, [model, refKeys]);
 
   const estimateKey = `${model} ${refKeys}`;
   useEffect(() => {
@@ -243,12 +233,17 @@ export function LinkAlign({
 
   async function act(
     action: () => Promise<LinkGroup | { group: LinkGroup | null }>,
+    message: string | null = null,
   ) {
     setError(null);
+    setSaved(null);
     try {
       const result = await action();
+      setSaved(message);
       if ("id" in result) {
         setCurrent(result);
+        setTexts({});
+        setPreview(null);
       } else if (result.group === null) {
         onBack();
       } else {
@@ -276,8 +271,11 @@ export function LinkAlign({
             ← Kanon abgleichen
           </button>
         </div>
-        <h2>{shown.name} angleichen</h2>
-        <h3>Welche Einträge?</h3>
+        <h2>{shown.name} – Fassungen</h2>
+        <p className="note">
+          „Überall“ schreibt diese Fassung in alle anderen Welten der Gruppe,
+          außer in die bewusst anders gelassenen. Keine KI, keine Kosten.
+        </p>
         {shown.entries.map((entry) => {
           const entryKey = key(entry);
           const text = texts[entryKey];
@@ -302,24 +300,47 @@ export function LinkAlign({
                   ? ""
                   : `${text.body.length.toLocaleString("de-DE")} Zeichen`}
               </span>
-              <span className="row">
+              <span>
                 <StateBadge state={entry.state} />
-                {(entry.state === "geaendert" || entry.state === "offen") && (
+              </span>
+              <span className="row">
+                {entry.state !== "fehlt" && shown.differs && (
                   <button
                     type="button"
-                    className="link"
                     onClick={() =>
-                      void act(() =>
-                        api.acceptEntry(groupId, {
-                          world: entry.world,
-                          entry: entry.entry,
-                        }),
+                      void act(
+                        () =>
+                          api.takeOver(groupId, {
+                            world: entry.world,
+                            entry: entry.entry,
+                          }),
+                        `Die Fassung aus ${entry.world_name} gilt jetzt überall.`,
                       )
                     }
                   >
-                    Abweichung behalten
+                    Überall
                   </button>
                 )}
+                {entry.state !== "gleich" &&
+                  entry.state !== "eigen" &&
+                  entry.state !== "fehlt" && (
+                    <button
+                      type="button"
+                      className="link"
+                      onClick={() =>
+                        void act(
+                          () =>
+                            api.keepOwn(groupId, {
+                              world: entry.world,
+                              entry: entry.entry,
+                            }),
+                          `${entry.world_name} bleibt bewusst anders.`,
+                        )
+                      }
+                    >
+                      Bewusst anders lassen
+                    </button>
+                  )}
                 <button
                   type="button"
                   className="link"
@@ -338,7 +359,20 @@ export function LinkAlign({
             </div>
           );
         })}
-        <h3>Grundlage (gilt bei Widersprüchen)</h3>
+        <Differences
+          versions={members
+            .filter((entry) => texts[key(entry)] !== undefined)
+            .map((entry) => ({
+              world: entry.world_name,
+              body: texts[key(entry)]?.body ?? "",
+            }))}
+        />
+        <h3>Zusammenführen</h3>
+        <p className="note">
+          Die Häkchen oben wählen, welche Fassungen zusammengeführt und wohin
+          gespeichert wird.
+        </p>
+        <h4>Grundlage (gilt bei Widersprüchen)</h4>
         <RatingNote
           rating={ratingCurrent}
           rating_running={rating}
@@ -377,7 +411,7 @@ export function LinkAlign({
             <span className="note">vorbelegt, änderbar</span>
           )}
         </div>
-        <h3>Weg</h3>
+        <h4>Weg</h4>
         <label className="link-row choice">
           <input
             type="radio"
@@ -469,6 +503,61 @@ export function LinkAlign({
   );
 }
 
+/** Split a text into sentences, keeping their end marks; blank lines also end one. */
+export function sentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?…])\s+|\n\s*\n/u)
+    .map((part) => part.trim())
+    .filter((part) => part !== "");
+}
+
+/**
+ * The sentences that not every version has, side by side in fixed columns (ADR-132). Computed
+ * here, without the AI.
+ */
+function Differences({
+  versions,
+}: {
+  versions: { world: string; body: string }[];
+}) {
+  if (versions.length < 2) {
+    return null;
+  }
+  const split = versions.map((version) => sentences(version.body));
+  const common = new Set(
+    split.reduce<string[]>(
+      (shared, parts) => shared.filter((part) => parts.includes(part)),
+      split[0] ?? [],
+    ),
+  );
+  if (split.every((parts) => parts.every((part) => common.has(part)))) {
+    return null;
+  }
+  return (
+    <div aria-label="Unterschied">
+      <h3>Unterschied</h3>
+      {versions.map((version, index) => {
+        const own = (split[index] ?? []).filter((part) => !common.has(part));
+        return (
+          <div key={version.world} className="link-row versions">
+            <span className="link-world">{version.world}</span>
+            <span className="link-span link-diff">
+              {own.length === 0 ? (
+                <span className="note">nichts Eigenes</span>
+              ) : (
+                own.map((part) => <mark key={part}>{part} </mark>)
+              )}
+            </span>
+          </div>
+        );
+      })}
+      <p className="note">
+        Nur die Sätze, die nicht in allen Fassungen gleich stehen.
+      </p>
+    </div>
+  );
+}
+
 function RatingNote({
   rating,
   rating_running,
@@ -526,7 +615,7 @@ function RatingNote({
           </p>
         ),
       )}
-      <p className="note">Bewertet beim Öffnen · 1 Anfrage{cost}</p>
+      <p className="note">Auf Wunsch bewertet · 1 Anfrage{cost}</p>
     </div>
   );
 }

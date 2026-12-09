@@ -198,14 +198,14 @@ describe("App", () => {
     expect(window.location.hash).toBe("#/");
   });
 
-  it("opens the canon alignment from the worlds and goes back (step 11.20)", async () => {
+  it("opens the canon alignment from the worlds and goes back (11.20, 11.22)", async () => {
     const member = (world: string, name: string) => ({
       world,
       world_name: name,
       entry: "kael",
       name: "Kael",
       category: "figur",
-      state: "geaendert",
+      state: "verschieden",
       archived: false,
     });
     const group = {
@@ -241,18 +241,16 @@ describe("App", () => {
       }),
     );
     expect(window.location.hash).toBe("#/abgleich");
-    await user.click(
-      await screen.findByRole("button", { name: "Angleichen …" }),
-    );
+    await user.click(await screen.findByRole("button", { name: "Ansehen …" }));
     expect(
-      await screen.findByRole("heading", { name: "Kael angleichen" }),
+      await screen.findByRole("heading", { name: "Kael – Fassungen" }),
     ).toBeDefined();
     expect(window.location.hash).toBe("#/abgleich/a1b2c3d4");
     await user.click(
       screen.getByRole("button", { name: "← Kanon abgleichen" }),
     );
     expect(
-      await screen.findByRole("region", { name: "Abweichungen" }),
+      await screen.findByText("Nicht auf gleichem Stand (1)"),
     ).toBeDefined();
   });
 
