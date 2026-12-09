@@ -84,12 +84,15 @@ def _overview(facts: bool = True) -> str:
 def leaks(name: str, body: str) -> list[str]:
     """Proben-Details anderer Einträge, die in ``body`` stehen."""
     low = body.casefold()
+    # Ein Wort, das auch in den eigenen Proben steht (Ansgar: „linken Ohrläppchen“ enthält
+    # Hedda Moors „linken ohr“), ist kein Leck.
+    own = " ".join(p for e in g.ENTRIES if e["name"] == name for p in e["pflicht"]).casefold()
     return [
         f"{owner}: {word}"
         for owner, words in LECK.items()
         if owner != name
         for word in words
-        if word in low
+        if word in low and word not in own
     ]
 
 
