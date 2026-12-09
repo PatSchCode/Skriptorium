@@ -230,6 +230,11 @@ describe("ChatImport", () => {
       versions: ["## Kael\n\nFährmann.", "## Kael\n\nMantel."],
       model: "x-ai/grok-4.7",
     });
+    expect(progress().textContent).toContain(
+      "Ergebnis steht unten in der Vorschau3 Einträge · Kosten 0,04 $ (teils unbekannt) · Dauer 0:00",
+    );
+    await user.click(screen.getByRole("button", { name: "Neuer Lauf" }));
+    expect(document.querySelector(".chat-progress")).toBeNull();
     expect(
       screen.getByRole("button", { name: "Auslesen starten" }),
     ).toBeDefined();
@@ -265,9 +270,12 @@ describe("ChatImport", () => {
         "Der Anbieter meldet zu viele Anfragen. Später weitermachen.",
       ),
     ).toBeDefined();
-    expect(progress().textContent).toContain(
-      "Abschnitt 1 von 3 ausgelesen · bisher 0,01 $ (teils unbekannt) · 1 Funde",
+    const text = progress().textContent;
+    expect(text).toContain("■Abschnitte auslesen – angehalten");
+    expect(text).toContain(
+      "Angehalten vor „Die Salzinseln“, Abschnitt 2 von 2. Der Fund bleibt.1 von 3",
     );
+    expect(text).toContain("Bisher 0,01 $ (teils unbekannt) · 1 Fund");
     await user.click(
       screen.getByRole("button", { name: "Weiterlesen ab Abschnitt 2" }),
     );
@@ -312,12 +320,18 @@ describe("ChatImport", () => {
     await screen.findByText(/geschätzt/);
     await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
     await user.click(await screen.findByRole("button", { name: "Abbrechen" }));
+    expect(progress().textContent).toContain(
+      "Liest gerade: „Die Salzinseln“, Abschnitt 1 von 2 · läuft seit 0:00",
+    );
+    expect(progress().textContent).toContain(
+      "Danach: noch 1 Abschnitt in diesem Chat",
+    );
     release();
 
     const merge = await screen.findByRole("button", {
       name: "Bisherige Funde zusammenführen",
     });
-    expect(progress().textContent).toContain("Abschnitt 1 von 3");
+    expect(progress().textContent).toContain("1 von 3");
     await user.click(merge);
     await waitFor(() => {
       expect(onResult).toHaveBeenCalledWith(
@@ -361,7 +375,9 @@ describe("ChatImport", () => {
     expect(
       await screen.findByText("Der Anbieter hat die Anfrage abgelehnt."),
     ).toBeDefined();
-    expect(progress().textContent).toContain("Zusammenführen: 0 von 1");
+    expect(progress().textContent).toContain(
+      "■Einträge zusammenführenAngehalten vor „Kael“.0 von 1",
+    );
     await user.click(
       screen.getByRole("button", { name: "Zusammenführen fortsetzen" }),
     );

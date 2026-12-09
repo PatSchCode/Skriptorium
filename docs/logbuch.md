@@ -29,6 +29,23 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 13:00 – [BEOBACHTUNG] Nachbesserung 11.19: Fortschrittsanzeige
+
+- Rückmeldung des Eigentümers nach dem ersten Lauf: Qualität hängt am Chat (normal), aber die Schritte des Imports sind unübersichtlich und der Fortschritt nicht immer ersichtlich. Ursache: Die Anzeige zählte nur Fertiges; während einer Anfrage (oft 30–90 s) stand sie still, beim Wechsel zum Zusammenführen sprang der Balken zurück, das Prüfen der Doppelungen war unsichtbar.
+- Mockup 11.19b vorgelegt und genehmigt; gebaut als `ChatProgress` (fünf Schritte, Live-Zeile mit Laufzeit, Restzeit aus der mittleren Dauer je Anfrage des laufenden Schritts, Abschluss mit Einträgen, Kosten und Dauer). Nebenbei: Ein Fehler beim Prüfen oder Zusammenführen, der als Ausnahme kommt, behält jetzt den zuletzt gezeigten Stand statt auf den Stand vor dem Zusammenführen zurückzufallen; „Bisherige Funde zusammenführen“ zählt die gelesenen Abschnitte ehrlich (`skipRest` statt `read = total`).
+- Sichtprüfung: statische Darstellung der drei Zustände mit `styles.css` im Browser angesehen.
+
+### 2026-12-09 12:30 – [SESSIONENDE] Cloud-Session: TypingMind-Import (11.19)
+
+- **Dauer:** ca. 11:05–12:30.
+- **Bearbeitet:** 11.19 TypingMind-Chats als Kanon-Quelle – Umfang geklärt (Chats nur als Kanon-Quelle, abschnittsweise mit Zusammenführung, mehrere Chats ein Kanon, Doppelungen über Name/Alias, eigener Kasten, eigene Voreinstellung, Funde behalten), ADR-130, Mockup abgenommen, gebaut (canon, context, api, ui), getrennt geprüft, PR #246 gemergt (`fd9e467`), auf Anweisung eingespielt (Container healthy, REVISION `fd9e467`, `/api/health` 200) und vom Eigentümer abgenommen („Ersten Kanon importiert“).
+- **Stand:** Phase 11: 8 von 19 erledigt. FR-039 erledigt.
+- **Offen:** nichts aus 11.19. Optionale Befunde der getrennten Prüfung (Schätzung baut den Kanon je Abschnitt neu; Speicherspitze bei 10 MB JSON mit vielen kleinen Teilen) dem Eigentümer vorgelegt, ohne Entscheidung.
+- **Nächster Schritt:** laut Fahrplan; 11.18 wartet auf das Einspielen auf Anweisung, Bildanbieter offen (D.37).
+- **Modell-Bilanz:** aktive Klasse Entscheidung (Opus 5.5, laut Systemkontext); Empfehlung des Schritts Entscheidung (ADR), der Bau danach Routine – der Bau lief oberhalb der Empfehlung, weil er auf dem geladenen Kontext aufbaute. Abgegeben: getrennte Prüfung an einen Unteragenten (Sonnet 5.5).
+- **Kontextgröße:** von der Laufzeitumgebung nicht gemeldet; Session einmal zusammengefasst.
+- **Drift-Prüfung:** Fahrplan, README, CHANGELOG, requirements (FR-039) und architecture abgeglichen.
+
 ### 2026-12-09 11:50 – [BEOBACHTUNG] Getrennte Prüfung zu 11.19 (Kategorie 6)
 
 - Getrennte Instanz (Unteragent, anderes Modell: Sonnet 5.5), nur Diff und Bedrohungsmodell, ohne Gesprächsverlauf. Ergebnis: kein hoher Befund, zwei mittlere, drei niedrige, acht Hinweise.

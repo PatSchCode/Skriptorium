@@ -1540,6 +1540,96 @@ button.more-toggle {
   padding: 0;
 }
 
+/* Progress of reading TypingMind chats in five steps (step 11.19, mockup 11.19b). */
+.chat-steps {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.chat-step {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+.chat-step.now,
+.chat-step.stopped {
+  background: var(--warn-bg);
+}
+
+.chat-step.waiting {
+  color: var(--muted);
+}
+
+.chat-step-mark {
+  font-weight: 700;
+  text-align: center;
+}
+
+.chat-step.done .chat-step-mark {
+  color: var(--good);
+}
+
+.chat-step.stopped .chat-step-mark {
+  color: var(--danger);
+}
+
+.chat-step-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chat-step progress {
+  width: 100%;
+}
+
+.chat-live {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chat-totals {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chat-totals:empty {
+  display: none;
+}
+
+.spinner {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
 /* A timeline entry as a time line (step 7.2): date left, event right, a dot on the line. */
 .timeline-switch {
   margin: 0 0 0.5rem;
