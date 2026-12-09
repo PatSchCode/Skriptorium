@@ -61,7 +61,7 @@ def ollhafen(data: Path) -> Geschichte:
     ).id
     manuscripts.set_story_summary(world, story, g.GESAMT)
     for number, item in enumerate(g.KAPITEL, start=1):
-        header, text = _split(WELT / "kapitel" / f"{number:02d}.md")
+        header, text = _split(WELT / "kapitel" / f"{number:02d}.txt")
         manuscripts.save_chapter(world, story, number, title=item["titel"], text=text)
         if number < len(g.KAPITEL):
             manuscripts.set_chapter_summary(world, story, number, item["kurzfassung"], "geprüft")

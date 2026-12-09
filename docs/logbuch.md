@@ -82,6 +82,7 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Befund Testwelten:** Salzmark ca. 9.300, Glimmergrund ca. 28.700 Token – 30k bindet dort nicht. Deshalb dritte Testwelt Ollhafen (74 Einträge, 10 Kapitel), Gerüst von Hand, Text durch grok-4.6.
 - **Kosten (Schätzung):** 50k statt 30k ca. +0,025 bis +0,04 $ je voller Anfrage; für alle Anfragen eines Monats wie Oktober grob +12–20 $ – am Kostenrahmen 50 €.
 - **Reibungen:** (1) Mein Vorschlag sah Läufe und Bewertung durch den Eigentümer vor – falsch, das macht die KI (Eigentümer: „Ich erteile dir Arbeitsaufträge, nicht umgekehrt“). (2) Erste Proben glichen der Salzmark (blinde Alte mit „Kind“, Stufenzahl, Trauer in Weiß) – ersetzt, damit die Bewerter-Instanz nichts verwechselt. (3) Prüfwörter für Manuskript-Proben trafen auch Kurzfassungen und Kapiteltitel („verspricht“, „Hechtgrau“) – Prüfwort und Titel geändert.
+
 ### 2026-12-09 20:45 – [GELÖST] 11.22 gebaut: Eintrag in andere Welten kopieren
 
 - **Anlass:** Mockup 11.22 abgenommen („Freigeben, bauen“).

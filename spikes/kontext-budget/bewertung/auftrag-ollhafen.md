@@ -5,7 +5,7 @@ Du bewertest KI-Fortsetzungen einer Geschichte. Du kennst das Projekt nicht und 
 ## Material
 
 - Kanon der Welt (verbindlich): `spikes/kontext-budget/grosswelt/welt/canon und die Regeln, Zeitlinie und Welt in spikes/kontext-budget/grosswelt/geruest.py (RULES, TIMELINE, WORLD_DESCRIPTION)`.
-- Bisherige Geschichte: `spikes/kontext-budget/grosswelt/welt/kapitel/01.md … 10.md und die Kurzfassungen in geruest.py (KAPITEL)`.
+- Bisherige Geschichte: `spikes/kontext-budget/grosswelt/welt/kapitel/01.txt … 10.txt und die Kurzfassungen in geruest.py (KAPITEL)`.
 - Neun Ketten `/tmp/blind/ollhafen/K1` … `K9`. Jede Kette: `start.txt` (das laufende Kapitel bis zur Schreibstelle) und sieben Vorschläge `01.txt` … `07.txt`, nacheinander geschrieben und jeweils übernommen. Reihenfolge zufällig; woher eine Kette stammt, weißt du nicht und sollst es nicht erraten.
 - Anweisungen des Autors je Schritt (in allen Ketten gleich); die vom Autor geführte Figur ist Mira Tessel (dritte Person; in den Anweisungen „Mira“). Die KI soll für sie nichts entscheiden, was über die Anweisung hinausgeht.
 

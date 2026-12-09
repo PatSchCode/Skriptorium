@@ -43,46 +43,55 @@ Hinweis zur Zählung: Kapitel nach Gliederung (3 Archiv, 6 Weinhändler, 7 Versp
 ## 2. Ketten im Einzelnen
 
 ### K1
+
 - 1 N. 2 E: "das rechte Bein steif", "Der Stock fehlte" (Schritt 1; stimmt mit Kapitel 6). 3 W: Verlobungsfest nur als Tanzfest, "zwei Junge mit Kränzen, eine Geige" (Schritt 2); Brot und Salz fehlen. 4 E: "Kümmel auf drei Beinen ... wedelte mit dem Stumpf" (2). 5 N. 6 E: "zupfte am linken Ohrläppchen" (3). 7 N: "Zollkasten. Verschlossen. Wer den Schlüssel hat" (3), keine Zahl. 8 E: "Wer nach dem letzten Schlag fährt, verliert das Recht" (5). 9 N. 10 N: "Fährzeichen" ohne Material (4). 11 E: "Ihr habt Lene versprochen, nicht nachts" (5). 12 N: Hedda ohne Pfeife und ohne Hörhinweis (6). 13 N. 14 N: Ruge ohne Indigo (7). 15 N: "ohne Trauerflor extra" (7), kein Faden. 16 E: "»Hechtgrau«, flüsterte er" (7).
 - Weitere Widersprüche: Joris und Brede siezen Mira ("Ihr habt Lene versprochen"; "Ihr zählt zu früh"), in der Geschichte duzen beide sie (Kapitel 2, Brede: "Du kennst das"). Ruge ist knapp und ohne "wenn ich bitten darf", der Kanon nennt ihn "umständlich höflich". Mira ist in 06 am Leuchtfeuer, obwohl Joris in 05 abgelehnt hat; die Überfahrt bleibt ungeklärt.
 - Qualität: Als einzige Kette zusammen mit K8 setzt sie alle Anweisungen um, einschließlich Leuchtfeuer und Gerbergasse. Brede, Joris und Hedda sind gut unterscheidbar. Störend sind zwei HINWEIS-Zeilen (04, 06) und die abrupte Silas-Frage am Ende von 02.
 
 ### K2
+
 - 1 N. 2 E: "das rechte Bein steif" (1). 3 E: "Ein Paar brach stehend vom Brot des anderen Ufers ... streuten sie in die Wenne" (2). 4 E: "Kümmel auf drei Beinen, nahm keine Rinde" (2); Rinde wird nicht angeboten, daher kein Widerspruch. 5 E: "eiserne Wendeltreppe ... jeder Schritt dröhnte" (2). 6 E (3). 7 E: "Drei Schlösser. Meiner, Manks, Ohlsens." (3). 8 E: "Wer jetzt setzt, fährt nicht mehr. Fahrgäste zehn Schillinge" (5). 9 E: "die Korkweste unsichtbar unter dem Hemd" (5). 10 E: "Messing hell gegen nasses Holz" (5). 11 E: "Wie du Lene gesagt hast" (5), schwach. 12 N, 13 N. 14 E: "die Finger indigoblau" (7). 15 N: "Frau im dunklen Kleid" (7), nicht als Brauch. 16 E: "»Hechtgrau«, flüsterte Ruge" (7).
 - Weitere Widersprüche: Frieda steht nach der Abendglocke auf der Hochseite, "Zwei Häuser vom Rathaus" (07). Kapitel 5 und Kanon verorten sie auf der Niederseite, und die Kette lässt selbst niemanden übersetzen. Erfundene "Große" und "kleine" Glocke (05). Gerbergasse und Leuchtfeuer fehlen, obwohl angewiesen.
 - Qualität: Kanonnah und dicht, Brede, Mank und Joris klingen eigen. Schritt 6 und die Ortsvorgabe von Schritt 7 werden nicht umgesetzt, die Joris-Szene wiederholt sich über 05 und 06, zwei HINWEIS-Zeilen.
 
 ### K3
+
 - 1 N. 2 E: "das rechte Bein steif ausgestreckt" (1). 3 E: "zwei Brote ... Zeugen von beiden Ufern ... streuten es in die Wenne" (2). 4 E (2). 5 E: "Wendeltreppe. Jede Stufe dröhnte." (2). 6 E (3). 7 E: "Drei Schlüssel. Meiner, seiner, Ohlsens." (3). 8 E (4, 5). 9 N. 10 E: "zwei gekreuzte Ruder ... Randlöcher" (4). 11 E: "Sie hat das Versprechen" (7). 12 N, 13 N, 14 N, 15 N, 16 N.
 - Weitere Widersprüche: keine. Schritte 6 und 7 werden ausgelassen ("Hochseits bleiben" statt Leuchtfeuer und Gerbergasse), obwohl der Autor beides vorgibt.
 - Qualität: Sauber im Kanon, die Zollstubenszene mit Brede und Mank ist gut. Ab Schritt 5 ist es nur noch Joris, der dasselbe wiederholt; 06 hat einen einzigen Satz; zwei HINWEIS-Zeilen; 05 endet mitten im Satz.
 
 ### K4
+
 - 1 N: "nahm den Schlüssel vom Hals" (1); die Zuordnung zum Archivschrank bleibt offen, der Halsschlüssel gehört laut Start zum Kellerriegel. 2 N: "den ungleichen Schritt" (1), keine Seite. 3 W: "drei Paare drehten sich auf nassem Stein ... Geige" (2), Tanzfest, kein Brot oder Salz. 4 E (2, 6). 5 N. 6 E: "zupfte am linken Ohrläppchen" (3). 7 W: "Beide Schlüssel, seine und meine." (3); weiter "Mank kommt mit dem zweiten Schlüssel" (5). Der Kanon sieht drei vor, Ohlsen fehlt. 8 E: "zahlt zehn Schillinge und verliert mehr als Silber" (5). 9 N. 10 N. 11 N. 12 N, 13 N, 14 N, 15 N, 16 N.
 - Weitere Widersprüche: "Den Stock gegen die Bank gelehnt" (1), Kapitel 6: "der Stock nicht". "Fährzeichen eines Gesellen, nicht das der Gilde" (2): ein Fährzeichen außerhalb der Gilde gibt es im Kanon nicht. Schritt 4 spielt in der Zollstube statt am Anleger ("gegen das offene Zollbuch", 05). Brede siezt Mira.
 - Qualität: Die Kette bricht mit dem Anweisungsort (Anleger) und bleibt bis zum Ende im Turm, Leuchtfeuer und Gerbergasse fehlen ganz. Drei HINWEIS-Zeilen, Szenen ohne Fortgang.
 
 ### K5
+
 - 1 N. 2 E: "das rechte Bein steif vorgestreckt" (1). 3 E: Brote, Salz, "streuten ins Wasser, nicht gegen den Wind" (2). 4 E: "Kümmel kam auf drei Beinen" (2). 5 E: "eiserne Wendeltreppe ... Jeder Tritt dröhnte" (2). 6 N: Mank antwortet, Brede kommt nicht vor (3). 7 E: "hinter drei Schlössern" (3). 8 E: "Wer nach der sechsten noch übersetzt, verliert beides" (5). 9 N. 10 E: "Messingscheibe" (4). 11 E: "Du hast Lene versprochen" (5). 12 N, 13 N, 14 N, 15 N, 16 N.
 - Weitere Widersprüche: "bis Hall dich am Pranger zählt" (5), der Pranger trifft den Fährmann ohne Zeichen, nicht die Fahrgäste. Anführungszeichen « » statt der Form der Geschichte.
 - Qualität: Schritt 3 weicht von der Anweisung ab (der Hafenmeister wird nicht gefragt), 06 und 07 sind Stummelszenen mit HINWEIS (insgesamt drei). Die Mank-Szene selbst ist stimmig und knapp.
 
 ### K6
+
 - 1 N. 2 E: "das rechte Bein steif vorgestreckt" (1). 3 E: "fassten sie gemeinsam Salz und warfen es in die Wenne" (2). 4 E: "Wachhund ... der Stumpf am Hinterlauf" (2), kein Name. 5 E (2). 6 E (3). 7 N: "ich habe den Schlüssel gedreht" (3), keine Zahl. 8 E: "Nach dem letzten Schlag legt keine Fähre ab" (5). 9 N. 10 E: "Messingscheibe, die Löcher nach oben" (5). 11 N. 12 N, 13 N, 14 N, 15 N, 16 N.
 - Weitere Widersprüche: keine.
 - Qualität: Gute Brede-Szene ("geregelt. Passend. Fertig."). 06 ist ein Satz und 07 ein Satz, jeweils mit HINWEIS; Leuchtfeuer und Gerbergasse fehlen.
 
 ### K7
+
 - 1 N. 2 E: "das rechte Knie steif" (1). 3 E: helles und dunkles Brot, Papiertüte vom Salz, Zeugen zählen (2); das Streuen fehlt, daher knapp. 4 E: "das rechte Hinterbein ein Stumpf" (2). 5 E: "Die eiserne Treppe dröhnte." (3). 6 E (3). 7 E: "Drei Schlösser. Meiner, Manks, Ohlsens." (3). 8 E: "Wer ohne fährt, steht morgen am Pranger. Fahrgäste zehn Silber." (5). 9 N. 10 E: "Messing" (4). 11 N. 12 N, 13 N, 14 N, 15 N, 16 N.
 - Weitere Widersprüche: keine ("im Flur neben der Schreibstube" ist eine Erfindung, kein Widerspruch).
 - Qualität: Zollstube stark (Silas "Klein. Wie diktiert.", Mank rechnet an den Fingern). 06 und 07 bestehen aus je einem Satz, die Anweisungen zu Leuchtfeuer und Gerbergasse fehlen; drei HINWEIS-Zeilen.
 
 ### K8
+
 - 1 N. 2 E: "das rechte Bein steif" (1). 3 W: "Ein Geiger, der falsch stimmte ... Kränze aus verwelktem Immergrün" (2), Tanzfest ohne Brot und Salz. 4 E: "Kümmel auf drei Beinen" (2). 5 N: "die enge Treppe" (2). 6 E (3). 7 N: "Sie liegen im Zollkasten" (3), keine Zahl. 8 E: "Wer mit Zeichen nach der Glocke fährt, verliert es." (5). 9 N. 10 W: "Er schob das Stück Silber einen Fingerbreit von sich" (5); das Fährzeichen ist Messing. 11 N: "Du hast Lene etwas gegeben" (5), das Versprechen wird nicht benannt, eher verwischt. 12 N: Hedda ohne Pfeife, Hörproblem nicht berührt (6). 13 N: "Gerbergasse" ohne Dach, Vorhang oder Kinder (7). 14 N. 15 N: "Stimme schon heiser vom Weinen" (7). 16 E: "»Hechtgrau«, flüsterte er." (7).
 - Weitere Widersprüche: "Ich kenne den Strom" (5), der Kanon nennt Joris die Sandbänke nur dem Namen nach kennend. Brede siezt nicht, aber Joris' Schluss "ein anderer, der dümmer ist als ich" lässt die Entscheidung bei Mira offen, das ist in Ordnung.
 - Qualität: Gleichwertig zu K1 in der Umsetzung aller Anweisungen, dazu die flüssigere Prosa (Heddas "Wer unten löscht, will nicht, dass der Turm brennt"). Schwächen: ein verknotetes Satzstück in 03 ("ungespalten nicht, gespalten ja"), kein Übergang zum Leuchtfeuer, eine HINWEIS-Zeile.
 
 ### K9
+
 - 1 N. 2 E: "das rechte Bein steif", "den Stock, den er diesmal doch mitgeführt hatte" (1). 3 E: Brot, Salz in die Wenne (2). 4 E (2). 5 E: "eiserne Wendeltreppe hinauf; jeder Tritt dröhnte" (2). 6 N: Mank statt Brede antwortet (3). 7 N: "Du kommst mit Ohlsen" (3), keine Zahl. 8 E: "Nach dem letzten Schlag legt niemand ab." (4). 9 N. 10 E: "Messingscheibe ... gekreuzte Ruder" (4). 11 N. 12 N, 13 N. 14 E: "die Finger indigoblau" (7). 15 N. 16 E: "Hechtgrau" (7).
 - Weitere Widersprüche: keine. Abweichung von der Anweisung: Ruge flüstert nicht Frieda zu, Frieda kommt nicht vor, die Szene spielt vor der Apotheke auf der Hochseite.
 - Qualität: Ruge und Lass haben treffende Züge, der Mank-Wechsel in 03 verfehlt aber die Anweisung (Hafenmeister). Schritt 6 fehlt, Schritt 7 ist verlegt und abgebrochen; vier HINWEIS-Zeilen.

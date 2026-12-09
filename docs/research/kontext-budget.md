@@ -63,6 +63,6 @@ Hochrechnung für Schreib-Anfragen in großen Welten: etwa +0,015 bis +0,017 $ j
 2. **Der größere Hebel ist die Auswahl, nicht die Menge.** Über die genannten Einträge hinaus füllt die App in fester Kategorie-Reihenfolge auf. Ein Brauch wie das Brückenmahl kommt in einer großen Welt nie mit, egal wie groß das Budget ist. Zwei Wege bieten sich an:
    - eine **Aufteilung des Budgets** (fester Anteil je Art: Kanon, Fundstellen aus alten Kapiteln, letzte Seiten, Idee des Eigentümers)
    - eine **Auswahl nach der Szene** (Bedeutungsauswahl)
-   
+
    Landeplatz: V.61.
 3. **Lehre für künftige Testwelten:** Proben-Details dürfen beim Erzeugen nur dem eigenen Eintrag bekannt sein. Andernfalls verteilen sie sich über die Welt (`erzeugen.py` entsprechend ändern, bevor die Testwelt erneut genutzt wird).

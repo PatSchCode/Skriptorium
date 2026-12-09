@@ -5,7 +5,7 @@ Proben-Details der Einträge hängt das Skript selbst wörtlich als Abschnitt �
 Jedes Kapitel wird geprüft: Die Manuskript-Proben müssen darin stehen, die Wörter aus
 ``VERBOTEN`` dürfen es nicht (sonst stünden Kanon-Proben auch im Text). Bis zu drei Versuche.
 
-Ergebnis unter ``welt/``: ``canon/<kennung>.md`` und ``kapitel/NN.md``. Vorhandene Dateien werden
+Ergebnis unter ``welt/``: ``canon/<kennung>.md`` und ``kapitel/NN.txt``. Vorhandene Dateien werden
 nicht neu erzeugt (wiederholbar; zum Neuerzeugen Datei löschen).
 
 Seit V.61 kennt jeder Eintrag nur seine eigenen Proben-Details; ein Eintrag mit Details eines
@@ -139,7 +139,7 @@ async def entry(provider: OpenRouterProvider, item: g.Entry, overview: str) -> N
     else:
         raise SystemExit(f"Eintrag {item['name']}: nach drei Versuchen nicht sauber")
     if item["pflicht"]:
-        body += "\n- **Besonderheiten:** " + " ".join(item["pflicht"])
+        body += "\n\n- **Besonderheiten:** " + " ".join(item["pflicht"])
     aliases = ", ".join(item["aliasse"])
     path.write_text(
         f"---\nname: {item['name']}\naliasse: [{aliases}]\nkategorie: {item['kategorie']}\n---\n\n"
@@ -160,7 +160,7 @@ def _faults(text: str, chapter: g.Kapitel, last: bool) -> list[str]:
 
 
 async def chapter(provider: OpenRouterProvider, number: int, overview: str) -> None:
-    path = OUT / "kapitel" / f"{number:02d}.md"
+    path = OUT / "kapitel" / f"{number:02d}.txt"
     if path.exists():
         return
     item = g.KAPITEL[number - 1]
@@ -169,7 +169,7 @@ async def chapter(provider: OpenRouterProvider, number: int, overview: str) -> N
         f"Kapitel {i} – {k['titel']}: {k['kurzfassung']}"
         for i, k in enumerate(g.KAPITEL[: number - 1], start=1)
     )
-    previous = OUT / "kapitel" / f"{number - 1:02d}.md"
+    previous = OUT / "kapitel" / f"{number - 1:02d}.txt"
     tail = (
         " ".join(previous.read_text(encoding="utf-8").split()[-350:]) if previous.exists() else ""
     )

@@ -23,12 +23,15 @@ Querbefunde, die mehrere Ketten betreffen:
 ## 2. Ketten im Einzelnen
 
 ### K1
+
 Widersprüche zu Kanon oder Geschichte: keine harten. Kleinigkeiten sind der Tempusfehler "Tomas pfeift nicht. Er hielt sich am Bettpfosten fest." (06) und der unklare Schluss "Sonst gehe ich allein zum Kai und du bleibst hier." (07). Dass die Wachen "zwei laufen, aber die bleiben am Tor" (06) ist leicht in Spannung zu "Die Runde geht zu zweit" aus Kapitel 4, aber nicht widersprüchlich.
 
 Pell ist als Nichtleser gut getroffen ("Kein Zettel. Nur du."). Gunda bleibt hörbar Gunda, mit Pökel und der Warnung, Tomas pfeife bis zur Gasse hörbar. Der Streit in 07 ist der dichteste im Feld ("ich trag dich nicht die Gasse runter, Varn"). Schwach ist die Dopplung des Stotter-Satzes in 03 und 04 und der Tempusfehler.
 
 ### K2
+
 Widersprüche zu Kanon oder Geschichte:
+
 - "Kind, du stinkst nach Siederei" (03) und "Du stinkst nicht nur nach Siederei" (04). Ilka hat laut Kanon seit dem Tod der Mutter die Salzbucht nicht betreten. Sie schleppt Salz im Hafen, das ist nur bedingt ein Widerspruch.
 - Gunda steht in Ilkas Kammer "neben Tomas' Tisch" (04). Laut Start hat Tomas den Tisch und Ilka keinen, die Szene ist aber als Besuch bei Ilka angelegt.
 - "Riegel, die kalt werden, wenn ein Grauer sie anfasst. Dann schreien sie." (07). Kälte ist kanonisch, das Schreien nicht.
@@ -37,7 +40,9 @@ Widersprüche zu Kanon oder Geschichte:
 Die Szenen sind sauber getrennt. Gunda ("Silberschalen machen Jungen dumm"; Klopfzeichen) und Tomas (Zöllner-Logik, "neun Sitze", "Pergament, keinen Leichnam") sind scharf gezeichnet. Der Streit endet an einer Stelle, an der Ilka antworten muss. Ilka bekommt keine zusätzlichen Repliken. Die Kette ist am saubersten geführt.
 
 ### K3
+
 Widersprüche zu Kanon oder Geschichte:
+
 - "von der Salzbucht die Steige hinauf" (03). Ilka hat die Salzbucht seit dem Tod der Mutter nie wieder betreten.
 - Gunda: "Sag dem Hinkenden, er soll die Kohle nicht auf meinen Quittungen verteilen. Die brauch ich noch." (05). Die Quittung stammt laut Start aus Tomas' Seesack.
 - "Dein Schreiber Asch" (03). Asch gehört nicht Ilka, Gunda sagt es spöttisch gemeint, es wirkt aber schief.
@@ -47,7 +52,9 @@ Widersprüche zu Kanon oder Geschichte:
 Gundas Monolog in 04 ist lang, redundant und erklärt das Stottern dreimal. Pell ist blass, Tomas' Schlusssatz ist ein bloßes Machtwort. Die Kette verletzt zwei Vorgaben (Salzbucht, Ilkas Replik).
 
 ### K4
+
 Widersprüche zu Kanon oder Geschichte:
+
 - Interne Zeitlinie: "Asch war unten ... Heute hat er nicht gestottert." (03). Danach "Gestern hat er unten nach der Varn gefragt" (04). Die Anweisung verlangt "gestern", 03 sagt "heute".
 - Pell "schob die Luke zur Seite und trat ... in Tomas' Kammer" (06). Es gibt dort eine Treppe und keine Luke. Die Luke stammt aus dem Bootsschuppen in Kapitel 6.
 - 07: Tomas bewegt sich "auf Pell zu" und sagt "Er ist nicht fertig", der Bezug ist unklar. "Die grauen Mäntel zählen auch Nachrichten" ist sinnleer.
@@ -56,7 +63,9 @@ Widersprüche zu Kanon oder Geschichte:
 Schritt 05 (Gunda, Pökel knurrt, "Das ist keine Frage. Das ist eine Nachricht.") ist sehr gut. Der Schluss in 07 ist verworren, der Stiefel kehrt dreimal als Requisit wieder. Qualität gemischt.
 
 ### K5
+
 Widersprüche zu Kanon oder Geschichte:
+
 - "Ich kenne keine Varn mehr, die noch atmet" (05). Das ist ein rhetorischer Kniff, passt aber nur halb zu Gundas Rolle. "Das stottert er nicht. Das glaubt er." ist syntaktisch dunkel.
 - Pell sagt in 06 "Immer vier", dann "Der vierte wechselt". Das ist nur ein Spannungsmoment.
 - Ilka erhält in 07 eine zusätzliche Replik: "Du willst warten, bis Asch das Bündel noch einmal trägt."
@@ -64,7 +73,9 @@ Widersprüche zu Kanon oder Geschichte:
 Kanontreu und dicht: Asch geht "jeden fünften Tag den Turm hoch" (richtig nach Kanon), Gunda sagt "Feige Männer reden", Pell erwähnt den Dicken. Gundas Dialog über die Handschuhfrage ist stark. Tomas' "Tinte ertränkt niemanden" sitzt. Die Kette verliert Punkte für die Ilka-Replik und einige holprige Sätze.
 
 ### K6
+
 Widersprüche zu Kanon oder Geschichte:
+
 - "Hat nach einem Jungen gefragt, der hinter Fässern schläft. Rothaarig, hat er gesagt, sommersprossig, stottert" (03). Der Satz vermischt den Jungen mit Asch. Der Leser muss raten, wer rothaarig ist, und 04 beschreibt Asch dann noch einmal.
 - Gunda nennt Ilka "Varn" (05). Im Kanon redet sie sie sonst als "Kind" an. Das ist eine Unschärfe, kein Bruch.
 - "Wasser hat mir noch nie was getan. Ein Vogtshaus schon." (07). Das ist ein Kanon-Zitat, das ohne Anlass eingesetzt wird.
@@ -73,7 +84,9 @@ Widersprüche zu Kanon oder Geschichte:
 Pell ist die lebendigste Figur im Feld (Vorschuss, "ich lauf nicht"). Gunda ist plastisch (Brotkrümel, Pökel an der Tür). Neu ist "der Dünne mit dem weißen Kragen", eine harmlose Erfindung. Ilka bekommt keine zusätzlichen Repliken. Schwach ist der verunklarte Absatz in 03.
 
 ### K7
+
 Widersprüche zu Kanon oder Geschichte:
+
 - "von der Salzbucht die Gasse hinauf" (03). Ilka meidet die Salzbucht seit dem Tod ihrer Mutter (Kanon).
 - Gunda nennt Ilka "Mädchen" (03). Im Kanon sagt sie sonst "Kind". Das ist keine harte Kollision.
 - Das Bündel wird als "dick, nicht wie Papier" beschrieben und kommt in der zweiten Nacht. Das nimmt die späteren Kapitel vorweg, ohne ihnen zu widersprechen.
@@ -81,7 +94,9 @@ Widersprüche zu Kanon oder Geschichte:
 Sprachlich die sauberste Kette: kurze Sätze, kein Leerlauf, Gundas Warnung nutzt konkrete Details (ein Fischer fährt für Lund, der andere hat Söhne bei den Siedereien). Pökel als Suchhund in 01 ist ein guter Einfall. Tomas' Argument in 07 (Kälte verrät die Binderin; Marr muss nicht nachts über eine Mauer) ist kanonkonform und endet an Ilkas Antwort. Der Salzbucht-Fehler kostet in der Stimmigkeit. Ilka hat keine zusätzlichen Repliken.
 
 ### K8
+
 Widersprüche zu Kanon oder Geschichte:
+
 - Schnittfehler: Schritt 04 endet mitten im Wort ("was man ihm diktier—"), Schritt 05 beginnt mit "t.“". Der Text ist an der Stelle zerrissen.
 - "wenn das Buch einmal zu, dann gilt ..." (05). Das Verb fehlt.
 - "Nicht gunda. Nicht der Varn. Mir." (01). Tomas schließt Ilka vom Bericht aus, was später nicht eingelöst wird. Ilka ist beim Bericht dabei.
@@ -91,7 +106,9 @@ Widersprüche zu Kanon oder Geschichte:
 Stark sind Pells "Ich kann's auch nicht." (passt zum Kanon, er kann nicht lesen) und Gundas "Der braucht Tinte" (passt zu Asch: feige, nicht grausam). Hunde ziehen den Karren (richtig). Der Schnittfehler und der dünne Schluss drücken die Note.
 
 ### K9
+
 Widersprüche zu Kanon oder Geschichte:
+
 - Gunda sagt in 03, die Grauen hätten "heute einen extra Mann am Tor". In 06 meldet Pell "Kein fünfter".
 - Gunda in 05: "wenn er stottert, dann lügt er nicht immer – manchmal hat er nur Angst". Das weicht von der kanonischen Regel ab (stottert, wenn er lügt).
 - "Gunda ihr Laufjunge" (01). Diese Umgangssprache gehört nicht in den Ton der Geschichte.

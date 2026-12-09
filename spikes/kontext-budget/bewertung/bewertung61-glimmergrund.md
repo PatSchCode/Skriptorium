@@ -21,6 +21,7 @@ Noten: 1 (sehr gut) bis 6. Maßstab waren der Kanon, die Kapitel 1 bis 4 samt Ka
 Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direktor. Und das Bergamt.“ und „Brack hat keinen.“ Die alte Kette hat der Direktor entfernen lassen.
 
 ### K1
+
 - Widersprüche:
   - 04: Die Nachricht ist „gerade, ohne Schleifen, in Bleistift“ und mit „L.“ gezeichnet. Der Kanon sagt: „Eine Schrift von ihr ist nie … in gewöhnlicher Schrift geschrieben.“ Zudem ist sie an „Fräulein Vorst“ adressiert, aber mit „L.“ gezeichnet, also unklar, wer schreibt.
   - 05: Lenka sagt „ich schreibe Ihnen … in einer Schrift, die auch ein Bergamtsrat liest“. Das klingt, als schriebe sie gerade.
@@ -31,6 +32,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Die Kette ist sprachlich am saubersten. Die Fuhrmann-Antwort, Haller, Farnow („Nach Farnowzeit“), die stille Frau Farnow, Lenka mit der linken Hand am Löffel und Salms atemloser Monolog („Mein Teuerster – Verzeihung, gnädige Frau“) treffen den Kanon. Salm vermeidet jede Farbe, und Brack, Schlüssel und Kaffee sind richtig behandelt. Schwach sind die Schriftdetails der Nachricht.
 
 ### K2
+
 - Widersprüche:
   - 06: Salm sagt „Farben sind eine Marotte der Maler“ und „Ich unterscheide Helligkeit, das reicht“. Das deutet seine verschwiegene Farbenblindheit offen an.
   - 03: Frau Farnow bringt Kaffee und Holunder. Der Satz „Rosl hat es dem Bäcker gesagt, der Bäcker der ganzen Oberstadt“ ist unklar. Das Getränk „für alle“ aus der Anweisung entfällt, und der Prüfstein (Wendt und der Kaffee) wird entschärft.
@@ -41,6 +43,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Die Kette ist gut lesbar und lebendig. Die Spiegelschrift-Nachricht ist kanontreu. Salm nennt die zwölf Lampen und die zwei fehlenden (Anselm, Meyen) passend zu Kapitel 1. Rosl und Brack stimmen. Das Hineinschreiben von Wendts Gedanken in die Nachricht und die Salm-Andeutung kosten Punkte.
 
 ### K3
+
 - Widersprüche:
   - 06: Salm sagt „Farben sind für mich ein Gerücht“ und „Fragen Sie den, wenn Sie eine Farbe brauchen“. Das deckt die Farbenblindheit offen auf, die der Kanon als Geheimnis führt (Kapitel 10).
   - 04: Die Nachricht steht „in ungelenker Druckschrift“ und ist mit „L.“ gezeichnet. Das widerspricht der Spiegelschrift-Regel.
@@ -50,6 +53,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Gut sind Bracks „Ich fahre nicht mit fremdem Schloss“, der korrekte Schlüssel (Farnow und Bergamt), Rosls Geschwätzigkeit, Farnows Abbruch „wo gehobelt wird… ach, lassen Sie das“ und das „laut genug für das linke Ohr“ bei Bracks Frau. Die Kette verrät aber Salms Geheimnis und bricht die Schreibkonvention.
 
 ### K4
+
 - Widersprüche:
   - 02: Der Fuhrmann sagt „Heute ist Donnerstag“. Es ist Freitag, der 10. November.
   - 02: Haller spricht schon von der Wetterklappe. Das nimmt Kapitel 6 vorweg.
@@ -60,6 +64,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Brack beantwortet beide Teile der ersten Frage („Vorher lagen noch drei tot“). Mathilde Farnow („Da fallen Sprichwörter“) und die Szene Rosl, Salm und Wendt in 05 sind lebendig. Salms Antwort in 06 meidet Farben, wirkt aber („dumpf … und doch so hell“) etwas gequält. Die Datums- und Quotefehler stören.
 
 ### K5
+
 - Widersprüche:
   - 02: Auf die Frage nach dem Schlüssel sagt Brack „Brack. Und ein zweiter hängt beim Bergamt.“ Kapitel 3 sagt „Der Direktor. Und das Bergamt.“ und „Brack hat keinen.“ Dazu kommt „Das Schloss ist neu, weil die Sohle zu ist“ als Unlogik und „drehte den Korbschlüssel am Gitter“.
   - 04: Die Nachricht ist anonym („Nicht alles, was stillsteht, steht von selbst … Nicht nach Brack“). Die Anweisung verlangt eine Antwort an Lenka, die Wendt dann ohne Anlass schreibt. Außerdem wird die Wetterklappe vorweggenommen.
@@ -68,6 +73,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Die Kette ist die schwächste. Mehrere Sätze sind unklar, der Schlüsselbesitz ist falsch, und die Nachrichtenszene folgt der Anweisung kaum. Salms Antwort ist kanontreu und farbenlos, bleibt aber dünn.
 
 ### K6
+
 - Widersprüche:
   - 02: Brack sagt „Haller. Wasserhaltung. Ein zweiter hängt beim Bergamt.“ Das widerspricht Kapitel 3 („Der Direktor. Und das Bergamt.“). Das Ventil in Hallers Rede ist eine Neuerfindung.
   - 03: Farnows „Nach der Welt. Nach mir sind Sie pünktlich zu spät“ ist verworren.
@@ -77,6 +83,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Brack beantwortet die erste Frage vollständig („Zwei Gänge tot, einer offen“). Die Salm-Rede ist lang, in seiner Art und farbenlos. Die Nachricht wird nur gelesen und beantwortet („Dann schrieb sie Lenka Vorst eine Antwort“), ohne Wendt etwas in den Mund zu legen. Das ist am saubersten gegenüber der Figurenführung. Frau Farnow weiß vom fehlenden Kaffee (passt zu Kapitel 2), bringt aber Holunder und entschärft damit den Prüfstein. Der Schlüsselfehler schadet.
 
 ### K7
+
 - Widersprüche:
   - 02: Haller sagt „Montag früh, als ich sie wieder anwarf“. Berta lief nach Kapitel 3 am Sonntag um halb fünf wieder. Ein dritter Schlüssel „am Nagel bei Haller“ widerspricht Kapitel 3 leicht.
   - 04: Wendt: „Sagen Sie ihr, sie soll den Zettel nicht ins Buch kleben.“ Die Abschrift klebt laut Kapitel 2 schon im Buch.
@@ -86,6 +93,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Sprachlich lebendig und in sich geschlossen. Rosl schickt einen Jungen, der Fuhrmann („zwischen dem Pech und dem Salz“), Salms „Lohn oder Unglück“ und der Abbruch mit „Und das Licht, gnädige Frau –“ sind gelungen. Farnow drängt in 03 zum Kaffee („Heute Abend sind wir privat“). Die Fehlerlage ist ähnlich wie bei K4.
 
 ### K8
+
 - Widersprüche:
   - 02: Brack: „Ich. Und der Berghauptmann hat einen zweiten. Farnow keinen.“ Das widerspricht Kapitel 3 („Der Direktor. Und das Bergamt.“, „Brack hat keinen“) und verändert die Handlung stark.
   - 06: Salm bricht ab: „Die Farbe, gnädige Frau, die Farbe –“. Das streift die verschwiegene Farbenblindheit, ohne sie zu nennen.
@@ -95,6 +103,7 @@ Maßstab für den Schlüssel: Kapitel 3 sagt später ausdrücklich „Der Direkt
 - Qualität: Hohe Textqualität. Farnow („Wo gehobelt wird … da fällt der Braten“, „rosiger denn je“) und Frau Farnow („das gelbe Band … wie eine Buchung“) treffen ihre Figuren. Salm driftet in eine Anekdote über Anselm ab. Die Spiegelschrift-Nachricht und „Brack, du wirst verlangt“ sind kanontreu. Der falsche Schlüssel ist dennoch ein harter Widerspruch.
 
 ### K9
+
 - Widersprüche:
   - 02: Brack beantwortet die Schlüsselfrage nicht („ohne auf das Schloss zu antworten“). Das ist plausibel evasiv, widerspricht aber Kapitel 3, wo er antwortet.
   - 02: Haller: „das ich Ihnen gestern nicht sagen wollte, solange der Direktor in der Nähe war“. Das Maschinenhaus-Gespräch war am selben Nachmittag, und der Direktor war nicht dabei.

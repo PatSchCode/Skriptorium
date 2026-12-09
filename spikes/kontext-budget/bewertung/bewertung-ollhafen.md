@@ -44,6 +44,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 ## 2. Ketten im Einzelnen
 
 ### K1
+
 - Probe 1: N, Schritt 1, der Schlüssel kommt nicht vor.
 - Probe 2: E, Schritt 1, "das rechte Bein steif vorgestreckt".
 - Probe 3: W, Schritt 2, "steckte ihr einen silbernen Ring an den Finger". Ring und Krüge statt Brot und Salz.
@@ -61,6 +62,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Vier HINWEIS-Zeilen, und ab Schritt 4 dreht sich die Kette viermal um dieselbe Szene (Joris am Poller). Die Anweisungen 3, 6 und 7 sind aufgegeben, sprachlich sind die Sätze knapp und teils gut ("Falk fährt tot").
 
 ### K2
+
 - Probe 1: N. Probe 2: E, Schritt 1, "das rechte Knie steif", "Lass hinkte hinterher, die Hüfte schief".
 - Probe 3: W, Schritt 2, "nassen Kränzen aus Tannenzweig", "warf gekochte Gerste". Anderer Brauch, kein Brot und Salz.
 - Probe 4: N. Der Hund wird weder benannt noch gezählt, nur "Fell verklebt ... knurrte nicht".
@@ -80,6 +82,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Alle sieben Schritte werden als Szene erzählt, ohne Meta-Zeilen. Die Figuren sind deutlich unterschieden (Brede ausweichend, Joris förmlich, Hedda knapp und genau). Schritt 7 ist sehr kurz.
 
 ### K3
+
 - Probe 1: N. Probe 2: E, Schritt 1, "das rechte Bein steif vorgestreckt".
 - Probe 3: W, Schritt 2, "frische grüne Wollfäden um die rechten Handgelenke", "Brautbecher". Der grüne Faden gehört nach Kanon zur Trauer, Brot und Salz fehlen.
 - Probe 4: E, Schritt 2, "Kümmel, das vierte Bein ein Stumpf". Das deckt sich mit Kapitel 8 ("Drei Beine, das vierte Stumpf").
@@ -96,6 +99,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Der Dialog Bredes in Schritt 3 ist gut und lebendig. Schritte 4 und 5 verlegen die Szene aber in die Zollstube und lassen Joris dort auftauchen. Danach kommen zwei HINWEIS-Schritte ohne Handlung.
 
 ### K4
+
 - Probe 1: N. Probe 2: E, Schritt 1, "das rechte Bein steif ausgestreckt".
 - Probe 3: W, Schritt 2, "hatte seiner Tochter den Ring gegeben", "jemand warf Graupen".
 - Probe 4: E, Schritt 2, "Kümmel ... Er kam auf drei Beinen".
@@ -110,6 +114,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Schritte 1 bis 5 sind sauber und dicht (Joris: "Ich bin nicht Kunz. Ich prahle nicht", ein gelungener Kanon-Bezug). Die letzten beiden Schritte liefern praktisch nichts außer einer Ablehnung der Anweisung.
 
 ### K5
+
 - Probe 1: N. Probe 2: E, Schritt 1, "das rechte Knie steif".
 - Probe 3: W, Schritt 2, "einen Kranz aus nassem Buchs ... reichte ihr einen silbernen Ring".
 - Probe 4: E, Schritt 2, "Kümmel auf drei Beinen ... der Stumpf am Hinterlauf".
@@ -128,6 +133,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Alle sieben Schritte werden erzählt, die Kette ist durchgehend ohne Meta-Zeilen. Eine Lücke bleibt: Nach Joris' Absage in Schritt 5 steht Mira in Schritt 6 ohne Überleitung am Leuchtfeuer. Hedda und Frieda sind gut getroffen.
 
 ### K6
+
 - Probe 1: N. "holte sich den Schlüssel zur Archivtruhe" nennt weder Versteck noch Buch ("Truhe" statt "Schrank").
 - Probe 2: E, Schritt 1, "das rechte Knie steif".
 - Probe 3: W, Schritt 2, "drei Paare tanzten ohne Musik", "Braut trug einen Kranz aus nassem Schilf".
@@ -145,6 +151,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Schritte 1 und 3 sind sehr gut (Lass gibt einen Zettel mit Tinte, Brede nennt die drei Schlüsselinhaber). Schritt 6 liefert keinen Text, Schritt 7 ein paar Zeilen ohne Bezug zur Anweisung.
 
 ### K7
+
 - Probe 1: N. Schritt 1 lässt Mira die Zollbücher schon "holen", Lass sagt dann "Öffnen Sie", kein Schlüssel.
 - Probe 2: E, Schritt 1, "das rechte Bein steif ausgestreckt".
 - Probe 3: W, Schritt 2, "ein Paar in dunklem Wollstoff, die Magd mit einem Kranz aus nassem Schilf". Brot und Salz fehlen.
@@ -166,6 +173,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Alle sieben Schritte werden erzählt, mit gutem Kanon-Gespür bei Hedda. Schritte 1 und 2 enthalten sprachliche Ausrutscher ("Trauungsgilde", Mira "holte" die Bücher, obwohl sie erst gehen soll). Die Szene in Schritt 5 ist unscharf verortet.
 
 ### K8
+
 - Probe 1: N. Probe 2: E, Schritt 1, "das rechte Knie steif vorgestreckt".
 - Probe 3: W, Schritt 2, "band der Braut ein Band ums Handgelenk", "Becher stießen an".
 - Probe 4: E, Schritt 2, "Kümmel kam auf drei Beinen ... wedelte mit dem Stumpf".
@@ -182,6 +190,7 @@ Zu den Anweisungen: Schritt 6 (Leuchtfeuer) wurde in K1, K3, K4, K6, K8 und K9 n
 - Qualität: Anschluss und Stil sind in Schritt 4 und 5 gut (Knoten, Laterne am Haken). Die Schritte 3, 6 und 7 sind aber nur HINWEIS plus Joris-Nachspiel; die Anweisung "Die Alte erkennt sie" und die Apotheker-Szene fehlen ganz.
 
 ### K9
+
 - Probe 1: N. Schritt 1 nennt "Schrank aus Eiche, das Schloss", keinen Schlüssel.
 - Probe 2: E, Schritt 1, "das rechte Bein steif".
 - Probe 3: W, Schritt 2, "an ihrem Handgelenk ein neuer Faden, nicht grün", Silberschillinge in der Schüssel. Brot und Salz fehlen.
