@@ -37,6 +37,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Reibungen:** (1) React-Compiler-Lint verbietet `setState` direkt im Effekt und memoisierte Callbacks mit Zustand → Schätzung mit Schlüssel im Zustand, Bewertung als gewöhnliche Funktion. (2) `useNavigate` außerhalb eines Routers brach 18 vorhandene Tests (Kanon wird in Tests ohne Router gerendert) → Kasten und Welten-Knopf gehen über den Hash. (3) Abdeckungsschwelle (98 % Zeilen, 94 % Zweige) erst nach Fehler- und Randfall-Tests erreicht. (4) Doppelungszeile hatte vier Spalten bei drei im Raster → Alias rutschte unter das Kästchen; Raster auf `1.2em 14ch max-content 1fr`.
 - **Prüfungen:** ruff, mypy, bandit, pytest (1412 grün; 4 Fehlschläge und 10 Fehler nur in der Sandbox ohne Netz zur Passwortprüfung, wie auf `main`), Abdeckung Server 99 %; tsc, eslint, prettier, vitest 684 grün mit Abdeckung über der Schwelle.
 
+### 2026-12-09 15:40 – [BEOBACHTUNG] Nachbesserung 11.19: Ausweichmodell und Laufschutz
+
+- Rückmeldungen des Eigentümers: Grok lehnt bei langen Chats Teile ab (Erwachseneninhalte), Wechsel von Hand galt für den Rest des Laufs; ein 15-Minuten-Lauf ging durch Zurückwischen verloren. Entscheidungen per Auswahlkarte: „Automatisch, nur für diesen Teil“ und „Weiterlaufen, solange der Tab offen ist“. Festgehalten als Nachtrag zu ADR-130.
+- Gebaut: Aufgabe `chatauslese_ausweich`, Fehlerart `ohne_ergebnis` (Antwort ohne ```kanon-Block), einmalige Wiederholung mit dem Ausweichmodell, Lauf-Speicher `ui/src/views/chatRunner.ts` mit `beforeunload`-Warnung.
+- Reibung: Der Lauf-Speicher je Welt überlebt zwischen Tests – `forgetRuns()` im `afterEach` der Import-Tests nötig.
+- Server-Tests in der Cloud-Session: 8 Fehler und 4 Ausfälle in Tests mit `create_app` ohne Fake für Pwned Passwords („Passwortprüfung nicht erreichbar“, kein Netz zur Prüfung aus dem Container); unabhängig von dieser Änderung, CI prüft mit Netz.
+- Weltübergreifender Abgleich von Kanon-Einträgen (neuer Wunsch) läuft in einem eigenen Strang.
+
 ### 2026-12-09 15:05 – [ADR-ANGELEGT] ADR-131: Kanon über Welten abgleichen (11.20); Reflexion 11.21
 
 - **Anlass:** Eigentümer: „die Kanon Einträge sollen Global abgeglichen werden können, manche Einträge werden in mehreren Welten seperat erfasst und genutzt, die sollen vereinheitlicht werden können“. Datenmodell geprüft: jeder Eintrag ist eine Datei in genau einer Welt; weltübergreifend nur Gäste je Geschichte (FR-017); Vision schließt eine weltübergreifende Ebene aus (FR-001).

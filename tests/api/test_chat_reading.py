@@ -362,7 +362,7 @@ def test_a_failure_while_merging_in_steps_stops_and_is_reported(builder: Context
 def test_an_empty_half_leaves_the_other_and_unknown_cost_stays_unknown(
     builder: ContextBuilder,
 ) -> None:
-    provider = _Scripted("", "```kanon\nB\n```", cost=None)
+    provider = _Scripted("```kanon\n```", "```kanon\nB\n```", cost=None)
 
     answer = _merge(builder, provider, [BIG] * 6)
 
@@ -401,3 +401,27 @@ def test_grouping_refuses_too_much_text(writer: TestClient) -> None:
     assert response.status_code == 422
     response = writer.post(url, json={"proposals": ["x" * 20_000] * 101})
     assert response.status_code == 422
+
+
+def test_an_answer_without_a_proposal_block_counts_as_no_result(builder: ContextBuilder) -> None:
+    from skriptorium.api.flows.chat_reading import read_section
+
+    answer = asyncio.run(
+        read_section(
+            builder,
+            _Scripted("Dazu kann ich nichts beitragen."),
+            "die-salzmark",
+            "x",
+            (1, 1),
+            "",
+            (),
+            "m",
+            MODELS,
+        )
+    )
+
+    assert (answer.proposals, answer.failure, answer.cost_usd) == ("", "ohne_ergebnis", 0.001)
+    assert answer.input_tokens == 100
+
+    merged = _merge(builder, _Scripted("Nein."), ["## Kael", "## Kael"])
+    assert (merged.proposals, merged.failure) == ("", "ohne_ergebnis")

@@ -40,6 +40,7 @@ def test_task_models_are_saved_and_listed(logged_in: TestClient, data_dir: Path)
         weltenbau="deepseek/deepseek-v3.2",
         bildbeschreibung="x-ai/grok-4.6",
         bilderzeugung="bytedance-seed/seedream-4.5",
+        chatauslese_ausweich="deepseek/deepseek-v3.2",
         kurzfassung=None,
     )
 
@@ -48,6 +49,7 @@ def test_task_models_are_saved_and_listed(logged_in: TestClient, data_dir: Path)
         "weltenbau": "deepseek/deepseek-v3.2",
         "bildbeschreibung": "x-ai/grok-4.6",
         "bilderzeugung": "bytedance-seed/seedream-4.5",
+        "chatauslese_ausweich": "deepseek/deepseek-v3.2",
     }
     assert body["tasks"] == expected
     assert logged_in.get("/api/models").json()["tasks"] == expected
@@ -56,6 +58,7 @@ def test_task_models_are_saved_and_listed(logged_in: TestClient, data_dir: Path)
         "weltenbau": "deepseek/deepseek-v3.2",
         "bildbeschreibung": "x-ai/grok-4.6",
         "bilderzeugung": "bytedance-seed/seedream-4.5",
+        "chatauslese_ausweich": "deepseek/deepseek-v3.2",
     }
 
 

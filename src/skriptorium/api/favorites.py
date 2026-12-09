@@ -16,7 +16,8 @@ PATH: Final = "system/modelle.md"
 START: Final = ("x-ai/grok-4.6", "qwen/qwen3.8-max-0902")
 MAX_FAVORITES: Final = 50
 
-# The same names as the kinds of consumption (ADR-023).
+# The same names as the kinds of consumption (ADR-023); ``chatauslese_ausweich`` is the model
+# that takes over a refused request of ``chatauslese`` (step 11.19, ADR-130), counted as such.
 Task = Literal[
     "schreiben",
     "weltenbau",
@@ -27,6 +28,7 @@ Task = Literal[
     "figurenassistent",
     "bilderzeugung",
     "chatauslese",
+    "chatauslese_ausweich",
     "abgleich",
 ]
 TASKS: Final[tuple[Task, ...]] = get_args(Task)

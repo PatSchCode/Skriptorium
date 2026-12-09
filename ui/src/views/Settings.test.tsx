@@ -80,13 +80,13 @@ function optionTexts(select: HTMLSelectElement): string[] {
 }
 
 describe("settings: model per task (step 9.7, ADR-096)", () => {
-  it("lists the ten tasks with the preset and saves a choice at once", async () => {
+  it("lists the eleven tasks with the preset and saves a choice at once", async () => {
     const { calls } = settingsApi(list());
     const user = userEvent.setup();
     render(<Settings />);
 
     await screen.findByRole("combobox", { name: /^Weltenbauer/ });
-    expect(screen.getAllByRole("combobox")).toHaveLength(10);
+    expect(screen.getAllByRole("combobox")).toHaveLength(11);
     for (const name of [
       "Schreiben",
       "Weltenbauer",
