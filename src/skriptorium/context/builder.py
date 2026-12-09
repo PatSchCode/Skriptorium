@@ -47,8 +47,9 @@ import math
 from collections.abc import Mapping, Sequence
 from typing import Final
 
-from skriptorium.canon import CanonService, InvalidInput, NotFound
+from skriptorium.canon import CanonService, Category, ChatMessage, InvalidInput, NotFound
 from skriptorium.context.appearance import build_appearance
+from skriptorium.context.chat_reading import build_chat_merge, build_chat_reading, chat_sections
 from skriptorium.context.describe import build_entry_image_description, build_map_description
 from skriptorium.context.figure_looks import build_figure_looks, build_looks_suggestions
 from skriptorium.context.guest_fit import build_guest_fit
@@ -194,6 +195,42 @@ class ContextBuilder:
         """
         hits = None if findings is None else self.find_manuscript_hits(world_id, findings)
         return build_worldbuilder(self._canon, world_id, conversation, references, budget, hits)
+
+    def chat_sections(
+        self, world_id: str, messages: Sequence[ChatMessage], budget: int = MAX_BUDGET
+    ) -> tuple[str, ...]:
+        """Sections of a chat that each fit one reading request (step 11.19, ADR-130); see
+        :func:`skriptorium.context.chat_reading.chat_sections`."""
+        return chat_sections(self._canon, world_id, messages, budget)
+
+    def build_chat_reading(
+        self,
+        world_id: str,
+        section: str,
+        position: tuple[int, int],
+        title: str,
+        found: Sequence[str] = (),
+        budget: int = MAX_BUDGET,
+    ) -> BuiltContext:
+        """Request that takes the world material out of one section of a chat (step 11.19); see
+        :func:`skriptorium.context.chat_reading.build_chat_reading`."""
+        return build_chat_reading(self._canon, world_id, section, position, title, found, budget)
+
+    def build_chat_merge(
+        self,
+        world_id: str,
+        name: str,
+        category: Category | None,
+        versions: Sequence[str],
+        *,
+        stored: bool,
+        budget: int = MAX_BUDGET,
+    ) -> BuiltContext:
+        """Request that merges versions of one entry (step 11.19); see
+        :func:`skriptorium.context.chat_reading.build_chat_merge`."""
+        return build_chat_merge(
+            self._canon, world_id, name, category, versions, stored=stored, budget=budget
+        )
 
     def find_manuscript_hits(self, world_id: str, query: HitsQuery) -> ManuscriptHits:
         """Passages of the world's stories that mention a name (step 8.9); see

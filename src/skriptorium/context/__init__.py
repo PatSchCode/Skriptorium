@@ -2,6 +2,7 @@
 
 from skriptorium.context.appearance import NO_APPEARANCE
 from skriptorium.context.builder import ContextBuilder
+from skriptorium.context.chat_reading import SECTION_TOKENS, proposal_block
 from skriptorium.context.figure_looks import MIN_AGE, check_answers
 from skriptorium.context.manuscript_hits import MAX_HITS_TOKENS, HitsQuery, ManuscriptHits
 from skriptorium.context.parts import (
@@ -36,6 +37,7 @@ __all__ = [
     "OPENING_WORDS",
     "PROPOSAL_FENCE",
     "SAFETY_MARGIN",
+    "SECTION_TOKENS",
     "BuiltContext",
     "ContextBlock",
     "ContextBuilder",
@@ -47,4 +49,5 @@ __all__ = [
     "Role",
     "check_answers",
     "estimate_tokens",
+    "proposal_block",
 ]
