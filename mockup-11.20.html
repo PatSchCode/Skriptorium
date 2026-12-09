@@ -202,16 +202,28 @@
         border-top: 0;
       }
       .member {
-        display: flex;
+        display: grid;
+        grid-template-columns: 14ch max-content 1fr;
         gap: 8px;
         align-items: center;
-        flex-wrap: wrap;
         font-size: 0.88rem;
         margin: 3px 0;
       }
+      .member.pick {
+        grid-template-columns: 1.2em 14ch max-content 1fr;
+      }
+      .member.wide {
+        grid-template-columns: 17ch 24ch 1fr;
+        align-items: baseline;
+      }
       .member .world {
         color: var(--muted);
-        min-width: 9ch;
+      }
+      .member .span {
+        grid-column: 2 / -1;
+      }
+      .indent {
+        margin-left: calc(1.2em + 8px);
       }
       .text {
         border: 1px solid var(--line);
@@ -256,14 +268,14 @@
         <p class="tag">Welten</p>
         <div class="card">
           <h2 class="h">Welten</h2>
-          <div class="member">
+          <div class="member wide">
             <b>Salzmark</b><span class="note">34 Einträge · 3 Geschichten</span>
           </div>
-          <div class="member">
+          <div class="member wide">
             <b>Glimmergrund</b
             ><span class="note">21 Einträge · 1 Geschichte</span>
           </div>
-          <div class="member">
+          <div class="member wide">
             <b>Nebelfurt</b
             ><span class="note">12 Einträge · 2 Geschichten</span>
           </div>
@@ -332,21 +344,21 @@
         <p class="tag" style="margin-top: 16px">Verknüpft</p>
         <div class="card new">
           <h2 class="h">Verknüpfte Gruppen (4)</h2>
-          <div class="member">
+          <div class="member wide">
             <b>Ilka Varn</b><span class="note">Salzmark · Glimmergrund</span
-            ><span class="badge same">alle gleich</span>
+            ><span><span class="badge same">alle gleich</span></span>
           </div>
-          <div class="member">
+          <div class="member wide">
             <b>Meister Oren</b><span class="note">3 Welten</span
-            ><span class="badge diff">1 geändert</span>
+            ><span><span class="badge diff">1 geändert</span></span>
           </div>
-          <div class="member">
+          <div class="member wide">
             <b>Die Kupferbrücke</b><span class="note">Salzmark · Nebelfurt</span
-            ><span class="badge diff">1 geändert</span>
+            ><span><span class="badge diff">1 geändert</span></span>
           </div>
-          <div class="member">
+          <div class="member wide">
             <b>Silberne Münze</b><span class="note">Salzmark · Nebelfurt</span
-            ><span class="badge same">alle gleich</span>
+            ><span><span class="badge same">alle gleich</span></span>
           </div>
           <p class="note">
             Ein Klick öffnet die Gruppe mit Angleichen und Lösen je Eintrag.
@@ -362,12 +374,16 @@
           </p>
           <div class="group">
             <b>Brack</b> <span class="note">Figur</span>
-            <div class="member">
-              ☑ <span class="world">Glimmergrund</span> Brack
+            <div class="member pick">
+              <span>☑</span><span class="world">Glimmergrund</span
+              ><span>Brack</span>
             </div>
-            <div class="member">
-              ☑ <span class="world">Salzmark</span> Brack der Schmied
-              <span class="note">(Alias „Brack“)</span>
+            <div class="member pick">
+              <span>☑</span><span class="world">Salzmark</span
+              ><span
+                >Brack der Schmied
+                <span class="note">(Alias „Brack“)</span></span
+              >
             </div>
             <div class="row">
               <button class="primary">Verknüpfen und angleichen …</button>
@@ -377,11 +393,13 @@
           </div>
           <div class="group">
             <b>Gezeitengesetz</b> <span class="note">Regel</span>
-            <div class="member">
-              ☑ <span class="world">Salzmark</span> Gezeitengesetz
+            <div class="member pick">
+              <span>☑</span><span class="world">Salzmark</span
+              ><span>Gezeitengesetz</span>
             </div>
-            <div class="member">
-              ☑ <span class="world">Nebelfurt</span> Gezeitengesetz
+            <div class="member pick">
+              <span>☑</span><span class="world">Nebelfurt</span
+              ><span>Gezeitengesetz</span>
             </div>
             <div class="row">
               <button class="primary">Verknüpfen und angleichen …</button>
@@ -392,9 +410,12 @@
           <div class="group">
             <b>Ilka Varn</b>
             <span class="note">Figur · passt zu einer Gruppe</span>
-            <div class="member">
-              ☑ <span class="world">Nebelfurt</span> Ilka Varn → zur Gruppe
-              „Ilka Varn“ (Salzmark, Glimmergrund)
+            <div class="member pick">
+              <span>☑</span><span class="world">Nebelfurt</span
+              ><span
+                >Ilka Varn → zur Gruppe „Ilka Varn“ (Salzmark,
+                Glimmergrund)</span
+              >
             </div>
             <div class="row">
               <button class="primary">
@@ -416,16 +437,19 @@
         <div class="card new">
           <h2 class="h">Meister Oren angleichen</h2>
           <h4>Welche Einträge?</h4>
-          <div class="member">
-            ☑ <span class="world">Salzmark</span> 1.840 Zeichen
-            <span class="badge diff">geändert</span>
+          <div class="member pick">
+            <span>☑</span><span class="world">Salzmark</span
+            ><span>1.840 Zeichen <span class="badge diff">geändert</span></span>
           </div>
-          <div class="member">
-            ☑ <span class="world">Glimmergrund</span> 1.210 Zeichen
+          <div class="member pick">
+            <span>☑</span><span class="world">Glimmergrund</span
+            ><span>1.210 Zeichen</span>
           </div>
-          <div class="member">
-            ☐ <span class="world">Nebelfurt</span> 980 Zeichen
-            <span class="note">(bleibt, wie er ist)</span>
+          <div class="member pick">
+            <span>☐</span><span class="world">Nebelfurt</span
+            ><span
+              >980 Zeichen <span class="note">(bleibt, wie er ist)</span></span
+            >
           </div>
           <h4>Grundlage (gilt bei Widersprüchen)</h4>
           <div class="import-note new-inline">
@@ -444,15 +468,21 @@
             <span class="note">vorbelegt, änderbar</span>
           </div>
           <h4>Weg</h4>
-          <div class="member">
-            ◉ Die KI führt die Fassungen zu einem Text zusammen
+          <div class="member pick">
+            <span>◉</span
+            ><span class="span"
+              >Die KI führt die Fassungen zu einem Text zusammen</span
+            >
           </div>
-          <div class="row" style="margin-left: 22px">
+          <div class="row indent">
             Modell <span class="sel">grok-4.6 ▾</span>
             <span class="note">1 Anfrage · ca. 0,01 $</span>
           </div>
-          <div class="member">
-            ○ Fassung der Grundlage übernehmen (ohne weitere Anfrage)
+          <div class="member pick">
+            <span>○</span
+            ><span class="span"
+              >Fassung der Grundlage übernehmen (ohne weitere Anfrage)</span
+            >
           </div>
           <div class="row">
             <button class="primary">Vorschau erstellen</button>
