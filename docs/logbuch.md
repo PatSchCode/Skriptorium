@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 15:40 – [BEOBACHTUNG] Nachbesserung 11.19: Ausweichmodell und Laufschutz
+
+- Rückmeldungen des Eigentümers: Grok lehnt bei langen Chats Teile ab (Erwachseneninhalte), Wechsel von Hand galt für den Rest des Laufs; ein 15-Minuten-Lauf ging durch Zurückwischen verloren. Entscheidungen per Auswahlkarte: „Automatisch, nur für diesen Teil“ und „Weiterlaufen, solange der Tab offen ist“. Festgehalten als Nachtrag zu ADR-130.
+- Gebaut: Aufgabe `chatauslese_ausweich`, Fehlerart `ohne_ergebnis` (Antwort ohne ```kanon-Block), einmalige Wiederholung mit dem Ausweichmodell, Lauf-Speicher `ui/src/views/chatRunner.ts` mit `beforeunload`-Warnung.
+- Reibung: Der Lauf-Speicher je Welt überlebt zwischen Tests – `forgetRuns()` im `afterEach` der Import-Tests nötig.
+- Server-Tests in der Cloud-Session: 8 Fehler und 4 Ausfälle in Tests mit `create_app` ohne Fake für Pwned Passwords („Passwortprüfung nicht erreichbar“, kein Netz zur Prüfung aus dem Container); unabhängig von dieser Änderung, CI prüft mit Netz.
+- Weltübergreifender Abgleich von Kanon-Einträgen (neuer Wunsch) läuft in einem eigenen Strang.
+
 ### 2026-12-09 13:00 – [BEOBACHTUNG] Nachbesserung 11.19: Fortschrittsanzeige
 
 - Rückmeldung des Eigentümers nach dem ersten Lauf: Qualität hängt am Chat (normal), aber die Schritte des Imports sind unübersichtlich und der Fortschritt nicht immer ersichtlich. Ursache: Die Anzeige zählte nur Fertiges; während einer Anfrage (oft 30–90 s) stand sie still, beim Wechsel zum Zusammenführen sprang der Balken zurück, das Prüfen der Doppelungen war unsichtbar.

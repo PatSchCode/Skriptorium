@@ -28,6 +28,8 @@ function run(changes: Partial<Run> = {}): Run {
     mergeTimes: [],
     since: null,
     worked: 0,
+    retrying: null,
+    fallbacks: [],
     ...changes,
   };
 }
@@ -149,6 +151,40 @@ describe("ChatProgress", () => {
     expect(container.querySelector(".chat-step.stopped")?.textContent).toBe(
       "■Doppelungen prüfenAngehalten. Bisher nichts gefunden.",
     );
+  });
+
+  it("names the fallback model while it retries a refused request", () => {
+    expect(
+      shown(run({ read: 1, since: NOW, retrying: "qwen/qwen3.8" })),
+    ).toContain(
+      "Abgelehnt – Ausweichmodell qwen/qwen3.8 liest: „Die Salzinseln“",
+    );
+    expect(
+      shown(
+        run({
+          read: 4,
+          phase: "zusammenfuehren",
+          groups: [group("Kael")],
+          since: NOW,
+          retrying: "qwen/qwen3.8",
+        }),
+      ),
+    ).toContain(
+      "Abgelehnt – Ausweichmodell qwen/qwen3.8 führt zusammen: „Kael“",
+    );
+  });
+
+  it("lists what the fallback model delivered", () => {
+    const text = shown(
+      run({
+        read: 4,
+        phase: "fertig",
+        ready: "# Orte\n\n## Riff",
+        groups: [],
+        fallbacks: ["a", "b", "c", "d", "e", "f", "g"],
+      }),
+    );
+    expect(text).toContain("Mit Ausweichmodell: a; b; c; d; e und 2 weitere");
   });
 
   it("sums up a finished run without totals", () => {

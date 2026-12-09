@@ -34,6 +34,10 @@ export interface Run {
   since: number | null;
   /** Milliseconds the run has worked so far, without pauses. */
   worked: number;
+  /** The fallback model while it repeats a refused request, else `null`. */
+  retrying: string | null;
+  /** What the fallback model took over (owner, 2026-12-09). */
+  fallbacks: string[];
 }
 
 type RowState = "done" | "now" | "stopped" | "waiting";
@@ -104,7 +108,7 @@ function rowsOf(run: Run, now: number): Row[] {
   const groups = run.groups;
   const readDone = groups !== null || run.read >= total || run.skipRest;
   const stopped = run.phase === "angehalten";
-  const running = run.since === null ? 0 : now - run.since;
+  const running = run.since === null ? 0 : Math.max(0, now - run.since);
   const files: Row = {
     title: "Dateien gelesen",
     state: "done",
@@ -133,7 +137,11 @@ function rowsOf(run: Run, now: number): Row[] {
         `Angehalten vor ${where}. ${keepText(run.found.length)}`,
       );
     } else {
-      reading.live = `Liest gerade: ${where} · läuft seit ${clock(running)}`;
+      reading.live =
+        (run.retrying === null
+          ? "Liest gerade: "
+          : `Abgelehnt – Ausweichmodell ${run.retrying} liest: `) +
+        `${where} · läuft seit ${clock(running)}`;
       reading.details.push(`Danach: ${afterReading(run)}`);
     }
   }
@@ -180,8 +188,10 @@ function rowsOf(run: Run, now: number): Row[] {
         merging.details.push(`Angehalten vor „${group.name}“.`);
       } else {
         merging.live =
-          `Führt gerade zusammen: „${group.name}“ (${versions(group)})` +
-          ` · läuft seit ${clock(running)}`;
+          (run.retrying === null
+            ? "Führt gerade zusammen: "
+            : `Abgelehnt – Ausweichmodell ${run.retrying} führt zusammen: `) +
+          `„${group.name}“ (${versions(group)}) · läuft seit ${clock(running)}`;
       }
       const rest = groups.slice(run.merged.length + 1).map((item) => item.name);
       if (rest.length > 0) {
@@ -198,6 +208,7 @@ function rowsOf(run: Run, now: number): Row[] {
         details: [
           `${count(entries(run), "Eintrag", "Einträge")} · Kosten ${costText(run)}` +
             ` · Dauer ${clock(run.worked)}`,
+          ...fallbackLines(run),
         ],
       }
     : { title: "Ergebnis in die Vorschau", state: "waiting", details: [] };
@@ -212,6 +223,9 @@ function totals(run: Run, now: number): string[] {
     `Bisher ${costText(run)}`,
     count(run.found.length, "Fund", "Funde"),
   ];
+  if (run.fallbacks.length > 0) {
+    parts.push(`${String(run.fallbacks.length)} mit Ausweichmodell`);
+  }
   const left = remaining(run, now);
   if (left !== null) {
     parts.push(left);
@@ -233,13 +247,25 @@ function remaining(run: Run, now: number): string | null {
   const open = reading
     ? run.steps.length - run.read
     : (run.groups?.length ?? 0) - run.merged.length;
-  const running = run.since === null ? 0 : now - run.since;
+  const running = run.since === null ? 0 : Math.max(0, now - run.since);
   const left = Math.max(0, open * average - running);
   const what = reading ? "Auslesen" : "Zusammenführen";
   return (
     `Ø ${String(Math.round(average / 1000))} s je Anfrage · ${what} noch etwa ` +
     minutes(left)
   );
+}
+
+function fallbackLines(run: Run): string[] {
+  if (run.fallbacks.length === 0) {
+    return [];
+  }
+  const shown = run.fallbacks.slice(0, 5).join("; ");
+  const more =
+    run.fallbacks.length > 5
+      ? ` und ${String(run.fallbacks.length - 5)} weitere`
+      : "";
+  return [`Mit Ausweichmodell: ${shown}${more}`];
 }
 
 function afterReading(run: Run): string {
