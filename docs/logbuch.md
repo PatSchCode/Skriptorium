@@ -29,6 +29,21 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 15:05 – [ADR-ANGELEGT] ADR-131: Kanon über Welten abgleichen (11.20); Reflexion 11.21
+
+- **Anlass:** Eigentümer: „die Kanon Einträge sollen Global abgeglichen werden können, manche Einträge werden in mehreren Welten seperat erfasst und genutzt, die sollen vereinheitlicht werden können“. Datenmodell geprüft: jeder Eintrag ist eine Datei in genau einer Welt; weltübergreifend nur Gäste je Geschichte (FR-017); Vision schließt eine weltübergreifende Ebene aus (FR-001).
+- **Auswahl:** A einmal zusammenführen, B zusammenführen und verknüpft (Empfehlung), C ein gemeinsamer Eintrag (Vision-Pivot). Rückfrage des Eigentümers, ob A und B beliebig wiederholbar sind – ja, Unterschied: B merkt sich die Gruppe und zeigt Abweichungen. Wahl: B.
+- **Festgelegt von der KI im ADR (zur Abnahme mit dem Mockup):** zentrale Ablage `system/kanon-verknuepfungen.md` statt Kopffeld je Eintrag; Abweichung über Prüfsumme aus Name, Aliassen und Text; „nicht dasselbe“ wird gemerkt; Grundlage gewinnt bei Widersprüchen; eigene Seite `/abgleich` und Kasten am Eintrag.
+- **Fahrplan:** 11.20 angelegt (🔵, wartet auf Abnahme des Mockups), FR-040 (Kann).
+- **Reaktiv-Quote:** 4 / 10 (40 %) über ADR-122 bis ADR-131 – erstmals über der Schwelle. Reflexions-Schritt 11.21 angelegt und durchgeführt: Ursache sind neue Wünsche des Eigentümers (130, 131), ein Anbieterwechsel (129) und eine Nachbesserung nach Probe (124), keine Schwäche der Architektur; kein Umbau. Prüfpunkt für 11.16: Raum für laufende Wünsche in der Phasenplanung.
+
+### 2026-12-09 14:27 – [SESSIONSTART] Cloud-Session: Kanon über Welten abgleichen
+
+- **Umgebung:** Cloud-Session (`Linux x86_64`), Mac nicht gekoppelt; kein Server-Eingriff vorgesehen.
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Klasse Entscheidung; Quelle: Systemkontext der Session. Auftrag mit ADR (Eskalations-Auslöser 1) und Reflexion (Auslöser 5) – Klasse passt.
+- **Nachtrag:** Der Eintrag entstand erst mit dem ADR. Gelesen vor der ersten Änderung: aktueller Stand und Phase 11 im Fahrplan, Teil A und ADR-130, Vision Abschnitte 4–5, FR-001/FR-017/FR-024/FR-039, Architektur zu `canon` und `context`, `canon/models.py`, `canon/entries.py`, `canon/importers/proposals.py`, `api/flows/removal.py`, `context/chat_reading.py`, Logbuch ab dem letzten `[SESSIONENDE]`.
+- **Kontextgröße:** in dieser Umgebung nicht feststellbar – Regel „Sessiongröße“ entfällt.
+
 ### 2026-12-09 13:00 – [BEOBACHTUNG] Nachbesserung 11.19: Fortschrittsanzeige
 
 - Rückmeldung des Eigentümers nach dem ersten Lauf: Qualität hängt am Chat (normal), aber die Schritte des Imports sind unübersichtlich und der Fortschritt nicht immer ersichtlich. Ursache: Die Anzeige zählte nur Fertiges; während einer Anfrage (oft 30–90 s) stand sie still, beim Wechsel zum Zusammenführen sprang der Balken zurück, das Prüfen der Doppelungen war unsichtbar.

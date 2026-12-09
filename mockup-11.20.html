@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup 11.20</title>
+    <style>
+      :root {
+        --page: #efeae0;
+        --surface: #fffdf8;
+        --text: #1f2328;
+        --muted: #5c5647;
+        --line: #ddd5c6;
+        --accent: #8a6d3b;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 1.2rem;
+        margin: 16px 16px 4px;
+      }
+      h3.view {
+        margin: 24px 16px 8px;
+        font-size: 1rem;
+      }
+      .legend {
+        margin: 0 16px 10px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 1150px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 16px 8px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+      .new {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+      }
+      .import-note {
+        background: #f6efe0;
+        border-radius: 6px;
+        padding: 6px 10px;
+        margin-top: 8px;
+      }
+      .new-inline {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .field {
+        margin: 8px 0;
+      }
+      .input {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 8px 10px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 6px 0 0;
+      }
+      .radios {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .radios span {
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        border-right: 1px solid var(--line);
+        background: #fff;
+      }
+      .radios span:last-child {
+        border-right: 0;
+      }
+      .radios .on {
+        background: var(--accent);
+        color: #fff;
+      }
+      .sel {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font-size: 0.85rem;
+        display: inline-block;
+      }
+      .num {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font:
+          13px ui-monospace,
+          Menlo,
+          monospace;
+        display: inline-block;
+        min-width: 9ch;
+      }
+      .num.off {
+        color: #aaa;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .ghost {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 4px 12px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .preview {
+        height: 150px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #7b8fa6, #e7d7b5);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 2px 10px;
+        margin: 6px 0 0;
+        font-size: 0.85rem;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+      }
+      summary {
+        font-weight: 600;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        border-radius: 10px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .badge.diff {
+        background: #fbe9c8;
+        border-color: #e0b665;
+      }
+      .badge.same {
+        background: #e5efdf;
+        border-color: #a9c79a;
+      }
+      .group {
+        border-top: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      .group:first-of-type {
+        border-top: 0;
+      }
+      .member {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+        margin: 3px 0;
+      }
+      .member .world {
+        color: var(--muted);
+        min-width: 9ch;
+      }
+      .text {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+      }
+      .warn {
+        background: #fbf1dc;
+        border-radius: 6px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        font-size: 0.85rem;
+      }
+      h2.h {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+      }
+      h4 {
+        margin: 12px 0 4px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>11.20 Kanon-Einträge über Welten hinweg abgleichen</h1>
+    <p class="legend">
+      Einträge, die in mehreren Welten getrennt geführt werden, lassen sich als
+      Gruppe verknüpfen und angleichen. Jede Welt behält ihren eigenen Eintrag
+      (mit Bildern und Kartenpunkten) und darf bewusst abweichen; das
+      Skriptorium zeigt dir, wenn einer der verknüpften Einträge geändert wurde.
+      Geschichten sehen weiterhin nur ihre eigene Welt. Überschrieben wird erst
+      nach „Speichern“. Namen, Zahlen und Kosten sind erfunden. Gestrichelt:
+      neu.
+    </p>
+
+    <h3 class="view">1 · Einstieg: Welten-Übersicht</h3>
+    <div class="cols">
+      <section>
+        <p class="tag">Welten</p>
+        <div class="card">
+          <h2 class="h">Welten</h2>
+          <div class="member">
+            <b>Salzmark</b><span class="note">34 Einträge · 3 Geschichten</span>
+          </div>
+          <div class="member">
+            <b>Glimmergrund</b
+            ><span class="note">21 Einträge · 1 Geschichte</span>
+          </div>
+          <div class="member">
+            <b>Nebelfurt</b
+            ><span class="note">12 Einträge · 2 Geschichten</span>
+          </div>
+          <div class="row">
+            <button class="ghost">Neue Welt</button>
+            <button class="ghost">Archiv</button>
+            <button class="primary new-inline">
+              Kanon abgleichen · 2 Abweichungen
+            </button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Erklärung</p>
+        <div class="card">
+          Der Knopf führt auf die neue Seite „Kanon abgleichen“. Die Zahl zeigt
+          Gruppen, in denen seit dem letzten Angleichen ein Eintrag geändert
+          wurde. Ohne Abweichungen steht dort nur „Kanon abgleichen“.
+          Archivierte Welten werden bei der Suche nach Doppelungen nicht
+          berücksichtigt.
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">2 · Seite „Kanon abgleichen“</h3>
+    <div class="cols">
+      <section>
+        <p class="tag">Abweichungen</p>
+        <div class="card new">
+          <h2 class="h">Abweichungen (2)</h2>
+          <div class="group">
+            <b>Meister Oren</b> <span class="note">Figur · 3 Welten</span>
+            <div class="member">
+              <span class="world">Salzmark</span
+              ><span class="badge diff">geändert am 07.12.</span>
+            </div>
+            <div class="member">
+              <span class="world">Glimmergrund</span
+              ><span class="badge same">gleich</span>
+            </div>
+            <div class="member">
+              <span class="world">Nebelfurt</span
+              ><span class="badge same">gleich</span>
+            </div>
+            <div class="row">
+              <button class="primary">Angleichen …</button>
+              <button class="ghost">Abweichung behalten</button>
+            </div>
+          </div>
+          <div class="group">
+            <b>Die Kupferbrücke</b> <span class="note">Ort · 2 Welten</span>
+            <div class="member">
+              <span class="world">Salzmark</span
+              ><span class="badge same">gleich</span>
+            </div>
+            <div class="member">
+              <span class="world">Nebelfurt</span
+              ><span class="badge diff">geändert am 09.12.</span>
+            </div>
+            <div class="row">
+              <button class="primary">Angleichen …</button>
+              <button class="ghost">Abweichung behalten</button>
+            </div>
+          </div>
+        </div>
+        <p class="tag" style="margin-top: 16px">Verknüpft</p>
+        <div class="card new">
+          <h2 class="h">Verknüpfte Gruppen (4)</h2>
+          <div class="member">
+            <b>Ilka Varn</b><span class="note">Salzmark · Glimmergrund</span
+            ><span class="badge same">alle gleich</span>
+          </div>
+          <div class="member">
+            <b>Meister Oren</b><span class="note">3 Welten</span
+            ><span class="badge diff">1 geändert</span>
+          </div>
+          <div class="member">
+            <b>Die Kupferbrücke</b><span class="note">Salzmark · Nebelfurt</span
+            ><span class="badge diff">1 geändert</span>
+          </div>
+          <div class="member">
+            <b>Silberne Münze</b><span class="note">Salzmark · Nebelfurt</span
+            ><span class="badge same">alle gleich</span>
+          </div>
+          <p class="note">
+            Ein Klick öffnet die Gruppe mit Angleichen und Lösen je Eintrag.
+          </p>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Mögliche Doppelungen</p>
+        <div class="card new">
+          <h2 class="h">Mögliche Doppelungen (3)</h2>
+          <p class="note" style="margin-top: 0">
+            Gleicher Name oder Alias in verschiedenen Welten.
+          </p>
+          <div class="group">
+            <b>Brack</b> <span class="note">Figur</span>
+            <div class="member">
+              ☑ <span class="world">Glimmergrund</span> Brack
+            </div>
+            <div class="member">
+              ☑ <span class="world">Salzmark</span> Brack der Schmied
+              <span class="note">(Alias „Brack“)</span>
+            </div>
+            <div class="row">
+              <button class="primary">Verknüpfen und angleichen …</button>
+              <button class="ghost">Nur verknüpfen</button>
+              <button class="ghost">Nicht dasselbe</button>
+            </div>
+          </div>
+          <div class="group">
+            <b>Gezeitengesetz</b> <span class="note">Regel</span>
+            <div class="member">
+              ☑ <span class="world">Salzmark</span> Gezeitengesetz
+            </div>
+            <div class="member">
+              ☑ <span class="world">Nebelfurt</span> Gezeitengesetz
+            </div>
+            <div class="row">
+              <button class="primary">Verknüpfen und angleichen …</button>
+              <button class="ghost">Nur verknüpfen</button>
+              <button class="ghost">Nicht dasselbe</button>
+            </div>
+          </div>
+          <div class="group">
+            <b>Ilka Varn</b>
+            <span class="note">Figur · passt zu einer Gruppe</span>
+            <div class="member">
+              ☑ <span class="world">Nebelfurt</span> Ilka Varn → zur Gruppe
+              „Ilka Varn“ (Salzmark, Glimmergrund)
+            </div>
+            <div class="row">
+              <button class="primary">
+                Zur Gruppe hinzufügen und angleichen …
+              </button>
+              <button class="ghost">Nicht dasselbe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">
+      3 · Angleichen: Grundlage und Weg wählen, dann Vorschau
+    </h3>
+    <div class="cols">
+      <section>
+        <p class="tag">Schritt 1 – Auswahl</p>
+        <div class="card new">
+          <h2 class="h">Meister Oren angleichen</h2>
+          <h4>Welche Einträge?</h4>
+          <div class="member">
+            ☑ <span class="world">Salzmark</span> 1.840 Zeichen
+            <span class="badge diff">geändert</span>
+          </div>
+          <div class="member">
+            ☑ <span class="world">Glimmergrund</span> 1.210 Zeichen
+          </div>
+          <div class="member">
+            ☐ <span class="world">Nebelfurt</span> 980 Zeichen
+            <span class="note">(bleibt, wie er ist)</span>
+          </div>
+          <h4>Grundlage (gilt bei Widersprüchen)</h4>
+          <span class="radios"
+            ><span class="on">Salzmark</span><span>Glimmergrund</span></span
+          >
+          <h4>Weg</h4>
+          <div class="member">
+            ◉ Die KI führt die Fassungen zu einem Text zusammen
+          </div>
+          <div class="row" style="margin-left: 22px">
+            Modell <span class="sel">grok-4.6 ▾</span>
+            <span class="note">1 Anfrage · ca. 0,01 $</span>
+          </div>
+          <div class="member">
+            ○ Fassung der Grundlage übernehmen (ohne KI, kostenlos)
+          </div>
+          <div class="row">
+            <button class="primary">Vorschau erstellen</button>
+            <button class="ghost">Abbrechen</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Schritt 2 – Vorschau</p>
+        <div class="card new">
+          <h2 class="h">Vorschau</h2>
+          <dl>
+            <dt>Name</dt>
+            <dd>Meister Oren</dd>
+            <dt>Aliasse</dt>
+            <dd>Oren · der Alte vom Kai · Orenmeister</dd>
+            <dt>Kategorie</dt>
+            <dd>Figur</dd>
+          </dl>
+          <div class="text" style="margin-top: 8px; white-space: normal">
+            <b>### Wesen</b><br />
+            Wortkarg, misstrauisch gegenüber Fremden, großzügig zu Lehrlingen
+            …<br /><br />
+            <b>### Herkunft</b><br />
+            Geboren am Kai von Salzmark; lernte das Brückenbauen bei …<br /><br />
+            <b>### Aussehen</b><br />
+            Grauer Bart, Brandnarbe am linken Unterarm …
+          </div>
+          <div class="warn">
+            <b>Widersprüche (werden nicht gespeichert):</b> Alter – Salzmark
+            „etwa 60“, Glimmergrund „über 70“; übernommen: etwa 60 (Grundlage).
+          </div>
+          <p class="note">
+            Name, Aliasse und Text sind änderbar. Wird gespeichert in: Salzmark,
+            Glimmergrund. Kennungen, Bilder und Kartenpunkte bleiben je Welt
+            erhalten.
+          </p>
+          <div class="row">
+            <button class="primary">Speichern</button>
+            <button class="ghost">Verwerfen</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <h3 class="view">4 · Am Eintrag selbst</h3>
+    <div class="cols">
+      <section>
+        <p class="tag">Eintragsseite Meister Oren (Nebelfurt), über dem Text</p>
+        <div class="card">
+          <h2 class="h">Meister Oren</h2>
+          <div class="card new" style="padding: 8px; margin-bottom: 8px">
+            <b>Verknüpft mit</b>
+            <div class="member">
+              <span class="world">Salzmark</span
+              ><span class="badge diff">geändert am 07.12.</span>
+            </div>
+            <div class="member">
+              <span class="world">Glimmergrund</span
+              ><span class="badge same">gleich</span>
+            </div>
+            <div class="row">
+              <button class="primary">Angleichen …</button>
+              <button class="ghost">Abweichung behalten</button>
+              <button class="ghost">Aus Gruppe lösen</button>
+            </div>
+          </div>
+          <p class="note" style="margin: 0">
+            ### Wesen<br />Wortkarg, misstrauisch …
+          </p>
+        </div>
+      </section>
+      <section>
+        <p class="tag">Eintrag ohne Verknüpfung</p>
+        <div class="card">
+          <h2 class="h">Hafenmeisterin Tesk</h2>
+          <div class="card new" style="padding: 8px">
+            <b>Mit Eintrag einer anderen Welt verknüpfen</b>
+            <div class="row">
+              <span class="sel">Welt: Salzmark ▾</span>
+              <span class="sel">Eintrag: Tesk, Herrin der Docks ▾</span>
+            </div>
+            <div class="row">
+              <button class="primary">Verknüpfen und angleichen …</button>
+            </div>
+            <p class="note">
+              Für Einträge mit verschiedenem Namen, die die Suche nach
+              Doppelungen nicht findet.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
