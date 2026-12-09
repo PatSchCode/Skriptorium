@@ -29,6 +29,20 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 18:20 – [SESSIONSTART] Schreibkontext: Budget und Bedeutungsauswahl
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`, Entscheidungs-Klasse), Quelle: Systemkontext (keine Sitzungsabfrage verfügbar).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); kein SSH, `OPENROUTER_API_KEY` nicht gesetzt, openrouter.ai vom Proxy abgelehnt (403). Möglich: Code, Doku, Pull Requests, Prüfungen ohne KI; Läufe mit KI nur über den Mac.
+- **Kontextgröße:** nicht feststellbar (keine Sitzungsabfrage) – Regel zur Sessiongröße entfällt.
+
+### 2026-12-09 19:10 – [BEOBACHTUNG] 11.22 Kontext-Budget: Aufbau
+
+- **Anlass:** Eigentümer will das Schreiben verfeinern (ausdrücklich kein Minimalprinzip, Kosten im Blick): 40k oder 50k statt 30k Token? Bedeutungsauswahl als zweite Idee. Vorschlag mit Kostenschätzung (`/mnt/project-files/schreibkontext/`), Wahl des Eigentümers: „Nur das Budget“, nur mit den bisherigen Modellen (grok-4.6) für Vergleichbarkeit; Gemma 4 später und nur für Schreibqualität.
+- **Befund aus dem Code:** Über `@`-Verweise und deren Verweise hinaus füllt `_filler_parts` in Kategorie-Reihenfolge (Figuren A–Z, Orte, Gegenstände, Kultur), nicht nach der Szene. Bei großen Welten gehen Orte, Gegenstände und Kultur kaum ein – auch nicht bei 50k (Attrappe: 13/15/18 Einträge bei 30k/40k/50k).
+- **Befund Testwelten:** Salzmark ca. 9.300, Glimmergrund ca. 28.700 Token – 30k bindet dort nicht. Deshalb dritte Testwelt Ollhafen (74 Einträge, 10 Kapitel), Gerüst von Hand, Text durch grok-4.6.
+- **Kosten (Schätzung):** 50k statt 30k ca. +0,025 bis +0,04 $ je voller Anfrage; für alle Anfragen eines Monats wie Oktober grob +12–20 $ – am Kostenrahmen 50 €.
+- **Reibungen:** (1) Mein Vorschlag sah Läufe und Bewertung durch den Eigentümer vor – falsch, das macht die KI (Eigentümer: „Ich erteile dir Arbeitsaufträge, nicht umgekehrt“). (2) Erste Proben glichen der Salzmark (blinde Alte mit „Kind“, Stufenzahl, Trauer in Weiß) – ersetzt, damit die Bewerter-Instanz nichts verwechselt. (3) Prüfwörter für Manuskript-Proben trafen auch Kurzfassungen und Kapiteltitel („verspricht“, „Hechtgrau“) – Prüfwort und Titel geändert.
+
 ### 2026-12-09 16:30 – [GELÖST] V.60 Lesbarkeit vorhandener Seiten
 
 - **Anlass:** Eigentümer fand vorhandene Seiten teilweise schwer lesbar (Wunsch „stimmig eingerückt“).
