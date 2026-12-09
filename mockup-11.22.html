@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup 11.20</title>
+    <style>
+      :root {
+        --page: #efeae0;
+        --surface: #fffdf8;
+        --text: #1f2328;
+        --muted: #5c5647;
+        --line: #ddd5c6;
+        --accent: #8a6d3b;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 1.2rem;
+        margin: 16px 16px 4px;
+      }
+      h3.view {
+        margin: 24px 16px 8px;
+        font-size: 1rem;
+      }
+      .legend {
+        margin: 0 16px 10px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        max-width: 1150px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 16px 8px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+      .new {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+      }
+      .import-note {
+        background: #f6efe0;
+        border-radius: 6px;
+        padding: 6px 10px;
+        margin-top: 8px;
+      }
+      .new-inline {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .field {
+        margin: 8px 0;
+      }
+      .input {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 8px 10px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 6px 0 0;
+      }
+      .radios {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .radios span {
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        border-right: 1px solid var(--line);
+        background: #fff;
+      }
+      .radios span:last-child {
+        border-right: 0;
+      }
+      .radios .on {
+        background: var(--accent);
+        color: #fff;
+      }
+      .sel {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font-size: 0.85rem;
+        display: inline-block;
+      }
+      .num {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        background: #fff;
+        font:
+          13px ui-monospace,
+          Menlo,
+          monospace;
+        display: inline-block;
+        min-width: 9ch;
+      }
+      .num.off {
+        color: #aaa;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .ghost {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 4px 12px;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .preview {
+        height: 150px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #7b8fa6, #e7d7b5);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 2px 10px;
+        margin: 6px 0 0;
+        font-size: 0.85rem;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+      }
+      summary {
+        font-weight: 600;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        border-radius: 10px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .badge.diff {
+        background: #fbe9c8;
+        border-color: #e0b665;
+      }
+      .badge.same {
+        background: #e5efdf;
+        border-color: #a9c79a;
+      }
+      .group {
+        border-top: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      .group:first-of-type {
+        border-top: 0;
+      }
+      .member {
+        display: grid;
+        grid-template-columns: 14ch max-content 1fr;
+        gap: 8px;
+        align-items: center;
+        font-size: 0.88rem;
+        margin: 3px 0;
+      }
+      .member.pick {
+        grid-template-columns: 1.2em 14ch max-content 1fr;
+      }
+      .member.wide {
+        grid-template-columns: 17ch 24ch 1fr;
+        align-items: baseline;
+      }
+      .member .world {
+        color: var(--muted);
+      }
+      .member .span {
+        grid-column: 2 / -1;
+      }
+      .indent {
+        margin-left: calc(1.2em + 8px);
+      }
+      .text {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+      }
+      .warn {
+        background: #fbf1dc;
+        border-radius: 6px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        font-size: 0.85rem;
+      }
+      h2.h {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+      }
+      h4 {
+        margin: 12px 0 4px;
+        font-size: 0.95rem;
+      }
+      .card {
+        max-width: 46rem;
+      }
+      .line {
+        display: grid;
+        gap: 8px;
+        align-items: center;
+        margin: 4px 0;
+        font-size: 0.88rem;
+      }
+      .l-world {
+        grid-template-columns: 14ch 1fr max-content;
+      }
+      .l-pick {
+        grid-template-columns: 1.2em 1fr;
+      }
+      .l-diff {
+        grid-template-columns: 16ch 1fr max-content;
+      }
+      .w {
+        color: var(--muted);
+      }
+      .act {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .sub {
+        grid-column: 2 / -1;
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-top: -2px;
+      }
+      .l-pick .sub {
+        grid-column: 2 / -1;
+      }
+      .box {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+      .dialog {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+      a {
+        color: var(--accent);
+      }
+      @media (max-width: 480px) {
+        .l-world,
+        .l-diff {
+          grid-template-columns: 1fr max-content;
+        }
+        .l-world .w,
+        .l-diff .name {
+          grid-column: 1 / -1;
+        }
+        .act {
+          justify-content: flex-start;
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>11.22 Eintrag in andere Welten kopieren, Abgleich vereinfachen</h1>
+    <p class="legend">
+      Ein bewährter Eintrag wird mit einem Klick in andere Welten kopiert. Jede
+      Welt bekommt ihre eigene Datei, die Kopien bleiben verknüpft. Ändert sich
+      der Eintrag später, ziehst du die Änderung mit einem Klick nach, ohne KI
+      und ohne Kosten. Die KI kommt nur noch zum Einsatz, wenn zwei Welten
+      verschiedene Fassungen haben und du sie zusammenführen willst. Gestrichelt
+      umrandet ist, was neu ist oder sich gegenüber 11.20 ändert.
+    </p>
+
+    <h3 class="view">1 · Am Eintrag: in andere Welten kopieren</h3>
+    <div class="cols">
+      <div>
+        <p class="tag">Eintrag „Meister Oren“ in der Salzmark</p>
+        <div class="card">
+          <h2 class="h">Meister Oren</h2>
+          <p class="note">Figur · Auch: Oren</p>
+          <p>Brückenbauer am Kai. Herkunft: Küstendorf Lerch …</p>
+          <div class="box new">
+            <h4>In anderen Welten</h4>
+            <p class="note">Noch in keiner anderen Welt.</p>
+            <div class="row">
+              <button class="primary">In andere Welten kopieren …</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="tag">Fenster nach dem Klick</p>
+        <div class="card dialog new">
+          <h2 class="h">„Meister Oren“ in andere Welten kopieren</h2>
+          <div class="line l-pick">
+            <input type="checkbox" checked /><span>Glimmergrund</span
+            ><span></span>
+            <span class="sub"
+              >dort gibt es schon „Oren“ (gleicher Alias) – wird durch die Kopie
+              ersetzt und verknüpft</span
+            >
+          </div>
+          <div class="line l-pick">
+            <input type="checkbox" checked /><span>Nebelfurt</span>
+            <span class="sub">gibt es dort noch nicht – wird neu angelegt</span>
+          </div>
+          <div class="line l-pick">
+            <input type="checkbox" /><span>Küstenreich</span>
+            <span class="sub">gibt es dort noch nicht</span>
+          </div>
+          <div class="line l-pick">
+            <input type="checkbox" checked /><span>Bilder mitkopieren</span
+            ><span></span>
+            <span class="sub">2 Bilder; Kartenpunkte bleiben je Welt</span>
+          </div>
+          <p class="note">
+            Kopiert werden Name, Aliasse, Kategorie und Text. Keine KI-Anfrage,
+            keine Kosten.
+          </p>
+          <div class="row">
+            <button class="primary">In 2 Welten kopieren</button
+            ><button class="ghost">Abbrechen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="view">2 · Später geändert: mit einem Klick nachziehen</h3>
+    <div class="cols">
+      <div>
+        <p class="tag">Eintrag in der Salzmark, nachdem du ihn geändert hast</p>
+        <div class="card">
+          <h2 class="h">Meister Oren</h2>
+          <p>Brückenbauer am Kai, <b>seit dem Sturm einäugig</b> …</p>
+          <div class="box new">
+            <h4>In anderen Welten</h4>
+            <div class="line l-world">
+              <span class="w">Glimmergrund</span
+              ><span><span class="badge diff">alter Stand</span></span>
+              <span class="act"
+                ><button class="ghost">Änderung übernehmen</button></span
+              >
+            </div>
+            <div class="line l-world">
+              <span class="w">Nebelfurt</span
+              ><span><span class="badge diff">alter Stand</span></span>
+              <span class="act"
+                ><button class="ghost">Änderung übernehmen</button></span
+              >
+            </div>
+            <div class="row">
+              <button class="primary">In alle übernehmen</button
+              ><button class="ghost">In weitere Welten kopieren …</button>
+            </div>
+            <p class="note">
+              „Änderung übernehmen“ ersetzt den Text dort durch diesen. Keine
+              KI, keine Kosten.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="tag">Derselbe Eintrag in Glimmergrund</p>
+        <div class="card">
+          <h2 class="h">Meister Oren</h2>
+          <p>Brückenbauer am Kai. Herkunft: Küstendorf Lerch …</p>
+          <div class="box new">
+            <h4>In anderen Welten</h4>
+            <div class="line l-world">
+              <span class="w">Die Salzmark</span
+              ><span><span class="badge diff">neuer Stand</span></span>
+              <span class="act"
+                ><button class="ghost">Von dort übernehmen</button></span
+              >
+            </div>
+            <div class="line l-world">
+              <span class="w">Nebelfurt</span
+              ><span><span class="badge same">gleich</span></span
+              ><span></span>
+            </div>
+            <div class="row">
+              <button class="ghost">Hier bewusst anders lassen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="view">3 · In zwei Welten verschieden geändert</h3>
+    <div class="cols">
+      <div>
+        <p class="tag">Kasten am Eintrag</p>
+        <div class="card">
+          <div
+            class="box new"
+            style="border-top: 0; margin-top: 0; padding-top: 0"
+          >
+            <h4>In anderen Welten</h4>
+            <div class="line l-world">
+              <span class="w">Glimmergrund</span
+              ><span><span class="badge diff">auch geändert</span></span>
+              <span class="act"
+                ><button class="ghost">Unterschied ansehen</button></span
+              >
+            </div>
+            <p class="note">
+              Beide Fassungen wurden seit der letzten Kopie geändert. Du wählst
+              eine, oder die KI führt beide zusammen (mit Vorschlag der besseren
+              Fassung wie in 11.20).
+            </p>
+            <div class="row">
+              <button class="ghost">Diese Fassung überall</button
+              ><button class="ghost">Glimmergrund überall</button
+              ><button class="ghost">Mit KI zusammenführen … ca. 0,4 ct</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="tag">„Unterschied ansehen“</p>
+        <div class="card">
+          <div class="line l-world">
+            <span class="w">Die Salzmark</span
+            ><span>… <b>seit dem Sturm einäugig</b> …</span><span></span>
+          </div>
+          <div class="line l-world">
+            <span class="w">Glimmergrund</span
+            ><span>… <b>hinkt seit dem Brückeneinsturz</b> …</span><span></span>
+          </div>
+          <p class="note">
+            Nur die geänderten Sätze, nebeneinander in festen Spalten.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="view">4 · Seite „Kanon abgleichen“ – kürzer</h3>
+    <div class="cols">
+      <div>
+        <p class="tag">
+          Statt drei Karten: eine Liste, Doppelungen eingeklappt
+        </p>
+        <div class="card new">
+          <h2 class="h">Kanon abgleichen</h2>
+          <h4>Nicht auf gleichem Stand (2)</h4>
+          <div class="line l-diff">
+            <span class="name"><b>Meister Oren</b></span
+            ><span class="w"
+              >neu in Salzmark · alt in Glimmergrund, Nebelfurt</span
+            >
+            <span class="act"
+              ><button class="ghost">Überall übernehmen</button></span
+            >
+          </div>
+          <div class="line l-diff">
+            <span class="name"><b>Der Leuchtturm</b></span
+            ><span class="w"
+              >in Salzmark und Glimmergrund verschieden geändert</span
+            >
+            <span class="act"><button class="ghost">Ansehen …</button></span>
+          </div>
+          <details style="margin-top: 12px">
+            <summary>Gleiche Namen in mehreren Welten (2)</summary>
+            <div class="line l-diff">
+              <span class="name">Tilde</span
+              ><span class="w">Salzmark · Nebelfurt (Alias)</span>
+              <span class="act"
+                ><button class="ghost">Verknüpfen …</button
+                ><button class="ghost">Nicht dasselbe</button></span
+              >
+            </div>
+          </details>
+          <p class="note">
+            „Verknüpfen …“ fragt, welche Fassung gilt, und schlägt die bessere
+            vor; die KI-Bewertung startet nur dort und nur auf Klick.
+          </p>
+        </div>
+      </div>
+      <div>
+        <p class="tag">Was wegfällt</p>
+        <div class="card">
+          <ul style="margin: 0; padding-left: 1.2em">
+            <li>
+              Keine automatische KI-Bewertung beim Öffnen mehr – kostet nur,
+              wenn du sie willst.
+            </li>
+            <li>
+              Keine eigene Angleich-Seite mit Häkchen, Grundlage und Weg; das
+              Meiste geht mit einem Knopf am Eintrag oder in der Liste.
+            </li>
+            <li>
+              „Abweichung behalten“ heißt „Hier bewusst anders lassen“ und steht
+              nur in der betroffenen Welt.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

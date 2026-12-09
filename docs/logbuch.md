@@ -37,6 +37,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Reibungen:** (1) Seiten lassen sich im Browser nur über `/#/…` direkt öffnen (HashRouter), `/welt/…` liefert 404. (2) Getrennte Beschriftung „Schreibweise Kapitel 1:“ (Kurzform auf dem Handy) bricht `findByText` → Matcher über `textContent`. (3) Beim Zusammenführen mit #249 hingen beide Blöcke am Dateiende von `styles.css`; die gemeinsamen schließenden Klammern standen nur einmal da.
 - **Prüfungen:** vitest 668 grün, Playwright 17 grün, eslint, prettier, tsc grün (vor dem Zusammenführen mit #249; danach erneut über die CI).
 
+### 2026-12-09 19:35 – [ADR-ANGELEGT] ADR-132: Eintrag in andere Welten kopieren (11.22); Reflexion 11.23
+
+- **Anlass:** Probe des Eigentümers nach dem Merge von 11.20 (#249): „sehr fummelig … sehr unangenehm zu nutzen“. Neuer Wunsch: bewährten Eintrag anderen Welten verfügbar machen statt später teuer abzugleichen; Idee: Welten per Default geschlossen, optional offen.
+- **Auswahl:** A Kopie in andere Welten, B Eintrag freigeben (Empfehlung der KI; hätte die Vision geändert), C ganze Welt öffnen. Wahl des Eigentümers: A.
+- **Folge:** 11.22 angelegt, Mockup `mockup-11.22.html` (Weg in vier Schritten, feste Spalten, bei 1280 und 390 px angesehen). Reaktiv-Quote 5/10 → Reflexion 11.23 erledigt, kein Umbau; Befund: Mockup 11.20 zeigte Ansichten, nicht den Weg.
+- **Offen:** Was genau fummelig war, hat der Eigentümer noch nicht gesagt; das Mockup vereinfacht alle drei Stellen.
+
 ### 2026-12-09 16:15 – [GELÖST] 11.20 gebaut: Kanon über Welten abgleichen
 
 - **Anlass:** Eigentümer hat das Mockup 11.20 freigegeben („Freigeben, bauen“); Nachträge „bessere Fassung vorschlagen“ und „stimmig eingerückt“ eingebaut.
