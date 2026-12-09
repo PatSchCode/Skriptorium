@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-09 (11.22 Kontext-Budget erproben angelegt, Versuchsaufbau gebaut). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-09 (11.22 Kontext-Budget erprobt: keine Wirkung, Bericht; V.61 angelegt). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.20 Kanon über Welten abgleichen (ADR-131) – gebaut (PR #249), wartet auf die Probe des Eigentümers und sein „merge“. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
-- **Nächster Schritt:** 11.22 Läufe vom Mac und Bewertung; 11.20 nach Probe und „merge“ mergen, einspielen, abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** Entscheidung des Eigentümers zum Bericht 11.22 (Empfehlung: 30k beibehalten, V.61); 11.20 nach Probe und „merge“ mergen, einspielen, abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -564,7 +564,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.22: Kontext-Budget 30.000, 40.000 und 50.000 Token erproben (Spike)
 
-- **Status:** 🟠 IN ARBEIT – Versuchsaufbau gebaut (`spikes/kontext-budget/`); offen: Testwelt Ollhafen erzeugen, Läufe vom Mac, verblindete Bewertung, Bericht
+- **Status:** ✅ ERLEDIGT 2026-12-09 – Bericht `docs/research/kontext-budget.md`: keine messbare Wirkung von 40k/50k, +33–36 % Kosten je Anfrage in großer Welt; Empfehlung 30k beibehalten, Auswahl verbessern (V.61); Entscheidung des Eigentümers offen
 - **Phasentyp-Kontext:** ERKUNDUNG innerhalb der UMSETZUNG-Phase 11 (Spike ohne Produktcode)
 - **Abhängigkeiten:** Regel-002 (ADR-047), 6.13 (Kanon-Proben, verblindete Bewertung)
 - **Freigabepflichtig:** nein für den Spike – Umfang vom Eigentümer gewählt 2026-12-09 („Nur das Budget“, ca. 8–12 $ plus Testwelt); ein höheres Budget im Produkt wäre eine Entscheidung nach Abschnitt 4 (Kategorie 5, Kosten) mit ADR
@@ -1912,6 +1912,22 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
+
+#### V.61: Kontext-Auswahl nach der Szene statt nach Kategorie (Aufteilung des Budgets, Bedeutungsauswahl)
+
+- **Status:** ⚪ OFFEN – Vorschlag aus 11.22, Landeplatz 11.16 (Planung der nächsten Ausbaustufe)
+- **Phasentyp-Kontext:** ERKUNDUNG, dann UMSETZUNG
+- **Abhängigkeiten:** 11.22
+- **Freigabepflichtig:** ja – Änderung der Kontext-Zusammenstellung (ADR-010, ADR-062); mit Embeddings zusätzlich Kategorien 3, 4, 6
+- **Empfohlene Klasse:** Entscheidung – Architekturfrage im Kernverfahren.
+- **Eingangskriterien:** Entscheidung des Eigentümers nach dem Bericht 11.22
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Wege vergleichen: feste Anteile je Baustein-Art (Kanon, Fundstellen alter Kapitel, letzte Seiten – Idee des Eigentümers 2026-12-09), Vorauswahl durch ein Modell, Embeddings; Versuch nach Regel-002 an Ollhafen mit Proben, die nur im eigenen Eintrag stehen.
+- **Akzeptanzkriterien:** Bericht mit Wirkung außerhalb der Spannweite von heute, Kosten je Anfrage.
+- **Betroffene Module:** context
+- **Reifegrad-Wirkung:** offen
+- **Artefakte:** Spike, Bericht, ggf. ADR
+- **Notizen:** Befund 11.22: Über `@`-Verweise hinaus füllt `_filler_parts` in Kategorie-Reihenfolge; das Brückenmahl ging in keiner Anfrage mit und wurde in allen 9 Ketten verfehlt. Mehr Budget änderte daran nichts.
 
 #### V.60: Lesbarkeit vorhandener Seiten – stimmige Einrückung und Spalten
 

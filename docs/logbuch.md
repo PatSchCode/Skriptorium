@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 21:10 – [GELÖST] 11.22 Kontext-Budget ausgewertet
+
+- **Läufe:** in der Cloud-Umgebung mit OpenRouter-Schlüssel (Mac-Schlüssel veraltet, 401); Guthaben lief leer (402), nach Aufladen durch den Eigentümer nachgeholt; 27 Ketten, ca. 7,95 $.
+- **Bewertung:** drei getrennte Instanzen (Sonnet 5.5), verblindet; danach entblindet. Ergebnis: keine Wirkung nach Regel-002 (Ollhafen 3,17 / 3,33 / 2,83; Rauschen bei identischer Anfrage bis 1,3 Noten); Kosten Ollhafen +33 % / +36 %. Bericht `docs/research/kontext-budget.md`, V.61 angelegt.
+- **Reibung (Aufbaufehler):** `erzeugen.py` gab allen Einträgen die Proben-Details als feste Fakten mit; grok-4.6 verteilte sie über bis zu 28 Einträge – Kanon-Proben unterscheiden die Budgets nicht. Im Bericht als Einschränkung benannt; Lehre für V.61.
+- **Modell-Bilanz:** Opus 5.5 (Entscheidung) durchgehend; Bewertung an Sonnet 5.5 als getrennte Instanz (Methodik-Pflicht, nicht Klassen-Abgabe).
+
 ### 2026-12-09 18:20 – [SESSIONSTART] Schreibkontext: Budget und Bedeutungsauswahl
 
 - **Modell:** Opus 5.5 (`claude-opus-5-5`, Entscheidungs-Klasse), Quelle: Systemkontext (keine Sitzungsabfrage verfügbar).
