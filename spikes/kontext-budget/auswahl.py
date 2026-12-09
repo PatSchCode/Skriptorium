@@ -50,7 +50,7 @@ _STOP = set(
 )
 
 # Zustand der laufenden Anfrage: Suchtext, Budget und (Variante B) Rangfolge und Suchwörter.
-STATE: dict[str, Any] = {"instruction": "", "tail": "", "budget": 30000, "rank": None, "words": []}
+STATE: dict[str, Any] = {"answer": "", "instruction": "", "tail": "", "budget": 30000, "rank": None, "words": []}
 _ORIGINAL_BUILD = ContextBuilder.build
 _ORIGINAL_PAGES = builder.last_pages
 
@@ -274,21 +274,33 @@ async def vorauswahl(
             usage = event.usage
         else:
             answer += event.text
-    names = {}
+    rank, words = parse_choice(answer, entries)
+    STATE["rank"] = rank
+    STATE["words"] = words
+    STATE["answer"] = answer
+    return usage
+
+
+def parse_choice(answer: str, entries: Sequence[CanonEntry]) -> tuple[list[str], list[str]]:
+    """Einträge (Kennungen, in Antwort-Reihenfolge) und Suchwörter aus der Vorauswahl.
+
+    Der Name darf so stehen, wie das Verzeichnis ihn zeigt: mit Aliassen in Klammern, Kategorie
+    in eckigen Klammern oder Beschreibung nach dem Doppelpunkt.
+    """
+    names: dict[str, str] = {}
     for e in entries:
         for n in (e.name, *e.aliases):
             names[n.strip().casefold()] = e.id
     rank: list[str] = []
     words: list[str] = []
-    for line in answer.splitlines():
-        line = line.strip().lstrip("-* ")
-        if line.upper().startswith("EINTRAG:"):
-            name = line.split(":", 1)[1].strip().strip("„“\"").casefold()
-            entry_id = names.get(name)
+    for raw in answer.splitlines():
+        line = raw.strip().lstrip("-*0123456789. ").replace("**", "")
+        head, _, rest = line.partition(":")
+        if head.strip().upper() == "EINTRAG":
+            name = re.split(r"\s[(\[]|:|\s[–-]\s", rest.strip(), maxsplit=1)[0]
+            entry_id = names.get(name.strip().strip("„“\"'").casefold())
             if entry_id and entry_id not in rank:
                 rank.append(entry_id)
-        elif line.upper().startswith("SUCHWORTE:"):
-            words = line.split(":", 1)[1].replace(",", " ").split()
-    STATE["rank"] = rank
-    STATE["words"] = words
-    return usage
+        elif head.strip().upper() == "SUCHWORTE":
+            words = rest.replace(",", " ").split()
+    return rank, words

@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 22:40 – [GELÖST] V.61: Vorauswahl B las Namen mit Aliassen nicht
+
+- **Läufe:** Läufer-Strang (API-Access) Commit 1557ee5: Einträge neu (Leck-Prüfung leer; Fehlalarm Ansgar/„linken ohr“ dort in 8ae3c14 behoben), heute 3 Ketten Ollhafen, A und B je 9; 7,59 $.
+- **Befund:** In B landeten nur 0–5 Einträge der Vorauswahl in der Rangfolge. Der Parser erwartete den nackten Namen, grok-4.6 antwortete im Format des Verzeichnisses („Brückenmahl (Verlobungsmahl) [kultur]“); jeder Eintrag mit Alias fiel heraus. Kanon-Proben in der Anfrage: heute 3/30, A 25/30, B 21/30 – B damit nicht aussagekräftig.
+- **Lösung:** `parse_choice` nimmt den Namen vor Klammer, Doppelpunkt oder Gedankenstrich; die Antwort der Vorauswahl steht jetzt in den Metadaten. Fehlerhafte Läufe nach `ergebnisse/auswahl-B-parserfehler/`, B wird wiederholt (ca. 3,3 $).
+- **Beobachtung Kosten:** A und B senken den Cache-Anteil (Ollhafen 19 % → 17 % / 11 %, Glimmergrund 44 % → 12 %), weil die Auffüllung je Anfrage wechselt; Glimmergrund je Anfrage 0,040 → 0,051 $.
+
 ### 2026-12-09 22:00 – [BEOBACHTUNG] V.61 Auswahl nach der Szene: Versuch gebaut
 
 - **Entscheidung des Eigentümers:** „A und B“ (Auswahlkarte) – beide Wege gegen heute bei 30k, nur grok-4.6.

@@ -106,6 +106,7 @@ async def chain(
             else None,
             "vorauswahl_kosten_usd": pre.cost_usd if pre else None,
             "vorauswahl": list(auswahl.STATE["rank"] or []) if variant == "B" else None,
+            "vorauswahl_antwort": auswahl.STATE["answer"] if variant == "B" else None,
         }
         cost += (usage.cost_usd or 0.0) if usage else 0.0
         cost += (pre.cost_usd or 0.0) if pre else 0.0
