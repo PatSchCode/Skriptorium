@@ -203,6 +203,7 @@ export const NO_TASK_MODELS: TaskModels = {
   bilderzeugung: null,
   chatauslese: null,
   chatauslese_ausweich: null,
+  abgleich: null,
 };
 
 /**

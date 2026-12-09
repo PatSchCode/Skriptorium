@@ -31,6 +31,7 @@ from skriptorium.api import (
     canon_routes,
     chat_routes,
     image_routes,
+    link_routes,
     manuscript_routes,
     recipe_routes,
     usage_routes,
@@ -168,6 +169,7 @@ def create_app(
     app.include_router(manuscript_routes.router)
     app.include_router(writing_routes.router)
     app.include_router(chat_routes.router)
+    app.include_router(link_routes.router)
     app.include_router(image_routes.router)
     app.include_router(recipe_routes.router)
     app.include_router(usage_routes.router)

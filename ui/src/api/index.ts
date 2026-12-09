@@ -12,6 +12,7 @@ import { canonApi } from "./canon";
 import { chatsApi } from "./chats";
 import { describeApi } from "./describe";
 import { imagesApi } from "./images";
+import { linksApi } from "./links";
 import { manuscriptApi } from "./manuscript";
 import { modelsApi } from "./models";
 import { transferApi } from "./transfer";
@@ -87,6 +88,20 @@ export type {
   GroupedProposals,
   ProposalGroup,
 } from "./chats";
+export type {
+  AlignedEntry,
+  CandidateEntry,
+  EntryRef,
+  LinkCandidate,
+  LinkCost,
+  LinkEstimate,
+  LinkGroup,
+  LinkMerged,
+  LinkOverview,
+  LinkRating,
+  LinkState,
+  LinkedEntry,
+} from "./links";
 export type { Source } from "./stream";
 export {
   streamDescription,
@@ -131,6 +146,7 @@ export const api = {
   ...chatsApi,
   ...describeApi,
   ...imagesApi,
+  ...linksApi,
   ...transferApi,
   ...manuscriptApi,
   ...modelsApi,
