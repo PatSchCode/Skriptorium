@@ -491,7 +491,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Empfohlene Klasse:** Entscheidung – inhaltliche Neuplanung mit Vision-Abgleich.
 - **Eingangskriterien:** Vision-Abgleich an der Phasengrenze nach Phase 11
 - **Anforderungen (ab Klasse M):** keine
-- **Zu tun:** V.21, V.55, V.59 (neuer Bildanbieter, vor 11.8 und V.55), V.60 (Lesbarkeit vorhandener Seiten), 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09), 11.8 (V.56, verschoben 2026-12-08, ADR-129) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
+- **Zu tun:** V.21, V.55, V.59 (neuer Bildanbieter, vor 11.8 und V.55) 11.7 (V.52, Schlagworte für Pony/Illustrious; verschoben 2026-11-09), 11.8 (V.56, verschoben 2026-12-08, ADR-129) (und neue V-Schritte) in eine neue Phase überführen oder per ADR verwerfen; Pflichtfrage mit getrennter Instanz.
 - **Akzeptanzkriterien:** Jeder verschobene Schritt hat einen neuen Schritt mit ID oder `[VERWORFEN]` mit ADR.
 - **Betroffene Module:** keine (Planung)
 - **Reifegrad-Wirkung:** keine
@@ -1899,8 +1899,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.60: Lesbarkeit vorhandener Seiten – stimmige Einrückung und Spalten
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (angelegt 2026-12-09)
-- **Landeplatz (nur VERSCHOBEN):** 11.16
+- **Status:** ⚪ OFFEN (angelegt 2026-12-09) – wird auf Wunsch des Eigentümers sofort in einer eigenen Session bearbeitet, nicht erst mit 11.16
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** nein – nur Darstellung; Vorher/Nachher-Vorlage zur Abnahme durch den Eigentümer
