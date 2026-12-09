@@ -6,41 +6,19 @@ import {
   type ChatAnswer,
   type ChatEstimate,
   type ChatSections,
-  type ProposalGroup,
 } from "../api";
 import { base64 } from "../files";
 import { ErrorText, Field } from "./Common";
 import { ModelManager } from "./ModelManager";
 import { ModelSelect } from "./ModelSelect";
 import { useModelChoice } from "./useModelChoice";
+import { ChatProgress, costText, type Run, type Step } from "./ChatProgress";
 
 /** A chat of one of the chosen files; `key` tells chats of different files apart. */
 interface LoadedChat {
   key: string;
   file: string;
   chat: ChatSections;
-}
-
-/** One request of the run: a section and the title of its chat. */
-interface Step {
-  section: string;
-  title: string;
-}
-
-/** What the run has found and spent so far; kept when it stops (owner, 2026-12-09). */
-interface Run {
-  steps: Step[];
-  /** Sections read so far, in order. */
-  read: number;
-  proposals: string[];
-  found: string[];
-  cost: number;
-  costKnown: boolean;
-  /** Set once the proposals are grouped. */
-  groups: ProposalGroup[] | null;
-  ready: string;
-  merged: string[];
-  phase: "lesen" | "zusammenfuehren" | "angehalten" | "fertig";
 }
 
 /** Why a request failed, in words for the author. */
@@ -73,8 +51,12 @@ export function ChatImport({
   } | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);
+  // Ticks once a second while a request runs, for "läuft seit" and the remaining time.
+  const [now, setNow] = useState(() => Date.now());
   const [error, setError] = useState<string | null>(null);
   const stopped = useRef(false);
+  // The run as last shown, so a request that throws keeps what the run had reached.
+  const shown = useRef<Run | null>(null);
   const stopRequested = () => stopped.current;
   const choice = useModelChoice(null, "chatauslese", undefined, "weltenbau");
   const model = choice.chosenModel;
@@ -109,6 +91,18 @@ export function ChatImport({
     };
   }, [world, model, chats, chosen]);
 
+  useEffect(() => {
+    if (!busy) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [busy]);
+
   async function addFiles(files: FileList | null) {
     if (files === null) {
       return;
@@ -142,15 +136,19 @@ export function ChatImport({
   }
 
   async function start() {
-    const steps = selected.flatMap((loaded) =>
-      loaded.chat.sections.map((section) => ({
+    const steps: Step[] = selected.flatMap((loaded) =>
+      loaded.chat.sections.map((section, index) => ({
         section,
         title: loaded.chat.title,
+        part: index + 1,
+        parts: loaded.chat.sections.length,
       })),
     );
     await go({
+      chats: selected.length,
       steps,
       read: 0,
+      skipRest: false,
       proposals: [],
       found: [],
       cost: 0,
@@ -159,7 +157,34 @@ export function ChatImport({
       ready: "",
       merged: [],
       phase: "lesen",
+      readTimes: [],
+      mergeTimes: [],
+      since: null,
+      worked: 0,
     });
+  }
+
+  function show(state: Run) {
+    shown.current = state;
+    setRun(state);
+  }
+
+  /** Show `state` with the request that starts now. */
+  function begin(state: Run): Run {
+    const started = Date.now();
+    setNow(started);
+    const next = { ...state, since: started };
+    show(next);
+    return next;
+  }
+
+  /** How long the request just answered took; the run counts it as worked time. */
+  function finished(state: Run): { took: number; run: Run } {
+    const took = state.since === null ? 0 : Date.now() - state.since;
+    return {
+      took,
+      run: { ...state, since: null, worked: state.worked + took },
+    };
   }
 
   /** Read the remaining sections, then group and merge; stops on request or failure. */
@@ -167,14 +192,15 @@ export function ChatImport({
     stopped.current = false;
     setBusy(true);
     setError(null);
-    let state = from;
+    let state: Run = { ...from, phase: "lesen" };
     try {
-      while (state.read < state.steps.length) {
+      while (!state.skipRest && state.read < state.steps.length) {
         const step = state.steps[state.read];
         if (stopRequested() || step === undefined) {
           state = { ...state, phase: "angehalten" };
           return;
         }
+        state = begin(state);
         const answer = await api.readChatSection(world, {
           section: step.section,
           number: state.read + 1,
@@ -183,7 +209,8 @@ export function ChatImport({
           found: state.found,
           model,
         });
-        state = counted(state, answer);
+        const read = finished(state);
+        state = counted(read.run, answer);
         if (answer.failure !== null) {
           setError(failureText(answer.failure));
           state = { ...state, phase: "angehalten" };
@@ -192,45 +219,58 @@ export function ChatImport({
         state = {
           ...state,
           read: state.read + 1,
+          readTimes: [...state.readTimes, read.took],
           proposals: answer.proposals
             ? [...state.proposals, answer.proposals]
             : state.proposals,
           found: [...state.found, ...names(answer.proposals)],
         };
-        setRun(state);
+        show(state);
       }
       state = await merge(state);
     } catch (reason: unknown) {
       setError(describeError(reason));
-      state = { ...state, phase: "angehalten" };
+      state = {
+        ...finished(shown.current ?? state).run,
+        phase: "angehalten",
+      };
     } finally {
-      setRun(state);
+      show(state);
       setBusy(false);
     }
   }
 
   /** Group the findings and merge each group; the run so far, finished or stopped. */
   async function merge(from: Run): Promise<Run> {
-    let state: Run = { ...from, phase: "zusammenfuehren" };
+    let state: Run = from;
     if (state.groups === null) {
+      state = { ...state, phase: "pruefen" };
+      show(state);
       const grouped = await api.groupChatProposals(world, state.proposals);
       state = { ...state, groups: grouped.groups, ready: grouped.ready };
     }
-    setRun(state);
+    state = { ...state, phase: "zusammenfuehren" };
+    show(state);
     const groups = state.groups ?? [];
     while (state.merged.length < groups.length) {
       const group = groups[state.merged.length];
       if (stopRequested() || group === undefined) {
         return { ...state, phase: "angehalten" };
       }
+      state = begin(state);
       const answer = await api.mergeChatEntry(world, group, model);
-      state = counted(state, answer);
+      const merged = finished(state);
+      state = counted(merged.run, answer);
       if (answer.failure !== null) {
         setError(failureText(answer.failure));
         return { ...state, phase: "angehalten" };
       }
-      state = { ...state, merged: [...state.merged, answer.proposals] };
-      setRun(state);
+      state = {
+        ...state,
+        merged: [...state.merged, answer.proposals],
+        mergeTimes: [...state.mergeTimes, merged.took],
+      };
+      show(state);
     }
     const done: Run = { ...state, phase: "fertig" };
     onResult(resultMarkdown(done), summary(done, selected.length));
@@ -238,7 +278,6 @@ export function ChatImport({
   }
 
   const total = run?.steps.length ?? 0;
-  const groupCount = run?.groups?.length ?? 0;
 
   return (
     <section className="card chat-import">
@@ -315,22 +354,7 @@ export function ChatImport({
           }}
         />
       )}
-      {run !== null && run.phase !== "fertig" && (
-        <div className="chat-progress" role="status">
-          <progress
-            max={total + groupCount}
-            value={run.read + run.merged.length}
-          />
-          <span>
-            {run.groups !== null
-              ? `Zusammenführen: ${String(run.merged.length)} von ${String(groupCount)}`
-              : `Abschnitt ${String(run.read)} von ${String(total)} ausgelesen`}
-            {" · bisher "}
-            {costText(run)}
-            {` · ${String(run.found.length)} Funde`}
-          </span>
-        </div>
-      )}
+      {run !== null && <ChatProgress run={run} now={now} />}
       <ErrorText
         message={
           (chats.length > 0 ? (choice.loadError ?? choice.modelError) : null) ??
@@ -349,7 +373,7 @@ export function ChatImport({
           </button>
         ) : run !== null && run.phase === "angehalten" ? (
           <>
-            {run.groups === null && run.read < total && (
+            {run.groups === null && !run.skipRest && run.read < total && (
               <button type="button" onClick={() => void go(run)}>
                 Weiterlesen ab Abschnitt {run.read + 1}
               </button>
@@ -357,13 +381,22 @@ export function ChatImport({
             <button
               type="button"
               className="primary"
-              onClick={() => void go({ ...run, read: total })}
+              onClick={() => void go({ ...run, skipRest: true })}
             >
               {run.groups === null
                 ? "Bisherige Funde zusammenführen"
                 : "Zusammenführen fortsetzen"}
             </button>
           </>
+        ) : run !== null && run.phase === "fertig" ? (
+          <button
+            type="button"
+            onClick={() => {
+              setRun(null);
+            }}
+          >
+            Neuer Lauf
+          </button>
         ) : (
           <button
             type="button"
@@ -396,12 +429,6 @@ function estimateText({ estimate }: ChatEstimate): string {
     return `${requests}; Preis des Modells unbekannt.`;
   }
   return `${requests}; geschätzt ${formatCost(estimate.low_usd)} bis ${formatCost(estimate.high_usd)}.`;
-}
-
-function costText(run: Run): string {
-  return run.costKnown
-    ? formatCost(run.cost)
-    : `${formatCost(run.cost)} (teils unbekannt)`;
 }
 
 function counted(run: Run, answer: ChatAnswer): Run {

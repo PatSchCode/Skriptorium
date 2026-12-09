@@ -526,7 +526,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Betroffene Module:** canon, context, api, ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** ADR-130, Mockup, Code, Tests, Doku
-- **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers („als nächstes“), deshalb als Schritt der laufenden Phase statt als V-Schritt mit Landeplatz 11.16. Phasenumfang: 19 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt. Agenten und Charaktere aus TypingMind sind nicht Teil des Schritts.
+- **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers („als nächstes“), deshalb als Schritt der laufenden Phase statt als V-Schritt mit Landeplatz 11.16. Phasenumfang: 19 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt. Agenten und Charaktere aus TypingMind sind nicht Teil des Schritts. Nachbesserung 2026-12-09 nach der Abnahme (Rückmeldung des Eigentümers: „die jeweiligen Schritte des Imports sind unübersichtlich“): Fortschritt in fünf Schritten mit laufender Anfrage, Laufzeit und Restzeit (Mockup `mockup-11.19b.html`, genehmigt 2026-12-09); nur Oberfläche (`ui/src/views/ChatProgress.tsx`), keine Änderung an API oder Ablauf.
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 

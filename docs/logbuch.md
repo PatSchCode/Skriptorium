@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-09 13:00 – [BEOBACHTUNG] Nachbesserung 11.19: Fortschrittsanzeige
+
+- Rückmeldung des Eigentümers nach dem ersten Lauf: Qualität hängt am Chat (normal), aber die Schritte des Imports sind unübersichtlich und der Fortschritt nicht immer ersichtlich. Ursache: Die Anzeige zählte nur Fertiges; während einer Anfrage (oft 30–90 s) stand sie still, beim Wechsel zum Zusammenführen sprang der Balken zurück, das Prüfen der Doppelungen war unsichtbar.
+- Mockup 11.19b vorgelegt und genehmigt; gebaut als `ChatProgress` (fünf Schritte, Live-Zeile mit Laufzeit, Restzeit aus der mittleren Dauer je Anfrage des laufenden Schritts, Abschluss mit Einträgen, Kosten und Dauer). Nebenbei: Ein Fehler beim Prüfen oder Zusammenführen, der als Ausnahme kommt, behält jetzt den zuletzt gezeigten Stand statt auf den Stand vor dem Zusammenführen zurückzufallen; „Bisherige Funde zusammenführen“ zählt die gelesenen Abschnitte ehrlich (`skipRest` statt `read = total`).
+- Sichtprüfung: statische Darstellung der drei Zustände mit `styles.css` im Browser angesehen.
+
 ### 2026-12-09 12:30 – [SESSIONENDE] Cloud-Session: TypingMind-Import (11.19)
 
 - **Dauer:** ca. 11:05–12:30.
