@@ -47,12 +47,25 @@ import math
 from collections.abc import Mapping, Sequence
 from typing import Final
 
-from skriptorium.canon import CanonService, Category, ChatMessage, InvalidInput, NotFound
+from skriptorium.canon import (
+    CanonService,
+    Category,
+    ChatMessage,
+    EntryRef,
+    InvalidInput,
+    NotFound,
+)
 from skriptorium.context.appearance import build_appearance
 from skriptorium.context.chat_reading import build_chat_merge, build_chat_reading, chat_sections
 from skriptorium.context.describe import build_entry_image_description, build_map_description
 from skriptorium.context.figure_looks import build_figure_looks, build_looks_suggestions
 from skriptorium.context.guest_fit import build_guest_fit
+from skriptorium.context.linking import (
+    LinkVersion,
+    build_link_merge,
+    build_link_rating,
+    link_versions,
+)
 from skriptorium.context.manuscript_hits import HitsQuery, ManuscriptHits, find_hits
 from skriptorium.context.parts import (
     MAX_BUDGET,
@@ -231,6 +244,25 @@ class ContextBuilder:
         return build_chat_merge(
             self._canon, world_id, name, category, versions, stored=stored, budget=budget
         )
+
+    def link_versions(self, refs: Sequence[EntryRef]) -> list[LinkVersion]:
+        """Linked entries of several worlds as versions (step 11.20); see
+        :func:`skriptorium.context.linking.link_versions`."""
+        return link_versions(self._canon, refs)
+
+    def build_link_rating(
+        self, versions: Sequence[LinkVersion], budget: int = MAX_BUDGET
+    ) -> BuiltContext:
+        """Request that proposes the better version as the basis (step 11.20); see
+        :func:`skriptorium.context.linking.build_link_rating`."""
+        return build_link_rating(versions, budget)
+
+    def build_link_merge(
+        self, versions: Sequence[LinkVersion], basis: int, budget: int = MAX_BUDGET
+    ) -> BuiltContext:
+        """Request that merges linked versions, the basis winning (step 11.20); see
+        :func:`skriptorium.context.linking.build_link_merge`."""
+        return build_link_merge(versions, basis, budget)
 
     def find_manuscript_hits(self, world_id: str, query: HitsQuery) -> ManuscriptHits:
         """Passages of the world's stories that mention a name (step 8.9); see

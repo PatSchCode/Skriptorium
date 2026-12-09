@@ -11,6 +11,7 @@ import {
 import { api } from "../api";
 import {
   chapterPath,
+  linkPath,
   NavigationContext,
   storyPath,
   useNavigation,
@@ -20,6 +21,8 @@ import {
 import { useLoad } from "../useLoad";
 import { appTitle } from "../title";
 import { Account } from "./Account";
+import { CanonLinks } from "./CanonLinks";
+import { LinkAlign } from "./LinkAlign";
 import { Settings } from "./Settings";
 import { Usage } from "./Usage";
 import { ErrorText } from "./Common";
@@ -193,6 +196,8 @@ export function Shell({ onLogout }: { onLogout: () => void }) {
                 <Route path="/konto" element={<Account />} />
                 <Route path="/einstellungen" element={<Settings />} />
                 <Route path="/verbrauch" element={<Usage />} />
+                <Route path="/abgleich" element={<LinksRoute />} />
+                <Route path="/abgleich/:group" element={<LinkAlignRoute />} />
                 <Route
                   path="/welt/:world/geschichte/:story/kapitel/:chapter"
                   element={<StoryRoute />}
@@ -251,6 +256,32 @@ function RailButton({
       </span>
       <span className="rail-label">{label}</span>
     </button>
+  );
+}
+
+/** The cross-world canon alignment (step 11.20). */
+function LinksRoute() {
+  const navigate = useNavigate();
+  return (
+    <CanonLinks
+      onAlign={(group) => {
+        void navigate(linkPath(group));
+      }}
+    />
+  );
+}
+
+function LinkAlignRoute() {
+  const navigate = useNavigate();
+  const { group = "" } = useParams();
+  return (
+    <LinkAlign
+      key={group}
+      groupId={group}
+      onBack={() => {
+        void navigate(linkPath());
+      }}
+    />
   );
 }
 

@@ -1,6 +1,6 @@
 import { useCallback, useState, type SyntheticEvent } from "react";
 import { api, describeError, type World, type WorldDeletion } from "../api";
-import { useNavigation } from "../paths";
+import { linkPath, useNavigation } from "../paths";
 import { useLoad } from "../useLoad";
 import { ArchiveArea, counted, MoreActions } from "./Archive";
 import { ErrorText, Field } from "./Common";
@@ -14,6 +14,8 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
   const { revision, refresh } = useNavigation();
   const load = useCallback(() => api.worlds(), []);
   const { data, error, reload } = useLoad(load, revision);
+  const loadLinks = useCallback(() => api.linkOverview(), []);
+  const links = useLoad(loadLinks, revision);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
@@ -79,6 +81,18 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
             </li>
           ))}
         </ul>
+        {active.length > 1 && (
+          <p>
+            <a className="button" href={`#${linkPath()}`}>
+              Kanon abgleichen
+              {links.data === undefined || links.data.differing === 0
+                ? ""
+                : ` · ${String(links.data.differing)} ${
+                    links.data.differing === 1 ? "Abweichung" : "Abweichungen"
+                  }`}
+            </a>
+          </p>
+        )}
         <ArchiveArea
           items={archived.map((world) => ({ id: world.id, label: world.name }))}
           onRestore={async (id) => {

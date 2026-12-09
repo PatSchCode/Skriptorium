@@ -43,3 +43,10 @@ export const NavigationContext = createContext<Navigation>({
 export function useNavigation(): Navigation {
   return useContext(NavigationContext);
 }
+
+/** The cross-world canon alignment (step 11.20, ADR-131); with a group, its alignment page. */
+export function linkPath(group?: string) {
+  return group === undefined
+    ? "/abgleich"
+    : `/abgleich/${encodeURIComponent(group)}`;
+}
