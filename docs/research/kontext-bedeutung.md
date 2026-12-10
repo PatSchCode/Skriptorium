@@ -65,6 +65,13 @@ Keines der beiden Modelle hat einen Text verweigert.
 
 **Echter Kanon (Welt „Phantom“, 2026-12-10, auf Wunsch des Eigentümers):** Das Skript `spikes/kontext-budget/ablehnung_echt.py` lief im Server-Container und gab nur Zahlen aus, die Texte hat niemand gelesen. Ergebnis: 22 Texte (Weltbeschreibung und Einträge), bei beiden Modellen 22 angenommen, 0 abgelehnt, keine Fehlercodes. Kosten: Qwen3 0,00008 $, OpenAI 0,00102 $.
 
+**Weitere Zahlen aus „Phantom“** (Skript `spikes/kontext-budget/phantom_zahlen.py`, gleiche Bedingung: nur Zahlen):
+
+- **Größe:** 21 Einträge mit rund 8.100 Token. Der Kanon-Anteil bei 30k beträgt 9.545 Token, der ganze Kanon passt also hinein, und die Auswahl hat bei „Phantom“ heute nichts zu entscheiden. 3 Geschichten mit 11 Kapiteln und rund 211.000 Token; dort wirken die Fundstellen früherer Kapitel.
+- **Wort- gegen Bedeutungssuche:** Bei 6 Einträgen mit zusammen 12 @-Verweisen wurde der Text ohne die @-Namen als Szene genommen. So oft stand ein verwiesener Eintrag unter den besten 5: Wortsuche 6/12, Qwen3 6/12, OpenAI 9/12, beide zusammen mit der Wortsuche je 9/12. Die besten 5 überschneiden sich nur zu 0,41 bis 0,44. Am echten Kanon findet die Bedeutungssuche also mehr Verwandtes als die Wortsuche, vor allem mit OpenAI. Solange der Kanon ganz ins Budget passt, ändert das an der Anfrage nichts.
+- **Ähnliche Einträge:** Bei 210 Paaren gibt es keines über 0,85. Qwen3 zeigt 2 Paare über 0,80 (höchster Wert 0,83), OpenAI keines (höchster Wert 0,79). Es gibt also keine deutlichen Dubletten.
+- **Ablehnungen beim Schreiben:** „Weiter“ wie im Produkt am Ende von 6 Kapiteln. grok-4.6 hat 6 von 6 geschrieben, Gemma 4 31B ebenfalls 6 von 6, ohne Ablehnung und ohne Fehler. Kosten 0,30 $ bzw. 0,02 $.
+
 ## Empfehlung
 
-Nicht übernehmen. Die Bedeutungssuche kostet eine neue Abhängigkeit, gespeicherte Vektoren und etwas Cache, und sie verschiebt nur, welcher Eintrag fehlt. Wenn umschriebene Bezüge wieder ein Thema werden, wäre der günstigere Hebel ein Alias am Eintrag (z. B. „die Alte am Leuchtfeuer“ bei Hedda Moor): Den erkennt schon der Volltext, ohne etwas zu verdrängen, was die Szene wörtlich nennt.
+Nicht übernehmen. Die Bedeutungssuche kostet eine neue Abhängigkeit, gespeicherte Vektoren und etwas Cache, und sie verschiebt nur, welcher Eintrag fehlt. Der Befund aus „Phantom“ spricht dafür, die Frage neu zu stellen, sobald eine echte Welt mehr Kanon hat, als ins Budget passt. Dann wäre ein Versuch mit OpenAI-Embeddings an dieser Welt angebracht. Wenn umschriebene Bezüge vorher ein Thema werden, wäre der günstigere Hebel ein Alias am Eintrag (z. B. „die Alte am Leuchtfeuer“ bei Hedda Moor): Den erkennt schon der Volltext, ohne etwas zu verdrängen, was die Szene wörtlich nennt.
