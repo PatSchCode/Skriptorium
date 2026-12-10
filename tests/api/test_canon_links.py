@@ -21,6 +21,22 @@ MERGED = (
     "Brückenbauer am Kai.\n```\n\nWidersprüche:\n- Alter: etwa 60 gegen über 70; übernommen: "
     "etwa 60\n"
 )
+MERGED_CONFLICTS = (
+    "```kanon\n# Figuren\n\n## Meister Oren\n\nBrückenbauer am Kai. Er ist etwa 60 Jahre alt.\n"
+    "```\n\nWidersprüche:\n"
+    "- Thema: Alter\n"
+    "  Im Eintrag: Er ist etwa 60 Jahre alt.\n"
+    "  Fassung 1: Er ist etwa 60 Jahre alt.\n"
+    "  Fassung 2: Er ist über 70 Jahre alt.\n"
+    "  Fassung 7: Er ist 12.\n"
+    "- Thema: Hüter\n"
+    "  Im Eintrag: Er hütet die Brücke.\n"
+    "  Fassung 2: Er hütet den Turm.\n"
+    "- Thema: Werkstatt\n"
+    "  Im Eintrag:\n"
+    "  Fassung 2: Seine Werkstatt liegt am Kai.\n"
+    "- Herkunft bleibt offen.\n"
+)
 RATED = (
     "Vorschlag: 2\nBegründung: Vollständiger und stimmiger.\n"
     "Fassung 1: knapp, Herkunft fehlt\nFassung 2: ausgeführt\n"
@@ -213,6 +229,43 @@ def test_merging_returns_the_entry_and_the_contradictions_apart(
     assert linked.get("/api/worlds/glimmergrund/entries/oren").json() == before
 
 
+def test_merging_names_each_contradiction_to_decide(
+    linked: TestClient, provider: FakeProvider
+) -> None:
+    group = _group(linked, SALT, GLIM)
+    provider.chunks = (MERGED_CONFLICTS,)
+
+    body = linked.post(
+        f"{BASE}/{group['id']}/merge", json={"entries": [SALT, GLIM], "basis": 0}
+    ).json()
+
+    assert body["conflicts"] == [
+        {
+            "topic": "Alter",
+            "taken": "Er ist etwa 60 Jahre alt.",
+            "versions": [
+                {"index": 0, "text": "Er ist etwa 60 Jahre alt."},
+                {"index": 1, "text": "Er ist über 70 Jahre alt."},
+            ],
+        },
+        {
+            "topic": "Hüter",
+            "taken": "Er hütet die Brücke.",
+            "versions": [
+                {"index": 0, "text": "Er hütet die Brücke."},
+                {"index": 1, "text": "Er hütet den Turm."},
+            ],
+        },
+        {
+            "topic": "Werkstatt",
+            "taken": "",
+            "versions": [{"index": 1, "text": "Seine Werkstatt liegt am Kai."}],
+        },
+    ]
+    assert body["contradictions"] == ["Herkunft bleibt offen."]
+    assert "Im Eintrag:" in provider.requests[0].messages[0].content
+
+
 def test_merging_without_a_block_or_after_a_failure(
     linked: TestClient, provider: FakeProvider
 ) -> None:
@@ -220,7 +273,7 @@ def test_merging_without_a_block_or_after_a_failure(
     url = f"{BASE}/{group['id']}/merge"
     provider.chunks = ("Kein Block.",)
     empty = linked.post(url, json={"entries": [SALT, GLIM], "basis": 1}).json()
-    assert (empty["name"], empty["contradictions"]) == ("", [])
+    assert (empty["name"], empty["contradictions"], empty["conflicts"]) == ("", [], [])
 
     provider.chunks = ()
     provider.error = RateLimited("zu viele")

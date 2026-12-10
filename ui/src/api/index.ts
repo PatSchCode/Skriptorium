@@ -95,6 +95,8 @@ export type {
   CopyTarget,
   EntryRef,
   LinkCandidate,
+  LinkConflict,
+  LinkConflictVersion,
   LinkCost,
   LinkEstimate,
   LinkGroup,
