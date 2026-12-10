@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 11:45 – [GELÖST] 11.27 Folgelauf: Gemma 4 31B mit Vorab-Denken
+
+- **Anlass:** Frage des Eigentümers, ob Vorab-Denken bei Gemma wirkt; Recherche ohne belastbare Antwort, Folgelauf auf sein „Ja“.
+- **Reibung:** Erster Probelauf lief ohne Denken (343 Ausgabe-Token für 228 Wörter) – `OpenRouterProvider` liest die Reasoning-Einstellung aus der eigenen Modellreihenfolge, nicht aus der von `prepare_request`. Im Spike beide übergeben; danach ca. 2.400–2.800 Denk-Token je Schritt.
+- **Ergebnis:** Ollhafen mit Denken 2,33 und 0 Kanon-Widersprüche (grok-4.6 3,50 / 0, Gemma ohne Denken 3,83 / 3); Salzmark und Glimmergrund weiter unter grok-4.6; Genre 15,0 gegen 22,0 Punkte. Erstes Textstück ca. 20 s. Bewerter-Streuung bei identischen Ketten bis eine Note (erste gegen zweite Runde). Empfehlung unverändert. Ca. 0,20 $.
+
 ### 2026-12-10 11:30 – [SESSIONENDE] 11.27 Gemma 4 ausgewertet
 
 - **Läufe:** Cloud-Session mit OpenRouter-Schlüssel; Produktstand (Auswahl A, 30k), je Modell 63 Schritte: grok-4.6 2,16 $, Gemma 4 31B 0,14 $, 26B A4B 0,12 $; Genre-Szenen aus 1.5 mit beiden Gemma-Varianten (16 Texte, 0,02 $). Anbieter auf fp8/bf16 ohne Datenspeicherung beschränkt (nur im Spike).

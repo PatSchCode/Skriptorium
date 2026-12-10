@@ -78,3 +78,43 @@ Skriptoriums auswählen (Katalog, ADR-055).
 - Ausführende Anbieter wechselten innerhalb einer Variante (fp8/bf16), was Streuung erklären kann.
 
 Kosten des Versuchs: ca. 2,45 $ (grok-4.6 2,16 $, Gemma 31B 0,14 $, 26B 0,12 $, Genre 0,02 $).
+
+## Folgelauf: Gemma 4 31B mit Vorab-Denken (2026-12-10)
+
+**Frage des Eigentümers:** Hat das Vorab-Denken bei Gemma Auswirkungen? Öffentliche Quellen
+beantworten das für kreatives Schreiben nicht (kein Vergleich mit und ohne Denken gefunden; bei
+anderen Aufgaben gemischt). Im Modelltest 1.1 hing der Vorsprung von grok bei der Kanon-Treue am
+Denken. Deshalb ein Folgelauf, freigegeben vom Eigentümer („Ja“).
+
+**Aufbau:** wie oben, Gemma 4 31B mit `reasoning: {"enabled": true}` (`DENKEN=1`); neu bewertet
+zusammen mit denselben Ketten von grok-4.6 und Gemma 31B ohne Denken (je Geschichte neun Ketten,
+neue Instanzen, `bewertung/bewertung-denken-*.md`, `mapping-denken.json`; Genre:
+`genre-bewertung-denken.md`, `ergebnisse/genre-mapping-denken.json`).
+
+| | grok-4.6 | Gemma 31B | Gemma 31B mit Denken |
+|---|---|---|---|
+| Gesamtnote Salzmark (Spannweite) | **2,50** (2,0–3,0) | 3,67 (3,5–4,0) | 3,17 (2,5–4,0) |
+| Gesamtnote Glimmergrund | **2,40** (2,2–2,8) | 3,40 (3,0–3,6) | 3,40 (3,0–3,8) |
+| Gesamtnote Ollhafen | 3,50 (3,0–4,0) | 3,83 (2,0–5,0) | **2,33** (2,0–2,5) |
+| Kanon-Proben Ollhafen eingehalten / widersprochen | 28 / 0 | 29 / 3 | 30 / **0** |
+| Genre-Szenen: Punkte (max. 25) | **22,0** (21–23) | 16,1 (12–19) | 15,0 (13–16) |
+| Genre: Figuren-Schreibweise verletzt / Kanon grob (von 8) | 0 / 0 | 3 / 0 | 4 / 1 |
+| Denk-Token je Schritt (Mittel) | – | – | ca. 2.400–2.800 |
+| Kosten je Anfrage Ollhafen / Glimmergrund / Salzmark | 0,050 / 0,034 / 0,018 $ | 0,003 / 0,0025 / 0,0011 $ | 0,0036 / 0,0034 / 0,0017 $ |
+| Erstes Textstück (Median) | 6–14 s | 2–4 s | 20–23 s |
+
+**Befund:** Das Denken hilft Gemma bei der Kanon-Treue: In Ollhafen keine Widersprüche mehr und
+die beste Note dieser Runde, außerhalb der Spannweite von grok-4.6. In Salzmark und Glimmergrund
+bleibt Gemma auch mit Denken unter grok-4.6, in den Genre-Szenen ebenso deutlich (jeder
+Gemma-Text unter dem schwächsten grok-Text). Der Text kommt erst nach rund 20 s. Kosten je Anfrage
+steigen leicht und bleiben bei etwa einem Fünfzehntel von grok-4.6.
+
+**Vorsicht bei den Noten:** Dieselben Ketten bekamen in der zweiten Runde andere Noten als in der
+ersten (grok-4.6 Ollhafen 2,97 → 3,50, Gemma 31B 2,97 → 3,83). Die Streuung zwischen Bewertern
+liegt also bei bis zu einer Note; verlässlich sind die Vergleiche innerhalb einer Runde und die
+Kanon-Proben.
+
+**Empfehlung unverändert:** grok-4.6 bleibt. Wenn Gemma, dann 31B mit Denken – es hält den Kanon
+so gut wie grok-4.6, schreibt aber schwächer und antwortet langsamer.
+
+Kosten des Folgelaufs: ca. 0,20 $ (Ketten 0,17 $, Genre 0,015 $, Probeläufe).
