@@ -1202,3 +1202,85 @@ test("the picture dialog comes into view below a long chapter on a wide screen (
   );
   await expect(page.locator("img.manuscript-picture")).toBeInViewport();
 });
+
+/** A PNG character card: a one-colour image with the card as base64 in a tEXt chunk "chara". */
+function cardPng(card: unknown): Buffer {
+  const image = solidPng(40, 60, [120, 90, 160]);
+  const name = Buffer.from("tEXt", "ascii");
+  const data = Buffer.concat([
+    Buffer.from("chara\0", "latin1"),
+    Buffer.from(
+      Buffer.from(JSON.stringify(card), "utf8").toString("base64"),
+      "latin1",
+    ),
+  ]);
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const check = Buffer.alloc(4);
+  check.writeUInt32BE(crc32(Buffer.concat([name, data])));
+  // Before the closing IEND chunk (12 bytes).
+  const end = image.length - 12;
+  return Buffer.concat([
+    image.subarray(0, end),
+    length,
+    name,
+    data,
+    check,
+    image.subarray(end),
+  ]);
+}
+
+test("a PNG character card becomes a guest figure with its portrait (12.3)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Gegenwart");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "Ilka.png",
+    mimeType: "image/png",
+    buffer: cardPng({
+      spec: "chara_card_v2",
+      spec_version: "2.0",
+      data: {
+        name: "Ilka",
+        description:
+          "Age: 31\nAppearance: groß, kurze graue Haare.\nLikes: Kaffee, Regen.",
+        personality: "ruhig, genau",
+        scenario: "",
+        first_mes: "*Ilka sieht von ihrer Karte auf.*",
+        mes_example: "<START>\n{{user}}: Wohin?\n{{char}}: Nach Norden.",
+        alternate_greetings: [],
+        creator: "",
+        tags: [],
+      },
+    }),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Ilka" }),
+  ).toBeVisible();
+  await page.getByRole("checkbox", { name: "Likes" }).uncheck();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(
+      /Ilka ist jetzt in „Fremde Figuren“.*Das Porträt ist dabei\./,
+    ),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren");
+  expect(guests).toBeDefined();
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests?.id ?? ""}/entries`)
+  ).json()) as { name: string; body: string; images: string[] }[];
+  const ilka = entries.find((entry) => entry.name === "Ilka");
+  expect(ilka?.images).toHaveLength(1);
+  expect(ilka?.body).toContain("Age: 31");
+  expect(ilka?.body).not.toContain("Kaffee");
+  expect(ilka?.body).toContain("du: Wohin?");
+});

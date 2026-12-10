@@ -83,7 +83,7 @@ Per AST, nur `from skriptorium.x import`: `api`→`ai_gateway` 17, `canon` 13, `
 
 Kein Befund hat Schwere hoch. Das Fundament trägt. Was nicht trägt, ist das Planungsmodell der Phase, und eine Entscheidung (ausgehende Abrufe), die zweimal vor sich hergeschoben wurde.
 
-### Befund 1 [mittel]: (a) Die Wucherung ist überwiegend Folge von Eigentümer-Wünschen, nicht von schwacher Architektur. Ein Teil ist ein Planungsfehler.
+### Befund 1 [mittel]: (a) Die Wucherung ist überwiegend Folge von Eigentümer-Wünschen, nicht von schwacher Architektur. Ein Teil ist ein Planungsfehler
 
 **Was gegen schwache Architektur spricht:**
 
