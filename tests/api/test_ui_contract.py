@@ -555,7 +555,7 @@ def _recipes(rec: _Recorder) -> None:
     )
 
 
-def _transfer(rec: _Recorder) -> None:
+def _transfer(rec: _Recorder, provider: FakeProvider) -> None:
     """The import of world material; it comes last because it adds entries."""
     card = (SILLYTAVERN_CARD / "karte-v2.json").read_bytes()
     translated = rec.post(
@@ -578,6 +578,20 @@ def _transfer(rec: _Recorder) -> None:
             "user_word": "du",
         },
     )
+    part = {"part": "eigenschaften", "blocks": [{"label": "Likes", "text": "Tea"}]}
+    rec.post(
+        "estimateCardTransfer",
+        "CardTransferEstimate",
+        f"{WORLD}/import/sillytavern/transfer/estimate",
+        {"figure": "Mira Ostwind", "parts": [part], "translate": True},
+    )
+    with _answering(provider, chunks=("```karte\n=== Block 1 ===\nBeschriftung: Mag\nTee\n```",)):
+        rec.post(
+            "transferCardPart",
+            "CardTransferAnswer",
+            f"{WORLD}/import/sillytavern/transfer",
+            {"figure": "Mira Ostwind", "part": part, "translate": True, "removed": ["Hates: Salz"]},
+        )
     material = (
         translated["markdown"]
         + "\n# Sonstiges\n\n## Kael\nDoppelt.\n\n## Treibgut\nAliasse: Strandgut\nOhne Heimat.\n"
@@ -639,7 +653,7 @@ def test_the_answers_of_the_server_are_the_recorded_ones(
     _streams(rec, provider, story)
     _requests(rec, story)
     _models_images_and_usage(rec, images)
-    _transfer(rec)
+    _transfer(rec, provider)
     _account(rec, clock)
     _archive(rec, story)
 

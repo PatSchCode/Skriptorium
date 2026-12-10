@@ -3921,6 +3921,19 @@ button.model-option[aria-current="true"] > :first-child {
   text-decoration: line-through;
 }
 
+.trait-row > input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* What belongs to a choice starts on the edge of its text. */
+.choice-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-left: calc(1.3em + 0.4rem);
+}
+
 @media (max-width: 480px) {
   .pairs {
     grid-template-columns: minmax(0, 1fr);
@@ -3936,7 +3949,8 @@ button.model-option[aria-current="true"] > :first-child {
     grid-template-columns: 1.3em minmax(0, 1fr);
   }
 
-  .trait-row > select {
+  .trait-row > select,
+  .trait-row > .note {
     grid-column: 2;
     justify-self: start;
   }

@@ -1,6 +1,10 @@
 import { crc32, deflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
-import type { ModelList } from "../ui/src/api";
+import type {
+  CardTransferAnswer,
+  CardTransferEstimate,
+  ModelList,
+} from "../ui/src/api";
 import { E2E_PASSWORD } from "./global-setup";
 
 async function login(page: Page, password = E2E_PASSWORD) {
@@ -123,6 +127,8 @@ async function withImageModel(page: Page) {
         chatauslese: null,
         chatauslese_ausweich: null,
         abgleich: null,
+        kartenuebertragung: null,
+        kartenuebertragung_ausweich: null,
       },
       catalog: [
         {
@@ -1260,6 +1266,7 @@ test("a PNG character card becomes a guest figure with its portrait (12.3)", asy
     page.getByRole("heading", { name: "Figurenkarte erkannt: Ilka" }),
   ).toBeVisible();
   await page.getByRole("checkbox", { name: "Likes" }).uncheck();
+  await page.getByRole("radio", { name: /Stellen lassen/ }).check();
   await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
   await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
   await page.getByRole("button", { name: "Übernehmen" }).click();
@@ -1283,4 +1290,192 @@ test("a PNG character card becomes a guest figure with its portrait (12.3)", asy
   expect(ilka?.body).toContain("Age: 31");
   expect(ilka?.body).not.toContain("Kaffee");
   expect(ilka?.body).toContain("du: Wohin?");
+});
+
+test("a card's lorebook becomes a rule and its greeting a story with the guest (12.4)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Nordmark");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "jorin.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Jorin",
+          description: "Age: 40",
+          personality: "",
+          scenario: "",
+          first_mes: "*{{char}} hebt die Laterne für {{user}}.*",
+          mes_example: "",
+          alternate_greetings: ["*{{char}} schläft.*"],
+          creator: "",
+          tags: [],
+          character_book: {
+            entries: [
+              {
+                keys: ["eis"],
+                content: "Das Eis trägt im Winter.",
+                name: "Eis",
+                enabled: true,
+              },
+              {
+                keys: ["wolf"],
+                content: "Wölfe meiden Feuer.",
+                name: "Wölfe",
+                enabled: true,
+              },
+            ],
+          },
+        },
+      }),
+      "utf8",
+    ),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Jorin" }),
+  ).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: /Zusätzlich als Weltregel/ })
+    .check();
+  await page.getByLabel("Name des Eintrags").fill("Nordmark-Regeln");
+  await page.getByRole("checkbox", { name: "Szene 1 übernehmen" }).check();
+  await page.getByLabel("Titel der Szene 1").fill("Die Laterne");
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(/In „Nordmark“ neu: „Nordmark-Regeln“\./),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Geschichten in „Nordmark“ mit Jorin: „Die Laterne“\./),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const nordmark = worlds.find((world) => world.name === "Nordmark")?.id ?? "";
+  const guests = worlds.find((world) => world.name === "Fremde Figuren")?.id;
+  const entries = (await (
+    await page.request.get(`/api/worlds/${nordmark}/entries`)
+  ).json()) as { name: string; category: string; body: string }[];
+  const rule = entries.find((entry) => entry.name === "Nordmark-Regeln");
+  expect(rule?.category).toBe("regel");
+  expect(rule?.body).toContain("Wölfe meiden Feuer.");
+  expect(entries.some((entry) => entry.name === "Jorin")).toBe(false);
+  const stories = (await (
+    await page.request.get(`/api/worlds/${nordmark}/stories`)
+  ).json()) as {
+    id: string;
+    title: string;
+    guest_links: { world: string; entry: string }[];
+  }[];
+  const laterne = stories.find((story) => story.title === "Die Laterne");
+  expect(laterne?.guest_links).toEqual([
+    expect.objectContaining({ world: guests, entry: "jorin" }),
+  ]);
+  const chapters = (await (
+    await page.request.get(
+      `/api/worlds/${nordmark}/stories/${laterne?.id ?? ""}/chapters`,
+    )
+  ).json()) as { text: string }[];
+  expect(chapters[0]?.text).toBe("*Jorin hebt die Laterne für du.*");
+});
+
+test("an English card is carried over into German by the AI (12.5)", async ({
+  page,
+}) => {
+  await withImageModel(page);
+  await page.route("**/import/sillytavern/transfer/estimate", async (route) => {
+    const json: CardTransferEstimate = {
+      model: "x-ai/grok-4.6",
+      estimate: { requests: 2, low_usd: 0.004, high_usd: 0.009 },
+    };
+    await route.fulfill({ json });
+  });
+  await page.route("**/import/sillytavern/transfer", async (route) => {
+    const order = route.request().postDataJSON() as {
+      part: { part: string };
+      removed: string[];
+    };
+    const blocks: CardTransferAnswer["blocks"] =
+      order.part.part === "eigenschaften"
+        ? [
+            { label: "Alter", text: "40", dropped: false },
+            { label: "Mag", text: "Tee am Feuer.", dropped: false },
+          ]
+        : [{ label: "", text: "", dropped: true }];
+    const json: CardTransferAnswer = {
+      blocks,
+      missing: 0,
+      input_tokens: 300,
+      output_tokens: 60,
+      cost_usd: 0.002,
+      failure: order.removed.length === 1 ? null : "ungueltig",
+    };
+    await route.fulfill({ json });
+  });
+  await login(page);
+  await createWorld(page, "Westmark");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "rhea.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Rhea",
+          description:
+            "Age: 40\nLikes: Tea by the fire, and she is fond of the sea.\nSecret: She is a ghost.",
+          personality: "",
+          scenario: "",
+          first_mes: "",
+          mes_example: "<START>\n{{user}}: Are you a ghost?\n{{char}}: Yes.",
+          alternate_greetings: [],
+          creator: "",
+          tags: [],
+        },
+      }),
+      "utf8",
+    ),
+  });
+  await expect(
+    page.getByRole("radio", { name: /Ins Deutsche übertragen/ }),
+  ).toBeChecked();
+  await expect(
+    page.getByText("2 Anfragen; geschätzt 0,004 $ bis 0,009 $."),
+  ).toBeVisible();
+  await page.getByRole("checkbox", { name: "Secret" }).uncheck();
+  await expect(
+    page.getByRole("radio", { name: /Stellen mit entfernen/ }),
+  ).toBeChecked();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await expect(
+    page.getByText("Entfallen bei den Beispieldialogen: Dialog 1."),
+  ).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Alter" })).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(/Rhea ist jetzt in „Fremde Figuren“/),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren")?.id;
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests ?? ""}/entries`)
+  ).json()) as { name: string; body: string }[];
+  const rhea = entries.find((entry) => entry.name === "Rhea");
+  expect(rhea?.body).toContain("Alter: 40");
+  expect(rhea?.body).toContain("Mag: Tee am Feuer.");
+  expect(rhea?.body).not.toContain("ghost");
 });

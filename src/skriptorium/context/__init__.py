@@ -2,6 +2,15 @@
 
 from skriptorium.context.appearance import NO_APPEARANCE
 from skriptorium.context.builder import ContextBuilder
+from skriptorium.context.card_transfer import (
+    DROPPED,
+    TRANSFER_FENCE,
+    CardBlock,
+    CardPart,
+    TransferredBlock,
+    build_card_transfer,
+    transferred_blocks,
+)
 from skriptorium.context.chat_reading import SECTION_TOKENS, proposal_block
 from skriptorium.context.figure_looks import MIN_AGE, check_answers
 from skriptorium.context.linking import CONFLICT_TAKEN, CONFLICT_TOPIC, CONTRADICTIONS, LinkVersion
@@ -33,6 +42,7 @@ __all__ = [
     "CONFLICT_TOPIC",
     "CONTRADICTIONS",
     "DEFAULT_LENGTH",
+    "DROPPED",
     "LENGTHS",
     "MAX_BUDGET",
     "MAX_HITS_TOKENS",
@@ -42,7 +52,10 @@ __all__ = [
     "PROPOSAL_FENCE",
     "SAFETY_MARGIN",
     "SECTION_TOKENS",
+    "TRANSFER_FENCE",
     "BuiltContext",
+    "CardBlock",
+    "CardPart",
     "ContextBlock",
     "ContextBuilder",
     "ContextTooLarge",
@@ -52,7 +65,10 @@ __all__ = [
     "ManuscriptHits",
     "PromptMessage",
     "Role",
+    "TransferredBlock",
+    "build_card_transfer",
     "check_answers",
     "estimate_tokens",
     "proposal_block",
+    "transferred_blocks",
 ]

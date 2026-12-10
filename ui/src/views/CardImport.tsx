@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   api,
   describeError,
   TRAIT_SECTIONS,
+  type CardTransferAnswer,
+  type CardTransferEstimate,
   type CharacterCard,
   type ImportPreview,
   type ImportResult,
@@ -10,8 +12,24 @@ import {
   type World,
 } from "../api";
 import { base64, shrinkImage } from "../files";
+import { taskModel } from "../models";
+import {
+  applyExtras,
+  initialExtras,
+  RuleChoice,
+  SceneChoice,
+} from "./CardExtras";
+import {
+  cardParts,
+  looksEnglish,
+  removedTraits,
+  transferCard,
+  type TransferredCard,
+} from "./cardTransfer";
+import { LanguageChoice, RemovalChoice } from "./CardTransfer";
 import { ErrorText } from "./Common";
 import { ImportReview } from "./ImportReview";
+import { useModelChoice } from "./useModelChoice";
 
 /** The collection that holds figures from outside, used as guests in other worlds (ADR-137). */
 export const GUEST_WORLD = "Fremde Figuren";
@@ -43,6 +61,8 @@ function aliasList(text: string): string[] {
  * of one's own only the figure comes into being, as a guest in the collection "Fremde Figuren",
  * and no world is changed. Each property of the card can be left out or moved to another section;
  * the lorebook goes into the figure as background. A PNG card can bring its portrait along.
+ * Before the preview the AI can translate the card into German and remove the passages that
+ * depend on discarded traits (step 12.5, ADR-138); the run is in `cardTransfer`.
  */
 export function CardImport({
   world,
@@ -74,6 +94,31 @@ export function CardImport({
   const [withLore, setWithLore] = useState(true);
   const [withDialogs, setWithDialogs] = useState(true);
   const [withPortrait, setWithPortrait] = useState(portrait !== null);
+  const [extras, setExtras] = useState(() => initialExtras(card, world));
+  // Preselected for an English card (mockup 11.32); a German one stays as it is.
+  const [translate, setTranslate] = useState(() => looksEnglish(card));
+  const [removeDependent, setRemoveDependent] = useState(true);
+  // The card as the last run left it; the rows show its texts.
+  const [transferred, setTransferred] = useState<TransferredCard | null>(null);
+  const [step, setStep] = useState<{ done: number; total: number } | null>(
+    null,
+  );
+  const [estimated, setEstimated] = useState<{
+    key: string;
+    value: CardTransferEstimate;
+  } | null>(null);
+  // Answers already paid for, so an unchanged part is not asked again.
+  const kept = useRef(new Map<string, CardTransferAnswer>());
+  const choice = useModelChoice(
+    null,
+    "kartenuebertragung",
+    undefined,
+    "weltenbau",
+  );
+  const fallback =
+    choice.modelList === undefined
+      ? ""
+      : (taskModel(choice.modelList, "kartenuebertragung_ausweich") ?? "");
   const [review, setReview] = useState<{
     world: string;
     markdown: string;
@@ -87,6 +132,70 @@ export function CardImport({
       setError(describeError(reason));
     });
   }, []);
+
+  const use = {
+    traits: chosen,
+    lore: withLore || extras.rule,
+    dialogs: withDialogs,
+    scenes: extras.scenes,
+  };
+  const removed = removeDependent ? removedTraits(card, use) : [];
+  const needsAi = translate || removed.length > 0;
+  const slots = cardParts(card, use);
+  const order = { figure: card.name, translate, removed };
+  const estimateKey = JSON.stringify([
+    choice.chosenModel,
+    order,
+    slots.map((slot) => slot.part),
+  ]);
+  const estimate =
+    needsAi && estimated?.key === estimateKey ? estimated.value : null;
+  // The texts shown in the rows: those of the last run while the AI is chosen.
+  const shown = needsAi && transferred !== null ? transferred.card : card;
+  const discarded = chosen.filter((value) => !value).length;
+
+  useEffect(() => {
+    const [model, wanted, parts] = JSON.parse(estimateKey) as [
+      string,
+      typeof order,
+      (typeof slots)[number]["part"][],
+    ];
+    if (model === "" || !(wanted.translate || wanted.removed.length > 0)) {
+      return;
+    }
+    let current = true;
+    api.estimateCardTransfer(world, parts, { ...wanted, model }).then(
+      (value) => {
+        if (current) {
+          setEstimated({ key: estimateKey, value });
+        }
+      },
+      (reason: unknown) => {
+        if (current) {
+          setError(describeError(reason));
+        }
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [world, estimateKey]);
+
+  async function chooseFallback(value: string) {
+    if (choice.modelList === undefined) {
+      return;
+    }
+    try {
+      choice.setSavedList(
+        await api.setTaskModels({
+          ...choice.modelList.tasks,
+          kartenuebertragung_ausweich: value === "" ? null : value,
+        }),
+      );
+    } catch (reason: unknown) {
+      setError(describeError(reason));
+    }
+  }
 
   const own = worlds.filter(
     (each) => !each.archived && each.name !== GUEST_WORLD,
@@ -106,23 +215,65 @@ export function CardImport({
     return guests ?? (await api.createWorld(GUEST_WORLD, GUEST_DESCRIPTION));
   }
 
+  /** The card for the preview: as in the file, or after the AI run (step 12.5). */
+  async function workingCard(): Promise<TransferredCard | null> {
+    if (!needsAi) {
+      return null;
+    }
+    try {
+      const result = await transferCard(
+        world,
+        card,
+        slots,
+        order,
+        { model: choice.chosenModel, fallback },
+        kept.current,
+        (done, total) => {
+          setStep({ done, total });
+        },
+      );
+      setTransferred(result);
+      return result;
+    } finally {
+      setStep(null);
+    }
+  }
+
   async function showPreview() {
     setError(null);
+    setReview(null);
     try {
+      const run = await workingCard();
+      const base = run?.card ?? card;
+      const dropped = run?.dropped;
+      const kept = (list: number[] | undefined, at: number) =>
+        list === undefined || !list.includes(at);
+      if (dropped !== undefined && dropped.scenes.length > 0) {
+        setExtras((before) => ({
+          ...before,
+          scenes: before.scenes.map(
+            (value, at) => value && kept(dropped.scenes, at),
+          ),
+        }));
+      }
       const destination = await targetWorld();
       const { markdown } = await api.buildCardFigure(destination.id, {
         name: name.trim(),
         aliases: aliasList(aliases),
-        traits: card.traits
+        traits: base.traits
           .map((trait, at) => ({
             ...trait,
             section: sections[at] ?? "Weiteres",
           }))
-          .filter((_, at) => chosen[at]),
+          .filter((_, at) => chosen[at] && kept(dropped?.traits, at)),
         lore: withLore
-          ? card.lore.map((entry) => ({ name: entry.name, text: entry.text }))
+          ? base.lore
+              .filter((_, at) => kept(dropped?.lore, at))
+              .map((entry) => ({ name: entry.name, text: entry.text }))
           : [],
-        dialogs: withDialogs ? card.dialogs : [],
+        dialogs: withDialogs
+          ? base.dialogs.filter((_, at) => kept(dropped?.dialogs, at))
+          : [],
         user_word: userWord.trim(),
       });
       const preview = await api.previewImport(destination.id, markdown);
@@ -138,13 +289,13 @@ export function CardImport({
 
   async function applied(destination: string, result: ImportResult) {
     const where = worlds.find((each) => each.id === destination)?.name ?? "";
-    const figure = result.created[0] ?? result.overwritten[0];
+    const taken = result.created[0] ?? result.overwritten[0];
     let picture = "";
-    if (withPortrait && portrait !== null && figure !== undefined) {
+    if (withPortrait && portrait !== null && taken !== undefined) {
       try {
         await api.addImage(
           destination,
-          figure,
+          taken,
           await base64(await shrinkImage(portrait.file)),
         );
         picture = " Das Porträt ist dabei.";
@@ -152,15 +303,39 @@ export function CardImport({
         picture = ` Das Porträt fehlt: ${describeError(reason)}`;
       }
     }
+    // A figure that was kept as it is still gets the stories and the rule.
+    const figure = taken ?? result.skipped[0];
+    // The rule and the stories take the texts of the last run, without what fell away.
+    const base = needsAi && transferred !== null ? transferred : null;
+    const source =
+      base === null
+        ? card
+        : {
+            ...base.card,
+            lore: base.card.lore.filter(
+              (_, at) => !base.dropped.lore.includes(at),
+            ),
+          };
+    const added =
+      figure === undefined
+        ? []
+        : await applyExtras(
+            source,
+            extras,
+            own,
+            { world: destination, id: figure, name: name.trim() },
+            userWord.trim(),
+          );
     setReview(null);
-    if (figure === undefined) {
-      onApplied("Nichts übernommen.");
+    const more = added.length > 0 ? ` ${added.join(" ")}` : "";
+    if (taken === undefined) {
+      onApplied(`Figur nicht übernommen.${more}`);
       return;
     }
     onApplied(
       asGuest
-        ? `${name.trim()} ist jetzt in „${where}“. In einer Geschichte holst du die Figur unter „Gäste aus anderen Welten“ dazu.${picture}`
-        : `${name.trim()} ist jetzt eine Figur in „${where}“.${picture}`,
+        ? `${name.trim()} ist jetzt in „${where}“. In einer Geschichte holst du die Figur unter „Gäste aus anderen Welten“ dazu.${picture}${more}`
+        : `${name.trim()} ist jetzt eine Figur in „${where}“.${picture}${more}`,
     );
   }
 
@@ -247,6 +422,17 @@ export function CardImport({
         )}
       </section>
 
+      <LanguageChoice
+        translate={translate}
+        removing={removed.length > 0}
+        onTranslate={setTranslate}
+        choice={choice}
+        fallback={fallback}
+        onFallback={(value) => void chooseFallback(value)}
+        estimate={estimate}
+        busy={step !== null}
+      />
+
       <section className="card">
         <h2>Figur</h2>
         <div className="pairs">
@@ -298,7 +484,7 @@ export function CardImport({
             <span>Eigenschaft</span>
             <span>Abschnitt</span>
           </div>
-          {card.traits.map((trait, at) => (
+          {shown.traits.map((trait, at) => (
             <div
               key={`${String(at)}-${trait.label}`}
               className={chosen[at] ? "trait-row" : "trait-row off"}
@@ -339,52 +525,72 @@ export function CardImport({
             </div>
           ))}
         </div>
+        {discarded > 0 && (
+          <RemovalChoice
+            discarded={discarded}
+            remove={removeDependent}
+            onRemove={setRemoveDependent}
+          />
+        )}
       </section>
 
-      {(card.lore.length > 0 || card.dialogs.length > 0) && (
+      {card.lore.length > 0 && (
         <section className="card">
-          <h2>Lorebook und Beispieldialoge</h2>
+          <h2>Lorebook ({card.lore.length})</h2>
           <div className="choice">
-            {card.lore.length > 0 && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={withLore}
-                  onChange={(event) => {
-                    setWithLore(event.target.checked);
-                  }}
-                />
-                <span>
-                  Lorebook in die Figur (
-                  {count(card.lore.length, "Eintrag", "Einträge")})
-                </span>
-                <small>
-                  Kommt als Abschnitt „Hintergrund“ in die Figur und gilt nur,
-                  wo sie vorkommt. Die Welt bleibt unverändert. Die Stichwörter
-                  der Karte werden keine Aliasse.{" "}
-                  {card.lore.map((entry) => entry.name).join(" · ")}
-                </small>
-              </label>
-            )}
-            {card.dialogs.length > 0 && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={withDialogs}
-                  onChange={(event) => {
-                    setWithDialogs(event.target.checked);
-                  }}
-                />
-                <span>
-                  Beispieldialoge als „Sprechproben“ (
-                  {count(card.dialogs.length, "Dialog", "Dialoge")})
-                </span>
-                <small>
-                  Zeigen der KI, wie die Figur spricht. Sie kommen als eigener
-                  Abschnitt in die Figur.
-                </small>
-              </label>
-            )}
+            <label>
+              <input
+                type="checkbox"
+                checked={withLore}
+                onChange={(event) => {
+                  setWithLore(event.target.checked);
+                }}
+              />
+              <span>Alles in die Figur</span>
+              <small>
+                Kommt als Abschnitt „Hintergrund“ in die Figur und gilt nur, wo
+                sie vorkommt. Die Welt bleibt unverändert. Die Stichwörter der
+                Karte werden keine Aliasse.{" "}
+                {card.lore.map((entry) => entry.name).join(" · ")}
+              </small>
+            </label>
+          </div>
+          <RuleChoice
+            card={card}
+            worlds={own}
+            choice={extras}
+            onChange={setExtras}
+          />
+        </section>
+      )}
+
+      {card.scenes.length > 0 && (
+        <SceneChoice
+          card={card}
+          worlds={own}
+          choice={extras}
+          onChange={setExtras}
+        />
+      )}
+
+      {card.dialogs.length > 0 && (
+        <section className="card">
+          <h2>Beispieldialoge ({card.dialogs.length})</h2>
+          <div className="choice">
+            <label>
+              <input
+                type="checkbox"
+                checked={withDialogs}
+                onChange={(event) => {
+                  setWithDialogs(event.target.checked);
+                }}
+              />
+              <span>Als „Sprechproben“ in die Figur</span>
+              <small>
+                Zeigen der KI, wie die Figur spricht. Sie kommen als eigener
+                Abschnitt in die Figur.
+              </small>
+            </label>
           </div>
         </section>
       )}
@@ -412,17 +618,6 @@ export function CardImport({
       <section className="card">
         <h2>Noch nicht in diesem Schritt</h2>
         <ul className="note">
-          {card.scenes.length > 0 && (
-            <li>
-              {count(card.scenes.length, "Einstiegsszene", "Einstiegsszenen")}{" "}
-              als neue Geschichten und das Lorebook als Weltregel kommen im
-              nächsten Ausbau.
-            </li>
-          )}
-          <li>
-            Übertragung ins Deutsche und das Entfernen abhängiger Stellen
-            übernimmt später die KI; bis dahin bleibt der Text wie in der Karte.
-          </li>
           {card.images.length > 0 && (
             <li>
               Bilder, die die Karte nur als Adresse enthält (
@@ -439,14 +634,32 @@ export function CardImport({
         <button
           type="button"
           disabled={
-            name.trim() === "" || (!asGuest && chosenWorld === undefined)
+            step !== null ||
+            name.trim() === "" ||
+            (!asGuest && chosenWorld === undefined) ||
+            (needsAi && choice.chosenModel === "")
           }
           onClick={() => void showPreview()}
         >
           Weiter zur Vorschau
         </button>
+        {step !== null && (
+          <span className="note" aria-live="polite">
+            Die KI überträgt Teil {Math.min(step.done + 1, step.total)} von{" "}
+            {step.total} …
+          </span>
+        )}
       </div>
-      <ErrorText message={error} />
+      {needsAi && transferred !== null && transferred.notes.length > 0 && (
+        <ul className="note">
+          {transferred.notes.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
+      <ErrorText
+        message={error ?? choice.loadError ?? choice.modelError ?? null}
+      />
       {review !== null && (
         <section className="card">
           <ImportReview

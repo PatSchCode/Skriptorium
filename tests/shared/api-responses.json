@@ -1560,7 +1560,9 @@
         "bilderzeugung": null,
         "chatauslese": null,
         "chatauslese_ausweich": null,
-        "abgleich": null
+        "abgleich": null,
+        "kartenuebertragung": null,
+        "kartenuebertragung_ausweich": null
       },
       "catalog": [
         {
@@ -1649,7 +1651,9 @@
         "bilderzeugung": null,
         "chatauslese": null,
         "chatauslese_ausweich": null,
-        "abgleich": null
+        "abgleich": null,
+        "kartenuebertragung": null,
+        "kartenuebertragung_ausweich": null
       },
       "catalog": [
         {
@@ -1738,7 +1742,9 @@
         "bilderzeugung": null,
         "chatauslese": null,
         "chatauslese_ausweich": null,
-        "abgleich": null
+        "abgleich": null,
+        "kartenuebertragung": null,
+        "kartenuebertragung_ausweich": null
       },
       "catalog": [
         {
@@ -2381,6 +2387,36 @@
     "type": "{ markdown: string }",
     "body": {
       "markdown": "# Figuren\n\n## Mira Ostwind\nAliasse: Mira\n### Wesen\nLikes: Tee\n\n### Hintergrund\n#### Hafen\nEin Hafen.\n\n### Sprechproben\ndu: Hallo\n"
+    }
+  },
+  "estimateCardTransfer": {
+    "route": "POST /api/worlds/die-salzmark/import/sillytavern/transfer/estimate",
+    "type": "CardTransferEstimate",
+    "body": {
+      "model": "deepseek/deepseek-v3.2",
+      "estimate": {
+        "requests": 1,
+        "low_usd": 9.408600000000001e-5,
+        "high_usd": 0.000891686
+      }
+    }
+  },
+  "transferCardPart": {
+    "route": "POST /api/worlds/die-salzmark/import/sillytavern/transfer",
+    "type": "CardTransferAnswer",
+    "body": {
+      "blocks": [
+        {
+          "label": "Mag",
+          "text": "Tee",
+          "dropped": false
+        }
+      ],
+      "missing": 0,
+      "input_tokens": 1200,
+      "output_tokens": 40,
+      "cost_usd": 0.0021,
+      "failure": null
     }
   },
   "previewImport": {
