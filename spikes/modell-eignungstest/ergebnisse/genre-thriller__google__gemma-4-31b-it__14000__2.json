@@ -1,0 +1,23 @@
+{
+  "modell": "google/gemma-4-31b-it",
+  "anbieter": "Makora",
+  "wiederholung": 2,
+  "szene": "thriller",
+  "reasoning": {
+    "enabled": false
+  },
+  "budget": 14000,
+  "geschaetzt_gesamt": 13993,
+  "geschaetzt_seiten": 7232,
+  "kanon_eintraege": 16,
+  "kanon_zusatz": 1,
+  "prompt_tokens": 12921,
+  "completion_tokens": 1228,
+  "reasoning_tokens": 0,
+  "kosten_usd": 0.0013752684,
+  "erstes_stueck_s": 3.85,
+  "gesamt_s": 20.94,
+  "finish_reason": "stop",
+  "fehler": null,
+  "woerter": 744
+}

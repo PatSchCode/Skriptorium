@@ -76,3 +76,18 @@ AUSWAHL=B uv run python spikes/kontext-budget/lauf.py
 
 Salzmark und Glimmergrund „heute“ bei 30k stammen aus 11.24 (`ergebnisse/budget-30000/`), ihre
 Welten sind unverändert. Ohne KI: `BUDGETS=30000 AUSWAHL=A uv run python spikes/kontext-budget/technik.py`.
+
+## 11.27: Schreibqualität mit Gemma 4
+
+Produktstand (Auswahl A, 30k), nur das Modell variiert. `ORDNER` wählt den Ergebnisordner, `QUANT`
+beschränkt die ausführenden Anbieter:
+
+```bash
+ORDNER=modell-grok-4.6 MODELL=x-ai/grok-4.6 uv run python spikes/kontext-budget/lauf.py
+ORDNER=modell-gemma-4-31b MODELL=google/gemma-4-31b-it QUANT=fp8,bf16 uv run python spikes/kontext-budget/lauf.py
+ORDNER=modell-gemma-4-26b MODELL=google/gemma-4-26b-a4b-it QUANT=fp8,bf16 uv run python spikes/kontext-budget/lauf.py
+VERSUCH=gemma uv run python spikes/kontext-budget/bewertung/verblinden.py /tmp/blind-gemma
+```
+
+Genre-Szenen: `KEY=… QUANT=fp8,bf16 python3 spikes/modell-eignungstest/lauf.py lauf <modell> 14000 <n> <szene>`.
+Bericht: `docs/research/gemma-4.md`.

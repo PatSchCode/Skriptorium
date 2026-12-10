@@ -1,0 +1,23 @@
+{
+  "modell": "google/gemma-4-26b-a4b-it",
+  "anbieter": "Io Net",
+  "wiederholung": 2,
+  "szene": "thriller",
+  "reasoning": {
+    "enabled": false
+  },
+  "budget": 14000,
+  "geschaetzt_gesamt": 13993,
+  "geschaetzt_seiten": 7232,
+  "kanon_eintraege": 16,
+  "kanon_zusatz": 1,
+  "prompt_tokens": 12922,
+  "completion_tokens": 1522,
+  "reasoning_tokens": 0,
+  "kosten_usd": 0.0011905558632,
+  "erstes_stueck_s": 0.98,
+  "gesamt_s": 21.51,
+  "finish_reason": "stop",
+  "fehler": null,
+  "woerter": 920
+}
