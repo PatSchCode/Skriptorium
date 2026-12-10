@@ -76,11 +76,17 @@ export type {
   WorldUsage,
 } from "./models";
 export type {
+  CardLore,
+  CardTrait,
+  CharacterCard,
+  FigureChoice,
   ImportItem,
   ImportPreview,
   ImportResult,
+  TraitSection,
   TranslatedMaterial,
 } from "./transfer";
+export { TRAIT_SECTIONS } from "./transfer";
 export type {
   ChatAnswer,
   ChatEstimate,

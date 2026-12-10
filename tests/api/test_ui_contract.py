@@ -564,6 +564,20 @@ def _transfer(rec: _Recorder) -> None:
         f"{WORLD}/import/sillytavern",
         {"content": _base64(card)},
     )
+    assert translated["card"]["name"] == "Mira Ostwind"
+    rec.post(
+        "buildCardFigure",
+        "{ markdown: string }",
+        f"{WORLD}/import/sillytavern/figure",
+        {
+            "name": "Mira Ostwind",
+            "aliases": ["Mira"],
+            "traits": [{"label": "Likes", "text": "Tee", "section": "Wesen", "labelled": True}],
+            "lore": [{"name": "Hafen", "text": "Ein Hafen."}],
+            "dialogs": ["{{user}}: Hallo"],
+            "user_word": "du",
+        },
+    )
     material = (
         translated["markdown"]
         + "\n# Sonstiges\n\n## Kael\nDoppelt.\n\n## Treibgut\nAliasse: Strandgut\nOhne Heimat.\n"

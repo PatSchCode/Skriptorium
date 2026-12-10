@@ -29,6 +29,27 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 23:20 – [GELÖST] 12.3 Figurenkarte als Figur gebaut (Teil 1)
+
+- **Stand:** Server zerlegt die Karte (Eigenschaften nach Beschriftung mit Abschnittsvorschlag, Lorebook, Szenen, Dialoge, Bildadressen) und baut aus der Auswahl einen Figureneintrag (`POST …/import/sillytavern/figure`, additiv). Oberfläche `CardImport.tsx`: Gast-Figur in „Fremde Figuren“ (wird beim ersten Mal angelegt) oder Figur einer Welt, Eigenschaft je Zeile abwählbar und verschiebbar, Lorebook als „Hintergrund“, Dialoge als „Sprechproben“, Porträt aus der PNG-Karte über den vorhandenen Bild-Upload; „Stattdessen als Welt-Material“ behält den Weg von ADR-065.
+- **Prüfläufe:** pytest 1499 grün, Abdeckung 99 %; vitest 739 grün (8 neue), neuer e2e-Test mit erzeugter PNG-Karte (Porträt kommt an, abgewählte Eigenschaft fehlt); ruff, mypy, tsc, eslint, prettier grün. Bildschirmfotos der echten Seite mit der Mikayla-Karte bei 1280/390 im Projektordner `charakter-import/`.
+- **Reibungen:** (1) Kontrakt-Test: `CardScene.image` ist `null`, nicht leer – Typ in `transfer.ts` nachgezogen. (2) Routenzähler in `test_security.py` (+1). (3) mypy im Pre-Commit lehnte `a == b == c` über verschiedene Tupeltypen ab. (4) Ein Eintrag ohne Aliasse, der mit einer Unterüberschrift beginnt, bekommt das unsichtbare Schutzzeichen von ADR-065 vorangestellt – gewollt, sonst wäre er eine Gruppe. (5) Bildschirmfoto „fullPage“ erfasst den eigenen Scrollbereich der Seite nicht; hohes Fenster statt dessen.
+- **Offen für DoD:** Probe des Eigentümers mit der Mikayla-Karte nach dem Einspielen.
+
+### 2026-12-10 22:55 – [ADR-ANGELEGT] ADR-136 Pflichtfrage (Phase 12) und ADR-137 Figurenkarte als Figur (12.3)
+
+- **Bewertung:** getrennte Instanz (Unteragent Sonnet, nur lesend, ca. 19 Minuten) → `docs/research/bewertung-phase-11.md` mit Stellungnahme. Kein Architekturschaden; Empfehlung gezielt klein umbauen.
+- **Entscheidung des Eigentümers:** „Phase 12, Import in 4 Teilen“ (Karte). Phase 11 läuft mit 11.18, 11.28, 11.30 aus; 11.9–11.15 → 12.7–12.13; Import als 12.3–12.6; Abruf fremder Quellen vorab in 12.2.
+- **Reaktiv-Quote:** 7 / 10 (ADR-128 bis ADR-137), weiter über der Schwelle; Reflexion ist die Pflichtfrage selbst. ADR-137 ist nicht reaktiv, weil in der Neuplanung vorgesehen – offen benannt.
+- **Reibung:** Die Bewertung meldete eine „fremde, nicht eingecheckte Änderung an `docs/logbuch.md`“ – das war der eigene `[SESSIONSTART]`-Eintrag dieser Session, noch nicht committet.
+
+### 2026-12-10 22:30 – [SESSIONSTART] 11.32 Figurenkarten als Figur importieren
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext. Kontextgröße nicht abfragbar (Regel „Sessiongröße“ entfällt).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
+- **Auftrag:** Eigentümer: SillyTavern/Chub-Karte wird erkannt, aber nur als Welt-Material übernommen (ADR-065). Mockup `mockup-11.32.html` (Projektordner `charakter-import/`) in vier Runden abgestimmt (Gast-Figur als Standard, Lorebook in die Figur, Weltregel nur auf Wahl, Eigenschaften einzeln verwerfen samt abhängigen Stellen, Bilder der Karte auf Wahl laden) und mit „freigabe“ abgenommen.
+- **STOPP Phasen-Wucherung:** 11.32 und die nötige Reflexion zur Reaktiv-Quote (8 / 10) brächten Phase 11 auf 33 Schritte, über die Schwelle 32 (`CLAUDE.md` Abschnitt 8, Kriterium 9). Vor dem Bau: Neuplanung, Vision-Abgleich, Pflichtfrage mit getrennter Instanz.
+
 ### 2026-12-10 19:20 – [GELÖST] 11.30 gebaut: Widersprüche einzeln entscheiden
 
 - **Gebaut:** Anfrage nennt je Widerspruch Thema, Satz im Eintrag und Aussage je Fassung; `api.flows.linking` liest sie als `conflicts` (Grundlage ergänzt, wenn die KI sie nicht nennt); Vorschau mit Auswahl je Widerspruch, markierten Stellen hinter dem Textfeld, Zähler und „Alle auf Vorschlag der KI zurück“.

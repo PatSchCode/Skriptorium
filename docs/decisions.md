@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-12-10 (ADR-001 bis ADR-135). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-10 (ADR-001 bis ADR-137). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -155,12 +155,14 @@ Stand 2026-12-10 (ADR-001 bis ADR-135). Aus welchem Schritt ein ADR stammt, steh
 | 133 | 2026-12-09 | Aktiv | REAKTIV | MODUL | Architektur | Kontext-Auswahl nach der Szene: feste Anteile (Kanon 35 %, Fundstellen 10 %), Rangfolge per Volltext ohne KI, feste Reihenfolge für den Cache (11.25, V.61) |
 | 134 | 2026-12-10 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Vorab-Denken je Modell einstellbar: Stufen aus dem Katalog, Feld `denken` in `system/modelle.md`, Zuschlag auf die Längengrenze (11.28) |
 | 135 | 2026-12-10 | Aktiv | REAKTIV | SCHNITTSTELLE | API | Widersprüche beim Zusammenführen einzeln entscheiden: Widersprüche mit Satz im Text und Aussage je Fassung, Auswahl in der Vorschau ohne weitere Anfrage (11.30) |
+| 136 | 2026-12-10 | Aktiv | STRATEGISCH | METHODIK | Pflichtfrage (STOPP Phasen-Wucherung) | Phase 11 gezielt klein umbauen: auslaufen lassen, Phase 12 mit 15 Schritten, Figurenkarten-Import in vier Teilen, Abruf fremder Quellen vorab entscheiden |
+| 137 | 2026-12-10 | Aktiv | ERKENNTNIS | SCHNITTSTELLE | API | Figurenkarte als Figur übernehmen: Karte in Teile zerlegen, Eigenschaften wählen und Abschnitten zuordnen, Gast-Figur in „Fremde Figuren“; ersetzt ADR-065 Regel 1 für Karten (12.3) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 7 / 10 (70 %) über ADR-126 bis ADR-135 – **über der Schwelle** (30 %); Reflexions-Schritt 11.31 vor dem Bau von 11.30 (Ergebnis dort). Reaktiv: ADR-135 (Widersprüche einzeln entscheiden, 11.30: Wunsch des Eigentümers nach 11.20/11.22; Erweiterung der Antwort des Zusammenführens in `api.flows.linking` und der Anfrage in `context.linking`, keine Modulgrenze berührt), ADR-134, ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-126 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-125 bis ADR-134 – **über der Schwelle** (30 %); Reflexions-Schritt 11.29 vor dem Bau von 11.28 (Ergebnis dort). Reaktiv: ADR-134 (Vorab-Denken je Modell, 11.28: Wunsch des Eigentümers nach dem Versuch 11.27; Feld in `system/modelle.md` und Erweiterung von `ModelCatalog`, keine Modulgrenze berührt), ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-125 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
+- **Aktueller Wert:** 7 / 10 (70 %) über ADR-128 bis ADR-137 – **über der Schwelle** (30 %). Reaktiv: ADR-129 bis ADR-135. Nicht reaktiv: ADR-128, ADR-136 (Pflichtfrage, strategisch) und ADR-137 (in der Neuplanung von Phase 12 vorgesehen – offen benannt: nicht als Kunstgriff, die Quote zu senken; inhaltlich ist der Import ein Wunsch des Eigentümers vom 2026-12-10). Die Reflexion zu dieser Überschreitung ist die Pflichtfrage selbst (ADR-136, Bewertung Befund 1: Wucherung aus Wünschen ohne Puffer, keine Modulgrenze verschoben); kein eigener Reflexions-Schritt. Vorheriger Wert: 7 / 10 (70 %) über ADR-126 bis ADR-135 – **über der Schwelle** (30 %); Reflexions-Schritt 11.31 vor dem Bau von 11.30 (Ergebnis dort). Reaktiv: ADR-135 (Widersprüche einzeln entscheiden, 11.30: Wunsch des Eigentümers nach 11.20/11.22; Erweiterung der Antwort des Zusammenführens in `api.flows.linking` und der Anfrage in `context.linking`, keine Modulgrenze berührt), ADR-134, ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-126 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-125 bis ADR-134 – **über der Schwelle** (30 %); Reflexions-Schritt 11.29 vor dem Bau von 11.28 (Ergebnis dort). Reaktiv: ADR-134 (Vorab-Denken je Modell, 11.28: Wunsch des Eigentümers nach dem Versuch 11.27; Feld in `system/modelle.md` und Erweiterung von `ModelCatalog`, keine Modulgrenze berührt), ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-125 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -3225,6 +3227,45 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Konfidenz zum Zeitpunkt:** hoch für Parser und Auswahl (Tests); mittel für die Einhaltung der Form durch die Modelle – Probe 2026-12-10 mit drei Fassungen: grok-4.6 und Gemma 4 31B lieferten die Form, alle Sätze wörtlich im Text; Gemma ließ die Zeile der Grundlage weg (daher die Regel oben).
 - **Umkehrbarkeit:** billig – die Liste unter dem Text kehrt zurück, wenn `conflicts` leer bleibt.
 - **Konsequenzen:** Schritte 11.30 und Reflexion 11.31 angelegt (31 Schritte, Schwelle 32 unberührt). Reaktiv-Quote 7 / 10 (70 %).
+- **Abgeleitete Regel:** keine
+
+#### ADR-136: Pflichtfrage nach STOPP Phasen-Wucherung – Phase 11 gezielt klein umbauen, Phase 12 (2026-12-10)
+
+- **Datum:** 2026-12-10
+- **Entscheider:** Eigentümer (Entscheidungskarte: „Phase 12, Import in 4 Teilen“)
+- **Status:** Aktiv
+- **Tags:** `[STRATEGISCH]` `[METHODIK]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11) – STOPP nach `CLAUDE.md` Abschnitt 8 Kriterium 9: der Figurenkarten-Import (als 11.32 geplant) und die fällige Reflexion hätten 33 Schritte ergeben, Schwelle 32 (ursprünglich 16)
+- **Reifegrad-Wirkung:** keine
+- **Kategorie:** Pflichtfrage „Weiterbauen, umbauen oder neu aufsetzen“ (`CLAUDE.md` Abschnitt 12)
+- **Kontext:** Bewertung durch getrennte Instanz (Unteragent Sonnet ohne Gesprächsverlauf, nur lesend; `docs/research/bewertung-phase-11.md` mit Stellungnahme der bauenden KI): pytest 1.484 grün (99,54 %), vitest 731 grün, alle Modulkanten auf der Modul-Karte, keine Platzhalter; Wucherung überwiegend aus Wünschen des Eigentümers ohne Puffer, fünf Reflexionen ohne Umbau, 8 von 16 ursprünglichen Schritten nie begonnen; zwei große Dateien (`LinkAlign.tsx`, `canon/links.py`); Entscheidung über ausgehende Abrufe seit 2026-11-05 offen (V.44) und jetzt von zwei Schritten gebraucht.
+- **Optionen:** A gezielt klein umbauen, Phase 12 mit dem Import in vier Teilen (Empfehlung der Bewertung); B in Phase 11 weiterbauen, Überschreitung hinnehmen; C neu aufsetzen (ohne Begründung).
+- **Entscheidung:** A. Phase 11 läuft mit 11.18, 11.28, 11.30 aus; Abschluss und Archiv in 12.1. 11.9–11.15 → 12.7–12.13, 11.16 erledigt durch diese Planung, Landeplatz der verschobenen Wünsche 12.15. Phase 12 „Fremde Figuren, Quellen und Weltenbauer“ mit 15 Schritten (Schwelle mehr als 30). Der Import aus `mockup-11.32.html` wird 12.3 (Figur), 12.4 (Weltregel, Szenen), 12.5 (KI-Übertragung), 12.6 (Bilder von Adressen, erst nach der Grundsatzentscheidung 12.2 über ausgehende Abrufe). 12.3 beginnt parallel zu 12.1, weil 12.1 an Zügen des Eigentümers hängt.
+- **Vision-Frage, die entschied:** „Soll der Charakter-Import gleich als ein großer Schritt kommen, oder in Teilen, die du einzeln ausprobierst?“ → in Teilen.
+- **Konfidenz zum Zeitpunkt:** mittel bis hoch gegen den Neuaufbau, mittel für die Teilung (Analogie zu 11.19 und 11.20, kein Spike).
+- **Umkehrbarkeit:** billig – Planung und additive Schritte.
+- **Konsequenzen:** Fahrplan neu geordnet; Vision-Abgleich der Bewertung: kein Element verwaist, Landeplätze für V.21 und V.59 jetzt 12.15. Ein Wunsch-Puffer für Phase 12 wird in 12.1 mit dem Eigentümer geklärt.
+- **Abgeleitete Regel:** keine
+
+#### ADR-137: Figurenkarte als Figur übernehmen – Teile wählen, Gast-Figur (12.3)
+
+- **Datum:** 2026-12-10
+- **Entscheider:** Eigentümer (Mockup `mockup-11.32.html` in vier Runden abgestimmt und mit „freigabe“ abgenommen; Leitsatz: „fremde Figuren in meinen vorhandenen Welten verwenden …, ohne dass diese Figuren Auswirkungen auf die Welt haben. Und wenn, dann soll es nur optional sein.“)
+- **Status:** Aktiv
+- **Tags:** `[ERKENNTNIS]` `[SCHNITTSTELLE]` – in der Neuplanung von Phase 12 vorgesehen (ADR-136), daher nicht `[REAKTIV]`; offen benannt, dass der Anlass ein Wunsch des Eigentümers vom selben Tag ist
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 12, Schritt 12.3)
+- **Reifegrad-Wirkung:** keine – Erweiterung von `canon.importers.sillytavern` (ADR-065) und zwei additive Endpunkte
+- **Kategorie:** API (5: rein additiv – Feld `card` in der Antwort von `POST …/import/sillytavern`, neuer Endpunkt `POST …/import/sillytavern/figure`); ersetzt ADR-065 Regel 1 für Figurenkarten. Kein neues Datenmodell (die Sammlung „Fremde Figuren“ ist eine gewöhnliche Welt, angelegt über den vorhandenen Endpunkt), keine neue Abhängigkeit, keine Sicherheitswirkung (nichts wird geladen; das Porträt einer PNG-Karte geht über den vorhandenen Bild-Upload mit seiner Prüfung).
+- **Kontext:** ADR-065 übernahm eine Karte als eine englische Textmasse in einem Eintrag; Begrüßungen und Beispieldialoge wurden verworfen, Lorebook-Einträge ohne Kategorie mit den Notiz-Titeln der Karte.
+- **Entscheidung:**
+  - **Zerlegen (Server, `canon`):** Die Beschreibung wird an Zeilen der Form `Beschriftung: Text` (Beschriftung bis 40 Zeichen, ohne Satzzeichen) in Eigenschaften geteilt; Folgezeilen und Listenzeilen gehören zur vorigen; ein Absatz ohne Beschriftung wird eine eigene Eigenschaft, benannt nach seinen ersten Wörtern, im Abschnitt der vorigen. Abschnittsvorschlag nach Wortlisten (Aussehen, Wesen, Fähigkeiten, Geschichte, Beziehungen, Aliasse, sonst „Weiteres“). `personality` wird eine Eigenschaft im Wesen. Lorebook-Einträge, Begrüßungen (HTML entfernt, Bildadressen gemerkt), Beispieldialoge (an `<START>` geteilt) und Bildadressen (Feld `avatar`, Bilder in Begrüßungen und Notizen) kommen als Teile mit; `{{char}}` wird der Name.
+  - **Bauen (Server, `canon`):** Aus den gewählten Teilen entsteht genau ein Figureneintrag im Import-Format: Eigenschaften unter ihren Abschnitten, Lorebook (auf Wahl) als Abschnitt „Hintergrund“, Beispieldialoge (auf Wahl) als „Sprechproben“, `{{user}}` durch ein Wort des Autors (leer: bleibt). „Weiteres“, „Hintergrund“ und „Sprechproben“ sind freie Abschnitte nach der Abschnittsregel (Regel-003), nicht Teil der Vorlage.
+  - **Ziel (Oberfläche):** Standard „Als Gast-Figur“: Eintrag in die Welt „Fremde Figuren“ (angelegt, wenn es sie nicht gibt), in Geschichten über die vorhandenen Gast-Verbindungen (FR-017) einbindbar; wahlweise Figur einer gewählten Welt. Übernahme über die gewohnte Vorschau. Porträt einer PNG-Karte auf Wahl als Bild der Figur.
+  - Lorebook-Dateien ohne Karte werden weiter nach ADR-065 Regel 2 übersetzt.
+- **Vision-Frage, die entschied:** „Soll eine fremde Figur deine Welten verändern?“ → nein, nur auf ausdrückliche Wahl.
+- **Konfidenz zum Zeitpunkt:** hoch für Zerlegen und Bauen (Tests, echte Karte); mittel für die Abschnittsvorschläge bei Karten ohne Beschriftungen (dann landet alles in „Weiteres“ und ist von Hand zuzuordnen).
+- **Umkehrbarkeit:** billig – der alte Weg (Markdown ins Textfeld) bleibt für Lorebooks bestehen.
+- **Konsequenzen:** Schritt 12.3; Szenen, Weltregel, Übertragung und Bilder in 12.4–12.6.
 - **Abgeleitete Regel:** keine
 
 ---

@@ -2316,7 +2316,71 @@
         "Nicht übernommen (Chat-Zubehör): Szenario, Begrüßung, weitere Begrüßungen, Beispieldialoge, Notizen des Erstellers, Schlagwörter.",
         "1 Lorebook-Eintrag ist in SillyTavern abgeschaltet und fehlt.",
         "„{{user}}“ steht 1-mal im Text; bitte selbst passend umschreiben."
-      ]
+      ],
+      "card": {
+        "name": "Mira Ostwind",
+        "aliases": [],
+        "creator": "",
+        "traits": [
+          {
+            "label": "„Schmugglerin aus dem Hafenviertel, schmal, …“",
+            "text": "Schmugglerin aus dem Hafenviertel, schmal, mit Salzflecken auf dem Mantel. {{user}} schuldet ihr Geld.",
+            "section": "Weiteres",
+            "labelled": false
+          },
+          {
+            "label": "Herkunft",
+            "text": "Geboren auf einem Salzkahn.",
+            "section": "Geschichte",
+            "labelled": true
+          },
+          {
+            "label": "Personality",
+            "text": "Misstrauisch, schlagfertig, loyal zu wenigen. Mira Ostwind lacht selten.",
+            "section": "Wesen",
+            "labelled": true
+          },
+          {
+            "label": "Scenario",
+            "text": "{{user}} trifft Mira Ostwind nachts am Kai.",
+            "section": "Weiteres",
+            "labelled": true
+          }
+        ],
+        "lore": [
+          {
+            "name": "Die Rote Laterne",
+            "keys": ["Rote Laterne", "Laterne", "Hafenkneipe"],
+            "text": "Kneipe am Kai, in der Mira Ostwind ihre Geschäfte macht.\n​Kategorie: Ort"
+          },
+          {
+            "name": "Zollhaus",
+            "keys": ["Zoll Wache"],
+            "text": "```\nalter Aushang\n# Steuern\n```"
+          }
+        ],
+        "scenes": [
+          {
+            "text": "*Mira lehnt an einem Poller.* Du bist spät.",
+            "image": null
+          },
+          {
+            "text": "*Mira zählt Münzen.* Was willst du?",
+            "image": null
+          }
+        ],
+        "dialogs": [
+          "{{user}}: Hast du die Ware?\nMira Ostwind: Erst das Geld."
+        ],
+        "images": []
+      }
+    }
+  },
+  "buildCardFigure": {
+    "route": "POST /api/worlds/die-salzmark/import/sillytavern/figure",
+    "type": "{ markdown: string }",
+    "body": {
+      "markdown": "# Figuren\n\n## Mira Ostwind\nAliasse: Mira\n### Wesen\nLikes: Tee\n\n### Hintergrund\n#### Hafen\nEin Hafen.\n\n### Sprechproben\ndu: Hallo\n"
     }
   },
   "previewImport": {
