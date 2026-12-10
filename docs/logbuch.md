@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 16:00 – [GELÖST] V.62 Bedeutungssuche ausgewertet
+
+- **Läufe:** im Strang „Läufe Kontext-Budget“ (Commit 538bd3b), 2 × 9 Ketten, alle `stop`, 4,64 $. Qwen3 lief dreimal in HTTP 429 (Ratenlimit bei Nebius), jeweils beim Wiederholen erfolgreich; keine abgelehnte Einbettung bei beiden Modellen (je 394 Texte).
+- **Bewertung:** drei blinde Instanzen (Sonnet), Zuordnung `mapping-v62.json`, Saat 62. Gesamtnoten innerhalb der Spannweiten; Ollhafen-Proben Produktstand 26 E / 0 W, Qwen3 18 / 3, OpenAI 23 / 2.
+- **Ursache:** Mit Bedeutungsnähe kamen Kerbholz (2/3) und Hedda Moor (Qwen 1/3) in die Anfrage, das Brückenmahl fiel heraus (Qwen 0/3, OpenAI 1/3, Produkt 3/3) – dort die Widersprüche. Festes Kanon-Budget: hereinholen heißt verdrängen.
+- **Beobachtung:** Wechselnde Auswahl kostet Cache (Glimmergrund Qwen3 58 % → 38 %). Die alten Spike-Varianten in `auswahl.py` laufen nicht mehr auf main; Vergleiche auf dem Produktstand gegen `modell-grok-4.6` stellen.
+- **Empfehlung:** nicht übernehmen; umschriebene Bezüge besser über Aliasse am Eintrag. Bericht `docs/research/kontext-bedeutung.md`.
+
 ### 2026-12-10 15:10 – [SESSIONSTART] V.62 Bedeutungssuche (Embeddings) erproben
 
 - **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.

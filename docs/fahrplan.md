@@ -2035,7 +2035,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.62: Bedeutungssuche (Embeddings) zusätzlich zur Volltext-Auswahl
 
-- **Status:** 🟠 IN ARBEIT seit 2026-12-10 – Spike gebaut, Läufe stehen aus
+- **Status:** ✅ ERLEDIGT 2026-12-10 – Bericht `docs/research/kontext-bedeutung.md`: keine messbare Verbesserung; Kerbholz/Hedda teils gefunden, dafür Brückenmahl verdrängt (Ollhafen 2–3 Kanon-Widersprüche gegen 0); keine Ablehnung bei beiden Modellen; Empfehlung: nicht übernehmen, ADR-133 bleibt (Entscheidung des Eigentümers offen)
 - **Phasentyp-Kontext:** ERKUNDUNG
 - **Abhängigkeiten:** V.61, 11.25
 - **Freigabepflichtig:** Versuch nein (Spike, kein Produktcode); eine Übernahme ins Produkt ja – neue externe Abhängigkeit (Embedding-Dienst), gespeicherte Vektoren, Kanon-Texte an einen weiteren Anbieter (Kategorien 3, 4, 6)
@@ -2047,7 +2047,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Betroffene Module:** context
 - **Reifegrad-Wirkung:** keine (Spike)
 - **Artefakte:** Spike, Bericht
-- **Notizen:** Hypothese aus V.61: Die Fehlgriffe von A waren umschriebene Bezüge („die Alte am Leuchtfeuer“ = Hedda Moor, „Zollkasten“ = Kerbholz) – genau dort könnte Bedeutungsnähe helfen. Geschätzte Kosten ~5,5 $ (zwei Modelle × 9 Ketten); Einbetten selbst unter 1 Cent je Kette.
+- **Notizen:** Läufe 4,64 $ (Qwen3 2,40 $, OpenAI 2,24 $). Hypothese aus V.61: Die Fehlgriffe von A waren umschriebene Bezüge („die Alte am Leuchtfeuer“ = Hedda Moor, „Zollkasten“ = Kerbholz) – genau dort könnte Bedeutungsnähe helfen. Geschätzte Kosten ~5,5 $ (zwei Modelle × 9 Ketten); Einbetten selbst unter 1 Cent je Kette.
 
 #### V.61: Kontext-Auswahl nach der Szene statt nach Kategorie (Aufteilung des Budgets, Bedeutungsauswahl)
 
