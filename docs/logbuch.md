@@ -29,6 +29,10 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 17:20 – [GELÖST] V.62 Ablehnungstest an allen Kapiteln von „Phantom“
+
+- Eigentümer: „Ja“ zum vollständigen Test. 730 Kapitel-Stellen durch Qwen3 und OpenAI, je 730 angenommen und 0 abgelehnt. grok-4.6 und Gemma 4 haben je 11 von 11 Kapiteln fortgesetzt. Kosten 0,52 $; nur Zahlen ausgegeben, auf dem Server nichts verändert.
+
 ### 2026-12-10 17:05 – [GELÖST] V.62 Zahlen aus „Phantom“
 
 - Eigentümer: „alles“ → `phantom_zahlen.py` per Remote Control im Server-Container, nur lesend und nur Zahlen. Der Kanon (21 Einträge, ~8.100 Token) passt ganz in den Kanon-Anteil (9.545). Verwiesene Einträge unter den besten 5: Wortsuche 6/12, OpenAI 9/12. Keine Dubletten über 0,85. Schreiben: grok-4.6 und Gemma 4 je 6/6 ohne Ablehnung, 0,32 $.
