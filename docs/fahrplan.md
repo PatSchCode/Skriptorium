@@ -67,8 +67,8 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 12.1 | Phase 11 abschließen und Dokumente nachziehen | offen – nach 11.18, 11.28, 11.30 | KI |
 | ⚪ | 12.2 | Abruf fremder Quellen entscheiden (Bilder, Recherche) | offen | KI – Vorlage |
 | 🟠 | 12.3 | Figurenkarte als Figur übernehmen (Teil 1) | in Arbeit seit 2026-12-10 (ADR-137) | KI |
-| ⚪ | 12.4 | Lorebook als Weltregel, Szenen als Geschichten (Teil 2) | offen | KI |
-| ⚪ | 12.5 | KI-Übertragung ins Deutsche, abhängige Stellen (Teil 3) | offen | KI |
+| 🟠 | 12.4 | Lorebook als Weltregel, Szenen als Geschichten (Teil 2) | gebaut 2026-12-10, PR offen | KI |
+| 🟠 | 12.5 | KI-Übertragung ins Deutsche, abhängige Stellen (Teil 3) | gebaut 2026-12-10 (ADR-138), PR offen | KI |
 | ⚪ | 12.6 | Bilder der Karte von Adressen laden (Teil 4) | offen – nach 12.2 | KI |
 | ⚪ | 12.7 | Großansicht und Meldungen bei Bildern (aus 11.9) | offen | KI |
 | ⚪ | 12.8 | Obergrenze der Antwortlänge, neu gefasst (aus 11.10) | offen | KI |
@@ -824,7 +824,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 12.5: KI-Übertragung ins Deutsche und abhängige Stellen (Teil 3)
 
-- **Status:** ⚪ OFFEN
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-10) – freigegeben mit ADR-138 (eigene Aufgabe mit Ausweichmodell); gebaut und geprüft 2026-12-10 (Server, Oberfläche, Komponenten- und e2e-Test, Probe mit der Mikayla-Karte über grok-4.6, Bildschirmfotos `seite-12.5-*.png`); offen: Merge, Einspielen, Probe an zwei weiteren echten Karten (eine von drei erledigt), Ausweichmodell an einer echten Ablehnung
 - **Abhängigkeiten:** 12.3
 - **Freigabepflichtig:** ja – neue KI-Aufgabe, API additiv (5)
 - **Empfohlene Klasse:** Entscheidung – neue KI-Aufgabe.

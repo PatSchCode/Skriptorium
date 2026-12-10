@@ -29,6 +29,15 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 00:10 – [GELÖST] 12.5 KI-Übertragung und abhängige Stellen gebaut (Teil 3)
+
+- **Auftrag:** Eigentümer wählte auf der Entscheidungskarte „Eigene Aufgabe mit Ausweichmodell“ (ADR-138).
+- **Stand:** `context/card_transfer.py` baut je Kartenteil (Eigenschaften, Lorebook, Beispieldialoge, je Szene) eine Anfrage mit nummerierten Blöcken: übertragen ins Deutsche und/oder Stellen der verworfenen Eigenschaften entfernen; Antwort im Block ```` ```karte ````, `ENTFÄLLT` für Leeres. `api/flows/card_transfer.py` und `api/card_routes.py`: `POST …/import/sillytavern/transfer` und `…/transfer/estimate` (additiv), Verbrauch als `kartenuebertragung`, Modell der Aufgabe, sonst Weltenbau. Oberfläche: Abschnitt „Sprache“ (bei englischer Karte „Ins Deutsche übertragen“ vorgewählt, sonst „Englisch lassen“) mit Modell, Ausweichmodell und Kostenschätzung; nach dem Abwählen einer Eigenschaft die Wahl „Stellen mit entfernen“ / „Stellen lassen“. Der Lauf startet mit „Weiter zur Vorschau“, ein Teil nach dem anderen; ein abgelehnter Teil geht einmal an das Ausweichmodell, sonst bleibt er wie in der Karte und wird genannt. Bezahlte Antworten werden auf der Seite behalten, ein zweiter Klick fragt nur Geändertes. `FallbackSelect` aus `ChatImport.tsx` in eine eigene Datei gezogen.
+- **Abweichung vom Mockup:** Das Mockup zeigte nach dem Abwählen schon vorab, wo das Merkmal sonst vorkommt. Das bräuchte eine eigene Suchanfrage; stattdessen nennt die Seite nach dem Lauf, was entfallen ist und welche Szenen abgewählt wurden.
+- **Probe:** Mikayla-Karte mit grok-4.6, Lauf über die echte Seite: 3 Teile in 49 s, Schätzung 0,026–0,040 $. Nummerierung in allen Teilen gehalten, Maße metrisch („1,57 m“), Eigennamen geblieben, Beschriftungen übertragen; nach Abwahl von „futa“ entfielen alle vier Lorebook-Einträge, einer von vier Dialogen und „Fantasies“. Ein Probelauf direkt am Ablauf mit vier Teilen kostete 0,037 $.
+- **Prüfläufe:** pytest 1522 grün, Abdeckung 99 %; vitest 752 grün (7 neue), drei e2e-Tests zu Karten grün (einer neu); ruff, mypy, tsc, eslint, prettier grün. Bildschirmfotos 1280/390 vor und nach dem Lauf.
+- **Reibungen:** (1) Erste Teilgrenze 80.000 Zeichen hätte die Ausgabe (höchstens ca. 16.000 Token) gesprengt – jetzt 24.000 Zeichen je Teil, die Oberfläche teilt größere an Blockgrenzen. (2) `pytest --cov=<einzelnes Modul>` scheiterte in yaml beim Anmelden – nur mit der Gesamtabdeckung messen. (3) Route ohne KI-Anbieter muss 503 vor der Weltprüfung liefern (Test `test_without_provider`). (4) Settings-Test zählte elf Aufgaben, jetzt 13.
+
 ### 2026-12-10 23:55 – [GELÖST] 12.4 Weltregel und Szenen als Geschichten gebaut (Teil 2)
 
 - **Auftrag:** Eigentümer nach Merge von #263: „nicht einspielen, weiter bauen“.
