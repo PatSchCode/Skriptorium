@@ -2,8 +2,9 @@
 ADR-096).
 
 ``system/modelle.md`` holds two header fields: ``favoriten``, the list of model identifiers in
-the chosen order, and ``aufgaben``, the model each task starts with. Without the file the start
-favorites apply and no task has a model of its own.
+the chosen order, and ``aufgaben``, the model each task starts with. Since step 11.28 (ADR-134) a
+third field ``denken`` names the thinking level chosen per model. Without the file the start
+favorites apply, no task has a model of its own and every model thinks as preset.
 """
 
 import threading
@@ -111,6 +112,40 @@ class Favorites:
             saved = {task: wanted[task] for task in TASKS if task in wanted}
             self._write("aufgaben", saved)
         return saved
+
+    def thinking(self) -> dict[str, str]:
+        """The chosen thinking level per model; a model without one is missing (ADR-134).
+
+        Raises:
+            InvalidInput: The file is broken.
+        """
+        items = self._header().get("denken", {})
+        if not isinstance(items, dict) or not all(
+            isinstance(model, str) and isinstance(level, str) for model, level in items.items()
+        ):
+            raise InvalidInput(f"{PATH}: Feld 'denken' muss Kennungen Stufen zuordnen")
+        return dict(items)
+
+    def thinking_of(self, model: str) -> str | None:
+        """The chosen level of ``model``; ``None`` for the preset or a broken file."""
+        try:
+            return self.thinking().get(model)
+        except InvalidInput:
+            return None
+
+    def set_thinking(self, model: str, level: str | None) -> dict[str, str]:
+        """Save ``level`` for ``model``; ``None`` returns it to the preset.
+
+        The caller checks that the model offers the level.
+        """
+        with self._lock:
+            levels = self.thinking()
+            if level is None:
+                levels.pop(model, None)
+            else:
+                levels[model] = level
+            self._write("denken", levels)
+        return levels
 
     def preset(self, task: Task, selectable: Container[str], fallback: str) -> str:
         """The model ``task`` starts with: the saved one if ``selectable``, else ``fallback``.

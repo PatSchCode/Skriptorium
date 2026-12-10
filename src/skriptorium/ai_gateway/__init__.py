@@ -3,7 +3,7 @@
 Knows messages, models and tokens - no worlds, canon or stories.
 """
 
-from skriptorium.ai_gateway.catalog import CatalogModel, ModelCatalog
+from skriptorium.ai_gateway.catalog import CatalogModel, ModelCatalog, ThinkingChoice
 from skriptorium.ai_gateway.errors import (
     GatewayError,
     InvalidRequest,
@@ -65,6 +65,7 @@ __all__ = [
     "Source",
     "StreamEvent",
     "TextChunk",
+    "ThinkingChoice",
     "Usage",
     "config_for",
 ]

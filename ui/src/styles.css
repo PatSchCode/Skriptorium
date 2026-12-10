@@ -3412,3 +3412,70 @@ input.chapter-title {
     grid-column: 2 / -1;
   }
 }
+
+/* Settings: thinking per model (step 11.28, ADR-134) – rows like "Modell je Aufgabe"; levels as
+   chips that wrap on phones, a switch for models without levels, a hint after raising a level. */
+.thinking-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.thinking-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thinking-switch input[role="switch"] {
+  appearance: none;
+  position: relative;
+  width: 2.4rem;
+  height: 1.4rem;
+  margin: 0;
+  border-radius: 0.7rem;
+  background: var(--field-line);
+  cursor: pointer;
+}
+
+.thinking-switch input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: left 0.15s;
+}
+
+.thinking-switch input[role="switch"]:checked {
+  background: var(--accent);
+}
+
+.thinking-switch input[role="switch"]:checked::before {
+  left: 1.2rem;
+}
+
+.thinking-switch input[role="switch"]:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.thinking-row .note,
+.thinking-hint {
+  font-size: 0.85rem;
+}
+
+.thinking-hint {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+}
+
+/* Below the model while writing: the level in force and a link to change it. */
+.thinking-level {
+  white-space: nowrap;
+}

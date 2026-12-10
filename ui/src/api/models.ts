@@ -102,7 +102,18 @@ export interface CatalogModel {
   checked: boolean;
   /** Accepts images, for "Von der KI beschreiben lassen" (step 7.13). */
   reads_images: boolean;
+  /**
+   * Thinking (step 11.28, ADR-134): levels to choose from, low to high (empty: nothing to
+   * choose), the level in force (`null`: the model does not think) and the preset level.
+   */
+  thinking_levels: ThinkingLevel[];
+  thinking_level: ThinkingLevel | null;
+  thinking_preset: ThinkingLevel | null;
 }
+
+/** A thinking level as the server names it: "off", "on" or one of OpenRouter's efforts. */
+export type ThinkingLevel =
+  "off" | "on" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
 
 /** The tasks that start with a model of their own (step 9.7, ADR-096). */
 export type ModelTask =
@@ -141,6 +152,12 @@ export const modelsApi = {
     }) as Promise<ModelList>,
   setTaskModels: (tasks: TaskModels) =>
     request("PUT", "/api/models/aufgaben", { tasks }) as Promise<ModelList>,
+  /** `level` `null`: back to the preset (ADR-134). */
+  setThinking: (model: string, level: ThinkingLevel | null) =>
+    request("PUT", "/api/models/denken", {
+      model,
+      level,
+    }) as Promise<ModelList>,
   usage: () => request("GET", "/api/usage") as Promise<MonthUsage>,
   /** `month` `null`: all months. */
   usageStats: (month: string | null) =>

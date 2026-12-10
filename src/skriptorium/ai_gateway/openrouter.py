@@ -15,6 +15,7 @@ import re
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Final
 
 import httpx2
@@ -25,7 +26,7 @@ from skriptorium.ai_gateway.errors import (
     ProviderUnavailable,
     RateLimited,
 )
-from skriptorium.ai_gateway.models import DEFAULT_MODELS, ModelConfig, config_for
+from skriptorium.ai_gateway.models import DEFAULT_MODELS, ModelConfig, config_for, level_of
 from skriptorium.ai_gateway.provider import (
     Completed,
     CompletionRequest,
@@ -233,13 +234,30 @@ def _message(message: Message) -> dict[str, object]:
     return {"role": message.role, "content": parts}
 
 
+# Room for thinking on top of the caller's limit (step 11.28, ADR-134): ``max_tokens`` counts
+# thinking and text together, so without it a small task could end before any text. Only the
+# tokens actually produced are billed.
+THINKING_ROOM: Final[Mapping[str, int]] = MappingProxyType(
+    {"minimal": 1024, "low": 2048, "on": 4096, "medium": 4096, "high": 8192, "xhigh": 16384}
+)
+_MOST_ROOM: Final = 16384
+
+
+def thinking_room(reasoning: Mapping[str, object]) -> int:
+    """Tokens added to ``max_tokens`` for the thinking of ``reasoning``; 0 when it is off."""
+    level = level_of(reasoning)
+    if level == "off":
+        return 0
+    return THINKING_ROOM.get(level, _MOST_ROOM)
+
+
 def _payload(request: CompletionRequest, config: ModelConfig) -> dict[str, object]:
     """Request body; reasoning and exclusions come from the model configuration."""
     payload: dict[str, object] = {
         "model": request.model,
         "messages": [_message(m) for m in request.messages],
         "stream": True,
-        "max_tokens": request.max_tokens,
+        "max_tokens": request.max_tokens + thinking_room(config.reasoning),
         "temperature": request.temperature,
         "usage": {"include": True},
         "reasoning": dict(config.reasoning),
