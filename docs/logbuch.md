@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 10:00 – [GELÖST] 11.25 eingespielt und am Server geprobt
+
+- **Einspielen:** `a7cfd1d` (mit 11.22 Kopieren) auf „ja“ des Eigentümers; Container healthy, `/api/health` 200 von außen, altes Image als `skriptorium:vorher`. Reibung: der Mac ging zweimal offline, die SSH-Verbindung brach im Bau ab; Bau und Start liefen auf dem Server trotzdem durch – Stand nachgesehen statt neu begonnen.
+- **Probe ohne KI:** größte Welt (149 Einträge), Kapitel 1 einer Geschichte, Anweisung nennt einen Ort ohne `@`: 31 Einträge in der Auffüllung (9.600 Token), der genannte Ort darunter; Anfrage 29.780 Token geschätzt. Keine Fundstellen – die Geschichte hat nur ein Kapitel. Die Einträge stehen wie vorgesehen in Kategorie-Reihenfolge (ADR-133, Cache), nicht in Rang-Reihenfolge.
+
 ### 2026-12-10 01:00 – [GELÖST] 11.25 gebaut: Kontext-Auswahl nach der Szene (ADR-133)
 
 - **Anlass:** Eigentümer wählte „A einbauen“ (Auswahlkarte nach dem Bericht V.61).
