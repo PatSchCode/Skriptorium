@@ -12,7 +12,7 @@
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.22 Eintrag in andere Welten kopieren, Abgleich vereinfachen (ADR-132) – gebaut nach Abnahme des Mockups, Code-PR offen, Merge auf „merge“ des Eigentümers, danach Probe; schließt 11.20 (ADR-131, gemergt #249) ab. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
-- **Nächster Schritt:** 11.25 Auswahl nach der Szene bauen (ADR-133), 30k bleibt (Eigentümer 2026-12-09); 11.22 mergen (auf „merge“), einspielen und proben, damit 11.20 und 11.22 abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** 11.22 mergen (auf „merge“), einspielen und proben, damit 11.20 und 11.22 abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -52,7 +52,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 11.22 | Eintrag in andere Welten kopieren, Abgleich vereinfachen | gebaut nach Abnahme des Mockups, Code-PR (ADR-132) | du: „merge“, danach proben |
 | ✅ | 11.23 | Reflexion zur Reaktiv-Quote (5/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 | ✅ | 11.24 | Kontext-Budget 30k/40k/50k erproben (Spike) | erledigt 2026-12-09 (keine Wirkung, 30k bleibt) | – |
-| 🟠 | 11.25 | Kontext-Auswahl nach der Szene | gemergt #253 (ADR-133) | du: „a7cfd1d einspielen“ |
+| ✅ | 11.25 | Kontext-Auswahl nach der Szene | erledigt 2026-12-10 (ADR-133, #253, eingespielt `a7cfd1d`) | – |
 | ✅ | 11.26 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 
 **Querschnitt (offen):**
@@ -617,7 +617,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.25: Kontext-Auswahl nach der Szene (ADR-133)
 
-- **Status:** 🟠 IN ARBEIT – gebaut und auf „Merge“ des Eigentümers gemergt 2026-12-10 (#253, `a7cfd1d`, CI 4/4 grün); offen: Einspielen auf Freigabe des Eigentümers, danach erledigt
+- **Status:** ✅ ERLEDIGT 2026-12-10 – gemergt auf „Merge“ des Eigentümers (#253, `a7cfd1d`, CI 4/4 grün), eingespielt auf sein „ja“ (healthy, `/api/health` 200); Probe am Server ohne KI: in der größten Welt (149 Einträge) kamen 31 Einträge in die Anfrage, darunter der in der Anweisung ohne `@` genannte Ort
 - **Phasentyp-Kontext:** UMSETZUNG – reaktiv (ADR-133), Ergebnis der Erkundung V.61
 - **Abhängigkeiten:** 11.24, V.61, 11.26
 - **Freigabepflichtig:** ja – erteilt (ADR-133)
