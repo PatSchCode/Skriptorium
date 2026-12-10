@@ -52,7 +52,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 11.22 | Eintrag in andere Welten kopieren, Abgleich vereinfachen | gebaut nach Abnahme des Mockups, Code-PR (ADR-132) | du: „merge“, danach proben |
 | ✅ | 11.23 | Reflexion zur Reaktiv-Quote (5/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 | ✅ | 11.24 | Kontext-Budget 30k/40k/50k erproben (Spike) | erledigt 2026-12-09 (keine Wirkung, 30k bleibt) | – |
-| 🔵 | 11.25 | Kontext-Auswahl nach der Szene | in Arbeit (ADR-133) | KI: bauen, PR |
+| 🟠 | 11.25 | Kontext-Auswahl nach der Szene | gemergt #253 (ADR-133) | du: „a7cfd1d einspielen“ |
 | ✅ | 11.26 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 
 **Querschnitt (offen):**
@@ -617,7 +617,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.25: Kontext-Auswahl nach der Szene (ADR-133)
 
-- **Status:** 🔵 IN ARBEIT – Eigentümer 2026-12-09: „A einbauen“
+- **Status:** 🟠 IN ARBEIT – gebaut und auf „Merge“ des Eigentümers gemergt 2026-12-10 (#253, `a7cfd1d`, CI 4/4 grün); offen: Einspielen auf Freigabe des Eigentümers, danach erledigt
 - **Phasentyp-Kontext:** UMSETZUNG – reaktiv (ADR-133), Ergebnis der Erkundung V.61
 - **Abhängigkeiten:** 11.24, V.61, 11.26
 - **Freigabepflichtig:** ja – erteilt (ADR-133)
