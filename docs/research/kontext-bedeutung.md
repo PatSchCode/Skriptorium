@@ -61,7 +61,9 @@ Einbetten selbst: Qwen3 unter 0,1 Cent je Kette, OpenAI rund 0,5 Cent je Kette i
 | abgelehnt | 0 | 0 |
 | Fehler unterwegs | 3 × HTTP 429 (Ratenlimit des Anbieters, beim Wiederholen erfolgreich) | 0 |
 
-Keines der beiden Modelle hat einen Text verweigert. Einschränkung: Die Testwelten enthalten Tod, Trauer und Verbrechen, aber nichts so Heikles wie die echten Geschichten des Eigentümers (an denen grok-4.7 scheitert). Eine Aussage über diese Texte bräuchte einen Lauf mit ihnen, und dafür gingen sie an einen weiteren Anbieter.
+Keines der beiden Modelle hat einen Text verweigert.
+
+**Echter Kanon (Welt „Phantom“, 2026-12-10, auf Wunsch des Eigentümers):** Das Skript `spikes/kontext-budget/ablehnung_echt.py` lief im Server-Container und gab nur Zahlen aus, die Texte hat niemand gelesen. Ergebnis: 22 Texte (Weltbeschreibung und Einträge), bei beiden Modellen 22 angenommen, 0 abgelehnt, keine Fehlercodes. Kosten: Qwen3 0,00008 $, OpenAI 0,00102 $.
 
 ## Empfehlung
 

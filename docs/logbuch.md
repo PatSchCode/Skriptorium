@@ -29,6 +29,10 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 16:20 – [GELÖST] V.62 Ablehnungstest mit echtem Kanon
+
+- Eigentümer: Test mit der Welt „Phantom“, die Texte darf niemand lesen. Skript `ablehnung_echt.py` (nur Zahlen) per Remote Control im Server-Container, rein lesend: 22 Texte, beide Modelle 22 angenommen, 0 abgelehnt, keine Fehlercodes.
+
 ### 2026-12-10 16:00 – [GELÖST] V.62 Bedeutungssuche ausgewertet
 
 - **Läufe:** im Strang „Läufe Kontext-Budget“ (Commit 538bd3b), 2 × 9 Ketten, alle `stop`, 4,64 $. Qwen3 lief dreimal in HTTP 429 (Ratenlimit bei Nebius), jeweils beim Wiederholen erfolgreich; keine abgelehnte Einbettung bei beiden Modellen (je 394 Texte).
