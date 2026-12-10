@@ -36,7 +36,7 @@ import re
 import struct
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Final, Protocol
+from typing import Final, Literal, Protocol
 
 from skriptorium.canon.categories import CATEGORIES, Category, category_for
 from skriptorium.canon.sections import NATURE, take_section
@@ -75,12 +75,72 @@ _LOREBOOK_GROUP: Final = "Aus SillyTavern"
 _EXTENSION: Final = "skriptorium"
 
 
+TraitSection = Literal[
+    "Aliasse", "Aussehen", "Wesen", "Fähigkeiten", "Geschichte", "Beziehungen", "Weiteres"
+]
+"""Where a property of a card goes (step 12.3, ADR-137): a section of the figure, or its
+aliases. "Weiteres" is a free section after the fixed ones (rule 003)."""
+
+
+@dataclass(frozen=True)
+class CardTrait:
+    """One property of a card's description: its label as written (or its first words when it
+    has none), its text and the proposed section."""
+
+    label: str
+    text: str
+    section: TraitSection
+    labelled: bool
+
+
+@dataclass(frozen=True)
+class CardLore:
+    """One lorebook entry of a card: its name, its trigger words and its text."""
+
+    name: str
+    keys: tuple[str, ...]
+    text: str
+
+
+@dataclass(frozen=True)
+class CardScene:
+    """One greeting of a card as a scene: text without HTML, the address of its image."""
+
+    text: str
+    image: str | None
+
+
+@dataclass(frozen=True)
+class CardImage:
+    """An image the card points to: its address and where it stands."""
+
+    url: str
+    kind: Literal["portrait", "scene", "notes"]
+
+
+@dataclass(frozen=True)
+class CharacterCard:
+    """A character card cut into parts the author can choose from (step 12.3, ADR-137)."""
+
+    name: str
+    aliases: tuple[str, ...]
+    creator: str
+    traits: tuple[CardTrait, ...]
+    lore: tuple[CardLore, ...]
+    scenes: tuple[CardScene, ...]
+    dialogs: tuple[str, ...]
+    images: tuple[CardImage, ...]
+
+
 @dataclass(frozen=True)
 class TranslatedMaterial:
     """Markdown for the import field and what was left out, in words for the author."""
 
     markdown: str
     not_taken_over: tuple[str, ...]
+    # The parts of a character card, for the page that takes it over as a figure (step 12.3,
+    # ADR-137); ``None`` for a lorebook.
+    card: CharacterCard | None = None
 
 
 @dataclass(frozen=True)
@@ -266,10 +326,11 @@ def _entry_markdown(entry: _Entry) -> str:
     return "\n".join(lines)
 
 
-def _protect(text: str) -> str:
-    """Text that the import keeps inside its entry (see module docstring)."""
+def _protect(text: str, top: int = 3) -> str:
+    """Text that the import keeps inside its entry (see module docstring); its highest heading
+    lands on level ``top`` at the least."""
     lines = text.replace("\r\n", "\n").split("\n")
-    shift = max(0, 3 - min(_heading_levels(lines), default=3))
+    shift = max(0, top - min(_heading_levels(lines), default=top))
     out: list[str] = []
     in_fence = False
     for line in lines:

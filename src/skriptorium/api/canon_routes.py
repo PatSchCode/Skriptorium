@@ -21,13 +21,17 @@ from skriptorium.api.image_routes import ImageOriginIn, ImageOriginOut, origin_f
 from skriptorium.canon import (
     MAX_MARKERS_PER_MAP,
     CanonEntry,
+    CardLore,
     Category,
+    FigurePart,
     ImportPreview,
     ImportResult,
     InvalidInput,
     MapMarker,
+    TraitSection,
     TranslatedMaterial,
     World,
+    figure_markdown,
 )
 from skriptorium.storage import MAX_IMAGE_BYTES, MAX_MAP_BYTES
 
@@ -88,6 +92,43 @@ class SillyTavernFile(BaseModel):
     """A SillyTavern card (PNG or JSON) or lorebook (JSON), base64-encoded."""
 
     content: Annotated[str, Field(max_length=_MAX_BASE64)]
+
+
+_Text = Annotated[str, Field(max_length=40_000)]
+_Label = Annotated[str, Field(max_length=200)]
+
+
+class FigureTraitIn(BaseModel):
+    """A chosen property of a character card (step 12.3, ADR-137)."""
+
+    label: _Label
+    text: _Text
+    section: TraitSection
+    labelled: bool = True
+
+
+class FigureLoreIn(BaseModel):
+    """A lorebook entry of a card that goes into the figure as background."""
+
+    name: _Label
+    text: _Text
+
+
+class FigureIn(BaseModel):
+    """The chosen parts of a character card, to be built into one figure entry."""
+
+    name: Annotated[str, Field(min_length=1, max_length=200)]
+    aliases: Annotated[list[_Label], Field(max_length=50)] = []
+    traits: Annotated[list[FigureTraitIn], Field(max_length=400)] = []
+    lore: Annotated[list[FigureLoreIn], Field(max_length=400)] = []
+    dialogs: Annotated[list[_Text], Field(max_length=400)] = []
+    user_word: _Label = ""
+
+
+class FigureOut(BaseModel):
+    """One figure entry in the import format, for the usual preview."""
+
+    markdown: str
 
 
 class ImageFile(BaseModel):
@@ -342,6 +383,21 @@ def translate_sillytavern(
 ) -> TranslatedMaterial:
     """Import Markdown from a SillyTavern file (ADR-065), for the import field; stores nothing."""
     return found.canon.translate_sillytavern(world_id, _decoded(body.content))
+
+
+@router.post("/{world_id}/import/sillytavern/figure")
+def build_card_figure(world_id: str, body: FigureIn, found: ServicesDep) -> FigureOut:
+    """One figure entry from the chosen parts of a card (step 12.3, ADR-137); stores nothing."""
+    found.canon.get_world(world_id)
+    markdown = figure_markdown(
+        body.name,
+        body.aliases,
+        [FigurePart(t.label, t.text, t.section, t.labelled) for t in body.traits],
+        [CardLore(entry.name, (), entry.text) for entry in body.lore],
+        body.dialogs,
+        body.user_word,
+    )
+    return FigureOut(markdown=markdown)
 
 
 @router.post("/{world_id}/import")

@@ -13,8 +13,8 @@ from skriptorium.canon.importers import (
     group_proposals,
     lorebook_for,
     parse_markdown,
+    read_card_file,
     read_typingmind,
-    translate_sillytavern,
 )
 from skriptorium.canon.models import ImportItem, ImportPreview, ImportResult
 from skriptorium.canon.validation import checked_category
@@ -33,7 +33,7 @@ class ImportStore:
     def translate_sillytavern(self, world_id: str, data: bytes) -> TranslatedMaterial:
         """Import Markdown from a SillyTavern card or lorebook; nothing is stored."""
         self._worlds.get_world(world_id)
-        return translate_sillytavern(data)
+        return read_card_file(data)
 
     def read_typingmind(self, world_id: str, data: bytes) -> ChatExport:
         """The chats of a TypingMind export (ADR-130); nothing is stored."""
