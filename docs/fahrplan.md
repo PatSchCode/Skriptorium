@@ -2033,9 +2033,25 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
 
+#### V.63: Bedeutungssuche erneut prüfen, wenn der Kanon einer echten Welt nicht mehr ins Budget passt
+
+- **Status:** ⚪ OFFEN – ausgelöst, sobald der Kanon einer echten Welt den Kanon-Anteil von 30k (9.545 Token) übersteigt
+- **Phasentyp-Kontext:** ERKUNDUNG
+- **Abhängigkeiten:** V.62
+- **Freigabepflichtig:** Versuch nein; Übernahme ja (Kategorien 3, 4, 6)
+- **Empfohlene Klasse:** Entscheidung – Vorbereitung einer Architekturfrage im Kernverfahren.
+- **Eingangskriterien:** Größe einer echten Welt über dem Kanon-Anteil (Zählung mit `spikes/kontext-budget/phantom_zahlen.py`, nur Zahlen)
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Versuch wie V.62 mit OpenAI Text Embedding 3 Large an dieser Welt, ohne dass jemand die Texte liest (Vorgabe des Eigentümers).
+- **Akzeptanzkriterien:** Bericht mit Wirkung außerhalb der Spannweite, Kosten, Ablehnungen.
+- **Betroffene Module:** context
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Spike, Bericht
+- **Notizen:** V.62 an „Phantom“: Am echten Kanon fand die Bedeutungssuche mehr Verwandtes (OpenAI 9/12 gegen Wortsuche 6/12 unter den besten 5), aber der ganze Kanon passt dort ins Budget.
+
 #### V.62: Bedeutungssuche (Embeddings) zusätzlich zur Volltext-Auswahl
 
-- **Status:** ✅ ERLEDIGT 2026-12-10 – Bericht `docs/research/kontext-bedeutung.md`: keine messbare Verbesserung; Kerbholz/Hedda teils gefunden, dafür Brückenmahl verdrängt (Ollhafen 2–3 Kanon-Widersprüche gegen 0); keine Ablehnung bei beiden Modellen; Empfehlung: nicht übernehmen, ADR-133 bleibt (Entscheidung des Eigentümers offen)
+- **Status:** ✅ ERLEDIGT 2026-12-10 – Bericht `docs/research/kontext-bedeutung.md`: keine messbare Verbesserung; Kerbholz/Hedda teils gefunden, dafür Brückenmahl verdrängt (Ollhafen 2–3 Kanon-Widersprüche gegen 0); keine Ablehnung bei beiden Modellen; Eigentümer 2026-12-10: „Nicht übernehmen“ – ADR-133 bleibt; erneute Prüfung als V.63
 - **Phasentyp-Kontext:** ERKUNDUNG
 - **Abhängigkeiten:** V.61, 11.25
 - **Freigabepflichtig:** Versuch nein (Spike, kein Produktcode); eine Übernahme ins Produkt ja – neue externe Abhängigkeit (Embedding-Dienst), gespeicherte Vektoren, Kanon-Texte an einen weiteren Anbieter (Kategorien 3, 4, 6)
