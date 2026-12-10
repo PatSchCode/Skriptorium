@@ -29,11 +29,23 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 12:05 – [ADR-ANGELEGT] ADR-134: Vorab-Denken je Modell (11.28); Reflexion 11.29
+
+- **Anlass:** Eigentümer: „Thinking sollte für alle Modelle per Schalter oder Regler einstellbar sein“. Mockup `mockup-11.28.html` (Projektordner `vorab-denken/`) mit Wahlkarte; der Eigentümer schrieb „Freigabe“ zum Mockup, die Karte blieb ungedrückt – als empfohlene Wahl „Je Modell, für alle Aufgaben“ gelesen.
+- **Katalog (2026-12-10):** 474 Modelle; `reasoning.supported_efforts` von `minimal` bis `max`, `none` = abschaltbar; grok-4.6 Pflicht mit low–xhigh, qwen3.8-max Pflicht mit minimal–xhigh, Gemma 4 nur an/aus; ca. 104 Modelle ohne Denken.
+- **Messung (0,13 $):** grok-4.6 erstes Textstück low 2–3 s, medium 5–15 s, high 5–24 s, xhigh 3–33 s (110–1.500 Denk-Token, große Streuung); Gemma 31B an 12–24 s statt 0,5 s (~700 Denk-Token). **Reibung/Fund:** `max_tokens` schließt Denk-Token ein – Gemma an mit 600 Token ohne Text, grok high mit 600 abgeschnitten → Zuschlag auf die Längengrenze in ADR-134.
+- **Reaktiv-Quote:** 6 / 10 (ADR-125 bis ADR-134), über der Schwelle; Reflexion 11.29: kein Umbau.
+
 ### 2026-12-10 11:45 – [GELÖST] 11.27 Folgelauf: Gemma 4 31B mit Vorab-Denken
 
 - **Anlass:** Frage des Eigentümers, ob Vorab-Denken bei Gemma wirkt; Recherche ohne belastbare Antwort, Folgelauf auf sein „Ja“.
 - **Reibung:** Erster Probelauf lief ohne Denken (343 Ausgabe-Token für 228 Wörter) – `OpenRouterProvider` liest die Reasoning-Einstellung aus der eigenen Modellreihenfolge, nicht aus der von `prepare_request`. Im Spike beide übergeben; danach ca. 2.400–2.800 Denk-Token je Schritt.
 - **Ergebnis:** Ollhafen mit Denken 2,33 und 0 Kanon-Widersprüche (grok-4.6 3,50 / 0, Gemma ohne Denken 3,83 / 3); Salzmark und Glimmergrund weiter unter grok-4.6; Genre 15,0 gegen 22,0 Punkte. Erstes Textstück ca. 20 s. Bewerter-Streuung bei identischen Ketten bis eine Note (erste gegen zweite Runde). Empfehlung unverändert. Ca. 0,20 $.
+
+### 2026-12-10 11:40 – [SESSIONSTART] 11.28 Vorab-Denken je Modell
+
+- **Modell:** Opus 5.5 (Entscheidungs-Klasse), Quelle Systemkontext; keine Sitzungsabfrage verfügbar, Kontextgröße nicht feststellbar (Regel „Sessiongröße“ entfällt).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
 
 ### 2026-12-10 11:30 – [SESSIONENDE] 11.27 Gemma 4 ausgewertet
 

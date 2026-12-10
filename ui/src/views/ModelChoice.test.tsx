@@ -243,6 +243,9 @@ const CATALOG = [
     name: "SpaceXAI: Grok 4.6",
     thinking: "vor",
     checked: true,
+    thinking_levels: ["low", "medium", "high", "xhigh"],
+    thinking_level: "low",
+    thinking_preset: "low",
   }),
   catalogModel("deepseek/deepseek-v3.2", {
     name: "DeepSeek: DeepSeek V3.2",
@@ -316,7 +319,8 @@ describe("model catalog and favorites (step 5.12, ADR-055)", () => {
       "deepseek/deepseek-v3.2",
     ]);
     expect(within(dialog).getByText("denkt lange")).toBeDefined();
-    expect(within(dialog).getByText("denkt vor")).toBeDefined();
+    // Since step 11.28 (ADR-134) the badge names the level in force instead of "denkt vor".
+    expect(within(dialog).getByText("denkt: niedrig")).toBeDefined();
     expect(within(dialog).getByText("geprüft")).toBeDefined();
     expect(within(dialog).getByText("0,8 ct")).toBeDefined();
     expect(

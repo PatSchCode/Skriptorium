@@ -125,6 +125,9 @@ def create_app(
     canon = CanonService(store)
     manuscript = ManuscriptService(store)
     catalog = catalog or ModelCatalog()
+    favorites = Favorites(store)
+    # The thinking level chosen per model applies to every request (step 11.28, ADR-134).
+    catalog.use_thinking(favorites.thinking_of)
     provider = (provider_factory or _provider_from_environment)(catalog)
     image_catalog = image_catalog or ImageCatalog()
     images = (image_provider_factory or _images_from_environment)(image_catalog)
@@ -152,7 +155,7 @@ def create_app(
         provider=provider,
         usage=UsageLog(store, now),
         catalog=catalog,
-        favorites=Favorites(store),
+        favorites=favorites,
         image_catalog=image_catalog,
         images=images,
         image_recipes=ImageRecipes(store),

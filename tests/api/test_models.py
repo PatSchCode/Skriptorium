@@ -37,6 +37,9 @@ def test_model_list_has_start_favorites_and_catalog(logged_in: TestClient) -> No
         "thinking": "vor",
         "checked": True,
         "reads_images": True,
+        "thinking_levels": ["low", "medium", "high"],
+        "thinking_level": "low",
+        "thinking_preset": "low",
     }
     deepseek, gpt = body["catalog"][0], body["catalog"][1]
     assert deepseek["reads_images"] is False

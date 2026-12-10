@@ -10,6 +10,7 @@ import { optionLabel, shortName } from "../models";
 import { useLoad } from "../useLoad";
 import { ErrorText } from "./Common";
 import { ModelManager } from "./ModelManager";
+import { ThinkingSettings } from "./ThinkingSettings";
 import { RecipeSettings } from "./RecipeSettings";
 
 /** Which models a task can take: text models, text models that read images, image models. */
@@ -181,6 +182,9 @@ export function Settings() {
           Jede Änderung wird sofort gespeichert und gilt auf allen Geräten.
         </p>
       </section>
+      {list !== undefined && (
+        <ThinkingSettings list={list} onChange={setSavedList} />
+      )}
       {imageList !== undefined && (
         <RecipeSettings
           models={

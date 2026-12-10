@@ -1574,7 +1574,10 @@
           "moderated": false,
           "thinking": null,
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["off", "on"],
+          "thinking_level": "off",
+          "thinking_preset": "off"
         },
         {
           "id": "openai/gpt-5",
@@ -1587,7 +1590,10 @@
           "moderated": true,
           "thinking": "vor",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["minimal", "low", "high"],
+          "thinking_level": "minimal",
+          "thinking_preset": "minimal"
         },
         {
           "id": "x-ai/grok-4.6",
@@ -1600,7 +1606,10 @@
           "moderated": false,
           "thinking": "vor",
           "checked": true,
-          "reads_images": true
+          "reads_images": true,
+          "thinking_levels": ["low", "medium", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         },
         {
           "id": "x-ai/grok-4.7",
@@ -1613,7 +1622,10 @@
           "moderated": false,
           "thinking": "lange",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["low", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         }
       ],
       "catalog_available": true
@@ -1651,7 +1663,10 @@
           "moderated": false,
           "thinking": null,
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["off", "on"],
+          "thinking_level": "off",
+          "thinking_preset": "off"
         },
         {
           "id": "openai/gpt-5",
@@ -1664,7 +1679,10 @@
           "moderated": true,
           "thinking": "vor",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["minimal", "low", "high"],
+          "thinking_level": "minimal",
+          "thinking_preset": "minimal"
         },
         {
           "id": "x-ai/grok-4.6",
@@ -1677,7 +1695,10 @@
           "moderated": false,
           "thinking": "vor",
           "checked": true,
-          "reads_images": true
+          "reads_images": true,
+          "thinking_levels": ["low", "medium", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         },
         {
           "id": "x-ai/grok-4.7",
@@ -1690,7 +1711,10 @@
           "moderated": false,
           "thinking": "lange",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["low", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         }
       ],
       "catalog_available": true
@@ -1728,7 +1752,10 @@
           "moderated": false,
           "thinking": null,
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["off", "on"],
+          "thinking_level": "off",
+          "thinking_preset": "off"
         },
         {
           "id": "openai/gpt-5",
@@ -1741,7 +1768,10 @@
           "moderated": true,
           "thinking": "vor",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["minimal", "low", "high"],
+          "thinking_level": "minimal",
+          "thinking_preset": "minimal"
         },
         {
           "id": "x-ai/grok-4.6",
@@ -1754,7 +1784,10 @@
           "moderated": false,
           "thinking": "vor",
           "checked": true,
-          "reads_images": true
+          "reads_images": true,
+          "thinking_levels": ["low", "medium", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         },
         {
           "id": "x-ai/grok-4.7",
@@ -1767,7 +1800,10 @@
           "moderated": false,
           "thinking": "lange",
           "checked": false,
-          "reads_images": false
+          "reads_images": false,
+          "thinking_levels": ["low", "high"],
+          "thinking_level": "low",
+          "thinking_preset": "low"
         }
       ],
       "catalog_available": true

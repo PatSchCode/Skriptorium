@@ -25,7 +25,7 @@ from skriptorium.ai_gateway import (
     TextChunk,
     Usage,
 )
-from skriptorium.ai_gateway.openrouter import MAX_LINE_CHARS
+from skriptorium.ai_gateway.openrouter import MAX_LINE_CHARS, thinking_room
 
 KEY = "sk-or-test-key-not-real"
 STORY_TEXT = "Ilka zieht die Runenklinge"
@@ -179,7 +179,8 @@ def test_request_uses_model_configuration_and_key_header() -> None:
             {"role": "user", "content": STORY_TEXT},
         ],
         "stream": True,
-        "max_tokens": 800,
+        # 800 for the text plus room for thinking at "low" (step 11.28, ADR-134).
+        "max_tokens": 800 + 2048,
         "temperature": 0.8,
         "usage": {"include": True},
         "reasoning": {"effort": "low"},
@@ -193,6 +194,27 @@ def test_unknown_model_runs_without_reasoning() -> None:
     run(adapter, request("some/other-model"))
 
     assert recorder.payload()["reasoning"] == {"enabled": False}
+    assert recorder.payload()["max_tokens"] == 800
+
+
+@pytest.mark.parametrize(
+    ("reasoning", "room"),
+    [
+        ({"enabled": False}, 0),
+        ({"effort": "none"}, 0),
+        ({"enabled": True}, 4096),
+        ({"effort": "minimal"}, 1024),
+        ({"effort": "low"}, 2048),
+        ({"effort": "medium"}, 4096),
+        ({"effort": "high"}, 8192),
+        ({"effort": "xhigh"}, 16384),
+        ({"effort": "max"}, 16384),
+    ],
+)
+def test_thinking_gets_room_on_top_of_the_limit(reasoning: dict[str, object], room: int) -> None:
+    # max_tokens counts thinking and text together; without room a small task can end before
+    # any text (measured 2026-12-10 with Gemma 4 31B at 600 tokens, ADR-134).
+    assert thinking_room(reasoning) == room
 
 
 def test_web_search_is_requested_as_plugin() -> None:
