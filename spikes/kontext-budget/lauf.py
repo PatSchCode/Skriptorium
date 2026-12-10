@@ -13,6 +13,11 @@ Schritt 11.27 (Modellvergleich auf dem Produktstand, ohne ``AUSWAHL``): ``ORDNER
 Ergebnisordner fest (z. B. ``modell-gemma-4-31b``), ``QUANT`` beschränkt die ausführenden
 Anbieter auf diese Genauigkeiten (z. B. ``fp8,bf16``) und schließt Anbieter aus, die Eingaben
 speichern; ``DENKEN=1`` schaltet das Vorab-Denken ein. Der ausführende Anbieter steht in den Metadaten (``ausfuehrend``).
+
+Versuch V.62 (Bedeutungssuche): ``AUSWAHL=E`` mit ``EMBEDDING=<Modell>`` (Vorgabe
+``qwen/qwen3-embedding-8b``) nimmt den Produktstand plus Embeddings (``bedeutung.py``);
+Ergebnisse unter ``ergebnisse/bedeutung-<modell>/``, Einbett-Token, -Kosten und abgelehnte Texte
+in den Metadaten (``einbetten``). Vergleich: ``ergebnisse/modell-grok-4.6`` (Produktstand ohne E).
 """
 
 import asyncio
@@ -28,6 +33,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 
 import auswahl  # noqa: E402
+import bedeutung  # noqa: E402
 import budget  # noqa: E402
 from testgeschichten import ALLE, Geschichte  # noqa: E402
 
@@ -87,6 +93,12 @@ async def chain(
             g.world, g.story, g.chapter, instruction=instruction, model=model, length="mittel"
         )
         pre = None
+        emb = None
+        if variant == "E":
+            emb = await bedeutung.einbetten(
+                os.environ["OPENROUTER_API_KEY"], g.canon, g.manuscripts, g.world, g.story,
+                g.chapter, instruction,
+            )
         if variant == "B":
             pre = await auswahl.vorauswahl(provider, g.canon, g.manuscripts, g.world, g.story,
                                            g.chapter, instruction, model)
@@ -145,11 +157,13 @@ async def chain(
             if prepared.sent
             else None,
             "vorauswahl_kosten_usd": pre.cost_usd if pre else None,
+            "einbetten": emb,
             "vorauswahl": list(auswahl.STATE["rank"] or []) if variant == "B" else None,
             "vorauswahl_antwort": auswahl.STATE["answer"] if variant == "B" else None,
         }
         cost += (usage.cost_usd or 0.0) if usage else 0.0
         cost += (pre.cost_usd or 0.0) if pre else 0.0
+        cost += emb["kosten_usd"] if emb else 0.0
         (out / f"{step:02d}.json").write_text(
             json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -163,7 +177,9 @@ async def main() -> None:
     size = int(os.environ.get("BUDGET", "30000"))
     budget.apply(size)
     variant = os.environ.get("AUSWAHL")
-    if variant:
+    if variant == "E":
+        bedeutung.apply()
+    elif variant:
         auswahl.apply(variant)
     model = os.environ.get("MODELL", "x-ai/grok-4.6")
     if os.environ.get("QUANT"):
@@ -178,7 +194,11 @@ async def main() -> None:
         for name in names:
             for run in range(1, runs + 1):
                 folder = os.environ.get("ORDNER") or (
-                    f"auswahl-{variant}" if variant else f"budget-{size}"
+                    f"bedeutung-{bedeutung.MODEL.split('/')[-1]}"
+                    if variant == "E"
+                    else f"auswahl-{variant}"
+                    if variant
+                    else f"budget-{size}"
                 )
                 out = ROOT / "ergebnisse" / folder / name / f"lauf-{run}"
                 if (out / "kapitel.txt").exists():

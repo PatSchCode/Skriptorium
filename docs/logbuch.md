@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 17:20 – [GELÖST] V.62 Ablehnungstest an allen Kapiteln von „Phantom“
+
+- Eigentümer: „Ja“ zum vollständigen Test. 730 Kapitel-Stellen durch Qwen3 und OpenAI, je 730 angenommen und 0 abgelehnt. grok-4.6 und Gemma 4 haben je 11 von 11 Kapiteln fortgesetzt. Kosten 0,52 $; nur Zahlen ausgegeben, auf dem Server nichts verändert.
+
+### 2026-12-10 17:05 – [GELÖST] V.62 Zahlen aus „Phantom“
+
+- Eigentümer: „alles“ → `phantom_zahlen.py` per Remote Control im Server-Container, nur lesend und nur Zahlen. Der Kanon (21 Einträge, ~8.100 Token) passt ganz in den Kanon-Anteil (9.545). Verwiesene Einträge unter den besten 5: Wortsuche 6/12, OpenAI 9/12. Keine Dubletten über 0,85. Schreiben: grok-4.6 und Gemma 4 je 6/6 ohne Ablehnung, 0,32 $.
+
 ### 2026-12-10 16:45 – [GELÖST] 11.28 Nachbesserung: Modell und Denkaufwand am Schreibfeld
 
 - **Anlass:** Probe des Eigentümers nach dem Einspielen von `b0e51fd`: Karte in den Einstellungen „sehr verschachtelt“; gewünscht wie in Chat-Programmen: Modellwahl am Schreibfeld, daneben die Denk-Einstellung passend zum Modell. Vorbild: drei Bildschirmfotos von TypingMind (iOS Safari), vom Eigentümer selbst gemacht (Projektordner, nicht im Repo).
@@ -36,6 +44,24 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Gebaut:** `ModelSelect` als Knopf mit Klappfenster (Favoriten, Suche über den ganzen Katalog, höchstens 30 Treffer, „Modelle verwalten …“), `ThinkingPicker` daneben (Stufen mit Wartezeit und Mehrkosten, sofort gespeichert über `PUT /api/models/denken`); gilt in Schreiben, Weltenbauer, Chat-Import und Abgleich. Kein neuer Vertrag, kein ADR.
 - **Reibung:** Die Klappfenster wurden oben abgeschnitten, weil `.composer` scrollt (`overflow-y: auto`) – gelöst mit `position: fixed`, berechnet beim Öffnen aus der Lage des Knopfs (`placeAbove`). `--no-verify` beim ersten Probe-Commit wurde von der Prüfung abgelehnt (zu Recht, Abschnitt 15) – Commit erst nach grünen Prüfungen.
 - **Tests:** 47 Unit-Tests hingen am alten Auswahlfeld (`selectOptions` auf „Modell“) → Hilfen in `ui/model-picker.ts`; neue Tests für Klappfenster, Suche, Speichern und Fehler; e2e: Modellwahl über das Klappfenster, neuer Test für den Denkaufwand. Der e2e-Test akzeptiert Kurzname oder Kennung, weil der Katalog im Testlauf je nach Netz geladen wird.
+
+### 2026-12-10 16:20 – [GELÖST] V.62 Ablehnungstest mit echtem Kanon
+
+- Eigentümer: Test mit der Welt „Phantom“, die Texte darf niemand lesen. Skript `ablehnung_echt.py` (nur Zahlen) per Remote Control im Server-Container, rein lesend: 22 Texte, beide Modelle 22 angenommen, 0 abgelehnt, keine Fehlercodes.
+
+### 2026-12-10 16:00 – [GELÖST] V.62 Bedeutungssuche ausgewertet
+
+- **Läufe:** im Strang „Läufe Kontext-Budget“ (Commit 538bd3b), 2 × 9 Ketten, alle `stop`, 4,64 $. Qwen3 lief dreimal in HTTP 429 (Ratenlimit bei Nebius), jeweils beim Wiederholen erfolgreich; keine abgelehnte Einbettung bei beiden Modellen (je 394 Texte).
+- **Bewertung:** drei blinde Instanzen (Sonnet), Zuordnung `mapping-v62.json`, Saat 62. Gesamtnoten innerhalb der Spannweiten; Ollhafen-Proben Produktstand 26 E / 0 W, Qwen3 18 / 3, OpenAI 23 / 2.
+- **Ursache:** Mit Bedeutungsnähe kamen Kerbholz (2/3) und Hedda Moor (Qwen 1/3) in die Anfrage, das Brückenmahl fiel heraus (Qwen 0/3, OpenAI 1/3, Produkt 3/3) – dort die Widersprüche. Festes Kanon-Budget: hereinholen heißt verdrängen.
+- **Beobachtung:** Wechselnde Auswahl kostet Cache (Glimmergrund Qwen3 58 % → 38 %). Die alten Spike-Varianten in `auswahl.py` laufen nicht mehr auf main; Vergleiche auf dem Produktstand gegen `modell-grok-4.6` stellen.
+- **Empfehlung:** nicht übernehmen; umschriebene Bezüge besser über Aliasse am Eintrag. Bericht `docs/research/kontext-bedeutung.md`.
+
+### 2026-12-10 15:10 – [SESSIONSTART] V.62 Bedeutungssuche (Embeddings) erproben
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.
+- **Auftrag:** Eigentümer: Versuch „A gegen A mit Embeddings“, bisherige Testgeschichten nutzen; Wahl „Beide vergleichen“ (Qwen3 Embedding 8B, OpenAI Text Embedding 3 Large); Vorgabe: keine hohe Ablehnungsrate der Embedding-Modelle.
+- **Stand:** Variante E als `spikes/kontext-budget/bedeutung.py` gebaut. Sie ersetzt im Spike nur `relevance._scores` des Produkts (ADR-133); die alten Varianten in `auswahl.py` passen nicht mehr auf den Produktstand (`_filler_parts` hat seit 11.25 einen dritten Parameter) und bleiben als Stand von V.61. Vergleichsgrundlage sind die grok-4.6-Ketten aus 11.27 (`ergebnisse/modell-grok-4.6`, Produktstand, Vorab-Denken unverändert niedrigste Stufe). Probe ohne Anbieter mit falschen Vektoren: Auswahl ändert sich, abgelehnte Texte werden einzeln wiederholt und gezählt.
 
 ### 2026-12-10 12:05 – [ADR-ANGELEGT] ADR-134: Vorab-Denken je Modell (11.28); Reflexion 11.29
 
