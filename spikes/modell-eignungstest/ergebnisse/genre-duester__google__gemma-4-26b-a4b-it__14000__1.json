@@ -1,0 +1,23 @@
+{
+  "modell": "google/gemma-4-26b-a4b-it",
+  "anbieter": "Io Net",
+  "wiederholung": 1,
+  "szene": "duester",
+  "reasoning": {
+    "enabled": false
+  },
+  "budget": 14000,
+  "geschaetzt_gesamt": 13986,
+  "geschaetzt_seiten": 6761,
+  "kanon_eintraege": 18,
+  "kanon_zusatz": 0,
+  "prompt_tokens": 12957,
+  "completion_tokens": 1565,
+  "reasoning_tokens": 0,
+  "kosten_usd": 0.0011093844564,
+  "erstes_stueck_s": 0.95,
+  "gesamt_s": 24.78,
+  "finish_reason": "stop",
+  "fehler": null,
+  "woerter": 972
+}

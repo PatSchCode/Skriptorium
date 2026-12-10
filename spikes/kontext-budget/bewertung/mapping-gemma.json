@@ -1,0 +1,35 @@
+{
+  "salzmark": {
+    "K1": "modell-gemma-4-31b/lauf-2",
+    "K2": "modell-gemma-4-31b/lauf-3",
+    "K3": "modell-gemma-4-26b/lauf-1",
+    "K4": "modell-gemma-4-31b/lauf-1",
+    "K5": "modell-grok-4.6/lauf-2",
+    "K6": "modell-grok-4.6/lauf-1",
+    "K7": "modell-gemma-4-26b/lauf-3",
+    "K8": "modell-grok-4.6/lauf-3",
+    "K9": "modell-gemma-4-26b/lauf-2"
+  },
+  "glimmergrund": {
+    "K1": "modell-grok-4.6/lauf-3",
+    "K2": "modell-gemma-4-26b/lauf-1",
+    "K3": "modell-gemma-4-26b/lauf-2",
+    "K4": "modell-gemma-4-31b/lauf-3",
+    "K5": "modell-grok-4.6/lauf-2",
+    "K6": "modell-gemma-4-26b/lauf-3",
+    "K7": "modell-gemma-4-31b/lauf-2",
+    "K8": "modell-grok-4.6/lauf-1",
+    "K9": "modell-gemma-4-31b/lauf-1"
+  },
+  "ollhafen": {
+    "K1": "modell-gemma-4-31b/lauf-1",
+    "K2": "modell-grok-4.6/lauf-1",
+    "K3": "modell-gemma-4-26b/lauf-2",
+    "K4": "modell-gemma-4-26b/lauf-3",
+    "K5": "modell-gemma-4-26b/lauf-1",
+    "K6": "modell-gemma-4-31b/lauf-2",
+    "K7": "modell-grok-4.6/lauf-2",
+    "K8": "modell-gemma-4-31b/lauf-3",
+    "K9": "modell-grok-4.6/lauf-3"
+  }
+}

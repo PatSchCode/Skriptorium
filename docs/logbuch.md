@@ -29,6 +29,21 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 11:30 – [SESSIONENDE] 11.27 Gemma 4 ausgewertet
+
+- **Läufe:** Cloud-Session mit OpenRouter-Schlüssel; Produktstand (Auswahl A, 30k), je Modell 63 Schritte: grok-4.6 2,16 $, Gemma 4 31B 0,14 $, 26B A4B 0,12 $; Genre-Szenen aus 1.5 mit beiden Gemma-Varianten (16 Texte, 0,02 $). Anbieter auf fp8/bf16 ohne Datenspeicherung beschränkt (nur im Spike).
+- **Reibung:** Erster Probelauf scheiterte an „Unbekanntes Modell“ – `prepare_request` kennt ohne Katalog nur die feste Modellreihenfolge; im Spike wie im Produkt nachgebildet (Gemma ohne Reasoning, da nicht Pflicht).
+- **Bewertung:** vier getrennte Instanzen (Sonnet 5.5), verblindet (Saat 1127), danach entblindet. Gemma messbar schwächer in Salzmark (3,83 gegen 2,33), Glimmergrund (31B 3,07, 26B 4,27 gegen 2,20) und Genre (15,0 / 13,8 gegen 20,5 Punkte); Ollhafen 31B gleichauf (2,97), aber 4 Kanon-Widersprüche gegen 0. Keine Ablehnung, keine Moralisierung. Kosten je Anfrage ca. ein Zwanzigstel.
+- **Bericht:** `docs/research/gemma-4.md`; Empfehlung grok-4.6 bleibt. Versuch ca. 2,45 $.
+- **Modell-Bilanz:** Opus 5.5 (Entscheidung) für Aufbau und Auswertung, Schritt-Empfehlung Entscheidung – keine Arbeit oberhalb der Empfehlung; Bewertung an Sonnet 5.5 als getrennte Instanz (Methodik-Pflicht). Kontextgröße nicht abfragbar (keine Sitzungsabfrage).
+- **Nächster Schritt:** unverändert laut Fahrplan; D.33 Frist 2026-12-15.
+
+### 2026-12-10 10:20 – [SESSIONSTART] 11.27 Schreibqualität mit Gemma 4
+
+- **Modell:** Opus 5.5 (Entscheidungs-Klasse), Quelle Systemkontext; keine Sitzungsabfrage verfügbar.
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
+- **Auftrag:** Eigentümer will prüfen, ob Gemma 4 gleich gute oder bessere Texte schreibt als grok-4.6 (nur Schreibqualität, Vorgabe 2026-12-09). Zuerst Varianten geklärt (OpenRouter: 31B dicht und 26B A4B MoE; E2B/E4B dort nicht); Wahl des Eigentümers (Auswahlkarte): „31B und 26B A4B“.
+
 ### 2026-12-10 10:00 – [GELÖST] 11.20 und 11.22 abgeschlossen: Probe auf dem Server
 
 - **Ablauf:** #252 gemergt auf „Merge“ des Eigentümers (`b25104d`); eingespielt mit `a7cfd1d` über den Strang „Schreibkontext“ (Freigabe „ja“). Probe durch die KI über den Mac: im Container mit `CanonService` zwei eigene Probe-Welten angelegt, Eintrag kopiert (beide „gleich“), Quelle geändert („neu“/„alt“), übernommen (beide „gleich“, neuer Text), Welten archiviert und gelöscht; Gruppen vorher und nachher 3, unverändert. Von außen: Gesundheit 200, neue Route ohne Anmeldung 401.

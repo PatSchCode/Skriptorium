@@ -8,6 +8,11 @@ Aufruf:
     BUDGET=30000 [AUSWAHL=heute|A|B] [LAEUFE=3] [GESCHICHTEN=salzmark,glimmergrund,ollhafen] [MODELL=x-ai/grok-4.6]
     uv run python spikes/kontext-budget/lauf.py
 Schlüssel aus OPENROUTER_API_KEY. Bereits vorhandene Ketten (kapitel.txt) werden übersprungen.
+
+Schritt 11.27 (Modellvergleich auf dem Produktstand, ohne ``AUSWAHL``): ``ORDNER`` legt den
+Ergebnisordner fest (z. B. ``modell-gemma-4-31b``), ``QUANT`` beschränkt die ausführenden
+Anbieter auf diese Genauigkeiten (z. B. ``fp8,bf16``) und schließt Anbieter aus, die Eingaben
+speichern. Der ausführende Anbieter steht in den Metadaten (``ausfuehrend``).
 """
 
 import asyncio
@@ -17,6 +22,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
@@ -25,8 +31,34 @@ import auswahl  # noqa: E402
 import budget  # noqa: E402
 from testgeschichten import ALLE, Geschichte  # noqa: E402
 
+import skriptorium.ai_gateway.openrouter as openrouter  # noqa: E402
 from skriptorium.ai_gateway import Completed, GatewayError, OpenRouterProvider  # noqa: E402
+from skriptorium.ai_gateway.models import DEFAULT_MODELS, ModelConfig  # noqa: E402
 from skriptorium.api.flows.writing import WriteOrder, prepare_request  # noqa: E402
+
+
+UPSTREAM: dict[str, str | None] = {"last": None}
+_PAYLOAD = openrouter._payload
+_LOG = openrouter._log_request
+
+
+def route(quantizations: list[str]) -> None:
+    """Nur Anbieter mit diesen Genauigkeiten, ohne Datenspeicherung (nur im Spike)."""
+
+    def payload(request: Any, config: Any) -> dict[str, object]:
+        body = _PAYLOAD(request, config)
+        body["provider"] = {"quantizations": quantizations, "data_collection": "deny"}
+        return body
+
+    openrouter._payload = payload
+
+
+def _log(model: str, outcome: Any, start: float) -> None:
+    UPSTREAM["last"] = outcome.upstream
+    _LOG(model, outcome, start)
+
+
+openrouter._log_request = _log
 
 
 def accepted(answer: str) -> str:
@@ -57,7 +89,10 @@ async def chain(
         if variant == "B":
             pre = await auswahl.vorauswahl(provider, g.canon, g.manuscripts, g.world, g.story,
                                            g.chapter, instruction, model)
-        prepared = prepare_request(g.canon, g.manuscripts, g.builder, order)
+        # Modelle außerhalb der festen Reihenfolge wie im Produkt über den Katalog: Reasoning aus,
+        # solange es nicht Pflicht ist (Gemma 4: nicht Pflicht).
+        models = {**DEFAULT_MODELS, model: DEFAULT_MODELS.get(model, ModelConfig())}
+        prepared = prepare_request(g.canon, g.manuscripts, g.builder, order, models)
         started = time.monotonic()
         first: float | None = None
         answer, usage, finish = "", None, None
@@ -84,6 +119,7 @@ async def chain(
             "schritt": step,
             "anweisung": instruction or "(leer: Weiter)",
             "modell": model,
+            "ausfuehrend": UPSTREAM["last"],
             "kontext_geschaetzt": prepared.estimated_tokens,
             "woerter": len(answer.split()),
             "sekunden": round(time.monotonic() - started, 1),
@@ -126,6 +162,8 @@ async def main() -> None:
     if variant:
         auswahl.apply(variant)
     model = os.environ.get("MODELL", "x-ai/grok-4.6")
+    if os.environ.get("QUANT"):
+        route(os.environ["QUANT"].split(","))
     runs = int(os.environ.get("LAEUFE", "3"))
     names = os.environ.get("GESCHICHTEN", "salzmark,glimmergrund,ollhafen").split(",")
     provider = OpenRouterProvider(os.environ["OPENROUTER_API_KEY"])
@@ -133,7 +171,9 @@ async def main() -> None:
     try:
         for name in names:
             for run in range(1, runs + 1):
-                folder = f"auswahl-{variant}" if variant else f"budget-{size}"
+                folder = os.environ.get("ORDNER") or (
+                    f"auswahl-{variant}" if variant else f"budget-{size}"
+                )
                 out = ROOT / "ergebnisse" / folder / name / f"lauf-{run}"
                 if (out / "kapitel.txt").exists():
                     continue

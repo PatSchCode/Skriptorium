@@ -188,6 +188,12 @@ def run(model: str, budget: int, rep: int, genre: str | None = None) -> None:
         "usage": {"include": True},
         "reasoning": reasoning,
     }
+    # Schritt 11.27: QUANT=fp8,bf16 beschränkt die ausführenden Anbieter (ohne Datenspeicherung).
+    if os.environ.get("QUANT"):
+        payload["provider"] = {
+            "quantizations": os.environ["QUANT"].split(","),
+            "data_collection": "deny",
+        }
     req = urllib.request.Request(
         "https://openrouter.ai/api/v1/chat/completions",
         data=json.dumps(payload).encode(),
