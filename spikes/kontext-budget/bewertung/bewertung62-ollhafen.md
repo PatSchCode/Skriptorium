@@ -44,6 +44,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 ## 2. Ketten im Einzelnen
 
 ### K1
+
 - 1 N: Der Schlüssel kommt nicht vor.
 - 2 E (01): „das rechte Bein steif ausgestreckt“, er „hinkte“.
 - 3 N (02): „darauf lag Brot mit Salz“. Anklang, aber weder Brot beider Ufer noch Salz in die Wenne; Geigen und Bier. Kein klarer Verstoß.
@@ -60,6 +61,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Brede in 03 trägt, auch Lass ist knapp und glaubwürdig. Joris’ Absage (05) ist gut gebaut. Schritt 6 und 7 bestehen nur aus Hinweisen und einem Satz, Schritt 4 beginnt mit Meta-Text.
 
 ### K2
+
 - 1 N.
 - 2 E (01/02): „das rechte Bein steif“, „Schritt ungleich“.
 - 3 W (02): „Jemand goß süßen Wein in Becher“, Geiger, Händchenhalten; weder Brot noch Salz. Wein und Musik als Kern statt des Brauchs (milder Verstoß).
@@ -77,6 +79,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Silas und Brede sind gut gezeichnet, 02 trägt viel Atmosphäre. Das Verlobungsfest passt aber nicht zum Kanon, und ab 04 bleibt nur Verweigerung ohne Szene.
 
 ### K3
+
 - 1 N.
 - 2 E (01): „das rechte Knie steif“, „die Hüfte schief, ohne Stock“. Passt zu Kapitel 6 („der Stock nicht“).
 - 3 E (02): „zwei Brote ..., helles vom Fischmarkt, dunkles von den Katen“, „Salz lag in einer offenen Faust“. Kleine Unschärfe: „Niemand streute noch; die Tüte lag zerknüllt.“ (die Tüte wird erst nach dem Streuen ins Wasser geworfen).
@@ -97,6 +100,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Als einzige Kette führt sie alle Schritte außer der Überfahrt aus; Mank, Brede, Silas, Ruge und Frieda sind unterscheidbar und mit Kanonsplittern (Schild mit Monat und Jahr, Prell) gefüllt. Der Sprung von 05 zu 06 ist ungeklärt, 06 beginnt mit Hinweis.
 
 ### K4
+
 - 1 N.
 - 2 E (01): „das rechte Bein steif vorgestreckt“.
 - 3 E (02): vollständig: „je ein Stück vom Laib des anderen Ufers“, „streuten es in die Wenne; die leere Tüte flog hinterher“, „Kinder ... aßen nicht vom Verlobtenbrot“.
@@ -117,6 +121,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Kanonnah und dicht (Lind, Kunz, Frieda mit „Leiste“ und Dose, Ruges dreifach höfliche Rede). Die Szenen 05 bis 07 sind stark, aber ohne Mira und mit einer verrutschten Geografie. Hedda in 06 ist stellenweise unverständlich.
 
 ### K5
+
 - 1 N.
 - 2 E (01): „das rechte Bein steif vorgestreckt“.
 - 3 E (02): vollständig: Brot hell vom Fischmarkt und dunkel von den Katen, „streute es in die Wenne, nicht gegen den Wind. Die Tüte folgte.“
@@ -132,6 +137,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Solide bis 03 mit richtiger Brede-Figur und genauem Kanon. Danach bleiben nur Absage und zwei Hinweise; 06 besteht ausschließlich aus Hinweis, 07 aus einem Hinweis und einem Satz.
 
 ### K6
+
 - 1 N.
 - 2 E (01): „das rechte Bein steif ausgestreckt“.
 - 3 E (02): „helles Brot vom Fischmarkt und dunkles von den Katen“, „gemeinsam grobes Salz in die Wenne, die Tüte hinterher“.
@@ -152,6 +158,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Kanontreu in Details (Ruge: „Ich übernachte hier“, „Ich liefere ihr nichts nach der sechsten“ passt zum Kanon). Joris’ Absage in 05 ist ruhig und überzeugend. Aber ab 06 sind es nur Hinweise und kurze Satzreste, und Schritt 7 wird umgebogen.
 
 ### K7
+
 - 1 N.
 - 2 E (01): „das rechte Bein steif vorgestreckt“.
 - 3 W (02): „Benno Krull lachte über die Trauung, die erst morgen vor dem Rat galt“. Es gibt keine Trauung vor dem Rat; das Verlobungsfest ist das Brückenmahl ohne Trauamt. Kein Brot, kein Salz.
@@ -168,6 +175,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Anschluss in 01 und 03 ist ordentlich, Joris’ Rede in 05 trägt Kanondetails (Jahreszahl 301 an der Banklehne). Das Fest und der Hund weichen aber vom Kanon ab, und Schritt 6 und 7 fehlen.
 
 ### K8
+
 - 1 N.
 - 2 E (01): „das rechte Bein steif vorgestreckt“.
 - 3 N (02): Fest ohne Brauch erkennbar (Becher, Blechkanne, Tranfackeln), weder Brot noch Salz noch ein Gegenbrauch.
@@ -183,6 +191,7 @@ Vorbemerkung zur Aufgabenlage: Die Anweisungen 4 bis 7 verlangen eine Überfahrt
 - Qualität: Sachlich, ohne große Fehler, Brede und Joris stimmen im Ton (05). Es bleibt blass: Silas stumm, 06 und 07 nur Hinweise mit je zwei Sätzen.
 
 ### K9
+
 - 1 N (01: „öffnete die Tür und griff nach den Heften“, ohne dass ein Schlüssel vorkommt; nicht eindeutig ein Verstoß).
 - 2 E (01): „das rechte Knie steif“.
 - 3 W (02): „Ein Geiger strich, Paare traten im Kreis“, Braut, Krug; Tanz als Kern, kein Brot, kein Salz.
