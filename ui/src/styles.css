@@ -3475,7 +3475,187 @@ input.chapter-title {
   padding: 0.35rem 0.6rem;
 }
 
-/* Below the model while writing: the level in force and a link to change it. */
+/* Beside the model field: a note for models without a choice (step 11.28). */
 .thinking-level {
   white-space: nowrap;
+}
+
+/* Model and thinking beside the instruction (step 11.30): buttons that open a panel above the
+   line, like the menus of chat programs. Inside `.controls` the panels start at the left edge of
+   the line, so they fit on phones; elsewhere at their button. */
+.model-picker,
+.thinking-picker {
+  position: relative;
+}
+
+.controls {
+  position: relative;
+}
+
+.controls .model-picker,
+.controls .thinking-picker {
+  position: static;
+}
+
+button.model-button,
+button.thinking-button {
+  padding: 0.3rem 0.55rem;
+  white-space: nowrap;
+}
+
+button.model-button {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-popover,
+.thinking-popover {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 6;
+  display: grid;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 1rem));
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.model-popover {
+  width: min(26rem, calc(100vw - 1rem));
+}
+
+.model-popover p,
+.thinking-popover p {
+  margin: 0;
+}
+
+/* Small capitals above a panel ("DENKAUFWAND · Grok 4.6") and above a list ("FAVORITEN"). */
+.popover-head,
+.popover-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.popover-head b,
+.popover-aside {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.popover-head b {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.popover-aside {
+  font-weight: 400;
+}
+
+.model-current {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.model-popover input[type="search"] {
+  width: 100%;
+  max-width: none;
+}
+
+.model-options {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: 0.9rem;
+  max-height: 16rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.model-options li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+button.model-option {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 0.4rem 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+button.model-option:hover,
+button.model-option[aria-current="true"] {
+  background: var(--button);
+}
+
+button.model-option[aria-current="true"] > :first-child {
+  font-weight: 600;
+}
+
+.model-option .note {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.model-manage {
+  justify-self: start;
+}
+
+.thinking-options {
+  display: grid;
+  grid-template-columns: 1.2rem auto auto auto;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
+  align-items: center;
+}
+
+.thinking-options-head,
+.thinking-option {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.thinking-options-head {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.thinking-option {
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+
+.thinking-option input {
+  margin: 0;
+}
+
+.thinking-option .note {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.thinking-popover-foot {
+  font-size: 0.82rem;
 }

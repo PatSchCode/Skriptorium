@@ -21,6 +21,7 @@ import {
   WORLD,
   CHAPTER,
 } from "../../fake-api";
+import { chooseModel, openManagement } from "../../model-picker";
 import { renderShell } from "../../render-shell";
 import { Canon } from "./Canon";
 import { StoryPage } from "./StoryPage";
@@ -155,7 +156,7 @@ describe("world builder (step 6.7)", () => {
       null,
     );
 
-    await user.selectOptions(screen.getByLabelText("Modell"), "x-ai/grok-4.7");
+    await chooseModel(user, "x-ai/grok-4.7");
     await user.click(screen.getByLabelText(/mit Websuche/));
     await say(user, "Mach ihn älter.");
     answer(second, "Älter.");
@@ -596,13 +597,7 @@ describe("world builder (step 6.7)", () => {
       throw new Error("conversation missing");
     }
     fireEvent.scroll(log);
-    await user.selectOptions(
-      screen.getByLabelText("Modell"),
-      "Modelle verwalten …",
-    );
-    expect(
-      await screen.findByRole("dialog", { name: "Modelle verwalten" }),
-    ).toBeDefined();
+    expect(await openManagement(user)).toBeDefined();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
   });

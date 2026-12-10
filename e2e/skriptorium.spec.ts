@@ -496,36 +496,67 @@ test("the model of a story survives a reload; costs of the month are shown", asy
   await page.getByLabel("Titel").fill("Nebelpfad");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
   await addChapter(page, "Aufbruch");
-  const model = page.getByRole("combobox", { name: "Modell", exact: true });
+  // With the catalog the button names the model by its short name, without one (no network)
+  // by its identifier.
+  const model = page.getByRole("button", { name: /^Modell: / });
   // Preset since step 5.7 (ADR-044); qwen3.8-max is the second start favorite (ADR-055).
-  await expect(model).toHaveValue("x-ai/grok-4.6");
+  await expect(model).toHaveAccessibleName(
+    /^Modell: (x-ai\/grok-4\.6|Grok 4\.6)$/,
+  );
   const saved = page.waitForResponse(
     (response) =>
       response.request().method() === "PATCH" &&
       response.url().endsWith("/stories/nebelpfad"),
   );
-  await model.selectOption("qwen/qwen3.8-max-0902");
+  // Step 11.30: the model button opens the favorites in a panel above the line.
+  await model.click();
+  const panel = page.getByRole("dialog", { name: "Modell wählen" });
+  await panel.getByTitle("qwen/qwen3.8-max-0902").click();
   expect((await saved).status()).toBe(200);
 
   await page.reload();
-  await expect(
-    page.getByRole("combobox", { name: "Modell", exact: true }),
-  ).toHaveValue("qwen/qwen3.8-max-0902");
+  await expect(model).toHaveAccessibleName(/qwen3\.8.max/i);
 
-  // Step 5.12 (ADR-055): the catalog opens from the selection field, with or without network.
-  await page
-    .getByRole("combobox", { name: "Modell", exact: true })
-    .selectOption("Modelle verwalten …");
+  // Step 5.12 (ADR-055): the catalog opens from the model panel, with or without network.
+  await model.click();
+  await panel.getByRole("button", { name: "Modelle verwalten …" }).click();
   const manager = page.getByRole("dialog", { name: "Modelle verwalten" });
   await expect(manager.getByText(/OpenRouter/).first()).toBeVisible();
   await manager.getByRole("button", { name: "Fertig" }).click();
   await expect(manager).toBeHidden();
-  await expect(
-    page.getByRole("combobox", { name: "Modell", exact: true }),
-  ).toHaveValue("qwen/qwen3.8-max-0902");
+  await expect(model).toHaveAccessibleName(/qwen3\.8.max/i);
 
   await bar(page, "Konto").click();
   await expect(page.getByText(/ für \d+ Anfrage/)).toBeVisible();
+});
+
+test("the thinking of the chosen model is set beside the instruction", async ({
+  page,
+}) => {
+  // Step 11.30 (rework of 11.28, ADR-134): levels of the model in a panel above the line.
+  await withImageModel(page);
+  let sent: unknown = null;
+  await page.route("**/api/models/denken", async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 422, json: { detail: "nur geprobt" } });
+  });
+  await login(page);
+  await page.getByLabel("Name").fill("Die Denkmark");
+  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await area(page, "Geschichten").click();
+  await page.getByLabel("Titel").fill("Vorab");
+  await page.getByRole("button", { name: "Geschichte anlegen" }).click();
+  await addChapter(page, "Erstes");
+
+  await page.getByRole("button", { name: /Denken:/ }).click();
+  const panel = page.getByRole("dialog", { name: "Vorab-Denken von Grok 4.6" });
+  await expect(panel.getByRole("radio")).toHaveCount(4);
+  await expect(panel.getByRole("radio", { name: /niedrig/ })).toBeChecked();
+  await panel.getByRole("radio", { name: /mittel/ }).click();
+  await expect(panel.getByText("nur geprobt")).toBeVisible();
+  expect(sent).toEqual({ model: "x-ai/grok-4.6", level: "medium" });
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
 });
 
 test("a default style is set for the story; a new chapter takes it over", async ({

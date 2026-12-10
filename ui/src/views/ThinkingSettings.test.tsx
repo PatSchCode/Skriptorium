@@ -1,8 +1,15 @@
 import { useState } from "react";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { catalogModel, fail, fakeApi, modelList, ok } from "../../fake-api";
+import { modelButton, openModels } from "../../model-picker";
 import type { CatalogModel, ModelList, ThinkingLevel } from "../api";
 import { thinkingEffect, thinkingLabel, thinkingSurcharge } from "../thinking";
 import { ComposerControls } from "./ComposerControls";
@@ -163,15 +170,24 @@ describe("thinking per model in the settings (step 11.28, ADR-134)", () => {
   });
 });
 
-describe("thinking level beside the model and in the model management", () => {
-  function composer(chosen: string, catalog: CatalogModel[] = CATALOG) {
+describe("models and thinking beside the instruction (step 11.30)", () => {
+  function composer(
+    chosen: string,
+    catalog: CatalogModel[] = CATALOG,
+    handlers: {
+      onChooseModel?: (model: string) => void;
+      onManageModels?: () => void;
+      onModelList?: (list: ModelList) => void;
+    } = {},
+  ) {
     render(
       <ComposerControls
-        offered={[chosen]}
+        offered={list(catalog).favorites}
         modelList={list(catalog)}
         chosenModel={chosen}
-        onChooseModel={vi.fn()}
-        onManageModels={vi.fn()}
+        onChooseModel={handlers.onChooseModel ?? vi.fn()}
+        onManageModels={handlers.onManageModels ?? vi.fn()}
+        onModelList={handlers.onModelList ?? vi.fn()}
         length="mittel"
         onLength={vi.fn()}
         sceneOpen={false}
@@ -185,13 +201,142 @@ describe("thinking level beside the model and in the model management", () => {
     );
   }
 
-  it("names the level with a link to the settings", () => {
+  function thinkingButton(): HTMLElement {
+    return screen.getByRole("button", { name: /Denken:/ });
+  }
+
+  it("opens the levels of the chosen model with wait and extra cost", async () => {
+    const user = userEvent.setup();
+    composer("x-ai/grok-4.6");
+    expect(thinkingButton().textContent).toContain("niedrig");
+
+    await user.click(thinkingButton());
+    const panel = screen.getByRole("dialog", {
+      name: "Vorab-Denken von Grok 4.6",
+    });
+    const levels = within(panel).getAllByRole("radio");
+    expect(levels).toHaveLength(4);
+    expect((levels[0] as HTMLInputElement).checked).toBe(true);
+    const low = levels[0]?.closest("label");
+    expect(low?.textContent).toContain("(Standard)");
+    expect(low?.textContent).toContain("2–3 s");
+    expect(low?.textContent).toContain("+0,0012 $");
+    expect(
+      within(panel)
+        .getByRole("link", { name: "Einstellungen" })
+        .getAttribute("href"),
+    ).toBe("#/einstellungen");
+  });
+
+  it("saves a new level at once and hands the list on", async () => {
+    const { calls } = fakeApi({
+      "PUT /api/models/denken": ok(saved("x-ai/grok-4.6", "high")),
+    });
+    const onModelList = vi.fn();
+    const user = userEvent.setup();
+    composer("x-ai/grok-4.6", CATALOG, { onModelList });
+
+    await user.click(thinkingButton());
+    await user.click(screen.getByRole("radio", { name: /niedrig/ }));
+    expect(calls).toEqual([]);
+    await user.click(screen.getByRole("radio", { name: /^hoch/ }));
+
+    await waitFor(() => {
+      expect(onModelList).toHaveBeenCalledWith(saved("x-ai/grok-4.6", "high"));
+    });
+    expect(calls[0]?.body).toEqual({ model: "x-ai/grok-4.6", level: "high" });
+  });
+
+  it("reports a level that could not be saved", async () => {
+    fakeApi({ "PUT /api/models/denken": fail(422, "Stufe passt nicht") });
+    const user = userEvent.setup();
     composer("x-ai/grok-4.6");
 
-    expect(screen.getByText(/denkt: niedrig/)).toBeTruthy();
-    expect(
-      screen.getByRole("link", { name: "ändern" }).getAttribute("href"),
-    ).toBe("#/einstellungen");
+    await user.click(thinkingButton());
+    await user.click(screen.getByRole("radio", { name: /mittel/ }));
+
+    expect(await screen.findByText(/Stufe passt nicht/)).toBeTruthy();
+  });
+
+  it("offers off and on for a model with a switch, dashes where nothing is known", async () => {
+    const user = userEvent.setup();
+    composer("deepseek/deepseek-v4.1-flash");
+
+    await user.click(thinkingButton());
+    const off = screen.getByRole("radio", { name: /aus/ }).closest("label");
+    expect(off?.textContent).toBe("aus (Standard)––");
+  });
+
+  it("closes with the button, with Escape and with a click beside it", async () => {
+    const user = userEvent.setup();
+    composer("google/gemma-4-31b-it");
+    const dialog = () => screen.queryByRole("dialog");
+
+    await user.click(thinkingButton());
+    expect(screen.getAllByRole("radio")).toHaveLength(2);
+    await user.click(thinkingButton());
+    expect(dialog()).toBeNull();
+    await user.click(thinkingButton());
+    await user.keyboard("{Escape}");
+    expect(dialog()).toBeNull();
+    await user.click(thinkingButton());
+    await user.click(screen.getByRole("dialog"));
+    expect(dialog()).not.toBeNull();
+    await user.click(screen.getByLabelText("Länge"));
+    expect(dialog()).toBeNull();
+  });
+
+  it("lists the favorites, searches the whole catalog and opens the management", async () => {
+    const onChooseModel = vi.fn();
+    const onManageModels = vi.fn();
+    const user = userEvent.setup();
+    composer("x-ai/grok-4.6", CATALOG, { onChooseModel, onManageModels });
+
+    let panel = await openModels(user, "Grok 4.6");
+    expect(within(panel).getByText("Favoriten")).toBeTruthy();
+    await user.click(within(panel).getByTitle("x-ai/grok-4.6"));
+    expect(onChooseModel).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    panel = await openModels(user);
+    await user.type(within(panel).getByLabelText("Modell suchen"), "mistral");
+    expect(within(panel).getByText("Treffer")).toBeTruthy();
+    await user.click(within(panel).getByTitle("mistralai/mistral-large-2512"));
+    expect(onChooseModel).toHaveBeenCalledWith("mistralai/mistral-large-2512");
+
+    panel = await openModels(user);
+    await user.type(
+      within(panel).getByLabelText("Modell suchen"),
+      "gibt es nicht",
+    );
+    expect(within(panel).getByText("Keine Treffer")).toBeTruthy();
+    await user.click(await modelButton());
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    panel = await openModels(user);
+    await user.click(
+      within(panel).getByRole("button", { name: "Modelle verwalten …" }),
+    );
+    expect(onManageModels).toHaveBeenCalled();
+  });
+
+  it("names the first hits of a large catalog and searches the offered ones without catalog", async () => {
+    const many = Array.from({ length: 40 }, (_, at) =>
+      catalogModel(`viele/m-${String(at)}`, { name: `Viele: M ${String(at)}` }),
+    );
+    const user = userEvent.setup();
+    composer("x-ai/grok-4.6", [GROK, ...many]);
+
+    let panel = await openModels(user);
+    await user.type(within(panel).getByLabelText("Modell suchen"), "viele");
+    expect(within(panel).getByText("Treffer (erste 30)")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    cleanup();
+
+    composer("x-ai/grok-4.6", []);
+    panel = await openModels(user, "x-ai/grok-4.6");
+    await user.type(within(panel).getByLabelText("Modell suchen"), "gemma");
+    expect(within(panel).getByTitle("google/gemma-4-31b-it")).toBeTruthy();
   });
 
   it("says when a model always or never thinks, nothing for unknown ones", () => {

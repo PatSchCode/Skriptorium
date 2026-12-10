@@ -17,6 +17,7 @@ import {
   sseFeed,
   STORY,
 } from "../../fake-api";
+import { chooseModel, modelButton, openModels } from "../../model-picker";
 import { StoryPage } from "./StoryPage";
 import { WritingPanel } from "./WritingPanel";
 
@@ -82,10 +83,7 @@ async function typeInstruction(text: string): Promise<EditorView> {
 }
 
 async function ready() {
-  const select = await screen.findByLabelText("Modell");
-  await waitFor(() => {
-    expect(select).toHaveProperty("value", "x-ai/grok-4.7");
-  });
+  await modelButton("x-ai/grok-4.7");
 }
 
 describe("WritingPanel", () => {
@@ -338,7 +336,7 @@ describe("WritingPanel", () => {
     expect(screen.queryByRole("button", { name: "Übernehmen" })).toBeNull();
 
     feed = sseFeed();
-    await user.selectOptions(screen.getByLabelText("Modell"), "x-ai/grok-4.6");
+    await chooseModel(user, "x-ai/grok-4.6");
     await user.click(
       screen.getByRole("button", { name: "Neu schreiben mit x-ai/grok-4.6" }),
     );
@@ -517,10 +515,12 @@ describe("WritingPanel as a chat (step 5.11)", () => {
     await user.keyboard("/");
     expect(document.activeElement).toBe(content);
     expect((await instructionView()).state.doc.toString()).toBe("");
-    const select = screen.getByLabelText("Modell");
-    select.focus();
+    const models = await openModels(user);
+    const search = within(models).getByLabelText("Modell suchen");
+    search.focus();
     await user.keyboard("/");
-    expect(document.activeElement).toBe(select);
+    expect(document.activeElement).toBe(search);
+    await user.keyboard("{Escape}");
     content.blur();
     await user.keyboard("{Control>}/{/Control}");
     expect(document.activeElement).not.toBe(content);

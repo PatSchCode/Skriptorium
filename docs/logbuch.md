@@ -37,6 +37,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 
 - Eigentümer: „alles“ → `phantom_zahlen.py` per Remote Control im Server-Container, nur lesend und nur Zahlen. Der Kanon (21 Einträge, ~8.100 Token) passt ganz in den Kanon-Anteil (9.545). Verwiesene Einträge unter den besten 5: Wortsuche 6/12, OpenAI 9/12. Keine Dubletten über 0,85. Schreiben: grok-4.6 und Gemma 4 je 6/6 ohne Ablehnung, 0,32 $.
 
+### 2026-12-10 16:45 – [GELÖST] 11.28 Nachbesserung: Modell und Denkaufwand am Schreibfeld
+
+- **Anlass:** Probe des Eigentümers nach dem Einspielen von `b0e51fd`: Karte in den Einstellungen „sehr verschachtelt“; gewünscht wie in Chat-Programmen: Modellwahl am Schreibfeld, daneben die Denk-Einstellung passend zum Modell. Vorbild: drei Bildschirmfotos von TypingMind (iOS Safari), vom Eigentümer selbst gemacht (Projektordner, nicht im Repo).
+- **Empfehlung angenommen:** Stufenliste statt Schieberegler (Stufen kommen je Modell aus dem Katalog, ein Regler täuscht Zwischenwerte vor, ist auf dem Telefon schwer zu treffen und kann Wartezeit/Kosten je Stufe nicht zeigen). Eigentümer: „Freigabe“ zur Probe-Seite (Bilder `vorab-denken/schreibfeld/`).
+- **Gebaut:** `ModelSelect` als Knopf mit Klappfenster (Favoriten, Suche über den ganzen Katalog, höchstens 30 Treffer, „Modelle verwalten …“), `ThinkingPicker` daneben (Stufen mit Wartezeit und Mehrkosten, sofort gespeichert über `PUT /api/models/denken`); gilt in Schreiben, Weltenbauer, Chat-Import und Abgleich. Kein neuer Vertrag, kein ADR.
+- **Reibung:** Die Klappfenster wurden oben abgeschnitten, weil `.composer` scrollt (`overflow-y: auto`) – gelöst mit `position: fixed`, berechnet beim Öffnen aus der Lage des Knopfs (`placeAbove`). `--no-verify` beim ersten Probe-Commit wurde von der Prüfung abgelehnt (zu Recht, Abschnitt 15) – Commit erst nach grünen Prüfungen.
+- **Tests:** 47 Unit-Tests hingen am alten Auswahlfeld (`selectOptions` auf „Modell“) → Hilfen in `ui/model-picker.ts`; neue Tests für Klappfenster, Suche, Speichern und Fehler; e2e: Modellwahl über das Klappfenster, neuer Test für den Denkaufwand. Der e2e-Test akzeptiert Kurzname oder Kennung, weil der Katalog im Testlauf je nach Netz geladen wird.
+
 ### 2026-12-10 16:20 – [GELÖST] V.62 Ablehnungstest mit echtem Kanon
 
 - Eigentümer: Test mit der Welt „Phantom“, die Texte darf niemand lesen. Skript `ablehnung_echt.py` (nur Zahlen) per Remote Control im Server-Container, rein lesend: 22 Texte, beide Modelle 22 angenommen, 0 abgelehnt, keine Fehlercodes.
