@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-12-10 (ADR-001 bis ADR-134). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-10 (ADR-001 bis ADR-135). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -154,12 +154,13 @@ Stand 2026-12-10 (ADR-001 bis ADR-134). Aus welchem Schritt ein ADR stammt, steh
 | 132 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Eintrag in andere Welten kopieren (verknüpft), Änderungen ohne KI nachziehen, Abgleich vereinfachen (11.22) |
 | 133 | 2026-12-09 | Aktiv | REAKTIV | MODUL | Architektur | Kontext-Auswahl nach der Szene: feste Anteile (Kanon 35 %, Fundstellen 10 %), Rangfolge per Volltext ohne KI, feste Reihenfolge für den Cache (11.25, V.61) |
 | 134 | 2026-12-10 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Vorab-Denken je Modell einstellbar: Stufen aus dem Katalog, Feld `denken` in `system/modelle.md`, Zuschlag auf die Längengrenze (11.28) |
+| 135 | 2026-12-10 | Aktiv | REAKTIV | SCHNITTSTELLE | API | Widersprüche beim Zusammenführen einzeln entscheiden: Widersprüche mit Satz im Text und Aussage je Fassung, Auswahl in der Vorschau ohne weitere Anfrage (11.30) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 6 / 10 (60 %) über ADR-125 bis ADR-134 – **über der Schwelle** (30 %); Reflexions-Schritt 11.29 vor dem Bau von 11.28 (Ergebnis dort). Reaktiv: ADR-134 (Vorab-Denken je Modell, 11.28: Wunsch des Eigentümers nach dem Versuch 11.27; Feld in `system/modelle.md` und Erweiterung von `ModelCatalog`, keine Modulgrenze berührt), ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-125 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
+- **Aktueller Wert:** 7 / 10 (70 %) über ADR-126 bis ADR-135 – **über der Schwelle** (30 %); Reflexions-Schritt 11.31 vor dem Bau von 11.30 (Ergebnis dort). Reaktiv: ADR-135 (Widersprüche einzeln entscheiden, 11.30: Wunsch des Eigentümers nach 11.20/11.22; Erweiterung der Antwort des Zusammenführens in `api.flows.linking` und der Anfrage in `context.linking`, keine Modulgrenze berührt), ADR-134, ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-126 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-125 bis ADR-134 – **über der Schwelle** (30 %); Reflexions-Schritt 11.29 vor dem Bau von 11.28 (Ergebnis dort). Reaktiv: ADR-134 (Vorab-Denken je Modell, 11.28: Wunsch des Eigentümers nach dem Versuch 11.27; Feld in `system/modelle.md` und Erweiterung von `ModelCatalog`, keine Modulgrenze berührt), ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-125 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -3200,6 +3201,30 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Konfidenz zum Zeitpunkt:** hoch für Ablage und Wirkung (Muster aus ADR-096); mittel für Zuschläge und Schätzwerte (eine kurze Messung, große Streuung).
 - **Umkehrbarkeit:** billig – Feld `denken` leeren stellt das Bisherige her.
 - **Konsequenzen:** Schritte 11.28 und Reflexion 11.29 angelegt (29 Schritte, Schwelle 32 unberührt). Reaktiv-Quote 6 / 10 (60 %).
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-135: Widersprüche beim Zusammenführen einzeln entscheiden (11.30)
+
+- **Datum:** 2026-12-10
+- **Entscheider:** Eigentümer („wenn beim Zusammenfügen von Einträgen Widersprüche angezeigt werden …, möchte ich … aussuchen, welcher Widerspruch oder welches Ergebnis letztendlich genutzt wird“; Mockup `mockup-11.30.html` mit „ok freigabe“ abgenommen)
+- **Status:** Aktiv
+- **Tags:** `[REAKTIV]` `[SCHNITTSTELLE]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.30) – reaktiv: Wunsch des Eigentümers nach 11.20 und 11.22, in der Planung von Phase 11 nicht vorgesehen
+- **Reifegrad-Wirkung:** keine – Erweiterung von `canon.links`-Ablauf (ADR-131) in `context.linking` und `api.flows.linking`, Oberfläche `LinkAlign`
+- **Kategorie:** API (5: rein additiv – neues Feld `conflicts` in der Antwort von `POST /api/canon-links/{id}/merge`; `contradictions` bleibt und enthält nur noch Zeilen in anderer Form). Kein neues Datenmodell, keine neue Abhängigkeit, keine Sicherheitswirkung (gespeichert wird wie bisher erst mit „Speichern“).
+- **Kontext:** Seit ADR-131 nennt die KI Widersprüche als freie Zeilen unter dem Text; bei Widerspruch gilt die Grundlage. Der Autor konnte sie nur lesen und den Text von Hand ändern.
+- **Optionen:** A Auswahl je Widerspruch in der Vorschau, Text ändert sich an der Stelle ohne neue Anfrage; B Auswahl vor dem Zusammenführen (zweite Anfrage mit den Vorgaben); C wie bisher, nur Liste. Empfohlen und mit dem Mockup gewählt: A.
+- **Entscheidung:**
+  - **Form der Antwort:** Unter `Widersprüche:` je Widerspruch `- Thema:`, `Im Eintrag:` (der Satz wörtlich, wie er im Text steht, leer wenn keiner) und je Fassung, die etwas dazu sagt, `Fassung N:` als ganzer Satz – auch für die Grundlage. Nennt die KI keine Zeile für die Grundlage, steht der übernommene Satz für sie. Zeilen in anderer Form bleiben Hinweise.
+  - **Auswahl:** je Widerspruch jede Fassung, eine KI-Fassung (nur wenn der übernommene Satz von allen Fassungen abweicht), eigener Text, Weglassen; vorbelegt ist, was die KI übernommen hat. Eine Wahl ersetzt nur diese Stelle – gefunden über ihren Wortlaut und bis zu 40 Zeichen davor –, ohne weitere Anfrage. Hat die KI nichts übernommen, wird ein gewählter Satz ans Ende gestellt. Ist die Stelle nicht (mehr) zu finden (KI hat den Satz nicht wörtlich geschrieben, Autor hat ihn von Hand geändert), ist die Auswahl gesperrt mit Hinweis.
+  - **Oberfläche:** Stellen im Text markiert (Ebene hinter dem Textfeld), Zähler „N Widersprüche · M von dir entschieden“, „Alle auf Vorschlag der KI zurück“; Speichern jederzeit. Spalten wie in den Zeilen der Fassungen (Auswahl, Welt, Text), am Handy untereinander.
+  - **Ohne KI** („Fassung der Grundlage übernehmen“) unverändert: keine Widersprüche, da niemand vergleicht.
+- **Vision-Frage, die entschied:** „Willst du bei jedem Widerspruch selbst bestimmen, was im gemeinsamen Eintrag steht, statt dass die Grundlage gewinnt?“ → ja, in der Vorschau, ohne weitere Kosten.
+- **Konfidenz zum Zeitpunkt:** hoch für Parser und Auswahl (Tests); mittel für die Einhaltung der Form durch die Modelle – Probe 2026-12-10 mit drei Fassungen: grok-4.6 und Gemma 4 31B lieferten die Form, alle Sätze wörtlich im Text; Gemma ließ die Zeile der Grundlage weg (daher die Regel oben).
+- **Umkehrbarkeit:** billig – die Liste unter dem Text kehrt zurück, wenn `conflicts` leer bleibt.
+- **Konsequenzen:** Schritte 11.30 und Reflexion 11.31 angelegt (31 Schritte, Schwelle 32 unberührt). Reaktiv-Quote 7 / 10 (70 %).
 - **Abgeleitete Regel:** keine
 
 ---

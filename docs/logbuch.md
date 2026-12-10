@@ -29,6 +29,23 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 19:20 – [GELÖST] 11.30 gebaut: Widersprüche einzeln entscheiden
+
+- **Gebaut:** Anfrage nennt je Widerspruch Thema, Satz im Eintrag und Aussage je Fassung; `api.flows.linking` liest sie als `conflicts` (Grundlage ergänzt, wenn die KI sie nicht nennt); Vorschau mit Auswahl je Widerspruch, markierten Stellen hinter dem Textfeld, Zähler und „Alle auf Vorschlag der KI zurück“.
+- **Reibung:** Eine Legende sitzt auf der oberen Rahmenlinie ihres `fieldset` – die Trennlinie zwischen zwei Widersprüchen lief durch die Überschrift; jetzt Linie unten am vorigen. Beim Zurücksetzen mehrerer Widersprüche ging eine Stelle verloren, weil ihr Anker (Text davor) die gerade ersetzte Stelle enthielt; jetzt werden die Anker der anderen Widersprüche nach jeder Änderung neu genommen.
+- **Probe gegen OpenRouter (ca. 0,02 $):** drei Fassungen „Der Leuchtturm“, grok-4.6 und Gemma 4 31B liefern die Form, alle Sätze wörtlich im Text; Gemma nannte die Grundlage nicht → Regel in ADR-135, Anfrage verlangt sie ausdrücklich. Danach grok-4.6 erneut: Grundlage genannt.
+- **Prüfungen:** pytest 1.484 grün; vitest 731 grün (Zweige 94,3 %, Grenze 94 %); ruff, mypy, eslint, tsc, prettier grün. Bildschirmfotos 1280/390 an der echten Seite (Server mit Probe-Welten, Antwort der KI vorgegeben).
+
+### 2026-12-10 18:55 – [ADR-ANGELEGT] ADR-135: Widersprüche einzeln entscheiden (11.30); Reflexion 11.31
+
+- **Anlass:** Eigentümer möchte bei angezeigten Widersprüchen selbst auswählen, was gilt. Mockup `mockup-11.30.html` (Projektordner `widersprueche/` und `kanon-abgleich/`) mit „ok freigabe“ abgenommen. Nummer 11.29 war schon vergeben (Reflexion), Mockup daher 11.30.
+- **Reaktiv-Quote:** 7 / 10 (ADR-126 bis ADR-135), über der Schwelle; Reflexion 11.31: kein Umbau.
+
+### 2026-12-10 18:40 – [SESSIONSTART] 11.30 Widersprüche beim Zusammenführen einzeln entscheiden
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.
+- **Auftrag:** Eigentümer: bei Widersprüchen im Zusammenführen je Widerspruch auswählen, welches Ergebnis genutzt wird; zuerst Mockup (1280 und 390).
+
 ### 2026-12-10 17:20 – [GELÖST] V.62 Ablehnungstest an allen Kapiteln von „Phantom“
 
 - Eigentümer: „Ja“ zum vollständigen Test. 730 Kapitel-Stellen durch Qwen3 und OpenAI, je 730 angenommen und 0 abgelehnt. grok-4.6 und Gemma 4 haben je 11 von 11 Kapiteln fortgesetzt. Kosten 0,52 $; nur Zahlen ausgegeben, auf dem Server nichts verändert.

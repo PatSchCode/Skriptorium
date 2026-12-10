@@ -94,13 +94,33 @@ export interface LinkRating {
   cost: LinkCost;
 }
 
-/** The merged entry (empty name if the answer held none) and the contradictions. */
+/** What one version (index into the chosen entries) says on a contradiction. */
+export interface LinkConflictVersion {
+  index: number;
+  text: string;
+}
+
+/**
+ * One contradiction the author decides (step 11.30, ADR-135): its topic, the sentence the merged
+ * text holds (empty if none) and what the versions say.
+ */
+export interface LinkConflict {
+  topic: string;
+  taken: string;
+  versions: LinkConflictVersion[];
+}
+
+/**
+ * The merged entry (empty name if the answer held none) and the contradictions: `conflicts` to
+ * decide, `contradictions` the lines the AI wrote in another form.
+ */
 export interface LinkMerged {
   name: string;
   aliases: string[];
   category: Category | null;
   body: string;
   contradictions: string[];
+  conflicts: LinkConflict[];
   cost: LinkCost;
 }
 

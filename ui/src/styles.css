@@ -3413,6 +3413,141 @@ input.chapter-title {
   }
 }
 
+/* Choosing per contradiction after merging (step 11.30, ADR-135): the passages are marked in a
+   layer behind the text field; each contradiction lists its options in the columns of the
+   version rows (radio, world, text), the topic on the world column's edge. */
+.marked-text {
+  position: relative;
+  display: grid;
+  background: var(--surface);
+  border-radius: 4px;
+}
+.marked-text > .marked-back,
+.marked-text > textarea {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid transparent;
+  font: inherit;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.marked-text > .marked-back {
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+}
+.marked-text > .marked-back mark {
+  background: var(--warn-bg);
+  color: transparent;
+  border-radius: 3px;
+}
+.marked-text > textarea {
+  border-color: var(--field-line);
+  background: transparent;
+  resize: vertical;
+  overflow-y: auto;
+}
+.conflicts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.conflicts-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.conflicts-head h4,
+.conflicts > p {
+  margin: 0;
+}
+.conflict {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* A legend sits on the top border of its fieldset; the line between two contradictions is
+   therefore drawn at the bottom of the one before. */
+.conflict:not(:last-child) {
+  padding-bottom: 0.75rem;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.conflict[disabled] .conflict-option {
+  opacity: 0.6;
+}
+.conflict-head {
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.conflict-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+.conflict-topic {
+  font-weight: 600;
+}
+.conflict-lost {
+  margin: 0 0 0 calc(1.2em + 8px);
+}
+.conflict-option {
+  display: grid;
+  grid-template-columns: 1.2em 14ch minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  cursor: pointer;
+}
+.conflict-option input[type="radio"] {
+  margin: 0;
+}
+.conflict-what {
+  min-width: 0;
+}
+.conflict-what > input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+}
+.conflict-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .conflict-option {
+    grid-template-columns: 1.2em minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .conflict-what {
+    grid-column: 2;
+  }
+  .conflict-head {
+    grid-template-columns: 1.2em minmax(0, 1fr);
+  }
+  .conflict-head > .link-state {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
 /* Settings: thinking per model (step 11.28, ADR-134) – rows like "Modell je Aufgabe"; levels as
    chips that wrap on phones, a switch for models without levels, a hint after raising a level. */
 .thinking-levels {

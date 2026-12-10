@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup 11.30 – Widersprüche selbst entscheiden</title>
+    <style>
+      :root {
+        --page: #efeae0;
+        --surface: #fffdf8;
+        --text: #1f2328;
+        --muted: #5c5647;
+        --line: #ddd5c6;
+        --accent: #8a6d3b;
+        --mark: #fbecd0;
+        --col: 13ch;
+        --tick: 1.3em;
+        --gap: 10px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .intro {
+        max-width: 46rem;
+        margin: 16px auto 0;
+        padding: 0 16px;
+      }
+      .intro h1 {
+        font-size: 1.15rem;
+        margin: 0 0 4px;
+      }
+      .intro p {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        max-width: 46rem;
+        margin: 12px auto;
+        display: grid;
+        gap: 12px;
+      }
+      .wrap {
+        padding: 0 16px 24px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      h3 {
+        margin: 8px 0 0;
+        font-size: 1rem;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0;
+      }
+      .new {
+        outline: 2px dashed var(--accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      /* Bezeichnung / Wert in zwei Spalten */
+      .field {
+        display: grid;
+        grid-template-columns: var(--col) minmax(0, 34rem);
+        gap: var(--gap);
+        align-items: start;
+      }
+      .field > span {
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding-top: 6px;
+      }
+      .input {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        padding: 6px 10px;
+        font: inherit;
+        font-size: 0.92rem;
+        width: 100%;
+      }
+      .body {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        min-height: 9em;
+      }
+      .body mark {
+        background: var(--mark);
+        border-radius: 3px;
+        padding: 0 2px;
+      }
+      .body mark sup {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.7em;
+        margin-left: 1px;
+      }
+      /* Ein Widerspruch */
+      .conflict {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        display: grid;
+        gap: 6px;
+      }
+      .conflict:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .c-head {
+        display: grid;
+        grid-template-columns: var(--tick) minmax(0, 1fr) max-content;
+        gap: var(--gap);
+        align-items: baseline;
+      }
+      .c-num {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .c-title {
+        font-weight: 600;
+      }
+      .opt {
+        display: grid;
+        grid-template-columns: var(--tick) var(--col) minmax(0, 1fr);
+        gap: var(--gap);
+        align-items: baseline;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+      .opt input[type="radio"] {
+        margin: 0;
+        accent-color: var(--accent);
+        transform: translateY(2px);
+      }
+      .opt .who {
+        color: var(--muted);
+      }
+      .opt .what {
+        min-width: 0;
+      }
+      .opt .what .input {
+        margin-top: 2px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        border-radius: 10px;
+        padding: 0 7px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--muted);
+        margin-left: 6px;
+        white-space: nowrap;
+      }
+      .badge {
+        font-size: 0.75rem;
+        border-radius: 10px;
+        padding: 1px 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        white-space: nowrap;
+      }
+      .badge.open {
+        background: #fbe9c8;
+        border-color: #e0b665;
+      }
+      .badge.done {
+        background: #e5efdf;
+        border-color: #a9c79a;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        font-size: 0.9rem;
+        border-radius: 6px;
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      button.link {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .sum {
+        background: #f6efe0;
+        border-radius: 6px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      .explain {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 0 16px 24px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .explain li {
+        margin: 3px 0;
+      }
+      /* Handy: Spalten untereinander, Unterzeilen bündig unter dem Namen */
+      @media (max-width: 600px) {
+        .wrap {
+          padding: 0 8px 16px;
+        }
+        .card {
+          padding: 12px;
+        }
+        .field {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2px;
+        }
+        .field > span {
+          padding-top: 0;
+        }
+        .opt {
+          grid-template-columns: var(--tick) minmax(0, 1fr);
+          row-gap: 0;
+        }
+        .opt .what {
+          grid-column: 2;
+        }
+        .c-head {
+          grid-template-columns: var(--tick) minmax(0, 1fr);
+        }
+        .c-head .badge {
+          grid-column: 2;
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="intro">
+      <h1>Mockup 11.30 · Widersprüche selbst entscheiden</h1>
+      <p>
+        Seite „Der Leuchtturm – Fassungen“, nach „Vorschau erstellen“ mit der
+        KI. Gestrichelt: neu. Die Auswahl ist anklickbar und ändert den Text
+        sofort.
+      </p>
+    </div>
+    <div class="wrap">
+      <section class="card" aria-label="Vorschau">
+        <h2>Vorschau</h2>
+        <label class="field"
+          ><span>Name</span><input class="input" value="Der Leuchtturm"
+        /></label>
+        <label class="field"
+          ><span>Aliasse</span
+          ><input class="input" value="Alter Turm, Feuer von Kap Sal"
+        /></label>
+        <label class="field"
+          ><span>Kategorie</span><input class="input" value="Ort"
+        /></label>
+        <div class="field">
+          <span>Text</span>
+          <div class="input body" id="body"></div>
+        </div>
+        <div class="field" style="margin-top: -6px">
+          <span></span>
+          <p class="note">
+            Markiert: die Stellen, an denen sich die Fassungen widersprechen.
+            Die Ziffer gehört zum Widerspruch unten.
+          </p>
+        </div>
+
+        <div class="new" style="display: grid; gap: 12px; padding: 4px 0">
+          <div class="row" style="justify-content: space-between">
+            <h3 style="margin: 0">Widersprüche – du entscheidest</h3>
+            <span class="badge" id="count"></span>
+          </div>
+          <p class="note">
+            Vorbelegt ist, was die KI übernommen hat (bei Widersprüchen die
+            Grundlage Die Salzmark). Deine Wahl ersetzt die Stelle im Text oben;
+            danach kannst du den Text wie bisher frei bearbeiten.
+          </p>
+          <div id="conflicts" style="display: grid; gap: 12px"></div>
+        </div>
+
+        <p class="note">
+          Wird gespeichert in: Die Salzmark, Glimmergrund, Nebelfurt. Kennungen,
+          Bilder und Kartenpunkte bleiben je Welt erhalten.
+        </p>
+        <div class="row">
+          <button class="primary">Speichern</button>
+          <button>Verwerfen</button>
+          <button class="link new" id="reset">
+            Alle auf Vorschlag der KI zurück
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="explain">
+      <b>Was sich ändert</b>
+      <ul>
+        <li>
+          Die Widersprüche stehen nicht mehr als Liste unter dem Text, sondern
+          je einzeln mit Auswahl: jede Fassung, eine eigene KI-Fassung (wenn die
+          KI etwas verbunden hat), eigener Text oder „weglassen“.
+        </li>
+        <li>
+          Eine Wahl ändert nur die markierte Stelle im Text, keine neue
+          KI-Anfrage, keine Kosten.
+        </li>
+        <li>
+          Speichern geht jederzeit; was du nicht anfasst, bleibt beim Vorschlag
+          der KI. Der Zähler zeigt, wie viele du selbst entschieden hast.
+        </li>
+        <li>
+          Weg „Fassung der Grundlage übernehmen“ (ohne KI) bleibt wie er ist –
+          dort gibt es keine Widerspruchs-Liste, weil niemand die Fassungen
+          vergleicht.
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      const conflicts = [
+        {
+          title: "Farbe des Lichts",
+          ai: "salz",
+          options: [
+            {
+              id: "salz",
+              who: "Die Salzmark",
+              text: "Das Licht ist rot seit dem Krieg.",
+              tag: "Grundlage",
+            },
+            {
+              id: "glim",
+              who: "Glimmergrund",
+              text: "Das Licht ist erloschen.",
+            },
+            { id: "nebel", who: "Nebelfurt", text: "Das Licht ist grün." },
+            {
+              id: "kifass",
+              who: "KI-Fassung",
+              text: "Das Licht war einst grün und brennt seit dem Krieg rot.",
+            },
+          ],
+        },
+        {
+          title: "Wer den Turm hütet",
+          ai: "salz",
+          options: [
+            {
+              id: "salz",
+              who: "Die Salzmark",
+              text: "Meister Oren hütet den Turm.",
+              tag: "Grundlage",
+            },
+            {
+              id: "glim",
+              who: "Glimmergrund",
+              text: "Die Witwe Hale hütet den Turm.",
+            },
+          ],
+        },
+      ];
+      const chosen = conflicts.map((c) => c.ai);
+      const own = conflicts.map(() => "");
+      const before =
+        "Der Leuchtturm steht auf der äußersten Klippe von Kap Sal und ist von allen Häfen der Küste aus zu sehen. ";
+      const middle =
+        "\n\nDie Treppe hat 212 Stufen; oben liegt die Laternenkammer mit dem großen Spiegel. ";
+      const after = "\n\nSchiffer grüßen den Turm, wenn sie auslaufen.";
+
+      function textOf(i) {
+        const c = conflicts[i];
+        if (chosen[i] === "weg") return null;
+        if (chosen[i] === "eigen") return own[i] || "…";
+        return c.options.find((o) => o.id === chosen[i]).text;
+      }
+      function markOf(i) {
+        const t = textOf(i);
+        if (t === null)
+          return `<mark><s style="opacity:.6">weggelassen</s><sup>${i + 1}</sup></mark>`;
+        return `<mark>${escape(t)}<sup>${i + 1}</sup></mark>`;
+      }
+      function escape(s) {
+        return s.replace(
+          /[&<>]/g,
+          (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch],
+        );
+      }
+      function renderBody() {
+        document.getElementById("body").innerHTML =
+          escape(before) +
+          markOf(0) +
+          escape(middle) +
+          markOf(1) +
+          escape(after);
+        const mine = chosen.filter((v, i) => v !== conflicts[i].ai).length;
+        const count = document.getElementById("count");
+        count.textContent = `${conflicts.length} Widersprüche · ${mine} von dir entschieden`;
+        count.className =
+          "badge " + (mine === conflicts.length ? "done" : "open");
+        conflicts.forEach((c, i) => {
+          const b = document.getElementById("state" + i);
+          const mineHere = chosen[i] !== c.ai;
+          b.textContent = mineHere ? "deine Wahl" : "Vorschlag der KI";
+          b.className = "badge " + (mineHere ? "done" : "open");
+        });
+      }
+      function renderConflicts() {
+        const box = document.getElementById("conflicts");
+        box.innerHTML = "";
+        conflicts.forEach((c, i) => {
+          const el = document.createElement("div");
+          el.className = "conflict";
+          const opts = [
+            ...c.options,
+            { id: "eigen", who: "Eigener Text", own: true },
+            {
+              id: "weg",
+              who: "Weglassen",
+              text: "Die Stelle fällt aus dem Text.",
+            },
+          ];
+          el.innerHTML =
+            `<div class="c-head"><span class="c-num">${i + 1}</span><span class="c-title">${c.title}</span><span class="badge" id="state${i}"></span></div>` +
+            opts
+              .map((o) => {
+                const tags = [
+                  o.tag ? `<span class="tag">${o.tag}</span>` : "",
+                  o.id === c.ai
+                    ? `<span class="tag">KI hat übernommen</span>`
+                    : "",
+                ].join("");
+                const what = o.own
+                  ? `<input class="input" placeholder="Eigenen Satz schreiben …" data-own="${i}" value="${escape(own[i])}">`
+                  : o.id === "weg"
+                    ? `<span class="note" style="font-size:.9rem">${o.text}</span>`
+                    : `„${escape(o.text)}“${tags}`;
+                return `<label class="opt"><input type="radio" name="c${i}" value="${o.id}" ${chosen[i] === o.id ? "checked" : ""}><span class="who">${o.who}</span><span class="what">${what}</span></label>`;
+              })
+              .join("");
+          box.appendChild(el);
+        });
+        box.querySelectorAll("input[type=radio]").forEach((r) =>
+          r.addEventListener("change", () => {
+            chosen[Number(r.name.slice(1))] = r.value;
+            renderBody();
+          }),
+        );
+        box.querySelectorAll("input[data-own]").forEach((inp) => {
+          inp.addEventListener("focus", () => {
+            const i = Number(inp.dataset.own);
+            chosen[i] = "eigen";
+            box.querySelector(`input[name=c${i}][value=eigen]`).checked = true;
+            renderBody();
+          });
+          inp.addEventListener("input", () => {
+            own[Number(inp.dataset.own)] = inp.value;
+            renderBody();
+          });
+        });
+      }
+      document.getElementById("reset").addEventListener("click", () => {
+        conflicts.forEach((c, i) => (chosen[i] = c.ai));
+        renderConflicts();
+        renderBody();
+      });
+      // Für das Bildschirmfoto: ein Widerspruch schon selbst entschieden.
+      if (location.hash === "#gewaehlt") {
+        chosen[0] = "kifass";
+      }
+      renderConflicts();
+      renderBody();
+    </script>
+  </body>
+</html>
