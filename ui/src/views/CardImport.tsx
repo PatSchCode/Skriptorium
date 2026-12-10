@@ -10,6 +10,12 @@ import {
   type World,
 } from "../api";
 import { base64, shrinkImage } from "../files";
+import {
+  applyExtras,
+  initialExtras,
+  RuleChoice,
+  SceneChoice,
+} from "./CardExtras";
 import { ErrorText } from "./Common";
 import { ImportReview } from "./ImportReview";
 
@@ -74,6 +80,7 @@ export function CardImport({
   const [withLore, setWithLore] = useState(true);
   const [withDialogs, setWithDialogs] = useState(true);
   const [withPortrait, setWithPortrait] = useState(portrait !== null);
+  const [extras, setExtras] = useState(() => initialExtras(card, world));
   const [review, setReview] = useState<{
     world: string;
     markdown: string;
@@ -138,13 +145,13 @@ export function CardImport({
 
   async function applied(destination: string, result: ImportResult) {
     const where = worlds.find((each) => each.id === destination)?.name ?? "";
-    const figure = result.created[0] ?? result.overwritten[0];
+    const taken = result.created[0] ?? result.overwritten[0];
     let picture = "";
-    if (withPortrait && portrait !== null && figure !== undefined) {
+    if (withPortrait && portrait !== null && taken !== undefined) {
       try {
         await api.addImage(
           destination,
-          figure,
+          taken,
           await base64(await shrinkImage(portrait.file)),
         );
         picture = " Das Porträt ist dabei.";
@@ -152,15 +159,28 @@ export function CardImport({
         picture = ` Das Porträt fehlt: ${describeError(reason)}`;
       }
     }
+    // A figure that was kept as it is still gets the stories and the rule.
+    const figure = taken ?? result.skipped[0];
+    const added =
+      figure === undefined
+        ? []
+        : await applyExtras(
+            card,
+            extras,
+            own,
+            { world: destination, id: figure, name: name.trim() },
+            userWord.trim(),
+          );
     setReview(null);
-    if (figure === undefined) {
-      onApplied("Nichts übernommen.");
+    const more = added.length > 0 ? ` ${added.join(" ")}` : "";
+    if (taken === undefined) {
+      onApplied(`Figur nicht übernommen.${more}`);
       return;
     }
     onApplied(
       asGuest
-        ? `${name.trim()} ist jetzt in „${where}“. In einer Geschichte holst du die Figur unter „Gäste aus anderen Welten“ dazu.${picture}`
-        : `${name.trim()} ist jetzt eine Figur in „${where}“.${picture}`,
+        ? `${name.trim()} ist jetzt in „${where}“. In einer Geschichte holst du die Figur unter „Gäste aus anderen Welten“ dazu.${picture}${more}`
+        : `${name.trim()} ist jetzt eine Figur in „${where}“.${picture}${more}`,
     );
   }
 
@@ -341,50 +361,63 @@ export function CardImport({
         </div>
       </section>
 
-      {(card.lore.length > 0 || card.dialogs.length > 0) && (
+      {card.lore.length > 0 && (
         <section className="card">
-          <h2>Lorebook und Beispieldialoge</h2>
+          <h2>Lorebook ({card.lore.length})</h2>
           <div className="choice">
-            {card.lore.length > 0 && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={withLore}
-                  onChange={(event) => {
-                    setWithLore(event.target.checked);
-                  }}
-                />
-                <span>
-                  Lorebook in die Figur (
-                  {count(card.lore.length, "Eintrag", "Einträge")})
-                </span>
-                <small>
-                  Kommt als Abschnitt „Hintergrund“ in die Figur und gilt nur,
-                  wo sie vorkommt. Die Welt bleibt unverändert. Die Stichwörter
-                  der Karte werden keine Aliasse.{" "}
-                  {card.lore.map((entry) => entry.name).join(" · ")}
-                </small>
-              </label>
-            )}
-            {card.dialogs.length > 0 && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={withDialogs}
-                  onChange={(event) => {
-                    setWithDialogs(event.target.checked);
-                  }}
-                />
-                <span>
-                  Beispieldialoge als „Sprechproben“ (
-                  {count(card.dialogs.length, "Dialog", "Dialoge")})
-                </span>
-                <small>
-                  Zeigen der KI, wie die Figur spricht. Sie kommen als eigener
-                  Abschnitt in die Figur.
-                </small>
-              </label>
-            )}
+            <label>
+              <input
+                type="checkbox"
+                checked={withLore}
+                onChange={(event) => {
+                  setWithLore(event.target.checked);
+                }}
+              />
+              <span>Alles in die Figur</span>
+              <small>
+                Kommt als Abschnitt „Hintergrund“ in die Figur und gilt nur, wo
+                sie vorkommt. Die Welt bleibt unverändert. Die Stichwörter der
+                Karte werden keine Aliasse.{" "}
+                {card.lore.map((entry) => entry.name).join(" · ")}
+              </small>
+            </label>
+          </div>
+          <RuleChoice
+            card={card}
+            worlds={own}
+            choice={extras}
+            onChange={setExtras}
+          />
+        </section>
+      )}
+
+      {card.scenes.length > 0 && (
+        <SceneChoice
+          card={card}
+          worlds={own}
+          choice={extras}
+          onChange={setExtras}
+        />
+      )}
+
+      {card.dialogs.length > 0 && (
+        <section className="card">
+          <h2>Beispieldialoge ({card.dialogs.length})</h2>
+          <div className="choice">
+            <label>
+              <input
+                type="checkbox"
+                checked={withDialogs}
+                onChange={(event) => {
+                  setWithDialogs(event.target.checked);
+                }}
+              />
+              <span>Als „Sprechproben“ in die Figur</span>
+              <small>
+                Zeigen der KI, wie die Figur spricht. Sie kommen als eigener
+                Abschnitt in die Figur.
+              </small>
+            </label>
           </div>
         </section>
       )}
@@ -412,13 +445,6 @@ export function CardImport({
       <section className="card">
         <h2>Noch nicht in diesem Schritt</h2>
         <ul className="note">
-          {card.scenes.length > 0 && (
-            <li>
-              {count(card.scenes.length, "Einstiegsszene", "Einstiegsszenen")}{" "}
-              als neue Geschichten und das Lorebook als Weltregel kommen im
-              nächsten Ausbau.
-            </li>
-          )}
           <li>
             Übertragung ins Deutsche und das Entfernen abhängiger Stellen
             übernimmt später die KI; bis dahin bleibt der Text wie in der Karte.

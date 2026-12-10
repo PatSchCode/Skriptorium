@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 23:55 – [GELÖST] 12.4 Weltregel und Szenen als Geschichten gebaut (Teil 2)
+
+- **Auftrag:** Eigentümer nach Merge von #263: „nicht einspielen, weiter bauen“.
+- **Stand:** `ui/src/views/CardExtras.tsx`: Lorebook zusätzlich als Weltregel (nie vorgewählt; Welt wählbar, zusammengefasst mit Abschnitt je Lorebook-Eintrag oder einzeln, Kategorie Regel vorgeschlagen) und Einstiegsszenen je als neue Geschichte (Roman, Szene als Kapitel 1, Titel änderbar, Figur als Gast, wenn sie in einer anderen Welt liegt). Läuft nach dem Übernehmen der Figur über vorhandene Endpunkte (Eintrag anlegen, Geschichte anlegen, Kapitel speichern, Gast einbinden); ein Fehler hält die übrigen nicht auf. Kein neuer Endpunkt, kein ADR.
+- **Prüfläufe:** vitest 745 grün (6 neue), neuer e2e-Test (Regel in der Welt, Geschichte mit Gast-Verbindung und Kapiteltext mit ersetztem `{{user}}`); tsc, eslint, prettier grün. Bildschirmfotos mit der Mikayla-Karte bei 1280/390.
+- **Reibung:** `getByLabel("Titel der Szene 1")` traf auch Szene 10–12 – `exact: true` im Probeskript.
+
 ### 2026-12-10 23:20 – [GELÖST] 12.3 Figurenkarte als Figur gebaut (Teil 1)
 
 - **Stand:** Server zerlegt die Karte (Eigenschaften nach Beschriftung mit Abschnittsvorschlag, Lorebook, Szenen, Dialoge, Bildadressen) und baut aus der Auswahl einen Figureneintrag (`POST …/import/sillytavern/figure`, additiv). Oberfläche `CardImport.tsx`: Gast-Figur in „Fremde Figuren“ (wird beim ersten Mal angelegt) oder Figur einer Welt, Eigenschaft je Zeile abwählbar und verschiebbar, Lorebook als „Hintergrund“, Dialoge als „Sprechproben“, Porträt aus der PNG-Karte über den vorhandenen Bild-Upload; „Stattdessen als Welt-Material“ behält den Weg von ADR-065.

@@ -200,10 +200,10 @@ describe("Character card as a figure (step 12.3)", () => {
     ).toEqual(["Die Salzmark", "Gegenwart"]);
     await user.selectOptions(select, "gegenwart");
     await user.click(
-      screen.getByRole("checkbox", { name: /Lorebook in die Figur/ }),
+      screen.getByRole("checkbox", { name: /Alles in die Figur/ }),
     );
     await user.click(
-      screen.getByRole("checkbox", { name: /Beispieldialoge als/ }),
+      screen.getByRole("checkbox", { name: /Als „Sprechproben“/ }),
     );
     await user.click(
       screen.getByRole("button", { name: "Weiter zur Vorschau" }),
@@ -279,7 +279,7 @@ describe("Character card as a figure (step 12.3)", () => {
       screen.getByRole("button", { name: "Weiter zur Vorschau" }),
     );
     await user.click(await screen.findByRole("button", { name: "Übernehmen" }));
-    expect(await screen.findByText("Nichts übernommen.")).toBeDefined();
+    expect(await screen.findByText("Figur nicht übernommen.")).toBeDefined();
     expect(calls.some((call) => call.path.endsWith("/images"))).toBe(false);
   });
 

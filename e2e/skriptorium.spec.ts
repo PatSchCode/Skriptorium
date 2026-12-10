@@ -1284,3 +1284,97 @@ test("a PNG character card becomes a guest figure with its portrait (12.3)", asy
   expect(ilka?.body).not.toContain("Kaffee");
   expect(ilka?.body).toContain("du: Wohin?");
 });
+
+test("a card's lorebook becomes a rule and its greeting a story with the guest (12.4)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Nordmark");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "jorin.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Jorin",
+          description: "Age: 40",
+          personality: "",
+          scenario: "",
+          first_mes: "*{{char}} hebt die Laterne für {{user}}.*",
+          mes_example: "",
+          alternate_greetings: ["*{{char}} schläft.*"],
+          creator: "",
+          tags: [],
+          character_book: {
+            entries: [
+              {
+                keys: ["eis"],
+                content: "Das Eis trägt im Winter.",
+                name: "Eis",
+                enabled: true,
+              },
+              {
+                keys: ["wolf"],
+                content: "Wölfe meiden Feuer.",
+                name: "Wölfe",
+                enabled: true,
+              },
+            ],
+          },
+        },
+      }),
+      "utf8",
+    ),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Jorin" }),
+  ).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: /Zusätzlich als Weltregel/ })
+    .check();
+  await page.getByLabel("Name des Eintrags").fill("Nordmark-Regeln");
+  await page.getByRole("checkbox", { name: "Szene 1 übernehmen" }).check();
+  await page.getByLabel("Titel der Szene 1").fill("Die Laterne");
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(/In „Nordmark“ neu: „Nordmark-Regeln“\./),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Geschichten in „Nordmark“ mit Jorin: „Die Laterne“\./),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const nordmark = worlds.find((world) => world.name === "Nordmark")?.id ?? "";
+  const guests = worlds.find((world) => world.name === "Fremde Figuren")?.id;
+  const entries = (await (
+    await page.request.get(`/api/worlds/${nordmark}/entries`)
+  ).json()) as { name: string; category: string; body: string }[];
+  const rule = entries.find((entry) => entry.name === "Nordmark-Regeln");
+  expect(rule?.category).toBe("regel");
+  expect(rule?.body).toContain("Wölfe meiden Feuer.");
+  expect(entries.some((entry) => entry.name === "Jorin")).toBe(false);
+  const stories = (await (
+    await page.request.get(`/api/worlds/${nordmark}/stories`)
+  ).json()) as {
+    id: string;
+    title: string;
+    guest_links: { world: string; entry: string }[];
+  }[];
+  const laterne = stories.find((story) => story.title === "Die Laterne");
+  expect(laterne?.guest_links).toEqual([
+    expect.objectContaining({ world: guests, entry: "jorin" }),
+  ]);
+  const chapters = (await (
+    await page.request.get(
+      `/api/worlds/${nordmark}/stories/${laterne?.id ?? ""}/chapters`,
+    )
+  ).json()) as { text: string }[];
+  expect(chapters[0]?.text).toBe("*Jorin hebt die Laterne für du.*");
+});
