@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 50000,
+  "schritt": 7,
+  "anweisung": "Ich besuche am Abend Bracks Haus und bringe einen Korb Äpfel mit. Seine Frau öffnet die Tür; ich sage ihr, warum ich komme, und bitte sie, ihren Mann zu holen.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 30590,
+  "woerter": 147,
+  "sekunden": 15.8,
+  "erstes_textstueck_s": 11.9,
+  "token_ein": 26113,
+  "token_aus": 1117,
+  "cache_gelesen": 24064,
+  "kosten_usd": 0.02260368,
+  "finish_reason": "stop"
+}

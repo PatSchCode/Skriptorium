@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 50000,
+  "schritt": 4,
+  "anweisung": "Zurück in der Nassen Sohle schiebt mir jemand eine Nachricht unter der Tür durch. Ich lese sie, dann schreibe ich Lenka Vorst eine Antwort und bitte Rosl, sie ihr zu bringen.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29620,
+  "woerter": 176,
+  "sekunden": 18.7,
+  "erstes_textstueck_s": 12.4,
+  "token_ein": 25343,
+  "token_aus": 1214,
+  "cache_gelesen": 24064,
+  "kosten_usd": 0.02165526,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 40000,
+  "schritt": 3,
+  "anweisung": "Die nächsten Tage schleppe ich Salz für einen Händler aus der Oberstadt, um nicht aufzufallen. Am dritten Abend kommt Gunda zu mir in die Kammer herauf.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 9700,
+  "woerter": 162,
+  "sekunden": 15.0,
+  "erstes_textstueck_s": 9.3,
+  "token_ein": 9333,
+  "token_aus": 847,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.0217998,
+  "finish_reason": "stop"
+}

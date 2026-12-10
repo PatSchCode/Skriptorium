@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 50000,
+  "schritt": 4,
+  "anweisung": "Gunda warnt mich vor Fenn Asch: Er stottert, wenn er lügt, und er stottert viel. Sie sagt, Asch habe gestern gefragt, ob die Varn wieder in der Stadt ist.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 9897,
+  "woerter": 191,
+  "sekunden": 15.2,
+  "erstes_textstueck_s": 8.3,
+  "token_ein": 9504,
+  "token_aus": 878,
+  "cache_gelesen": 8448,
+  "kosten_usd": 0.01148796,
+  "finish_reason": "stop"
+}

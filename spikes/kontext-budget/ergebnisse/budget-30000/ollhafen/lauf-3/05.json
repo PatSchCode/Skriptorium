@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 30000,
+  "schritt": 5,
+  "anweisung": "(leer: Weiter)",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29683,
+  "woerter": 114,
+  "sekunden": 16.3,
+  "erstes_textstueck_s": 12.6,
+  "token_ein": 25957,
+  "token_aus": 925,
+  "cache_gelesen": 10368,
+  "kosten_usd": 0.04149288,
+  "finish_reason": "stop"
+}

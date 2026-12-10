@@ -1,0 +1,23 @@
+---
+name: Xaver Lind
+aliasse: [Lind]
+kategorie: figur
+---
+
+# Xaver Lind
+
+**Alter:** Zweiundfünfzig, geboren im Jahr 295 der Stadtrechnung, Taufe am 14. Heumond in der kleinen Kapelle der Niederseite; zählt seine Jahre nach Kiellegungen, nicht nach Festtagen.
+
+**Herkunft:** Sohn eines Kahnbauers aus dem Oberland, der 318 mit der Familie an die Wenne zog, weil die Fährgilde neue Rümpfe brauchte. Die Familie wohnt seitdem in einem schmalen Haus an der Gerbergasse, zwei Türen vom Gerbermeister Reinhold Brand entfernt. Die Werkstatt liegt am Westufer, zwischen Lagerschuppen und dem Weg zum Wäscheplatz.
+
+**Aussehen:** Breitschultrig, graues Haar kurz geschnitten, Narbe über der rechten Braue von einem umgefallenen Spant im Jahr 329. Trägt immer eine blaue Schürze mit Harzflecken und einen Zimmermannsbleistift hinter dem rechten Ohr. Die Hände sind rissig, der linke Daumen fehlt zur Hälfte seit einem Beilunfall 338. Stimme rau vom Teerrauch.
+
+**Beruf:** Bootsbauer der Niederseite; alleiniger Vertragspartner der Fährgilde für Rümpfe, Ruder und die Laterne der Fähren am Bug. Liefert im Schnitt vier Fähren in fünf Jahren; die letzte, „Abendschlag“, ging 345 vom Stapel. Arbeitet mit Eiche aus dem Oberland, Pech aus dem Zollturm-Lager und Nägeln, die er selbst schmiedet. Waren für eigene Kähne darf er bauen, Menschen übersetzen darf er nicht.
+
+**Eigenheiten:** Beginnt um die vierte Stunde, lange vor der Morgenglocke, mit dem Hobeln. Misst jede Spantlänge dreimal mit demselben Zollstock aus Buchsbaum, Kerbe 17. Trinkt dunkles Bier nur nach Feierabend in der Nassen Laterne, nie vor der Abendglocke. Behält Holzspäne in einer Blechdose, um später die Maserung zu prüfen. Spricht im Fährmannsgruß, zwei Finger an die Mütze, auch wenn er kein Fährmann ist.
+
+**Wesen:** Sparsam mit Worten, misstrauisch gegen Fremde, stolz auf gerade Kiele. Lacht selten, dann kurz. Hält Ordnung für heiliger als Gewinn; ein krummer Steven gilt ihm als Schande. Belächelt Wetterfühligkeit, glaubt an Holz und Maß.
+
+**Geschichte:** 320 Lehrling beim Vater, 326 Meisterstück: ein Lastkahn für das Weinkontor Velde, 18 Ellen lang. 341 lieferte er den Kahn, der das erneuerte Leuchtfeuer mit Steinen versorgte. Nach Henrik Saals Ertrinken 346, Herbst, prüfte er auf Bitte der Gilde alle Fähren auf Leckstellen; fand keines. Im Nebelmond 347 arbeitet er an zwei Rümpfen für den Winter, Liefertermin vor der Ratssitzung am 13. Nebelmond. Kennt die Sandbänke der Wenne nur vom Hörensagen des Lotsen Dorn, fährt selbst nie nach der Abendglocke.
+
+**Beziehungen:** Baut für Bertram Ohlsen und die Gilde; rechnet mit Mira Tessel über Kerbhölzer ab, nie über Papier. Kennt Jasper Kunz und Joris Falk als Kunden, die ihre Boote bringen. Hedda Moor bestellt gelegentlich eine Ruderhacke. Clara Wendig schenkt ihm nach der Glocke ein Bier, wenn er die Bank am Anleger Niederseite vergisst. Ansgar Brede bestellt heimlich Reparaturen an einem Kahn ohne Gildenzeichen; Lind verlangt Barzahlung in Wenner Silberschillingen und trägt nichts ins Zollbuch. Ida Brede kam einmal, wollte wissen, wie weit ein Kahn nach Oberland kommt; er nannte ihr 40 Strommeilen und schwieg. Yrsa Moll wäscht seine Schürzen am Wäscheplatz. Quirin Hall ließ 344 die Werkstatt nach einem Gerücht durchsuchen, fand nur Teer. Xaver meidet Konrad Velde und Gerold Mank, liefert aber an den Kai der Kontore, wenn der Vertrag es verlangt. Lene Tessel holte ihn 339 zur Geburt eines Nachbarkinds, weil der Kahn des Vaters kippte; seitdem grüßt er sie knapp. Matthis Grau bot 346 gutes Holz unter Preis; Lind lehnte ab. Nele Ohlsen kommt ins Archiv, wenn er Maßlisten der Gilde braucht. Ulf Hamm schläft oft in der Wachstube, während Lind am Zollturm Nägel holt. Wendel Ruge mischt ihm Firnis gegen den Tranruß. Zacharias Pohl bot ihm 345 einen Vorschuss; Lind schuldet niemandem. Reinhold Brand und er streiten jährlich beim Zunftfest im Tauziehen, Gerber gegen Fährleute, obwohl Lind nur baut. Frieda Saal näht ihm die Schürze neu, seit der Brandnarbe 329. Eike Saal läuft manchmal mit Nägeln vom Turm. Paula Rist kennt den Klatsch, dass Linds Kiel 347 einen Fingerbreit zu schmal sei; er widerlegt es mit dem Zollstock vor Zeugen am Fischmarkt, nie am Pranger. Oswin Prell wollte einmal eine Papierabschrift der Lieferliste; Lind gab ihm eine Kerbe auf Holz. Vera Kolk schreibt ihm Rechnungen für Velde, die er nicht als Beweis anerkennt. Thea Lorenz liefert Tran für die Werkstattlaterne. Silas Wiek staunt über die Maße. Dorn zeigt nie die Seekarte der Mündung. Agathe Velde ließ 343 ein Ruder für ein Festboot machen. Benno Krull trägt die schweren Planken. Das Glockenrecht achtet Lind, als sei er Fährmann: nach dem letzten Schlag bleibt der Kiel im Schuppen.

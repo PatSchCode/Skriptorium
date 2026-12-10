@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 40000,
+  "schritt": 1,
+  "anweisung": "Pell kommt am nächsten Morgen in Tomas' Kammer. Tomas erklärt ihm, dass er fünf Nächte die Wachen am Vogtshaus zählen soll. Pell fragt nach dem Lohn.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 9326,
+  "woerter": 154,
+  "sekunden": 16.9,
+  "erstes_textstueck_s": 10.3,
+  "token_ein": 8996,
+  "token_aus": 866,
+  "cache_gelesen": 8960,
+  "kosten_usd": 0.00965052,
+  "finish_reason": "stop"
+}

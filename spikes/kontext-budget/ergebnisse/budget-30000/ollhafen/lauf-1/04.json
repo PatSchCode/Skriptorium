@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 30000,
+  "schritt": 4,
+  "anweisung": "Die Abendglocke hat schon geläutet. Am Anleger bittet Mira Joris trotzdem, sie noch ans andere Ufer zu bringen. Joris legt sein Fährzeichen auf die Bank und sieht sie an.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29596,
+  "woerter": 25,
+  "sekunden": 14.2,
+  "erstes_textstueck_s": 13.8,
+  "token_ein": 25901,
+  "token_aus": 1022,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.05564394,
+  "finish_reason": "stop"
+}

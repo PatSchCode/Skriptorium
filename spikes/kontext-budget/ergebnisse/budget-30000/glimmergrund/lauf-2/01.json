@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 30000,
+  "schritt": 1,
+  "anweisung": "Ich frage Brack, wer von den Stollen unten auf der Tiefen Sohle zuletzt in Betrieb war und wie viele es dort überhaupt gab. Brack antwortet kurz. Ich frage ihn, wer den Schlüssel zum neuen Schloss hat.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 28749,
+  "woerter": 38,
+  "sekunden": 12.5,
+  "erstes_textstueck_s": 11.5,
+  "token_ein": 24608,
+  "token_aus": 716,
+  "cache_gelesen": 24576,
+  "kosten_usd": 0.01648152,
+  "finish_reason": "stop"
+}

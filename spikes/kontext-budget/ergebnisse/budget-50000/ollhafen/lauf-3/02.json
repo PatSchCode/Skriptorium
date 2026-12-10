@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 50000,
+  "schritt": 2,
+  "anweisung": "Mira geht zum Zollturm. Unterwegs kommt sie am Kai an einem Verlobungsfest vorbei. Am Turm begegnet sie dem Hund der Wache und steigt dann hinauf in die Zollstube.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 48509,
+  "woerter": 116,
+  "sekunden": 16.2,
+  "erstes_textstueck_s": 12.0,
+  "token_ein": 41813,
+  "token_aus": 810,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.08589042,
+  "finish_reason": "stop"
+}

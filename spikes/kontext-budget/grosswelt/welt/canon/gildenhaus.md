@@ -1,0 +1,19 @@
+---
+name: Gildenhaus
+aliasse: []
+kategorie: ort
+---
+
+# Gildenhaus
+
+**Lage:** Das Gildenhaus der Fährgilde steht an der Hochseite, zwei Gassen vom Rathaus entfernt und drei Steinwürfe vom Zollturm, mit Blick auf den steinernen Anleger Hochseite. Die Tür zeigt zum Kai der Kontore; hinter dem Haus führt ein schmaler Hof zur Wasserseite, wo Fährzeichen geprüft werden, bevor ein Kahn ablegen darf. Wer die Abendglocke vom Rathausturm verpasst, kommt hier nicht mehr über die Wenne; das Glockenrecht gilt ausnahmslos, auch für Ratsherren.
+
+**Aussehen:** Der Bau ist aus gelbem Backstein, drei Stockwerke hoch, mit einem Satteldach aus Schiefer und zwei Schornsteinen. Über der Tür hängt ein Schild mit zwei gekreuzten Rudern und einer roten Laterne der Fähren. Im Erdgeschoss liegen die Schreibstube und der Versammlungssaal: lange Eichenbänke für vierundzwanzig Sitze, ein Tisch für den Gildenmeister, an der Stirnwand die Tafel mit dem Gildeneid. Die Fenster sind klein und mit Bleiruten gefasst. Im Keller liegt das Archiv der Gilde: Gewölbe mit Regalen voller Kerbholzhälften und Büchern. Jede Hälfte ist mit Ruß und Kerbe gezählt; nur passende Hälften gelten vor dem Rat. Papierabschriften, die im Zollbuch stehen, lügen geduldiger als Holz und gelten nicht als Beweis. Die Gildenhälften führt Mira Tessel.
+
+**Geschichte:** Im Jahr 1 der Stadtrechnung gründete die Fährgilde hier ihr Haus und verankerte das erste Glockenrecht. Im Jahr 288, als die Stadt den Zollturm an der Hochseite baute, ließ die Gilde das Archiv vertiefen, damit die Hälften trocken bleiben. Im Jahr 301 beschloss der Rat die Zählung mit Kerbhölzern; seitdem schneiden Fährschreiber und Zöllner gemeinsam, dann wird das Holz gespalten. Der große Brand der Niederseite im Jahr 212 erreichte die Hochseite nicht; das Haus blieb unversehrt. Im Herbst 346 ertrank der Zöllner Henrik Saal in der Wenne; die Gilde vermerkte den Unfall im Archiv, ohne das Kerbholz zu ändern. Die Handlung um die Glocken von Ollhafen fällt in den 3. bis 12. Nebelmond des Jahres 347; am 13. Nebelmond plant der Rat die Sitzung über die Pacht des Zolls.
+
+**Wer dort ist:** Bertram Ohlsen, Gildenmeister, alt und pedantisch, sitzt im Saal von der achten Stunde bis zur Abendglocke. Mira Tessel, Fährschreiberin, 29, genau und ungeduldig mit Ausreden, führt die Gildenhälften und weist Ausreden ab. Nele Ohlsen, Enkelin des Gildenmeisters, Lehrling im Archiv, neugierig, zählt Kerben nach. Joris Falk, Fährmann, 34, Miras Freund seit Kindertagen, kommt nach Fahrten zur Meldung. Jasper Kunz, Fährmann, prahlt gern und schuldet Ansgar Brede Geld, meidet den Saal, wenn Ohlsen da ist. Fährmänner tragen das Fährzeichen sichtbar; ohne Zeichen darf niemand Menschen über die Wenne setzen. Waren dürfen Kaufleute mit eigenen Kähnen fahren, müssen sie aber am Zollturm anmelden.
+
+**Geräusche und Gerüche:** Am Tag knirschen Kerbhölzer, quietschen Federn, rufen Fährleute den Fährmannsgruß: zwei Finger an die Mütze. Nach der Abendglocke ist es still; nur Tranlampen rußen. Es riecht nach nassem Holz, Tinte, altem Papier und Tran. Im Keller liegt der Geruch von Harz und Staub. Bei Nebelmond dringt der Dunst der Wenne durch die Fugen.
+
+**Bedeutung:** Hier liegt die zweite Macht der Stadt neben dem Rat aus zwölf Ratsherren. Die Gilde allein setzt Menschen über den Fluss und führt mit dem Zoll Buch über jede Ladung. Wer ohne Fährzeichen übersetzt, kommt an den Pranger am Fischmarkt. Ein Fährmann, der nach der Abendglocke fährt, verliert das Fährzeichen; Fahrgäste zahlen zehn Wenner Silberschillinge Buße. Die Hälften im Archiv entscheiden Streit vor dem Rat; Konrad Velde, Ratsherr vom Weinkontor Velde, und Ansgar Brede, Hafenmeister, jovial und verschuldet, haben hier nichts zu sagen, solange die Hölzer passen. Oswin Prell, Stadtschreiber, trägt Abschriften, die hier nichts gelten. Die Ordnung von Ollhafen hängt an diesem Haus, dem Glockenrecht und dem gespaltenen Holz.

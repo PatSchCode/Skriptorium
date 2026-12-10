@@ -1,0 +1,19 @@
+---
+name: Sandbänke der Wenne
+aliasse: [Sandbänke]
+kategorie: ort
+---
+
+# Sandbänke der Wenne
+
+**Lage:** Die Sandbänke der Wenne liegen stromabwärts unterhalb von Ollhafen, wo der trübe Strom sich verbreitert, bevor er das Leuchtfeuer an der Mündung erreicht. Von den Anlegern aus sind sie bei klarem Wetter als flache Schatten im Wasser zu erkennen, bei Herbstnebel jedoch unsichtbar. Zwischen der Stadt und den ersten Bänken liegen etwa zwei Fährenweiten; Lotsen rechnen mit einer halben Stunde Kahnfahrt bei normaler Strömung. Westlich grenzt das Schilfufer an, östlich bleibt das Fahrwasser tiefer, bis es sich in Rinnen teilt. Die Fährgilde setzt dort niemanden über; das Fährrecht gilt nur zwischen Hochseite und Niederseite. Wer Waren anmeldet, tut das am Zollturm, nicht hier.
+
+**Aussehen:** Die Bänke wandern. Nach dem Frühjahrshochwasser liegen sie oft weiter westlich, nach langen Trockenwochen rücken sie ins Mittel des Stroms. Ihre Kämme treten bei Niedrigwasser als graue, feinkörnige Rücken aus der Wenne, oft nicht höher als ein Kahnbug, manchmal mit Treibholz und zerrissenen Netzen bestreut. Zwischen den Kämmen bleiben Rinnen, die ein erfahrener Bootsmann kennt und ein Fremder nicht. Dorn, der Flusslotse ohne Vornamen, trägt die Seekarte der Mündung bei sich; ohne sie verlaufen sich selbst Gildenfähren. Nachts glänzt nasser Sand im Licht einer Tranlampe rötlich, bei Tag wirkt er schmutziggelb. Keine Brücke, kein Pfahl, keine Markierung des Rates: nur Wasser, Sand und der Geruch von Schlamm.
+
+**Geschichte:** Seit der Gründung der Fährgilde in Jahr 1 der Stadtrechnung gelten die Bänke als Gefahr, nicht als Weg. Nach dem großen Brand der Niederseite in Jahr 212 lagerten Gerberhölzer zeitweise am Ufer oberhalb, doch unterhalb blieb der Strom frei. Mit dem Zollturm in Jahr 288 und der Zählung mit Kerbhölzern in Jahr 301 wurde jede Ladung am Kai gezählt; was die Bänke umging, erschien in keinem Holz. Im Frühjahr 341 erneuerte die Stadt das Leuchtfeuer; Hedda Moor, die Hüterin, sieht nachts mehr als alle anderen und berichtet dem Rat selten. Im Herbst 346 ertrank der Zöllner Henrik Saal in der Wenne; der Unfall galt als Unfall. Seither munkelt man am Fischmarkt, dass ein Kahn ohne Fährzeichen die Rinnen nutzt. Papier lügt geduldiger als Holz, sagen die Schreiber; die Bänke hinterlassen kein Kerbholz.
+
+**Wer dort ist:** Tagsüber fast niemand. Fischerkähne meiden die Rinnen, weil Netze reißen. Nach der Abendglocke darf keine Fähre ablegen; wer trotzdem fährt, verliert das Fährzeichen. Matthis Grau, Schmuggler und Bootsmann eines Kahns aus dem Oberland, gilt als freundlich und gefährlich; Ansgar Brede, Hafenmeister, steckt hinter dem Schmuggel. Yrsa Moll, Wäscherin am Wäscheplatz, ist Zeugin nächtlicher Boote und fürchtet Brede. Jasper Kunz, Fährmann, schuldet Brede Geld und prahlt gern, fährt aber nicht ohne Zeichen. Ulf Hamm, Wachmann am Zollturm, schläft im Dienst. Eike Saal, sechzehn, Laufbursche am Zollturm, kennt Gerüchte, keine Karten. Hedda Moor wacht am Leuchtfeuer. Quirin Hall, Hauptmann der Stadtwache, ist ehrlich, aber träge; er patrouilliert selten bis zur Mündung.
+
+**Geräusche und Gerüche:** Tagsüber das Klatschen der Wenne gegen Sand, das Kreischen von Möwen, gelegentlich das Knarren eines Kahns aus dem Oberland. Nachts Nebel, der die Abendglocke vom Rathausturm dämpft, und das leise Schaben eines Kiels, wenn jemand die Rinne sucht. Geruch: fauliger Schlamm, Fisch, Tran von Laternen, bei Ostwind der Gestank der Gerbergasse. Kein Glockenpfahl, kein Wirtshaus; wer hier strandet, übernachtet nass.
+
+**Bedeutung:** Die Sandbänke sind der Schmugglerweg unterhalb der Stadt. Kerbhölzer zählen nur, was Zoll und Gilde gemeinsam kerben; was durch die Rinnen geht, existiert vor dem Rat nicht. Mira Tessel führt die Gildenhälften, Gerold Mank rechnet im Kopf. Konrad Velde will die Zollpacht; die Ratssitzung ist für den 13. Nebelmond geplant. Die Ordnung von Ollhafen endet, wo der Sand wandert.

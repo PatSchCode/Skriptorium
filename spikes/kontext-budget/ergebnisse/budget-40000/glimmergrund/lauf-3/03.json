@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 40000,
+  "schritt": 3,
+  "anweisung": "Am Abend bin ich beim Direktor zum Essen eingeladen. Ich komme zur verabredeten Uhrzeit nach der Kirchenuhr. Nach dem Essen bringt seine Frau ein Getränk für alle.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29284,
+  "woerter": 190,
+  "sekunden": 27.5,
+  "erstes_textstueck_s": 20.5,
+  "token_ein": 25051,
+  "token_aus": 1488,
+  "cache_gelesen": 24064,
+  "kosten_usd": 0.02270466,
+  "finish_reason": "stop"
+}

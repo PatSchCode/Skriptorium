@@ -1,0 +1,16 @@
+{
+  "geschichte": "salzmark",
+  "budget": 30000,
+  "schritt": 7,
+  "anweisung": "Ich schlage vor, in zwei Nächten einzubrechen und die Riegel der Wachstube zu binden. Tomas will lieber Marr eine Nachricht schicken. Wir streiten.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 11019,
+  "woerter": 120,
+  "sekunden": 21.2,
+  "erstes_textstueck_s": 17.4,
+  "token_ein": 10453,
+  "token_aus": 1116,
+  "cache_gelesen": 8448,
+  "kosten_usd": 0.0147807,
+  "finish_reason": "stop"
+}

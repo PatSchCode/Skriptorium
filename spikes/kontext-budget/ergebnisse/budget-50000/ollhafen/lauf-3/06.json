@@ -1,0 +1,16 @@
+{
+  "geschichte": "ollhafen",
+  "budget": 50000,
+  "schritt": 6,
+  "anweisung": "Mira steigt zur Alten am Leuchtfeuer hinauf und fragt nach den Booten, die nachts ohne Laterne fahren. Die Alte erkennt sie, bevor Mira etwas sagt.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 49298,
+  "woerter": 113,
+  "sekunden": 22.3,
+  "erstes_textstueck_s": 18.6,
+  "token_ein": 42467,
+  "token_aus": 1121,
+  "cache_gelesen": 41216,
+  "kosten_usd": 0.02953764,
+  "finish_reason": "stop"
+}

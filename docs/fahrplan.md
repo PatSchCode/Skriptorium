@@ -8,11 +8,11 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-09 (11.22 gebaut nach Abnahme des Mockups: kopieren, nachziehen ohne KI, Seite als eine Liste; Code-PR, Probe des Eigentümers offen). Davor 2026-12-09 (11.20 gemergt #249 und geprobt – „sehr fummelig“; 11.22 angelegt: Eintrag in andere Welten kopieren, Abgleich vereinfachen, ADR-132, Mockup zur Abnahme; Reaktiv-Quote 5/10, Reflexion 11.23 erledigt). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Stand vom:** 2026-12-09 (V.61 Auswahl nach der Szene erprobt, Bericht `docs/research/kontext-auswahl.md`; Eigentümer: „A einbauen“ → 11.25, ADR-133). Davor 2026-12-09 (11.24 Kontext-Budget erprobt: keine Wirkung, Bericht; V.61 angelegt). Davor 2026-12-09 (11.22 gebaut nach Abnahme des Mockups: kopieren, nachziehen ohne KI, Seite als eine Liste; Code-PR, Probe des Eigentümers offen). Davor 2026-12-09 (11.20 gemergt #249 und geprobt – „sehr fummelig“; 11.22 angelegt: Eintrag in andere Welten kopieren, Abgleich vereinfachen, ADR-132, Mockup zur Abnahme; Reaktiv-Quote 5/10, Reflexion 11.23 erledigt). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 - **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
 - **Phasentyp:** UMSETZUNG
 - **Aktiver Schritt:** 11.22 Eintrag in andere Welten kopieren, Abgleich vereinfachen (ADR-132) – gebaut nach Abnahme des Mockups, Code-PR offen, Merge auf „merge“ des Eigentümers, danach Probe; schließt 11.20 (ADR-131, gemergt #249) ab. 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
-- **Nächster Schritt:** 11.22 mergen (auf „merge“), einspielen und proben, damit 11.20 und 11.22 abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
+- **Nächster Schritt:** 11.25 Auswahl nach der Szene bauen (ADR-133), 30k bleibt (Eigentümer 2026-12-09); 11.22 mergen (auf „merge“), einspielen und proben, damit 11.20 und 11.22 abschließen; daneben 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
 ---
@@ -51,6 +51,9 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.21 | Reflexion zur Reaktiv-Quote | erledigt 2026-12-09 (kein Umbau nötig) | – |
 | 🟠 | 11.22 | Eintrag in andere Welten kopieren, Abgleich vereinfachen | gebaut nach Abnahme des Mockups, Code-PR (ADR-132) | du: „merge“, danach proben |
 | ✅ | 11.23 | Reflexion zur Reaktiv-Quote (5/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
+| ✅ | 11.24 | Kontext-Budget 30k/40k/50k erproben (Spike) | erledigt 2026-12-09 (keine Wirkung, 30k bleibt) | – |
+| 🔵 | 11.25 | Kontext-Auswahl nach der Szene | in Arbeit (ADR-133) | KI: bauen, PR |
+| ✅ | 11.26 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 
 **Querschnitt (offen):**
 
@@ -219,7 +222,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 **Reifegrad-Erwartung am Phasenende:** unverändert `[BELASTBAR]`; der Nachtrag zum Bedrohungsmodell (11.1) wird getrennt geprüft; Datenmodell-, Ablauf- und Abhängigkeits-Entscheidungen (11.3–11.8, 11.10–11.12, 11.14, 11.15) werden per ADR entschieden, bevor gebaut wird.
 
-**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers), 11.18 (2026-12-08, ADR-129) und 11.19 (2026-12-09, ADR-130, Wunsch des Eigentümers „als nächstes“): jetzt 19 Schritte, unter der Schwelle.
+**Ursprünglicher Schrittplan:** 16 Schritte, festgehalten am 2026-11-08 (ADR-117, ADR-118). Wucherungs-Schwelle: Default aus `docs/project-context.md` Abschnitt 6 (Faktor 2 und mindestens 5 zusätzliche Schritte, also mehr als 32); neue Wünsche während der Phase werden V-Schritte mit Landeplatz 11.16. Zusätzlich 11.17 (2026-11-08, Entscheidung des Eigentümers), 11.18 (2026-12-08, ADR-129) und 11.19 (2026-12-09, ADR-130, Wunsch des Eigentümers „als nächstes“); dazu 11.20 bis 11.26 (2026-12-09: ADR-131, ADR-132, ADR-133, zwei Reflexionen, Spike 11.24): jetzt 26 Schritte, unter der Schwelle.
 
 **Reihenfolge (Eigentümer, 2026-11-08; ADR-117, ADR-118):** Umbau 11.1–11.3, Figuren und Bilder 11.4–11.8 (Seed vor Rezepten, Assistent vor Schlagworten), Bild-Kleinigkeiten 11.9, Schreiben 11.10–11.11, Weltenbauer 11.12–11.15; zuletzt 11.16.
 
@@ -564,10 +567,6 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Artefakte:** dieser Eintrag, Logbuch
 - **Notizen:** **Ergebnis:** Kein Architektur-Umbau nötig. (1) ADR-124: Nachbesserung nach der Probe des Eigentümers, neue Route im vorhandenen Ablauf `figure_looks`. (2) ADR-129: Anbieter auf Wunsch des Eigentümers entfernt; die Schnittstelle `ImageProvider` (ADR-115) trug das ohne Umbau. (3) ADR-130 und (4) ADR-131: neue Wünsche des Eigentümers, die auf vorhandenen Bausteinen aufsetzen (Import-Vorschau ADR-012, Namensabgleich `group_proposals`, `system/`-Ablage ADR-126, `update_entry`). Keiner der vier ADRs ändert Modulgrenzen oder stuft einen Bestandteil herab. **Muster:** Die Quote steigt, weil neue Wünsche direkt als Schritte der laufenden Phase angelegt werden (11.17, 11.18, 11.19, 11.20) statt als V-Schritte mit Landeplatz 11.16 – auf ausdrücklichen Wunsch des Eigentümers („als nächstes“). Das ist Planungs-, nicht Architekturdruck. **Folge:** keine neue Regel; bei der Planung der nächsten Ausbaustufe (11.16) prüfen, ob die Phase Raum für laufende Wünsche vorsieht. Die Quote sinkt mit den nächsten nicht reaktiven ADRs; ein weiterer reaktiver ADR im Fenster löst die Reflexion erneut aus.
 
-### Querschnitt: datierte, ausgelöste und verschobene Schritte
-
-Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, einen Auslöser oder die Planung in 5.5. Sie zählen nicht zum Schrittplan einer Phase.
-
 #### 11.22: Eintrag in andere Welten kopieren, Abgleich vereinfachen (ADR-132)
 
 - **Status:** 🟠 IN ARBEIT – Mockup abgenommen 2026-12-09 („Freigeben, bauen“), gebaut; offen: CI, Merge auf „merge“, Probe des Eigentümers
@@ -599,6 +598,58 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** dieser Eintrag, Logbuch
 - **Notizen:** **Ergebnis:** Kein Umbau. ADR-132 erweitert `canon.links` um Kopieren und Nachziehen über vorhandene Wege (`create_entry`, `update_entry`, Bildkopie wie ADR-110) und streicht Oberfläche; Modulgrenzen bleiben. Ursache ist die Probe des Eigentümers (Bedienbarkeit) und ein neuer Wunsch, kein Mangel der Architektur. **Befund:** Zwei reaktive ADRs am selben Tag zum selben Strang (131, 132) zeigen, dass das Mockup 11.20 die Bedienung nicht genug geprüft hat – es zeigte Ansichten, aber nicht den Weg durch sie. **Folge:** Mockups für Abläufe zeigen ab jetzt den Weg in nummerierten Schritten mit der Zahl der Klicks (in `mockup-11.22.html` umgesetzt); keine neue Regel in Teil C.
+
+#### 11.24: Kontext-Budget 30.000, 40.000 und 50.000 Token erproben (Spike)
+
+- **Status:** ✅ ERLEDIGT 2026-12-09 – Bericht `docs/research/kontext-budget.md`: keine messbare Wirkung von 40k/50k, +33–36 % Kosten je Anfrage in großer Welt; Eigentümer 2026-12-09: „30k behalten, Auswahl angehen“ – ADR-010 bleibt, weiter mit V.61
+- **Phasentyp-Kontext:** ERKUNDUNG innerhalb der UMSETZUNG-Phase 11 (Spike ohne Produktcode)
+- **Abhängigkeiten:** Regel-002 (ADR-047), 6.13 (Kanon-Proben, verblindete Bewertung)
+- **Freigabepflichtig:** nein für den Spike – Umfang vom Eigentümer gewählt 2026-12-09 („Nur das Budget“, ca. 8–12 $ plus Testwelt); ein höheres Budget im Produkt wäre eine Entscheidung nach Abschnitt 4 (Kategorie 5, Kosten) mit ADR
+- **Empfohlene Klasse:** Entscheidung – Versuchsaufbau und Bewertung entscheiden über eine spätere Änderung von ADR-010; Läufe und Logbuch Routine.
+- **Eingangskriterien:** keine
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Budget-Schalter nur im Spike; große Testwelt Ollhafen (Gerüst von Hand, Text durch grok-4.6) mit 10 Kanon- und 5 Manuskript-Proben; Prüfung ohne KI, welche Proben je Budget in der Anfrage stehen; Läufe nach Regel-002 an Salzmark, Glimmergrund, Ollhafen je 30k/40k/50k; verblindete Bewertung durch getrennte Instanz (Proben, Qualität mit Rangfolge, Zählwerte); Kosten je Anfrage mit Cache-Anteil.
+- **Akzeptanzkriterien:** Bericht `docs/research/kontext-budget.md` mit Mittel und Spannweite je Budget und Geschichte, Kosten je Anfrage und hochgerechnet je Monat, Empfehlung (Budget beibehalten, anheben oder je Geschichte einstellbar) als Vorlage für den Eigentümer.
+- **Betroffene Module:** keine (nur `spikes/`)
+- **Reifegrad-Wirkung:** keine; Befund kann NFR Token-Budget (ADR-010) neu begründen
+- **Artefakte:** `spikes/kontext-budget/`, Bericht, Logbuch
+- **Notizen:** Angelegt 2026-12-09 auf Wunsch des Eigentümers (Schreiben verfeinern, Kosten im Blick, kein Minimalprinzip). Bedeutungsauswahl (Vorauswahl durch ein Modell, Embeddings) bewusst nicht Teil des Versuchs; Gemma 4 später nur für Schreibqualität (Eigentümer). Befund vorab aus dem Code: Die Auffüllung über `@`-Verweise hinaus folgt der Kategorie-Reihenfolge, nicht der Szene. Läufe und Auswertung macht die KI (über den Mac), nicht der Eigentümer. Phasenumfang: 24 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt.
+
+#### 11.25: Kontext-Auswahl nach der Szene (ADR-133)
+
+- **Status:** 🔵 IN ARBEIT – Eigentümer 2026-12-09: „A einbauen“
+- **Phasentyp-Kontext:** UMSETZUNG – reaktiv (ADR-133), Ergebnis der Erkundung V.61
+- **Abhängigkeiten:** 11.24, V.61, 11.26
+- **Freigabepflichtig:** ja – erteilt (ADR-133)
+- **Empfohlene Klasse:** Routine – Umsetzung nach ADR; die Entscheidung ist gefallen.
+- **Eingangskriterien:** ADR-133, Reflexion 11.26
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Untermodul `context.relevance` (Volltext-Wert, Nennung in der Anweisung, Fundstellen); `ContextBuilder.build`: Kanon-Anteil 35 %, Fundstellen-Anteil 10 %, Rangfolge nach ADR-133, gewählte Einträge in fester Reihenfolge; Tests.
+- **Akzeptanzkriterien:** Tests: Eintrag zur Anweisung kommt vor einem Eintrag früherer Kategorie in die Anfrage; Fundstellen aus früheren Kapiteln stehen vor den letzten Seiten und nicht doppelt; ungenutzter Fundstellen-Anteil geht an die Seiten; Reihenfolge in der Anfrage nach Kategorie und Name; Budget wird eingehalten. Ohne KI am Spike: Ollhafen erreicht die Proben wie Variante A.
+- **Betroffene Module:** context
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Code, Tests, Doku
+- **Notizen:** Im Versuch kostete A in Glimmergrund +29 % durch Cache-Verlust (Auffüllung in Rang-Reihenfolge); im Produkt deshalb feste Reihenfolge.
+
+#### 11.26: Reflexion zur Reaktiv-Quote (ADR-124 bis ADR-133)
+
+- **Status:** ✅ ERLEDIGT 2026-12-09
+- **Phasentyp-Kontext:** UMSETZUNG – Reflexions-Schritt nach `docs/project-context.md` Abschnitt 6, ausgelöst durch ADR-133
+- **Abhängigkeiten:** keine
+- **Freigabepflichtig:** nein – Ergebnis ohne Architekturänderung
+- **Empfohlene Klasse:** Entscheidung – Eskalations-Auslöser 5.
+- **Eingangskriterien:** Reaktiv-Quote über 30 % (6 / 10 nach ADR-133)
+- **Anforderungen (ab Klasse M):** keine
+- **Zu tun:** den neuen reaktiven ADR auf seine Ursache prüfen; klären, ob umgebaut werden muss.
+- **Akzeptanzkriterien:** Ursache mit Beleg; Entscheidung begründet; Ergebnis hier und im Logbuch.
+- **Betroffene Module:** keine
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** dieser Eintrag, Logbuch
+- **Notizen:** **Ergebnis:** Kein Umbau. ADR-133 ändert nur die Rangfolge und die Anteile innerhalb von `context` (`_filler_parts`, `last_pages`), die Schnittstelle `build` und die Lesewege über `CanonService` und `ManuscriptService` bleiben; der Volltext-Index entsteht im Arbeitsspeicher, ohne Zugriff auf `storage`. Ursache ist eine geplante Erkundung (11.24, V.61) mit Messung, kein Mangel der Architektur – die Auffüllung nach Kategorie war in ADR-062 als einfache erste Fassung gewählt. **Befund:** Die Quote steigt seit ADR-129 durch Wünsche und Versuche des Eigentümers, die in der Phasenplanung nicht standen; das gehört in die Planung der nächsten Phase (11.16), nicht in einen Umbau.
+
+### Querschnitt: datierte, ausgelöste und verschobene Schritte
+
+Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, einen Auslöser oder die Planung in 5.5. Sie zählen nicht zum Schrittplan einer Phase.
 
 #### D.1: Wechsel Node.js 24 → Node.js 26 LTS
 
@@ -1930,6 +1981,22 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
+
+#### V.61: Kontext-Auswahl nach der Szene statt nach Kategorie (Aufteilung des Budgets, Bedeutungsauswahl)
+
+- **Status:** ✅ ERLEDIGT 2026-12-09 – Erkundung abgeschlossen, Bericht `docs/research/kontext-auswahl.md`; Eigentümer: „A einbauen“ → Umsetzung 11.25 (ADR-133); B nicht übernommen
+- **Phasentyp-Kontext:** ERKUNDUNG, dann UMSETZUNG
+- **Abhängigkeiten:** 11.24
+- **Freigabepflichtig:** ja – Änderung der Kontext-Zusammenstellung (ADR-010, ADR-062); mit Embeddings zusätzlich Kategorien 3, 4, 6
+- **Empfohlene Klasse:** Entscheidung – Architekturfrage im Kernverfahren.
+- **Eingangskriterien:** Entscheidung des Eigentümers nach dem Bericht 11.24
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Wege vergleichen: feste Anteile je Baustein-Art (Kanon, Fundstellen alter Kapitel, letzte Seiten – Idee des Eigentümers 2026-12-09), Vorauswahl durch ein Modell, Embeddings; Versuch nach Regel-002 an Ollhafen mit Proben, die nur im eigenen Eintrag stehen.
+- **Akzeptanzkriterien:** Bericht mit Wirkung außerhalb der Spannweite von heute, Kosten je Anfrage.
+- **Betroffene Module:** context
+- **Reifegrad-Wirkung:** offen
+- **Artefakte:** Spike, Bericht, ggf. ADR
+- **Notizen:** Befund 11.24: Über `@`-Verweise hinaus füllt `_filler_parts` in Kategorie-Reihenfolge; das Brückenmahl ging in keiner Anfrage mit und wurde in allen 9 Ketten verfehlt. Mehr Budget änderte daran nichts. Stand 2026-12-09: Spike `spikes/kontext-budget/auswahl.py`; ohne KI am Ausgangstext erreicht A 12 von 16 Proben (heute 7). Testwelt-Einträge werden ohne fremde Proben-Details neu erzeugt (Leck-Prüfung). Embeddings nicht im Versuch (Eigentümer: erst vergleichbare Ergebnisse mit den bisherigen Modellen).
 
 #### V.60: Lesbarkeit vorhandener Seiten – stimmige Einrückung und Spalten
 

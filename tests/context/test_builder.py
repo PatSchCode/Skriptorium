@@ -281,6 +281,7 @@ def test_pages_are_whole_paragraphs_from_the_end(
     services: tuple[CanonService, ManuscriptService], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(builder_module, "CANON_SHARE", 0.0)
+    monkeypatch.setattr(builder_module, "FINDINGS_SHARE", 0.0)
     _, manuscripts = services
     manuscripts.save_chapter(
         WORLD, STORY, 2, text="\n\n".join(f"Absatz {n} " + "x" * 300 for n in range(20))

@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 30000,
+  "schritt": 6,
+  "anweisung": "Am nächsten Morgen gehe ich zu Doktor Salm ins Lazarett und bitte ihn, mir zu beschreiben, wie die geborgenen Lampen der Toten aussahen, als man sie fand.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 29631,
+  "woerter": 300,
+  "sekunden": 21.3,
+  "erstes_textstueck_s": 10.4,
+  "token_ein": 25344,
+  "token_aus": 1042,
+  "cache_gelesen": 1152,
+  "kosten_usd": 0.05465988,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,150 @@
+"""Probeschreiben für Schritt 11.24 nach Regel-002: Budget 30k, 40k oder 50k.
+
+Wie ``spikes/regel-002/lauf.py`` (sieben Anweisungen je Kette, Vorschläge übernommen, frisches
+Datenverzeichnis je Kette), zusätzlich mit gewähltem Budget, Ollhafen als dritter Geschichte und
+Cache-Token in den Metadaten. Ergebnisse unter ``ergebnisse/budget-<BUDGET>/<geschichte>/lauf-<n>/``.
+
+Aufruf:
+    BUDGET=30000 [AUSWAHL=heute|A|B] [LAEUFE=3] [GESCHICHTEN=salzmark,glimmergrund,ollhafen] [MODELL=x-ai/grok-4.6]
+    uv run python spikes/kontext-budget/lauf.py
+Schlüssel aus OPENROUTER_API_KEY. Bereits vorhandene Ketten (kapitel.txt) werden übersprungen.
+"""
+
+import asyncio
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+
+import auswahl  # noqa: E402
+import budget  # noqa: E402
+from testgeschichten import ALLE, Geschichte  # noqa: E402
+
+from skriptorium.ai_gateway import Completed, GatewayError, OpenRouterProvider  # noqa: E402
+from skriptorium.api.flows.writing import WriteOrder, prepare_request  # noqa: E402
+
+
+def accepted(answer: str) -> str:
+    """Der Text, wie „Übernehmen“ ihn anhängt: ohne die Hinweiszeile der KI (Schritt 4.14)."""
+    lines = answer.strip().splitlines()
+    if lines and lines[0].startswith("HINWEIS:"):
+        lines = lines[1:]
+    return "\n".join(lines).strip()
+
+
+async def chain(
+    g: Geschichte,
+    provider: OpenRouterProvider,
+    model: str,
+    size: int,
+    out: Path,
+    variant: str = "heute",
+) -> float:
+    out.mkdir(parents=True, exist_ok=True)
+    start = g.manuscripts.get_chapter(g.world, g.story, g.chapter).text
+    (out / "start.txt").write_text(start + "\n", encoding="utf-8")
+    cost = 0.0
+    for step, instruction in enumerate(g.instructions, start=1):
+        order = WriteOrder(
+            g.world, g.story, g.chapter, instruction=instruction, model=model, length="mittel"
+        )
+        pre = None
+        if variant == "B":
+            pre = await auswahl.vorauswahl(provider, g.canon, g.manuscripts, g.world, g.story,
+                                           g.chapter, instruction, model)
+        prepared = prepare_request(g.canon, g.manuscripts, g.builder, order)
+        started = time.monotonic()
+        first: float | None = None
+        answer, usage, finish = "", None, None
+        for attempt in range(3):
+            answer, usage, finish, first = "", None, None, None
+            try:
+                async for event in provider.stream(prepared.completion):
+                    if isinstance(event, Completed):
+                        usage, finish = event.usage, event.finish_reason
+                    else:
+                        if first is None:
+                            first = time.monotonic() - started
+                        answer += event.text
+                break
+            except GatewayError as error:
+                print(g.name, step, "Versuch", attempt + 1, "Fehler:", error, flush=True)
+        (out / f"{step:02d}.txt").write_text(answer, encoding="utf-8")
+        chapter = g.manuscripts.get_chapter(g.world, g.story, g.chapter)
+        text = f"{chapter.text.rstrip()}\n\n{accepted(answer)}"
+        g.manuscripts.save_chapter(g.world, g.story, g.chapter, title=chapter.title, text=text)
+        meta = {
+            "geschichte": g.name,
+            "budget": size,
+            "schritt": step,
+            "anweisung": instruction or "(leer: Weiter)",
+            "modell": model,
+            "kontext_geschaetzt": prepared.estimated_tokens,
+            "woerter": len(answer.split()),
+            "sekunden": round(time.monotonic() - started, 1),
+            "erstes_textstueck_s": round(first, 1) if first is not None else None,
+            "token_ein": usage.input_tokens if usage else None,
+            "token_aus": usage.output_tokens if usage else None,
+            "cache_gelesen": usage.cache_read_tokens if usage else None,
+            "kosten_usd": usage.cost_usd if usage else None,
+            "finish_reason": finish,
+            "auswahl": variant,
+            "kanon_im_kontext": [
+                b.label for b in prepared.sent.blocks if b.kind not in ("seiten", "fundstellen")
+            ]
+            if prepared.sent
+            else None,
+            "fundstellen_token": sum(
+                b.tokens for b in prepared.sent.blocks if b.kind == "fundstellen"
+            )
+            if prepared.sent
+            else None,
+            "vorauswahl_kosten_usd": pre.cost_usd if pre else None,
+            "vorauswahl": list(auswahl.STATE["rank"] or []) if variant == "B" else None,
+            "vorauswahl_antwort": auswahl.STATE["answer"] if variant == "B" else None,
+        }
+        cost += (usage.cost_usd or 0.0) if usage else 0.0
+        cost += (pre.cost_usd or 0.0) if pre else 0.0
+        (out / f"{step:02d}.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(g.name, size, out.name, step, meta["woerter"], meta["kosten_usd"], flush=True)
+    final = g.manuscripts.get_chapter(g.world, g.story, g.chapter).text
+    (out / "kapitel.txt").write_text(final + "\n", encoding="utf-8")
+    return cost
+
+
+async def main() -> None:
+    size = int(os.environ.get("BUDGET", "30000"))
+    budget.apply(size)
+    variant = os.environ.get("AUSWAHL")
+    if variant:
+        auswahl.apply(variant)
+    model = os.environ.get("MODELL", "x-ai/grok-4.6")
+    runs = int(os.environ.get("LAEUFE", "3"))
+    names = os.environ.get("GESCHICHTEN", "salzmark,glimmergrund,ollhafen").split(",")
+    provider = OpenRouterProvider(os.environ["OPENROUTER_API_KEY"])
+    total = 0.0
+    try:
+        for name in names:
+            for run in range(1, runs + 1):
+                folder = f"auswahl-{variant}" if variant else f"budget-{size}"
+                out = ROOT / "ergebnisse" / folder / name / f"lauf-{run}"
+                if (out / "kapitel.txt").exists():
+                    continue
+                with tempfile.TemporaryDirectory() as tmp:
+                    total += await chain(
+                        ALLE[name](Path(tmp)), provider, model, size, out, variant or "heute"
+                    )
+    finally:
+        await provider.aclose()
+    print(f"Kosten gesamt: {total:.3f} $", flush=True)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -1,0 +1,19 @@
+---
+name: Anleger Niederseite
+aliasse: [Niederanleger]
+kategorie: ort
+---
+
+# Anleger Niederseite
+
+**Lage:** Der Anleger Niederseite liegt am Westufer der Wenne, gegenüber der Hochseite, unterhalb der Gerbergasse und der Fischerkaten. Unmittelbar daneben steht die „Nasse Laterne“, das Wirtshaus am Niederanleger. Vom Kai der Kontore und vom Zollturm aus ist der Steg bei klarem Wetter als dunkle Linie zu erkennen; bei Herbstnebel führt nur die rote Tranlaterne einer Fähre dorthin. Es gibt keine Brücke; wer die Wenne queren will, nimmt eine Fähre der Fährgilde. Der Wäscheplatz liegt stromauf, das Leuchtfeuer an der Mündung stromab.
+
+**Aussehen:** Der Anleger ist aus Eichenbohlen auf Pfählen gebaut, die bei Niedrigwasser schwarz und schleimig aus dem trüben Strom ragen. Die Nutzfläche misst etwa achtzehn Schritt in der Länge und sechs in der Breite; am landseitigen Ende steht ein Glockenpfahl aus verwittertem Holz, an dem bei Dämmerung eine Tranlampe hängt. Eine Wartebank aus groben Planken fasst acht Personen; daneben ein Poller für zwei Fähren und ein niedriger Schuppen für Seile und Kerbholzkästen der Gilde. Die Bohlen sind mit Eisennägeln beschlagen, an den Kanten abgeschliffen von Fässern und Aalkörben. Nach der Abendglocke vom Rathausturm bleibt der Steg leer; die Laterne der Fähren erlischt, sobald das letzte Boot festgemacht hat.
+
+**Geschichte:** Der hölzerne Anleger besteht in dieser Form seit dem Wiederaufbau nach dem großen Brand der Niederseite im Jahr 212, als die Gerbergasse neu gesetzt wurde. Vor dem Bau des Zollturms im Jahr 288 diente er auch dem Löschen kleinerer Waren, bis der Rat die Anmeldung am Kai der Kontore erzwang. Im Jahr 301, als die Zählung mit Kerbhölzern beschlossen wurde, schlug die Gilde hier die ersten Hälften für Fisch- und Gerberladungen. Das erneuerte Leuchtfeuer im Frühjahr 341 änderte die Anfahrt bei Nacht; seitdem legen Lotsen wie Dorn die Fähren enger an den Poller. Im Herbst 346 trieb hier die Leiche des Zöllners Henrik Saal an, was als Unfall gilt. In den Tagen 3. bis 12. Nebelmond des Jahres 347 ist der Steg Schauplatz der üblichen Abendstaus.
+
+**Wer dort ist:** Tagsüber stehen Kaiarbeiter wie Benno Krull, der Riese mit schlechtem Gedächtnis für Zahlen, und Fährleute mit sichtbarem Fährzeichen: Jasper Kunz, der prahlt, und Joris Falk, 34, ruhig und verlässlich. Mira Tessel, Fährschreiberin der Gilde, 29, prüft hier oft die Gildenhälften, bevor sie ins Archiv der Gilde gehen. Clara Wendig, Wirtin der „Nassen Laterne“, tritt an die Schwelle, wenn die Abendglocke droht. Yrsa Moll, Wäscherin, kommt vom Wäscheplatz und fürchtet Ansgar Brede. Nach der Glocke übernachten verspätete Fahrgäste in der „Nassen Laterne“. Mitglieder ohne Fährzeichen dürfen niemanden übersetzen; Verstöße enden am Pranger am Fischmarkt.
+
+**Geräusche und Gerüche:** Das Wasser schlägt dumpf gegen die Pfähle; Ketten rasseln am Poller, wenn eine Fähre anlegt. Tranlampen rußen. Gerberlauge aus der Gerbergasse mischt sich mit Fischdunst und nassem Holz. Nach der neunten Stunde im Sommer, der sechsten im Winter, verstummt der Anleger; nur noch das Wirtshaus murmert. Bei Nebelmond hört man gelegentlich Ruder jenseits der Sandbänke der Wenne, was die Ordnung der Stadt nicht duldet.
+
+**Bedeutung:** Der Anleger ist der einzige legale Übergang für Menschen zur Niederseite und damit der Alltagsknoten von Glockenrecht und Fährrecht. Wer nach dem letzten Schlag auf der falschen Seite steht, bleibt bis zur Morgenglocke; die „Nasse Laterne“ lebt davon. Kerbhölzer für gelöschte kleine Ladungen werden hier angeschnitten, gelten aber nur mit passender Zollhälfte im Zollturm vor dem Rat. Papier lügt geduldiger als Holz, sagt man in Ollhafen; deshalb zählt am Steg das gespaltene Stück, nicht das Zollbuch. Für die Niederseite ist der Anleger Stolz und Abhängigkeit zugleich: ohne Fähre der Gilde kein Weg zur Hochseite, ohne Abendglocke kein sicheres Bett.

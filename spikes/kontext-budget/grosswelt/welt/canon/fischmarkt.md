@@ -1,0 +1,19 @@
+---
+name: Fischmarkt
+aliasse: []
+kategorie: ort
+---
+
+# Fischmarkt
+
+**Lage:** Der Fischmarkt liegt an der Hochseite, zwischen dem steinernen Fähranleger und dem Platz vor dem Rathaus, einen kurzen Gang vom Zollturm und vom Kai der Kontore entfernt. Wer von der Fähre steigt, hört ihn zuerst. Nach Westen fällt das Pflaster zum Strom, nach Osten steigt es zu den Kontoren. Der Pranger steht am südlichen Rand, sichtbar vom Anleger und vom Glockenturm.
+
+**Aussehen:** Der Platz ist gepflastert mit groben Flusssteinen, die im Herbst nass und glitschig werden. Zwölf Steinblöcke dienen als feste Verkaufsstände; dazwischen stellen Händler Klappbänke auf. Der Pranger ist ein Eichenpfahl mit zwei Eisenringen in Mannshöhe und einem niedrigen Trittbrett. An der Nordseite hängt eine Tafel mit den Marktzeiten, in schwarzer Farbe auf weißem Brett, vom Stadtschreiber jährlich erneuert. Abends bleiben nur die leeren Blöcke, der Pfahl und drei Tranlampen an Pfosten. Morgens stehen Kübel mit Eis aus dem Winterkeller der Gilde und Weidenkörbe für Aal, Hecht und Brasse. Ein Abflussgraben führt zum Kai; er stinkt, wenn der Nebelmond die Luft stillhält.
+
+**Geschichte:** Schon vor der Stadtrechnung wurde hier Fisch verkauft. Im Jahr 288, als die Stadt den Zollturm baute, ließ der Rat den Platz mit Steinen befestigen und den Pranger setzen, damit Verstöße gegen das Fährrecht der Gilde öffentlich sichtbar wären. Nach dem großen Brand der Niederseite im Jahr 212 kamen mehr Gerber und Fischer über die Fähre, und der Markt wuchs auf die heutige Größe. Im Jahr 301, als die Zählung mit Kerbhölzern beschlossen wurde, blieb der Fischmarkt selbst ohne eigene Hölzer: hier wird Kleinhandel gezählt, nicht Flussladung. Henrik Saal, der Zöllner, der im Herbst 346 in der Wenne ertrank, soll hier oft den Morgenfang geprüft haben; das gilt als Gerücht, nicht als Ratsakte. Die geplante Ratssitzung über die Pacht des Zolls am 13. Nebelmond 347 wird den Platz nicht ändern, aber die Händler fürchten höhere Abgaben.
+
+**Wer dort ist:** Paula Rist, die Fischhändlerin, steht morgens am dritten Steinblock, laut, kennt jeden Klatsch und zählt die Körbe zweimal. Benno Krull, der Kaiarbeiter, trägt manchmal Fässer vom Kai herüber, gutmütig, mit schlechtem Gedächtnis für Zahlen. Quirin Hall, Hauptmann der Stadtwache, ehrlich, aber träge, schickt einmal in der Woche einen Wachmann zum Pranger, wenn jemand ohne Fährzeichen Menschen übersetzt hat. Ulf Hamm, Wachmann am Zollturm, gutmütig, kommt selten vorbei. Mira Tessel, Fährschreiberin der Gilde, 29, genau, ungeduldig mit Ausreden, quert den Platz, wenn sie vom Anleger zum Gildenhaus geht. Ansgar Brede, Hafenmeister, Mitte fünfzig, jovial, verschuldet, zeigt sich selten vor der neunten Stunde. Clara Wendig bleibt auf der Niederseite. Eike Saal, Sohn des ertrunkenen Zöllners, 16, Laufbursche am Zollturm, holt manchmal eine Brasse für die Zollstube.
+
+**Geräusche und Gerüche:** Morgens schreien die Verkäufer die Preise in Silberschillingen, Messer klappern auf Holz, Möwen kreischen. Die Abendglocke vom Rathausturm macht den Lärm tot; danach ist der Platz leer, nur Tropfen und das Reiben der Fähren am Anleger. Geruch: nasser Fisch, Tran der Laternen, Gerberluft, wenn der Wind von der Niederseite kommt, und im Nebelmond fauliges Schilf. Nach der Glocke riecht es nach kaltem Stein und Ruß.
+
+**Bedeutung:** Hier wird Ordnung gezeigt: der Pranger erinnert an Fährrecht und Glockenrecht. Wer nach der Abendglocke auf der falschen Seite steht, übernachtet dort, nicht hier. Der Markt nährt die Hochseite und koppelt sie an die Fähren. Papier lügt, sagt man; am Fischmarkt zählt, was in Körben liegt und was der Rat am Pfahl sichtbar macht. Für die Geschichte im Nebelmond 347 ist er der Ort, an dem Gerüchte lauter sind als Kerbhölzer, und an dem Paula Rist hört, was andere verschweigen.

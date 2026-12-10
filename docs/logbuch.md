@@ -29,6 +29,60 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 01:00 – [GELÖST] 11.25 gebaut: Kontext-Auswahl nach der Szene (ADR-133)
+
+- **Anlass:** Eigentümer wählte „A einbauen“ (Auswahlkarte nach dem Bericht V.61).
+- **ADR-ANGELEGT:** ADR-133 `[REAKTIV]`; Reaktiv-Quote 6 / 10, Reflexion 11.26: kein Umbau (Änderung nur innerhalb `context`).
+- **Reibung (Nummern):** Der Budget-Versuch hieß auf dem Zweig 11.22, main hatte 11.22/11.23 inzwischen für ADR-132 vergeben – beim Zusammenführen in 11.24 umbenannt (Fahrplan, Logbuch, Bericht, Spike).
+- **Gebaut:** Untermodul `context.relevance` (Rangfolge per SQLite FTS5 im Arbeitsspeicher, Nennung in der Anweisung auch gebeugt, Fundstellen früherer Kapitel); `ContextBuilder.build` mit `CANON_SHARE` 0,35 und `FINDINGS_SHARE` 0,1; Auffüllung in fester Reihenfolge (Verweise, Welt, Gäste, je Kategorie) für den Cache.
+- **Abweichung vom Spike:** Fundstellen meiden alles, was die letzten Seiten ohne Fundstellen erreichen würden; ungenutzter Anteil geht an die Seiten statt an die Auffüllung (ein bestehender Test zum Kanon-Anteil zeigte das). Gäste bleiben nach den Einträgen der Welt (Eigentümer 3.7) – erste Fassung des ADR hatte sie gleichgestellt, berichtigt.
+- **Prüfungen:** pytest 1443 grün (4 Fehlschläge und 10 Fehler „ohne Anbieter“ nur in der Sandbox, wie bekannt), Abdeckung 99 %, `context.relevance` und `context.builder` 100 %; ruff, mypy, bandit grün. Ohne KI am Spike: Ollhafen-Proben in der Anfrage 12 von 16 wie Variante A (heute vorher 7).
+
+### 2026-12-09 23:30 – [GELÖST] V.61 ausgewertet
+
+- **Läufe:** B nach Parser-Fix wiederholt (Läufer-Strang, 5197261, 3,29 $); Vorauswahl jetzt vollständig, Kanon-Proben in der Anfrage B 30/30.
+- **Bewertung:** drei getrennte Instanzen (Sonnet 5.5), verblindet (Saat 61), danach entblindet. Kanon-Widersprüche Ollhafen: heute 5, A 0, B 0 (Brückenmahl in allen drei heute-Ketten falsch). Gesamtnoten ohne Wirkung (innerhalb der Spannweite). A/B-Ketten verweigerten Überfahrten nach der Abendglocke und wurden bei „Anweisungen“ abgewertet – Zielkonflikt im Aufbau.
+- **Kosten:** A wie heute in Ollhafen, +29 % in Glimmergrund durch Cache-Verlust (behebbar durch feste Reihenfolge); B +34–52 %. Versuch ca. 10,90 $.
+- **Bericht:** `docs/research/kontext-auswahl.md`; Empfehlung A ins Produkt, B nicht. V.61 wartet auf Freigabe.
+- **Modell-Bilanz:** Opus 5.5 (Entscheidung); Bewertung an Sonnet 5.5 als getrennte Instanz.
+
+### 2026-12-09 22:40 – [GELÖST] V.61: Vorauswahl B las Namen mit Aliassen nicht
+
+- **Läufe:** Läufer-Strang (API-Access) Commit 1557ee5: Einträge neu (Leck-Prüfung leer; Fehlalarm Ansgar/„linken ohr“ dort in 8ae3c14 behoben), heute 3 Ketten Ollhafen, A und B je 9; 7,59 $.
+- **Befund:** In B landeten nur 0–5 Einträge der Vorauswahl in der Rangfolge. Der Parser erwartete den nackten Namen, grok-4.6 antwortete im Format des Verzeichnisses („Brückenmahl (Verlobungsmahl) [kultur]“); jeder Eintrag mit Alias fiel heraus. Kanon-Proben in der Anfrage: heute 3/30, A 25/30, B 21/30 – B damit nicht aussagekräftig.
+- **Lösung:** `parse_choice` nimmt den Namen vor Klammer, Doppelpunkt oder Gedankenstrich; die Antwort der Vorauswahl steht jetzt in den Metadaten. Fehlerhafte Läufe nach `ergebnisse/auswahl-B-parserfehler/`, B wird wiederholt (ca. 3,3 $).
+- **Beobachtung Kosten:** A und B senken den Cache-Anteil (Ollhafen 19 % → 17 % / 11 %, Glimmergrund 44 % → 12 %), weil die Auffüllung je Anfrage wechselt; Glimmergrund je Anfrage 0,040 → 0,051 $.
+
+### 2026-12-09 22:00 – [BEOBACHTUNG] V.61 Auswahl nach der Szene: Versuch gebaut
+
+- **Entscheidung des Eigentümers:** „A und B“ (Auswahlkarte) – beide Wege gegen heute bei 30k, nur grok-4.6.
+- **Gebaut:** `spikes/kontext-budget/auswahl.py`. A: Kanon-Anteil 35 %, 10 % für Fundstellen aus früheren Kapiteln (Absätze zu Stellen ab 120 Wörtern), Rangfolge per SQLite FTS5/bm25 (Name zehnfach, Anweisung dreifach, Ende der letzten Seite einfach); in der Anweisung genannte Namen und Aliasse zuerst. B: wie A, Rangfolge und Suchwörter aus einer Vorauswahl durch grok-4.6 vor jeder Anfrage (Kosten in den Metadaten). `lauf.py` mit `AUSWAHL=heute|A|B`, `technik.py` ebenso.
+- **Ohne KI geprüft (Ausgangstext, 30k):** Ollhafen-Proben in der Anfrage ihres Schritts: heute 7 von 16, A 12 von 16 (u. a. Brückenmahl, Zollturm, Fährzeichen, Joris Falk). Unerreicht bleiben umschriebene Proben (Hedda „die Alte am Leuchtfeuer“, Zollkasten, Trauersitte, Schlüssel in Kapitel 3) – genau der Fall für B.
+- **Reibung:** erster Volltext-Wert (Anweisung und Seitenende gleich gewichtet, einzelne Absätze) bevorzugte kurze Absätze und häufige Namen aus dem Seitenende; Brückenmahl fiel heraus. Gelöst durch Gewichtung und Zusammenfassen der Absätze.
+- **Testwelt:** Leck-Prüfung `erzeugen.py --pruefen` meldet fremde Proben-Details in 68 von 70 Einträgen; Einträge werden ohne die festen Fakten anderer neu erzeugt (bis drei Versuche mit Leck-Prüfung). Kapitel bleiben.
+
+### 2026-12-09 21:10 – [GELÖST] 11.24 Kontext-Budget ausgewertet
+
+- **Läufe:** in der Cloud-Umgebung mit OpenRouter-Schlüssel (Mac-Schlüssel veraltet, 401); Guthaben lief leer (402), nach Aufladen durch den Eigentümer nachgeholt; 27 Ketten, ca. 7,95 $.
+- **Bewertung:** drei getrennte Instanzen (Sonnet 5.5), verblindet; danach entblindet. Ergebnis: keine Wirkung nach Regel-002 (Ollhafen 3,17 / 3,33 / 2,83; Rauschen bei identischer Anfrage bis 1,3 Noten); Kosten Ollhafen +33 % / +36 %. Bericht `docs/research/kontext-budget.md`, V.61 angelegt.
+- **Reibung (Aufbaufehler):** `erzeugen.py` gab allen Einträgen die Proben-Details als feste Fakten mit; grok-4.6 verteilte sie über bis zu 28 Einträge – Kanon-Proben unterscheiden die Budgets nicht. Im Bericht als Einschränkung benannt; Lehre für V.61.
+- **Entscheidung des Eigentümers:** „30k behalten, Auswahl angehen“ (Auswahlkarte) – Budget bleibt (ADR-010), weiter mit V.61.
+- **Modell-Bilanz:** Opus 5.5 (Entscheidung) durchgehend; Bewertung an Sonnet 5.5 als getrennte Instanz (Methodik-Pflicht, nicht Klassen-Abgabe).
+
+### 2026-12-09 18:20 – [SESSIONSTART] Schreibkontext: Budget und Bedeutungsauswahl
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`, Entscheidungs-Klasse), Quelle: Systemkontext (keine Sitzungsabfrage verfügbar).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); kein SSH, `OPENROUTER_API_KEY` nicht gesetzt, openrouter.ai vom Proxy abgelehnt (403). Möglich: Code, Doku, Pull Requests, Prüfungen ohne KI; Läufe mit KI nur über den Mac.
+- **Kontextgröße:** nicht feststellbar (keine Sitzungsabfrage) – Regel zur Sessiongröße entfällt.
+
+### 2026-12-09 19:10 – [BEOBACHTUNG] 11.24 Kontext-Budget: Aufbau
+
+- **Anlass:** Eigentümer will das Schreiben verfeinern (ausdrücklich kein Minimalprinzip, Kosten im Blick): 40k oder 50k statt 30k Token? Bedeutungsauswahl als zweite Idee. Vorschlag mit Kostenschätzung (`/mnt/project-files/schreibkontext/`), Wahl des Eigentümers: „Nur das Budget“, nur mit den bisherigen Modellen (grok-4.6) für Vergleichbarkeit; Gemma 4 später und nur für Schreibqualität.
+- **Befund aus dem Code:** Über `@`-Verweise und deren Verweise hinaus füllt `_filler_parts` in Kategorie-Reihenfolge (Figuren A–Z, Orte, Gegenstände, Kultur), nicht nach der Szene. Bei großen Welten gehen Orte, Gegenstände und Kultur kaum ein – auch nicht bei 50k (Attrappe: 13/15/18 Einträge bei 30k/40k/50k).
+- **Befund Testwelten:** Salzmark ca. 9.300, Glimmergrund ca. 28.700 Token – 30k bindet dort nicht. Deshalb dritte Testwelt Ollhafen (74 Einträge, 10 Kapitel), Gerüst von Hand, Text durch grok-4.6.
+- **Kosten (Schätzung):** 50k statt 30k ca. +0,025 bis +0,04 $ je voller Anfrage; für alle Anfragen eines Monats wie Oktober grob +12–20 $ – am Kostenrahmen 50 €.
+- **Reibungen:** (1) Mein Vorschlag sah Läufe und Bewertung durch den Eigentümer vor – falsch, das macht die KI (Eigentümer: „Ich erteile dir Arbeitsaufträge, nicht umgekehrt“). (2) Erste Proben glichen der Salzmark (blinde Alte mit „Kind“, Stufenzahl, Trauer in Weiß) – ersetzt, damit die Bewerter-Instanz nichts verwechselt. (3) Prüfwörter für Manuskript-Proben trafen auch Kurzfassungen und Kapiteltitel („verspricht“, „Hechtgrau“) – Prüfwort und Titel geändert.
+
 ### 2026-12-09 20:45 – [GELÖST] 11.22 gebaut: Eintrag in andere Welten kopieren
 
 - **Anlass:** Mockup 11.22 abgenommen („Freigeben, bauen“).

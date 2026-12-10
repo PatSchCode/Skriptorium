@@ -1,0 +1,19 @@
+---
+name: Apotheke Ruge
+aliasse: [Apotheke]
+kategorie: ort
+---
+
+# Apotheke Ruge
+
+**Lage:** Die Apotheke Ruge steht an der Hochseite, zwei Häuser vom Rathaus entfernt, in einer schmalen Gasse, die vom Kai der Kontore zum Fischmarkt führt. Die Tür öffnet zur Gasse; der Hinterhof grenzt an eine Mauer des Weinkontors Velde. Vom Glockenturm des Rathauses sind es achtzig Schritte; bei klarem Wetter sieht man den Zollturm über die Dächer. Wer vom Anleger Hochseite kommt, biegt hinter dem Gildenpfahl rechts ein. Die Färbekammer liegt im Hinterhof, ein steinerner Anbau mit einem eigenen Brunnen und einem Abfluss zum Gossenstein.
+
+**Aussehen:** Die Fassade ist verputzt, grau vom Ruß der Tranlampen, mit zwei vergitterten Fenstern zur Gasse. Über der Tür hängt ein bemaltes Schild: Mörser und Stößel, daneben ein Bündel getrockneter Kräuter. Innen steht eine lange Theke aus Eichenholz, darauf Waage, Gewichtssatz von einem bis zwölf Lot, und ein Kasten mit zwanzig Schubladen für Wurzeln, Harze und Pulver. Hinter der Theke führen drei Stufen in die Färbekammer: Zuber, Kupferkessel auf gemauertem Herd, Gestelle mit Tüchern zum Trocknen, Regale mit Töpfen für Erdfarben, Galläpfel und Alaun. An der Hofmauer hängt eine Wäscheleine für Musterstreifen. Die Wohnkammer des Apothekers liegt über der Stube; ein schmales Fenster zeigt auf den Hof. Papierrollen mit Rezepten stehen in einem Pult, Federkiel und Tinte daneben. Kein Siegel des Rates hängt hier; die Apotheke ist privat.
+
+**Geschichte:** Das Haus gehört seit Jahr 298 der Familie Ruge. Wendel Ruge übernahm es nach dem Tod seines Onkels im Jahr 329 und ließ die Färbekammer 334 setzen, weil die Gerber der Gerbergasse Farben für Leder forderten und die Tuchhändler der Hochseite färbten lieber hier als am Fluss. Nach dem Brand der Niederseite im Jahr 212 war hier schon ein Kräuterladen; die steinerne Kammer überstand Feuchtigkeit besser als Holzschuppen. Im Herbst 346 kaufte Ruge drei Fässer Galläpfel vom Oberland, angemeldet am Zollturm, gezählt auf Kerbholz. Die Hälften liegen im Zollturm und im Archiv der Gilde. Papierabschriften führt Ruge selbst, gelten aber nicht vor dem Rat.
+
+**Wer dort ist:** Wendel Ruge, gelehrt, umständlich höflich, kennt Gifte und Farben, steht von der Morgenglocke bis zur Abendglocke hinter der Theke. Er wiegt persönlich, spricht langsam und wiederholt Maße. Thea Lorenz, Kerzenzieherin, kauft hier Laternentran und Wachsreste, oft dienstags. Lene Tessel, Hebamme, holt manchmal Bittertee für Geburten. Vera Kolk kommt heimlich mit Listen aus dem Kontor Velde, wenn Farben für Tuchballen fehlen. Silas Wiek, junger Zöllner, fragt nach Tintenpulver für Abschriften. Quirin Hall lässt sich selten Salbe gegen den Husten holen. Kinder der Hochseite dürfen nicht in die Kammer; Ruge schickt sie zur Tür. Nach der Abendglocke bleibt das Haus zu; wer Tran braucht, wartet bis zum Morgen.
+
+**Geräusche und Gerüche:** Mörserklopfen, das Knistern des Herdes in der Kammer, das Tropfen vom Brunnen. Stimmen bleiben leise; Ruge duldet kein Feilschen. Geruch von Wachs, Tran, gerösteten Galläpfeln, scharfem Alaun und feuchtem Putz. Bei Ostwind mischt sich der Gestank der Gerbergasse darüber, bei Westwind der Moder der Wenne. Abends rußen die Tranlampen an der Theke.
+
+**Bedeutung:** Hier kaufen Kontore Farben und Tinte, die Wache Salben, die Laternen der Stadt Tran. Die Färbekammer bindet Hochseite und Handwerk der Niederseite ohne Fähre: Ware geht über den Kai, nicht über Menschen. Ruge führt Buch auf Papier und auf einem eigenen Kerbholz für große Lieferungen, das er mit dem Zöllner teilt. Gerüchte über Gifte bleiben Aberglaube; der Rat belächelt sie. Für Mira Tessel ist die Apotheke ein Ort, an dem Farben und Zahlen zusammenkommen, ohne dass jemand übersetzen muss. Nach der Glocke bleibt auch Ruge auf seiner Seite.

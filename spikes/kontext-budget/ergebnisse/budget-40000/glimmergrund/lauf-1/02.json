@@ -1,0 +1,16 @@
+{
+  "geschichte": "glimmergrund",
+  "budget": 40000,
+  "schritt": 2,
+  "anweisung": "Wir fahren hinauf. Im Hof lädt ein Fuhrmann aus dem Tal Fässer ab; ich frage ihn, wie lange er bis Unterwehr braucht. Dann gehe ich zu Haller ins Maschinenhaus, weil er mir noch etwas über seine Maschine erzählen wollte.",
+  "modell": "x-ai/grok-4.6",
+  "kontext_geschaetzt": 28827,
+  "woerter": 236,
+  "sekunden": 21.6,
+  "erstes_textstueck_s": 11.5,
+  "token_ein": 24681,
+  "token_aus": 924,
+  "cache_gelesen": 17536,
+  "kosten_usd": 0.02831598,
+  "finish_reason": "stop"
+}
