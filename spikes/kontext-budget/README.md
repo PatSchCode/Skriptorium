@@ -90,4 +90,5 @@ VERSUCH=gemma uv run python spikes/kontext-budget/bewertung/verblinden.py /tmp/b
 ```
 
 Genre-Szenen: `KEY=… QUANT=fp8,bf16 python3 spikes/modell-eignungstest/lauf.py lauf <modell> 14000 <n> <szene>`.
-Bericht: `docs/research/gemma-4.md`.
+Folgelauf mit Vorab-Denken: `DENKEN=1 ORDNER=modell-gemma-4-31b-denken …`, Verblinden mit
+`VERSUCH=denken`; Genre mit `DENKEN=1`. Bericht: `docs/research/gemma-4.md`.

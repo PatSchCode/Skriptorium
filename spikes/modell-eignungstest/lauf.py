@@ -176,6 +176,8 @@ def run(model: str, budget: int, rep: int, genre: str | None = None) -> None:
     reasoning: dict[str, object] = (
         {"effort": "low"} if model in REASONING_MANDATORY else {"enabled": False}
     )
+    if os.environ.get("DENKEN"):  # Schritt 11.27 Folgelauf: Vorab-Denken einschalten
+        reasoning = {"enabled": True}
     key = os.environ.get("KEY")
     if not key:
         sys.exit("Umgebungsvariable KEY fehlt")
@@ -256,7 +258,7 @@ def run(model: str, budget: int, rep: int, genre: str | None = None) -> None:
         "woerter": len("".join(text).split()),
     }
     OUT.mkdir(exist_ok=True)
-    stem = f"{model.replace('/', '__')}__{budget}__{rep}"
+    stem = f"{model.replace('/', '__')}{'-denken' if os.environ.get('DENKEN') else ''}__{budget}__{rep}"
     if genre:
         stem = f"genre-{genre}__{stem}"
     (OUT / f"{stem}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

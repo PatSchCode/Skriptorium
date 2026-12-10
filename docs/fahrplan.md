@@ -652,7 +652,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.27: Schreibqualität mit Gemma 4 erproben (Spike)
 
-- **Status:** ✅ ERLEDIGT 2026-12-10 – Bericht `docs/research/gemma-4.md`: beide Gemma-Varianten schreiben messbar schwächer als grok-4.6 (Salzmark, Glimmergrund, Genre-Szenen; Ollhafen 31B gleichauf, aber 4 Kanon-Widersprüche gegen 0), kosten je Anfrage ca. ein Zwanzigstel, keine Ablehnung; Empfehlung: grok-4.6 bleibt (ADR-044 unverändert); Versuch ca. 2,45 $
+- **Status:** ✅ ERLEDIGT 2026-12-10 – Bericht `docs/research/gemma-4.md`: beide Gemma-Varianten schreiben messbar schwächer als grok-4.6 (Salzmark, Glimmergrund, Genre-Szenen; Ollhafen 31B gleichauf, aber 4 Kanon-Widersprüche gegen 0), kosten je Anfrage ca. ein Zwanzigstel, keine Ablehnung; Empfehlung: grok-4.6 bleibt (ADR-044 unverändert); Versuch ca. 2,45 $. Folgelauf 2026-12-10 (Eigentümer „Ja“): Gemma 31B mit Vorab-Denken hält den Kanon wie grok-4.6 (Ollhafen 0 Widersprüche), bleibt in Salzmark, Glimmergrund und Genre schwächer, erstes Textstück ca. 20 s; Empfehlung unverändert, ca. 0,20 $
 - **Phasentyp-Kontext:** ERKUNDUNG innerhalb der UMSETZUNG-Phase 11 (Spike ohne Produktcode)
 - **Abhängigkeiten:** 11.24, 11.25 (Produktstand mit Auswahl A), Regel-002 (ADR-047)
 - **Freigabepflichtig:** nein für den Spike – Varianten vom Eigentümer gewählt 2026-12-10 („31B und 26B A4B“, Schätzung unter 4 $); ein neues Schreibmodell im Produkt wäre eine Entscheidung nach Abschnitt 4 (Kategorie 3) mit ADR

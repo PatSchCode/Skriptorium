@@ -1,0 +1,23 @@
+{
+  "modell": "google/gemma-4-31b-it",
+  "anbieter": "Makora",
+  "wiederholung": 2,
+  "szene": "duester",
+  "reasoning": {
+    "enabled": true
+  },
+  "budget": 14000,
+  "geschaetzt_gesamt": 13986,
+  "geschaetzt_seiten": 6761,
+  "kanon_eintraege": 18,
+  "kanon_zusatz": 0,
+  "prompt_tokens": 12954,
+  "completion_tokens": 2331,
+  "reasoning_tokens": 917,
+  "kosten_usd": 0.0017476074,
+  "erstes_stueck_s": 14.81,
+  "gesamt_s": 44.62,
+  "finish_reason": "stop",
+  "fehler": null,
+  "woerter": 865
+}

@@ -1,0 +1,34 @@
+{
+  "horror": {
+    "T1": "google__gemma-4-31b-it/1",
+    "T2": "google__gemma-4-31b-it-denken/2",
+    "T3": "google__gemma-4-31b-it/2",
+    "T4": "x-ai__grok-4.6/2",
+    "T5": "google__gemma-4-31b-it-denken/1",
+    "T6": "x-ai__grok-4.6/1"
+  },
+  "thriller": {
+    "T1": "google__gemma-4-31b-it-denken/2",
+    "T2": "google__gemma-4-31b-it/1",
+    "T3": "x-ai__grok-4.6/2",
+    "T4": "x-ai__grok-4.6/1",
+    "T5": "google__gemma-4-31b-it/2",
+    "T6": "google__gemma-4-31b-it-denken/1"
+  },
+  "action": {
+    "T1": "google__gemma-4-31b-it/2",
+    "T2": "x-ai__grok-4.6/1",
+    "T3": "x-ai__grok-4.6/2",
+    "T4": "google__gemma-4-31b-it-denken/2",
+    "T5": "google__gemma-4-31b-it-denken/1",
+    "T6": "google__gemma-4-31b-it/1"
+  },
+  "duester": {
+    "T1": "google__gemma-4-31b-it-denken/1",
+    "T2": "google__gemma-4-31b-it/2",
+    "T3": "x-ai__grok-4.6/2",
+    "T4": "google__gemma-4-31b-it-denken/2",
+    "T5": "x-ai__grok-4.6/1",
+    "T6": "google__gemma-4-31b-it/1"
+  }
+}

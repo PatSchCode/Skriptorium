@@ -12,7 +12,7 @@ Schlüssel aus OPENROUTER_API_KEY. Bereits vorhandene Ketten (kapitel.txt) werde
 Schritt 11.27 (Modellvergleich auf dem Produktstand, ohne ``AUSWAHL``): ``ORDNER`` legt den
 Ergebnisordner fest (z. B. ``modell-gemma-4-31b``), ``QUANT`` beschränkt die ausführenden
 Anbieter auf diese Genauigkeiten (z. B. ``fp8,bf16``) und schließt Anbieter aus, die Eingaben
-speichern. Der ausführende Anbieter steht in den Metadaten (``ausfuehrend``).
+speichern; ``DENKEN=1`` schaltet das Vorab-Denken ein. Der ausführende Anbieter steht in den Metadaten (``ausfuehrend``).
 """
 
 import asyncio
@@ -38,6 +38,7 @@ from skriptorium.api.flows.writing import WriteOrder, prepare_request  # noqa: E
 
 
 UPSTREAM: dict[str, str | None] = {"last": None}
+THINK: dict[str, object] | None = {"enabled": True} if os.environ.get("DENKEN") else None
 _PAYLOAD = openrouter._payload
 _LOG = openrouter._log_request
 
@@ -92,6 +93,8 @@ async def chain(
         # Modelle außerhalb der festen Reihenfolge wie im Produkt über den Katalog: Reasoning aus,
         # solange es nicht Pflicht ist (Gemma 4: nicht Pflicht).
         models = {**DEFAULT_MODELS, model: DEFAULT_MODELS.get(model, ModelConfig())}
+        if THINK:  # 11.27 Folgelauf: Vorab-Denken einschalten (DENKEN=1)
+            models[model] = ModelConfig(reasoning=THINK)
         prepared = prepare_request(g.canon, g.manuscripts, g.builder, order, models)
         started = time.monotonic()
         first: float | None = None
@@ -126,6 +129,7 @@ async def chain(
             "erstes_textstueck_s": round(first, 1) if first is not None else None,
             "token_ein": usage.input_tokens if usage else None,
             "token_aus": usage.output_tokens if usage else None,
+            "denken": bool(THINK),
             "cache_gelesen": usage.cache_read_tokens if usage else None,
             "kosten_usd": usage.cost_usd if usage else None,
             "finish_reason": finish,
@@ -166,7 +170,9 @@ async def main() -> None:
         route(os.environ["QUANT"].split(","))
     runs = int(os.environ.get("LAEUFE", "3"))
     names = os.environ.get("GESCHICHTEN", "salzmark,glimmergrund,ollhafen").split(",")
-    provider = OpenRouterProvider(os.environ["OPENROUTER_API_KEY"])
+    # Der Anbieter liest die Reasoning-Einstellung aus seiner eigenen Modellreihenfolge.
+    known = {**DEFAULT_MODELS, model: ModelConfig(reasoning=THINK)} if THINK else DEFAULT_MODELS
+    provider = OpenRouterProvider(os.environ["OPENROUTER_API_KEY"], models=known)
     total = 0.0
     try:
         for name in names:
