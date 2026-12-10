@@ -60,6 +60,23 @@ export function thinkingSurcharge(
   return (THINKING_TOKENS[level] * model.output_price) / 1_000_000;
 }
 
+/** Measured seconds until the first text of `model` at `level`, e.g. "2–3 s"; `null` if unmeasured. */
+export function thinkingWait(
+  model: CatalogModel,
+  level: ThinkingLevel,
+): string | null {
+  return MEASURED_WAIT[model.id]?.[level] ?? null;
+}
+
+/** Short extra cost of one proposal at `level`, e.g. "+0,0003 $"; `null` for "aus" or no price. */
+export function thinkingExtra(
+  model: CatalogModel,
+  level: ThinkingLevel,
+): string | null {
+  const extra = level === "off" ? null : thinkingSurcharge(model, level);
+  return extra === null ? null : `+${formatCost(round(extra))}`;
+}
+
 /** One line on what `level` means for `model`: wait until the text and cost of a proposal. */
 export function thinkingEffect(
   model: CatalogModel,

@@ -159,6 +159,7 @@ export function WorldBuilder({
             onManage={() => {
               choice.setManaging(true);
             }}
+            onModelList={choice.setSavedList}
           />
           <label className="check">
             <input

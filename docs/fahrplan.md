@@ -55,7 +55,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.25 | Kontext-Auswahl nach der Szene | erledigt 2026-12-10 (ADR-133, #253, eingespielt `a7cfd1d`) | – |
 | ✅ | 11.26 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-09 (kein Umbau nötig) | – |
 | ✅ | 11.27 | Schreibqualität mit Gemma 4 erproben (Spike) | erledigt 2026-12-10 (schwächer als grok-4.6, grok bleibt) | – |
-| 🟠 | 11.28 | Vorab-Denken je Modell einstellbar | in Arbeit seit 2026-12-10 (ADR-134, Mockup freigegeben) | – |
+| 🟠 | 11.28 | Vorab-Denken je Modell einstellbar | in Arbeit seit 2026-12-10 (ADR-134; eingespielt, Nachbesserung am Schreibfeld freigegeben) | – |
 | ✅ | 11.29 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
 
 **Querschnitt (offen):**
@@ -668,7 +668,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.28: Vorab-Denken je Modell einstellbar (ADR-134)
 
-- **Status:** 🟠 IN ARBEIT (seit 2026-12-10) – Mockup `mockup-11.28.html` vom Eigentümer freigegeben („Freigabe“), ADR-134
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-10) – Mockup `mockup-11.28.html` vom Eigentümer freigegeben („Freigabe“), ADR-134; Nachbesserung am Schreibfeld freigegeben 2026-12-10
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.27, 11.29
 - **Freigabepflichtig:** ja – Datenmodell (Kategorie 4, Feld `denken`), API additiv (Kategorie 5); entschieden mit ADR-134
@@ -680,7 +680,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Betroffene Module:** ai_gateway, api, ui
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Code, Tests, ADR, Mockup
-- **Notizen:** Angelegt 2026-12-10 auf Wunsch des Eigentümers. Phasenumfang: 29 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt.
+- **Notizen:** Angelegt 2026-12-10 auf Wunsch des Eigentümers. Phasenumfang: 29 Schritte bei 16 ursprünglich, Wucherungs-Schwelle (mehr als 32) nicht berührt. Gemergt #258 (`b0e51fd`), eingespielt 2026-12-10. **Nachbesserung 2026-12-10 nach Probe des Eigentümers** („sehr verschachtelt“, Vorbild seine TypingMind-Bildschirmfotos): Modellwahl als Knopf mit Klappfenster (Favoriten, Suche über den ganzen Katalog, „Modelle verwalten …“), daneben ein Knopf „Denken: (Stufe)“, der die Stufen des gewählten Modells mit Wartezeit und Mehrkosten aufklappt; gilt überall, wo ein Modell gewählt wird (Schreiben, Weltenbauer, Chat-Import, Abgleich). Stufenliste statt Schieberegler (Empfehlung, vom Eigentümer mit „Freigabe“ angenommen). Die Karte in den Einstellungen bleibt als Übersicht. Reine Oberfläche, kein neuer Vertrag – kein ADR. Bilder `/mnt/project-files/vorab-denken/schreibfeld/` (außerhalb des Repos).
 
 #### 11.29: Reflexion zur Reaktiv-Quote (ADR-125 bis ADR-134)
 

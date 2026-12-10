@@ -128,6 +128,7 @@ export function ChatImport({
         onManage={() => {
           choice.setManaging(true);
         }}
+        onModelList={choice.setSavedList}
       />
       {choice.modelList !== undefined && (
         <FallbackSelect
