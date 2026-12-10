@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 10:00 – [GELÖST] 11.20 und 11.22 abgeschlossen: Probe auf dem Server
+
+- **Ablauf:** #252 gemergt auf „Merge“ des Eigentümers (`b25104d`); eingespielt mit `a7cfd1d` über den Strang „Schreibkontext“ (Freigabe „ja“). Probe durch die KI über den Mac: im Container mit `CanonService` zwei eigene Probe-Welten angelegt, Eintrag kopiert (beide „gleich“), Quelle geändert („neu“/„alt“), übernommen (beide „gleich“, neuer Text), Welten archiviert und gelöscht; Gruppen vorher und nachher 3, unverändert. Von außen: Gesundheit 200, neue Route ohne Anmeldung 401.
+- **Reibungen:** (1) Erste Bitte an den Eigentümer, selbst einzuspielen und zu proben, war falsch – Einspielen und Proben macht die KI (Projekt-Gedächtnis „Zusammenarbeit“). (2) Der Mac ging während der Probe in den Ruhezustand; die Sitzung lief nach dem Aufwachen von selbst weiter. (3) Zähler „Phase 11: 9 von 23“ war hinter der Übersicht zurück (12 von 26 erledigt) → berichtigt auf 14 von 26 (mit 11.25 jetzt 15 von 26).
+
 ### 2026-12-10 10:00 – [GELÖST] 11.25 eingespielt und am Server geprobt
 
 - **Einspielen:** `a7cfd1d` (mit 11.22 Kopieren) auf „ja“ des Eigentümers; Container healthy, `/api/health` 200 von außen, altes Image als `skriptorium:vorher`. Reibung: der Mac ging zweimal offline, die SSH-Verbindung brach im Bau ab; Bau und Start liefen auf dem Server trotzdem durch – Stand nachgesehen statt neu begonnen.
