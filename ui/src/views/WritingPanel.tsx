@@ -287,6 +287,7 @@ export function WritingPanel({
             onManageModels={() => {
               choice.setManaging(true);
             }}
+            onModelList={choice.setSavedList}
             length={length}
             onLength={setLength}
             sceneOpen={sceneOpen}

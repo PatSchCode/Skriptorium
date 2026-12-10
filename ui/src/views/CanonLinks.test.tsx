@@ -13,6 +13,7 @@ import type {
   LinkedEntry,
 } from "../api";
 import { ENTRY, fail, fakeApi, modelList, noContent, ok } from "../../fake-api";
+import { chooseModel, modelButton } from "../../model-picker";
 import { CanonLinks } from "./CanonLinks";
 import { LinkAlign, aliasesOf, sentences } from "./LinkAlign";
 import { LinkBox } from "./LinkBox";
@@ -677,11 +678,8 @@ describe("aligning a group: other ways and failures", () => {
     );
     expect(screen.queryByText(/ca\./)).toBeNull();
     await user.click(screen.getByRole("radio", { name: /Die KI führt/ }));
-    await user.selectOptions(screen.getByLabelText("Modell"), "openai/gpt-5");
-    expect(screen.getByLabelText("Modell")).toHaveProperty(
-      "value",
-      "openai/gpt-5",
-    );
+    await chooseModel(user, "openai/gpt-5");
+    await modelButton("openai/gpt-5");
   });
 
   it("reports a group that cannot be loaded", async () => {

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ChatAnswer, ChatList, ImportPreview } from "../api";
 import { fail, fakeApi, modelList, ok } from "../../fake-api";
+import { modelButton } from "../../model-picker";
 import { ChatImport } from "./ChatImport";
 import { anyRunning, forgetRuns, guardUnload } from "./chatRunner";
 import { Import } from "./Import";
@@ -687,7 +688,7 @@ describe("ChatImport after a refusal of every model", () => {
     });
     // The model choice now follows the progress, next to the buttons.
     expect(
-      progress().compareDocumentPosition(screen.getByLabelText("Modell")) &
+      progress().compareDocumentPosition(await modelButton()) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     await user.click(skip);

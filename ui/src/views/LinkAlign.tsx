@@ -436,6 +436,7 @@ export function LinkAlign({
               onManage={() => {
                 choice.setManaging(true);
               }}
+              onModelList={choice.setSavedList}
             />
             <span className="note">
               1 Anfrage

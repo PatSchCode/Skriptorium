@@ -55,7 +55,7 @@ export function formatPrice(dollars: number | null): string {
   return `${dollars.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`;
 }
 
-/** Option text in the selection field: star for favorites, short name, cost per proposal. */
+/** Name of a model in the model panel: star for favorites, short name, cost per proposal. */
 export function optionLabel(
   model: CatalogModel | undefined,
   id: string,

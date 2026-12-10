@@ -14,6 +14,7 @@ import {
   STORY,
   WORLD,
 } from "../../fake-api";
+import { modelButton } from "../../model-picker";
 import { renderShell } from "../../render-shell";
 import type { CanonEntry, ModelList } from "../api";
 import { taskModel } from "../models";
@@ -331,10 +332,7 @@ describe("tasks start with their saved model (step 9.7)", () => {
     });
     render(<StoryPage story={{ ...STORY, model: null }} />);
 
-    const select = await screen.findByLabelText("Modell");
-    await waitFor(() => {
-      expect(select).toHaveProperty("value", "openai/gpt-5");
-    });
+    await modelButton("GPT-5");
   });
 
   it("the story's own model comes first", async () => {
@@ -346,13 +344,8 @@ describe("tasks start with their saved model (step 9.7)", () => {
     });
     render(<StoryPage story={{ ...STORY, model: "x-ai/grok-4.6" }} />);
 
-    const select = await screen.findByLabelText("Modell");
-    await waitFor(() => {
-      expect(
-        [...(select as HTMLSelectElement).options].map((o) => o.text),
-      ).toContain("Modelle verwalten …");
-    });
-    expect(select).toHaveProperty("value", "x-ai/grok-4.6");
+    await screen.findByText("Anbieter: OpenRouter");
+    await modelButton("Grok 4.6");
   });
 
   it("describing an image preselects its task model", async () => {

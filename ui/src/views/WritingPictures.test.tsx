@@ -73,7 +73,8 @@ describe("images along with writing (step 10.7, ADR-111)", () => {
     const { calls } = fakeApi(routes(feed));
     panel();
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: /grok-4\.7/ });
+    // The model list has loaded once the catalog names the thinking of the model.
+    await screen.findByText("denkt nicht");
 
     await typeInstruction("@Kael trifft @Mira in @Grauwasser.");
     const box = await screen.findByLabelText("Bilder mitschicken");
@@ -129,7 +130,8 @@ describe("images along with writing (step 10.7, ADR-111)", () => {
     const { calls } = fakeApi(routes(feed));
     panel();
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: /grok-4\.7/ });
+    // The model list has loaded once the catalog names the thinking of the model.
+    await screen.findByText("denkt nicht");
 
     expect(screen.queryByLabelText("Bilder mitschicken")).toBeNull();
     await user.click(screen.getByLabelText("Neue Szene"));
@@ -155,7 +157,8 @@ describe("images along with writing (step 10.7, ADR-111)", () => {
     const { calls } = fakeApi(routes(feed, false));
     panel();
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: /grok-4\.7/ });
+    // The model list has loaded once the catalog names the thinking of the model.
+    await screen.findByText("denkt nicht");
 
     await typeInstruction("@Kael wartet.");
     const box = await screen.findByLabelText("Bilder mitschicken");

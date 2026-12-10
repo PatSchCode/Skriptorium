@@ -13,6 +13,12 @@ import {
   sseFeed,
   STORY,
 } from "../../fake-api";
+import {
+  chooseModel,
+  modelButton,
+  offeredNames,
+  openManagement,
+} from "../../model-picker";
 import { Account } from "./Account";
 import { StoryPage } from "./StoryPage";
 import { describeUsage, offeredModels } from "./WritingPanel";
@@ -45,17 +51,11 @@ function routes(feed: ReturnType<typeof sseFeed>) {
   };
 }
 
+/** The model button showing `expected`, once the model list has loaded. */
 async function modelSelect(expected: string): Promise<HTMLElement> {
-  const select = await screen.findByLabelText("Modell");
-  // The story's model shows before the model list has loaded; wait for the list (its last
-  // entry), otherwise choosing another model can find no option.
-  await waitFor(() => {
-    expect(select).toHaveProperty("value", expected);
-    expect(
-      [...(select as HTMLSelectElement).options].map((option) => option.text),
-    ).toContain("Modelle verwalten …");
-  });
-  return select;
+  const button = await modelButton(expected);
+  await screen.findByText("Anbieter: OpenRouter");
+  return button;
 }
 
 describe("model per story (step 3.9, FR-018)", () => {
@@ -70,10 +70,10 @@ describe("model per story (step 3.9, FR-018)", () => {
     });
     const user = userEvent.setup();
     render(<StoryPage story={{ ...STORY, model: "x-ai/grok-4.6" }} />);
-    const select = await modelSelect("x-ai/grok-4.6");
+    await modelSelect("x-ai/grok-4.6");
     expect(screen.getByText("Anbieter: OpenRouter")).toBeDefined();
 
-    await user.selectOptions(select, "x-ai/grok-4.7");
+    await chooseModel(user, "x-ai/grok-4.7");
     await waitFor(() => {
       expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({
         model: "x-ai/grok-4.7",
@@ -90,19 +90,15 @@ describe("model per story (step 3.9, FR-018)", () => {
 
   it("keeps the story's model outside the favorites (ADR-055)", async () => {
     fakeApi(routes(sseFeed()));
+    const user = userEvent.setup();
     render(<StoryPage story={{ ...STORY, model: "alt/modell" }} />);
-    const select = await modelSelect("alt/modell");
+    await modelSelect("alt/modell");
     // The story's model is shown before the favorites have loaded; wait for the whole list.
-    await waitFor(() => {
-      const options = [...(select as HTMLSelectElement).options].map(
-        (option) => option.text,
-      );
-      expect(options).toEqual([
+    await waitFor(async () => {
+      expect(await offeredNames(user)).toEqual([
         "★ x-ai/grok-4.7",
         "★ x-ai/grok-4.6",
         "alt/modell",
-        "──────────",
-        "Modelle verwalten …",
       ]);
     });
   });
@@ -114,10 +110,8 @@ describe("model per story (step 3.9, FR-018)", () => {
     });
     const user = userEvent.setup();
     render(<StoryPage story={STORY} />);
-    await user.selectOptions(
-      await modelSelect("x-ai/grok-4.7"),
-      "x-ai/grok-4.6",
-    );
+    await modelSelect("x-ai/grok-4.7");
+    await chooseModel(user, "x-ai/grok-4.6");
     expect(
       await screen.findByText("Unbekanntes Modell: x-ai/grok-4.6"),
     ).toBeDefined();
@@ -272,12 +266,12 @@ function catalogRoutes(feed: ReturnType<typeof sseFeed>) {
   return { ...routes(feed), "GET /api/models": ok(WITH_CATALOG) };
 }
 
-async function openManager(user: ReturnType<typeof userEvent.setup>) {
-  await user.selectOptions(
-    await modelSelect("x-ai/grok-4.7"),
-    "Modelle verwalten …",
-  );
-  return screen.findByRole("dialog", { name: "Modelle verwalten" });
+async function openManager(
+  user: ReturnType<typeof userEvent.setup>,
+  shown = "Grok 4.7",
+) {
+  await modelSelect(shown);
+  return openManagement(user);
 }
 
 function rows(dialog: HTMLElement): string[] {
@@ -289,15 +283,12 @@ function rows(dialog: HTMLElement): string[] {
 describe("model catalog and favorites (step 5.12, ADR-055)", () => {
   it("shows favorites with short name and cost per proposal", async () => {
     fakeApi(catalogRoutes(sseFeed()));
+    const user = userEvent.setup();
     render(<StoryPage story={STORY} />);
-    const select = await modelSelect("x-ai/grok-4.7");
-    expect(
-      [...(select as HTMLSelectElement).options].map((option) => option.text),
-    ).toEqual([
+    await modelSelect("Grok 4.7");
+    expect(await offeredNames(user)).toEqual([
       "★ Grok 4.7 · 6,3 ct",
       "★ Grok 4.6 · 6,3 ct",
-      "──────────",
-      "Modelle verwalten …",
     ]);
   });
 
@@ -307,9 +298,8 @@ describe("model catalog and favorites (step 5.12, ADR-055)", () => {
     render(<StoryPage story={STORY} />);
     const dialog = await openManager(user);
 
-    expect(screen.getByLabelText("Modell")).toHaveProperty(
-      "value",
-      "x-ai/grok-4.7",
+    expect((await modelButton()).getAttribute("aria-label")).toBe(
+      "Modell: Grok 4.7",
     );
     expect(calls.some((call) => call.method === "PATCH")).toBe(false);
     // Favorites first, then by cost; moderated and small-context models are filtered out.
@@ -412,12 +402,9 @@ describe("model catalog and favorites (step 5.12, ADR-055)", () => {
     await user.click(within(dialog).getByRole("button", { name: "Fertig" }));
 
     expect(screen.queryByRole("dialog")).toBeNull();
-    const select: HTMLSelectElement = screen.getByLabelText("Modell");
-    expect([...select.options].map((option) => option.text)).toEqual([
+    expect(await offeredNames(user)).toEqual([
       "★ Grok 4.7 · 6,3 ct",
       "★ DeepSeek V3.2 · 0,8 ct",
-      "──────────",
-      "Modelle verwalten …",
     ]);
   });
 
@@ -443,7 +430,7 @@ describe("model catalog and favorites (step 5.12, ADR-055)", () => {
     fakeApi(routes(sseFeed()));
     const user = userEvent.setup();
     render(<StoryPage story={STORY} />);
-    const dialog = await openManager(user);
+    const dialog = await openManager(user, "x-ai/grok-4.7");
 
     expect(
       within(dialog).getByText(/OpenRouter ist gerade nicht erreichbar/),

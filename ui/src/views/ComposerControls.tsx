@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
-import type { CatalogModel, ModelList, WriteLength } from "../api";
-import { thinkingLabel } from "../thinking";
+import type { ModelList, WriteLength } from "../api";
 import { ModelSelect } from "./ModelSelect";
 import type { Phase } from "./useWriteFlow";
 
@@ -17,6 +16,7 @@ export function ComposerControls({
   chosenModel,
   onChooseModel,
   onManageModels,
+  onModelList,
   length,
   onLength,
   sceneOpen,
@@ -33,6 +33,8 @@ export function ComposerControls({
   chosenModel: string;
   onChooseModel: (model: string) => void;
   onManageModels: () => void;
+  /** A model list saved beside the model field, e.g. after a new thinking level. */
+  onModelList: (list: ModelList) => void;
   length: WriteLength;
   onLength: (length: WriteLength) => void;
   sceneOpen: boolean;
@@ -54,9 +56,7 @@ export function ComposerControls({
         chosenModel={chosenModel}
         onChoose={onChooseModel}
         onManage={onManageModels}
-      />
-      <ThinkingNote
-        model={modelList?.catalog.find((m) => m.id === chosenModel)}
+        onModelList={onModelList}
       />
       <label className="compact">
         <span className="sr-only">Länge</span>
@@ -149,29 +149,5 @@ export function ComposerControls({
         )}
       </button>
     </div>
-  );
-}
-
-/**
- * "denkt: niedrig · ändern" beside the model (step 11.28, ADR-134); the link leads to the
- * settings (hash routes, so it works without a router around the panel). Nothing while the
- * catalog does not know the model.
- */
-function ThinkingNote({ model }: { model: CatalogModel | undefined }) {
-  if (model === undefined) {
-    return null;
-  }
-  const level = model.thinking_level;
-  if (model.thinking_levels.length === 0) {
-    return (
-      <span className="note thinking-level">
-        {level === null ? "denkt nicht" : "denkt immer"}
-      </span>
-    );
-  }
-  return (
-    <span className="note thinking-level">
-      denkt: {thinkingLabel(level)} · <a href="#/einstellungen">ändern</a>
-    </span>
   );
 }
