@@ -262,8 +262,9 @@
     <div class="intro">
       <h1>Mockup 11.30 · Widersprüche selbst entscheiden</h1>
       <p>
-        Seite „Der Leuchtturm – Fassungen“, nach „Vorschau erstellen“ mit der KI.
-        Gestrichelt: neu. Die Auswahl ist anklickbar und ändert den Text sofort.
+        Seite „Der Leuchtturm – Fassungen“, nach „Vorschau erstellen“ mit der
+        KI. Gestrichelt: neu. Die Auswahl ist anklickbar und ändert den Text
+        sofort.
       </p>
     </div>
     <div class="wrap">
@@ -273,7 +274,8 @@
           ><span>Name</span><input class="input" value="Der Leuchtturm"
         /></label>
         <label class="field"
-          ><span>Aliasse</span><input class="input" value="Alter Turm, Feuer von Kap Sal"
+          ><span>Aliasse</span
+          ><input class="input" value="Alter Turm, Feuer von Kap Sal"
         /></label>
         <label class="field"
           ><span>Kategorie</span><input class="input" value="Ort"
@@ -310,7 +312,9 @@
         <div class="row">
           <button class="primary">Speichern</button>
           <button>Verwerfen</button>
-          <button class="link new" id="reset">Alle auf Vorschlag der KI zurück</button>
+          <button class="link new" id="reset">
+            Alle auf Vorschlag der KI zurück
+          </button>
         </div>
       </section>
     </div>
@@ -319,9 +323,9 @@
       <b>Was sich ändert</b>
       <ul>
         <li>
-          Die Widersprüche stehen nicht mehr als Liste unter dem Text, sondern je
-          einzeln mit Auswahl: jede Fassung, eine eigene KI-Fassung (wenn die KI
-          etwas verbunden hat), eigener Text oder „weglassen“.
+          Die Widersprüche stehen nicht mehr als Liste unter dem Text, sondern
+          je einzeln mit Auswahl: jede Fassung, eine eigene KI-Fassung (wenn die
+          KI etwas verbunden hat), eigener Text oder „weglassen“.
         </li>
         <li>
           Eine Wahl ändert nur die markierte Stelle im Text, keine neue
@@ -345,18 +349,40 @@
           title: "Farbe des Lichts",
           ai: "salz",
           options: [
-            { id: "salz", who: "Die Salzmark", text: "Das Licht ist rot seit dem Krieg.", tag: "Grundlage" },
-            { id: "glim", who: "Glimmergrund", text: "Das Licht ist erloschen." },
+            {
+              id: "salz",
+              who: "Die Salzmark",
+              text: "Das Licht ist rot seit dem Krieg.",
+              tag: "Grundlage",
+            },
+            {
+              id: "glim",
+              who: "Glimmergrund",
+              text: "Das Licht ist erloschen.",
+            },
             { id: "nebel", who: "Nebelfurt", text: "Das Licht ist grün." },
-            { id: "kifass", who: "KI-Fassung", text: "Das Licht war einst grün und brennt seit dem Krieg rot." },
+            {
+              id: "kifass",
+              who: "KI-Fassung",
+              text: "Das Licht war einst grün und brennt seit dem Krieg rot.",
+            },
           ],
         },
         {
           title: "Wer den Turm hütet",
           ai: "salz",
           options: [
-            { id: "salz", who: "Die Salzmark", text: "Meister Oren hütet den Turm.", tag: "Grundlage" },
-            { id: "glim", who: "Glimmergrund", text: "Die Witwe Hale hütet den Turm." },
+            {
+              id: "salz",
+              who: "Die Salzmark",
+              text: "Meister Oren hütet den Turm.",
+              tag: "Grundlage",
+            },
+            {
+              id: "glim",
+              who: "Glimmergrund",
+              text: "Die Witwe Hale hütet den Turm.",
+            },
           ],
         },
       ];
@@ -376,19 +402,28 @@
       }
       function markOf(i) {
         const t = textOf(i);
-        if (t === null) return `<mark><s style="opacity:.6">weggelassen</s><sup>${i + 1}</sup></mark>`;
+        if (t === null)
+          return `<mark><s style="opacity:.6">weggelassen</s><sup>${i + 1}</sup></mark>`;
         return `<mark>${escape(t)}<sup>${i + 1}</sup></mark>`;
       }
       function escape(s) {
-        return s.replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch]);
+        return s.replace(
+          /[&<>]/g,
+          (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch],
+        );
       }
       function renderBody() {
         document.getElementById("body").innerHTML =
-          escape(before) + markOf(0) + escape(middle) + markOf(1) + escape(after);
+          escape(before) +
+          markOf(0) +
+          escape(middle) +
+          markOf(1) +
+          escape(after);
         const mine = chosen.filter((v, i) => v !== conflicts[i].ai).length;
         const count = document.getElementById("count");
         count.textContent = `${conflicts.length} Widersprüche · ${mine} von dir entschieden`;
-        count.className = "badge " + (mine === conflicts.length ? "done" : "open");
+        count.className =
+          "badge " + (mine === conflicts.length ? "done" : "open");
         conflicts.forEach((c, i) => {
           const b = document.getElementById("state" + i);
           const mineHere = chosen[i] !== c.ai;
@@ -405,7 +440,11 @@
           const opts = [
             ...c.options,
             { id: "eigen", who: "Eigener Text", own: true },
-            { id: "weg", who: "Weglassen", text: "Die Stelle fällt aus dem Text." },
+            {
+              id: "weg",
+              who: "Weglassen",
+              text: "Die Stelle fällt aus dem Text.",
+            },
           ];
           el.innerHTML =
             `<div class="c-head"><span class="c-num">${i + 1}</span><span class="c-title">${c.title}</span><span class="badge" id="state${i}"></span></div>` +
@@ -413,7 +452,9 @@
               .map((o) => {
                 const tags = [
                   o.tag ? `<span class="tag">${o.tag}</span>` : "",
-                  o.id === c.ai ? `<span class="tag">KI hat übernommen</span>` : "",
+                  o.id === c.ai
+                    ? `<span class="tag">KI hat übernommen</span>`
+                    : "",
                 ].join("");
                 const what = o.own
                   ? `<input class="input" placeholder="Eigenen Satz schreiben …" data-own="${i}" value="${escape(own[i])}">`
