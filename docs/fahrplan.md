@@ -2033,6 +2033,22 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Artefakte:** Code, Tests, ADR
 - **Notizen:** Angelegt 2026-11-06 in 10.10 (`spikes/hermes-10.10/README.md`).
 
+#### V.62: Bedeutungssuche (Embeddings) zusätzlich zur Volltext-Auswahl
+
+- **Status:** 🟠 IN ARBEIT seit 2026-12-10 – Spike gebaut, Läufe stehen aus
+- **Phasentyp-Kontext:** ERKUNDUNG
+- **Abhängigkeiten:** V.61, 11.25
+- **Freigabepflichtig:** Versuch nein (Spike, kein Produktcode); eine Übernahme ins Produkt ja – neue externe Abhängigkeit (Embedding-Dienst), gespeicherte Vektoren, Kanon-Texte an einen weiteren Anbieter (Kategorien 3, 4, 6)
+- **Empfohlene Klasse:** Entscheidung – Vorbereitung einer Architekturfrage im Kernverfahren.
+- **Eingangskriterien:** Eigentümer 2026-12-10: Versuch „A gegen A mit Embeddings“ mit den bisherigen Testgeschichten; Wahl „Beide vergleichen“ (Qwen3 Embedding 8B und OpenAI Text Embedding 3 Large); Vorgabe: Embedding-Modelle dürfen keine hohe Ablehnungsrate haben
+- **Anforderungen (ab Klasse M):** FR-010, FR-011
+- **Zu tun:** Variante E (`spikes/kontext-budget/bedeutung.py`): Produktstand (ADR-133) plus Rang nach Bedeutungsnähe, vereint per Reciprocal Rank Fusion. Je Embedding-Modell 3 Ketten an Salzmark, Glimmergrund und Ollhafen mit grok-4.6 bei 30k; Vergleich gegen `ergebnisse/modell-grok-4.6` (Produktstand, 11.27). Blinde Bewertung nach Regel-002, Kanon-Proben in Ollhafen, Kosten, abgelehnte Einbettungen je Modell.
+- **Akzeptanzkriterien:** Bericht mit Wirkung außerhalb der Spannweite des Produktstands, Kosten je Anfrage, Ablehnungsrate je Embedding-Modell.
+- **Betroffene Module:** context
+- **Reifegrad-Wirkung:** keine (Spike)
+- **Artefakte:** Spike, Bericht
+- **Notizen:** Hypothese aus V.61: Die Fehlgriffe von A waren umschriebene Bezüge („die Alte am Leuchtfeuer“ = Hedda Moor, „Zollkasten“ = Kerbholz) – genau dort könnte Bedeutungsnähe helfen. Geschätzte Kosten ~5,5 $ (zwei Modelle × 9 Ketten); Einbetten selbst unter 1 Cent je Kette.
+
 #### V.61: Kontext-Auswahl nach der Szene statt nach Kategorie (Aufteilung des Budgets, Bedeutungsauswahl)
 
 - **Status:** ✅ ERLEDIGT 2026-12-09 – Erkundung abgeschlossen, Bericht `docs/research/kontext-auswahl.md`; Eigentümer: „A einbauen“ → Umsetzung 11.25 (ADR-133); B nicht übernommen

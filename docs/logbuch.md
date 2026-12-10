@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 15:10 – [SESSIONSTART] V.62 Bedeutungssuche (Embeddings) erproben
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.
+- **Auftrag:** Eigentümer: Versuch „A gegen A mit Embeddings“, bisherige Testgeschichten nutzen; Wahl „Beide vergleichen“ (Qwen3 Embedding 8B, OpenAI Text Embedding 3 Large); Vorgabe: keine hohe Ablehnungsrate der Embedding-Modelle.
+- **Stand:** Variante E als `spikes/kontext-budget/bedeutung.py` gebaut. Sie ersetzt im Spike nur `relevance._scores` des Produkts (ADR-133); die alten Varianten in `auswahl.py` passen nicht mehr auf den Produktstand (`_filler_parts` hat seit 11.25 einen dritten Parameter) und bleiben als Stand von V.61. Vergleichsgrundlage sind die grok-4.6-Ketten aus 11.27 (`ergebnisse/modell-grok-4.6`, Produktstand, Vorab-Denken unverändert niedrigste Stufe). Probe ohne Anbieter mit falschen Vektoren: Auswahl ändert sich, abgelehnte Texte werden einzeln wiederholt und gezählt.
+
 ### 2026-12-10 12:05 – [ADR-ANGELEGT] ADR-134: Vorab-Denken je Modell (11.28); Reflexion 11.29
 
 - **Anlass:** Eigentümer: „Thinking sollte für alle Modelle per Schalter oder Regler einstellbar sein“. Mockup `mockup-11.28.html` (Projektordner `vorab-denken/`) mit Wahlkarte; der Eigentümer schrieb „Freigabe“ zum Mockup, die Karte blieb ungedrückt – als empfohlene Wahl „Je Modell, für alle Aufgaben“ gelesen.
