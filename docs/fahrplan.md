@@ -8,10 +8,10 @@
 <!-- ANCHOR:aktueller-stand -->
 ## Aktueller Stand
 
-- **Stand vom:** 2026-12-10 (11.30 Widersprüche beim Zusammenführen einzeln entscheiden: Mockup freigegeben, ADR-135, gebaut, PR offen; Reflexion 11.31 ohne Umbau). Davor 2026-12-10 (11.28 Vorab-Denken je Modell in Arbeit: Mockup freigegeben, ADR-134; Reflexion 11.29 ohne Umbau). Davor 2026-12-10 (11.27 Gemma 4 erprobt: schwächer als grok-4.6, Empfehlung grok bleibt). Davor 2026-12-10 (11.20 und 11.22 erledigt: #252 gemergt `b25104d`, eingespielt mit `a7cfd1d`, Kopieren und Nachziehen auf dem Server mit eigenen Probe-Welten geprüft). Davor 2026-12-09 (V.61 Auswahl nach der Szene erprobt, Bericht `docs/research/kontext-auswahl.md`; Eigentümer: „A einbauen“ → 11.25, ADR-133). Davor 2026-12-09 (11.24 Kontext-Budget erprobt: keine Wirkung, Bericht; V.61 angelegt). Davor 2026-12-09 (11.22 gebaut nach Abnahme des Mockups: kopieren, nachziehen ohne KI, Seite als eine Liste; Code-PR, Probe des Eigentümers offen). Davor 2026-12-09 (11.20 gemergt #249 und geprobt – „sehr fummelig“; 11.22 angelegt: Eintrag in andere Welten kopieren, Abgleich vereinfachen, ADR-132, Mockup zur Abnahme; Reaktiv-Quote 5/10, Reflexion 11.23 erledigt). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
-- **Laufende Phase:** Phase 11 „Figuren, Bilder und Feinschliff“ (Phase 10 abgeschlossen 2026-11-08)
+- **Stand vom:** 2026-12-10 (STOPP Phasen-Wucherung in Phase 11 aufgelöst, Phase 12 geplant, ADR-136; 12.3 Figurenkarte als Figur in Arbeit, ADR-137). Davor 2026-12-10 (11.30 Widersprüche beim Zusammenführen einzeln entscheiden: Mockup freigegeben, ADR-135, gebaut, PR offen; Reflexion 11.31 ohne Umbau). Davor 2026-12-10 (11.28 Vorab-Denken je Modell in Arbeit: Mockup freigegeben, ADR-134; Reflexion 11.29 ohne Umbau). Davor 2026-12-10 (11.27 Gemma 4 erprobt: schwächer als grok-4.6, Empfehlung grok bleibt). Davor 2026-12-10 (11.20 und 11.22 erledigt: #252 gemergt `b25104d`, eingespielt mit `a7cfd1d`, Kopieren und Nachziehen auf dem Server mit eigenen Probe-Welten geprüft). Davor 2026-12-09 (V.61 Auswahl nach der Szene erprobt, Bericht `docs/research/kontext-auswahl.md`; Eigentümer: „A einbauen“ → 11.25, ADR-133). Davor 2026-12-09 (11.24 Kontext-Budget erprobt: keine Wirkung, Bericht; V.61 angelegt). Davor 2026-12-09 (11.22 gebaut nach Abnahme des Mockups: kopieren, nachziehen ohne KI, Seite als eine Liste; Code-PR, Probe des Eigentümers offen). Davor 2026-12-09 (11.20 gemergt #249 und geprobt – „sehr fummelig“; 11.22 angelegt: Eintrag in andere Welten kopieren, Abgleich vereinfachen, ADR-132, Mockup zur Abnahme; Reaktiv-Quote 5/10, Reflexion 11.23 erledigt). Davor 2026-12-09 (11.20 gebaut nach Abnahme des Mockups, PR #249). Davor 2026-12-09 (11.20 Kanon über Welten abgleichen angelegt: ADR-131, Option B des Eigentümers, Mockup zur Abnahme; Reaktiv-Quote 4/10 über der Schwelle, Reflexion 11.21 erledigt – kein Umbau). Davor 2026-12-09 (11.19 TypingMind-Chats als Kanon-Quelle erledigt: ADR-130, #246 gemergt und eingespielt `fd9e467`, Abnahme durch den Eigentümer). Davor 2026-12-08 (Runware entfernt, Bildanbieter offen: 11.18 gebaut, ADR-129, #245 gemergt; 11.8 und V.56 → 11.16, V.54 verworfen, V.59 und D.37 angelegt; nachgetragen vom Mac: 11.6 erledigt 2026-11-09, 11.7 → 11.16). Davor 2026-12-08 (Nachprüfungen D.2, D.3, D.5, D.9: D.5 freigegeben und gebaut (ADR-127), D.3 entfällt dadurch, D.9 erledigt – Proxy seit 2026-12-04 der Traefik im Pangolin-Stack (ADR-128), D.30, D.31, D.33 angelegt, D.2 mit Vorprüfung offen; Zähler Phase 11 auf 6 von 17 berichtigt). Davor 2026-11-09 (11.6 in Arbeit: Vorlage mit Vergleichsseite freigegeben, ADR-126; #239 gemergt; 11.5 und 11.17 erledigt nach Abnahme; #238 gemergt und eingespielt `f4f8b29`: Zusatz der Entwürfe zweite Runde; Armbinder-Auslösewort erweitert; #237 gemergt und eingespielt `b8507ff`; 11.17 am Server eingetragen; 11.5 Zusatz der Entwürfe auf Unterwäsche; 11.5 Vorschläge eingespielt `e7e00f6`; 11.17 entschieden, ADR-125; 11.5 Nachbesserung gebaut und gemergt #235: Vorschläge der KI, ADR-124; 11.5 gebaut und gemergt #232, ADR-123; 11.17 angelegt; D.28 gemergt, ADR-122; 11.1 erledigt, ADR-119; 11.2 erledigt; 11.3 erledigt, ADR-120; 11.4 erledigt, ADR-121; Phase 11 geplant mit ADR-117, ADR-118). Frühere Stände: Logbuch und Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
+- **Laufende Phase:** Phase 12 „Fremde Figuren, Quellen und Weltenbauer“ (seit 2026-12-10, ADR-136); Phase 11 läuft mit 11.18, 11.28, 11.30 aus
 - **Phasentyp:** UMSETZUNG
-- **Aktiver Schritt:** 11.30 Widersprüche beim Zusammenführen einzeln entscheiden (ADR-135; gebaut, PR offen) und 11.28 Vorab-Denken je Modell einstellbar (ADR-134). 11.27 Schreibqualität mit Gemma 4 erledigt 2026-12-10 (Bericht `docs/research/gemma-4.md`, grok-4.6 bleibt). Aus den Strängen Kontext und Kanon über Welten: 11.25 (ADR-133) erledigt 2026-12-10 (#253, eingespielt `a7cfd1d`). 11.20 (ADR-131) und 11.22 (ADR-132) erledigt 2026-12-10 (#249, #252, eingespielt `a7cfd1d`, Probe auf dem Server). 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
+- **Aktiver Schritt:** 12.3 Figurenkarte als Figur übernehmen (ADR-137). Daneben 11.30 Widersprüche beim Zusammenführen einzeln entscheiden (ADR-135; gebaut, PR offen) und 11.28 Vorab-Denken je Modell einstellbar (ADR-134). 11.27 Schreibqualität mit Gemma 4 erledigt 2026-12-10 (Bericht `docs/research/gemma-4.md`, grok-4.6 bleibt). Aus den Strängen Kontext und Kanon über Welten: 11.25 (ADR-133) erledigt 2026-12-10 (#253, eingespielt `a7cfd1d`). 11.20 (ADR-131) und 11.22 (ADR-132) erledigt 2026-12-10 (#249, #252, eingespielt `a7cfd1d`, Probe auf dem Server). 11.19 TypingMind-Chats als Kanon-Quelle (ADR-130) erledigt 2026-12-09 (#246, eingespielt `fd9e467`, erster Kanon des Eigentümers importiert). Daneben 11.18 Runware entfernen (ADR-129) – gebaut, getrennt geprüft und gemergt (#245); Einspielen auf Anweisung des Eigentümers. 11.6 (ADR-126) erledigt 2026-11-09 nach Probe und Abnahme (`2fab455`, Nachtrag vom Mac); 11.7 verschoben → 11.16. In Phase 11 sind 11.1 bis 11.6, 11.17 und 11.19 erledigt.
 - **Nächster Schritt:** 11.18 einspielen (auf Anweisung) und abschließen; danach D.37 (du: Runware-Schlüssel löschen, Zeile aus `.env` und Cloud-Umgebung entfernen) und 11.9. Bilderzeugung ruht, bis ein Bildanbieter feststeht (V.59 → 11.16). Querschnitt: D.11 bis 2026-10-31 (Eigentümer) – Frist überschritten. D.5 erledigt und eingespielt (`ee2e1d9`); D.36 verworfen (Runware raus). Neu: D.33 Token-Rotation bis 2026-12-15 (du), D.30 Absenderadresse belegen bis 2026-12-22; Pangolin-Traefik bleibt dauerhaft der Proxy (ADR-128, bestätigt). Datiert: D.15 ab 2026-12-17; D.2 2027-01-08; D.31 2027-02-01. Knappe Ressource: Wochenkontingent Max 5x (Zurücksetzung sonntags 10:00 MESZ)
 - **Offene STOPP-Situationen:** keine – STOPP Phasen-Wucherung (Phase 4, 16 Schritte) aufgelöst am 2026-10-08 durch Neuplanung, Vision-Abgleich und Pflichtfrage (ADR-042; Bewertung `docs/research/bewertung-phase-4.md`). Die Befunde (a)–(h) und die Modell-Sperren haben ihren Landeplatz in 5.7–5.13, D.13, V.6–V.9.
 
@@ -24,7 +24,7 @@ Ampel (eingeführt 2026-10-08 auf Wunsch des Eigentümers; Rot nur für Blockier
 
 Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`docs/archiv/fahrplan-phase-10.md`](archiv/fahrplan-phase-10.md).
 
-**Phase 11: 18 von 31 erledigt.**
+**Phase 11: 19 von 31 erledigt, 9 verschoben (davon 7 nach Phase 12, ADR-136), 3 laufen aus (11.18, 11.28, 11.30). STOPP Phasen-Wucherung 2026-12-10, aufgelöst durch Neuplanung (ADR-136).**
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -35,16 +35,16 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.5 | Figuren-Assistent für das Aussehen (V.58) | erledigt 2026-11-09 (ADR-123, ADR-124; eingespielt `f4f8b29`) | – |
 | ✅ | 11.17 | Krea 2 und geprüfte LoRAs in die Runware-Liste (vor 11.6) | erledigt 2026-11-09 (ADR-125) | – |
 | ✅ | 11.6 | Bildrezepte (V.57) | erledigt 2026-11-09 (ADR-126) | – |
-| ⏸️ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | verschoben → 11.16 (2026-11-09) | – |
-| ⏸️ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | verschoben → 11.16 (2026-12-08, ADR-129: Runware entfernt) | – |
-| ⚪ | 11.9 | Großansicht und Meldungen bei Bildern (V.49, V.50) | offen | KI |
-| ⚪ | 11.10 | Obergrenze der Antwortlänge (V.51) | offen | KI |
-| ⚪ | 11.11 | Favoriten ohne Anbieter, „Wesen:“ im Fließtext (V.47, V.48) | offen | KI |
-| ⚪ | 11.12 | Gesperrte Antwort im Weltenbauer (V.40) | offen | KI |
-| ⚪ | 11.13 | Fragenliste je Art (V.46) | offen | KI |
-| ⚪ | 11.14 | Recherche im Weltenbauer (V.44) | offen | KI |
-| ⚪ | 11.15 | Namenshilfe (V.45) | offen | KI |
-| ⚪ | 11.16 | Planung der nächsten Ausbaustufe | offen | KI |
+| ⏸️ | 11.7 | Prompt in Schlagworte umsetzen (V.52) | verschoben → 12.15 (ADR-136) | – |
+| ⏸️ | 11.8 | Erkenntnisse der Bildmodell-Erkundung (V.56) | verschoben → 12.15 (ADR-136; Runware entfernt, ADR-129) | – |
+| ⏸️ | 11.9 | Großansicht und Meldungen bei Bildern (V.49, V.50) | verschoben → 12.7 (ADR-136) | – |
+| ⏸️ | 11.10 | Obergrenze der Antwortlänge (V.51) | verschoben → 12.8 (ADR-136) | – |
+| ⏸️ | 11.11 | Favoriten ohne Anbieter, „Wesen:“ im Fließtext (V.47, V.48) | verschoben → 12.9 (ADR-136) | – |
+| ⏸️ | 11.12 | Gesperrte Antwort im Weltenbauer (V.40) | verschoben → 12.10 (ADR-136) | – |
+| ⏸️ | 11.13 | Fragenliste je Art (V.46) | verschoben → 12.11 (ADR-136) | – |
+| ⏸️ | 11.14 | Recherche im Weltenbauer (V.44) | verschoben → 12.12 (ADR-136) | – |
+| ⏸️ | 11.15 | Namenshilfe (V.45) | verschoben → 12.13 (ADR-136) | – |
+| ✅ | 11.16 | Planung der nächsten Ausbaustufe | erledigt 2026-12-10 durch die Pflichtfrage (ADR-136) → Phase 12 | – |
 | 🟠 | 11.18 | Runware entfernen, Bildanbieter offen | in Arbeit – gebaut (ADR-129), gemergt #245 | du: Einspielen |
 | ✅ | 11.19 | TypingMind-Chats als Kanon-Quelle | erledigt 2026-12-09 (ADR-130, #246, eingespielt) | KI |
 | ✅ | 11.20 | Kanon über Welten abgleichen | erledigt 2026-12-10 mit 11.22 (ADR-131, #249) | – |
@@ -59,6 +59,26 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | 11.29 | Reflexion zur Reaktiv-Quote (6/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
 | 🟠 | 11.30 | Widersprüche beim Zusammenführen einzeln entscheiden | in Arbeit seit 2026-12-10 (ADR-135; Mockup freigegeben, gebaut, PR offen) | du: Merge |
 | ✅ | 11.31 | Reflexion zur Reaktiv-Quote (7/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
+
+**Phase 12: 0 von 15 erledigt** (ursprünglicher Schrittplan 15, ADR-136).
+
+| | Schritt | Titel | Status | Nächster Zug |
+|---|---|---|---|---|
+| ⚪ | 12.1 | Phase 11 abschließen und Dokumente nachziehen | offen – nach 11.18, 11.28, 11.30 | KI |
+| ⚪ | 12.2 | Abruf fremder Quellen entscheiden (Bilder, Recherche) | offen | KI – Vorlage |
+| 🟠 | 12.3 | Figurenkarte als Figur übernehmen (Teil 1) | in Arbeit seit 2026-12-10 (ADR-137) | KI |
+| ⚪ | 12.4 | Lorebook als Weltregel, Szenen als Geschichten (Teil 2) | offen | KI |
+| ⚪ | 12.5 | KI-Übertragung ins Deutsche, abhängige Stellen (Teil 3) | offen | KI |
+| ⚪ | 12.6 | Bilder der Karte von Adressen laden (Teil 4) | offen – nach 12.2 | KI |
+| ⚪ | 12.7 | Großansicht und Meldungen bei Bildern (aus 11.9) | offen | KI |
+| ⚪ | 12.8 | Obergrenze der Antwortlänge, neu gefasst (aus 11.10) | offen | KI |
+| ⚪ | 12.9 | Favoriten ohne Anbieter, „Wesen:“ (aus 11.11) | offen | KI |
+| ⚪ | 12.10 | Gesperrte Antwort im Weltenbauer (aus 11.12) | offen | KI |
+| ⚪ | 12.11 | Fragenliste je Art (aus 11.13) | offen | KI |
+| ⚪ | 12.12 | Recherche im Weltenbauer (aus 11.14, nach 12.2) | offen | KI |
+| ⚪ | 12.13 | Namenshilfe (aus 11.15) | offen | KI |
+| ⚪ | 12.14 | Abgleich-Ansicht entlasten (`LinkAlign.tsx`) | offen | KI |
+| ⚪ | 12.15 | Planung der nächsten Ausbaustufe (V.21, V.54, V.55, V.59, 11.7, 11.8) | offen | KI |
 
 **Querschnitt (offen):**
 
@@ -96,7 +116,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | D.25 | Kontexttreue nachmessen ab 25 Kapiteln | offen – ausgelöst, sobald eine Geschichte 25 Kapitel hat | KI – Kapitelzahl bei jeder Messung auf dem Server mitprüfen |
 | ✅ | D.16 | Reaktionszeit erneut erkunden – grok-4.7 über 90 s | erledigt 2026-10-10 (ADR-052) | – |
 
-Verschoben auf die übernächste Ausbaustufe (Landeplatz 11.16, ADR-118): V.21 (seit 2026-10-12), V.54 (weitere LoRAs, aus 10.8, 2026-11-07), V.55 (MOSS Image, aus 10.8, 2026-11-07). In Phase 11 übernommen (2026-11-08, ADR-118): V.53 → 11.4, V.58 → 11.5, V.57 → 11.6, V.52 → 11.7, V.56 → 11.8, V.49 und V.50 → 11.9, V.51 → 11.10, V.47 und V.48 → 11.11, V.40 → 11.12, V.46 → 11.13, V.44 → 11.14, V.45 → 11.15. In Phase 10 übernommen (2026-11-05, ADR-105): V.43 → 10.1, V.38 → 10.2, V.39 → 10.3, V.23 → 10.6, V.33 → 10.7, V.24 → 10.8, V.42 → 10.9, V.41 → 10.10. Verworfen (ADR-105): V.20. Frühere Übernahmen und Verwerfungen: Archive der Phasen 6–10 und ADR-059, ADR-068, ADR-081.
+Verschoben auf die übernächste Ausbaustufe (Landeplatz 12.15, ADR-136; vorher 11.16, ADR-118): V.21 (seit 2026-10-12), V.54 (weitere LoRAs, aus 10.8, 2026-11-07), V.55 (MOSS Image, aus 10.8, 2026-11-07). In Phase 11 übernommen (2026-11-08, ADR-118): V.53 → 11.4, V.58 → 11.5, V.57 → 11.6, V.52 → 11.7, V.56 → 11.8, V.49 und V.50 → 11.9, V.51 → 11.10, V.47 und V.48 → 11.11, V.40 → 11.12, V.46 → 11.13, V.44 → 11.14, V.45 → 11.15. In Phase 10 übernommen (2026-11-05, ADR-105): V.43 → 10.1, V.38 → 10.2, V.39 → 10.3, V.23 → 10.6, V.33 → 10.7, V.24 → 10.8, V.42 → 10.9, V.41 → 10.10. Verworfen (ADR-105): V.20. Frühere Übernahmen und Verwerfungen: Archive der Phasen 6–10 und ADR-059, ADR-068, ADR-081.
 
 ---
 
@@ -233,6 +253,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 **Pflichtfrage am Phasenende:** ADR „Weiterbauen, umbauen oder neu aufsetzen" – Nummer wird beim Phasenabschluss vergeben
 
+**STOPP Phasen-Wucherung (2026-12-10), aufgelöst:** Der Figurenkarten-Import (geplant als 11.32) und die fällige Reflexion hätten 33 Schritte ergeben, Schwelle 32. Bewertung durch getrennte Instanz (Sonnet, `docs/research/bewertung-phase-11.md`): kein Architekturschaden, Wucherung aus Wünschen des Eigentümers ohne Puffer; Empfehlung gezielt klein umbauen. Eigentümer: „Phase 12, Import in 4 Teilen“ (ADR-136). Phase 11 läuft nur noch mit 11.18, 11.28 und 11.30 aus; 11.9–11.15 → 12.7–12.13, 11.16 erledigt durch die Neuplanung. Abschluss und Archiv in 12.1.
+
 #### 11.1: Bedrohungsmodell und Architektur um Runware ergänzen (U.3)
 
 - **Status:** ✅ ERLEDIGT (2026-11-08) – Nachtrag in `docs/architecture.md` Abschnitte 3 (`ai_gateway`, Absatz zu 10.8 aus `ManuscriptService` nach HTTP-API verlegt), 6 (Bedrohungsmodell, Datenflüsse, Secrets), 7 (`system/runware-modelle.md`, Abgleich `anfragen/` mit ADR-116) und 9; getrennte Prüfung (Sonnet 5.5, `docs/research/pruefung-11.1-runware.md`): 1 Befund mittel (zweiter Ablageort des Schlüssels in der Cloud-Umgebung), 6 niedrig – alle behoben; Eigentümer: bleibt `[BELASTBAR]`, optionale Hinweise nicht anlegen (ADR-119)
@@ -348,8 +370,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.7: Prompt in Schlagworte umsetzen (V.52)
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (2026-11-09, Eigentümer: „Später vielleicht – auf 11.16“)
-- **Landeplatz (nur VERSCHOBEN):** 11.16
+- **Status:** ⏸️ VERSCHOBEN → 12.15 (vorher 11.16, ADR-136) (2026-11-09, Eigentümer: „Später vielleicht – auf 11.16“)
+- **Landeplatz (nur VERSCHOBEN):** 12.15 (ADR-136; vorher 11.16)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.5
 - **Freigabepflichtig:** ja – neue Anfrage an ein Textmodell (Kategorie 1 prüfen)
@@ -365,8 +387,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.8: Erkenntnisse aus der Bildmodell-Erkundung übernehmen (V.56)
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (2026-12-08, ADR-129) – alle sechs Wünsche aus V.56 betreffen Runware (LoRA-Gewicht ±4, Negativ-Prompt und Voreinstellungen je Grundmodell, Gewichte aus den Tests, Prompt-Aufbau für Krea/Z-Image, eigener Checkpoint bei Runware); mit einem neuen Bildanbieter (V.59) neu zu prüfen
-- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-129)
+- **Status:** ⏸️ VERSCHOBEN → 12.15 (vorher 11.16, ADR-136) (2026-12-08, ADR-129) – alle sechs Wünsche aus V.56 betreffen Runware (LoRA-Gewicht ±4, Negativ-Prompt und Voreinstellungen je Grundmodell, Gewichte aus den Tests, Prompt-Aufbau für Krea/Z-Image, eigener Checkpoint bei Runware); mit einem neuen Bildanbieter (V.59) neu zu prüfen
+- **Landeplatz (nur VERSCHOBEN):** 12.15 (ADR-136; vorher 11.16, ADR-129)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.2
 - **Freigabepflichtig:** teils – wie V.56
@@ -382,7 +404,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.9: Großansicht und Meldungen bei Bildern (V.49, V.50)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.7 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.7 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (Mockup vorher/nachher für V.49)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** nein – Bedienung und Meldungstext in `ui`
@@ -398,7 +421,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.10: Obergrenze der Antwortlänge je Stufe (V.51)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.8 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.8 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** ja – Anfrage an die KI (Kategorie 1 prüfen)
@@ -414,7 +438,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.11: Favoriten ohne Anbieter und „Wesen:“ im Fließtext (V.47, V.48)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.9 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.9 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** ja für V.48 (Ausgabe der Figurenkarte, Kategorie 5); V.47 nein, solange nur Anzeige und Meldung
@@ -430,7 +455,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.12: Gesperrte Antwort aus dem Weltenbauer-Gespräch nehmen (V.40)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.10 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.10 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** ja – wie V.40
@@ -446,7 +472,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.13: Fragenliste je Art im Weltenbauer (V.46)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.11 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.11 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** 11.5
 - **Freigabepflichtig:** nein für die Liste; ja, falls die Anfrage anders zusammengestellt wird (Kategorie 1)
@@ -462,7 +489,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.14: Recherche im Weltenbauer über Wikipedia und das offene D&D-Regelwerk (V.44)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.12 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.12 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** ja – wie V.44 (Ort im Modulschnitt, Bedienung)
@@ -478,7 +506,8 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.15: Namenshilfe aus offenen Namenslisten (V.45)
 
-- **Status:** ⚪ OFFEN
+- **Status:** ⏸️ VERSCHOBEN → 12.13 (2026-12-10, ADR-136: Neuplanung nach STOPP Phasen-Wucherung)
+- **Landeplatz (nur VERSCHOBEN):** 12.13 (ADR-136)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** keine
 - **Freigabepflichtig:** ja – wie V.45
@@ -494,7 +523,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 11.16: Planung der nächsten Ausbaustufe
 
-- **Status:** ⚪ OFFEN
+- **Status:** ✅ ERLEDIGT 2026-12-10 – ersetzt durch die Pflichtfrage nach dem STOPP Phasen-Wucherung (Bewertung `docs/research/bewertung-phase-11.md`, ADR-136); Planung der Ausbaustufe = Phase 12, Landeplatz der verschobenen Wünsche 12.15
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Abhängigkeiten:** 11.1–11.15
 - **Freigabepflichtig:** ja – neue Phasen sind Replanning
@@ -731,6 +760,102 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** dieser Eintrag, Logbuch
 - **Notizen:** **Ergebnis:** Kein Umbau. ADR-135 ändert nur die Form der Antwort beim Zusammenführen (Anfrage in `context.linking`, Auslesen in `api.flows.linking`) und ergänzt die Antwort additiv; `canon.links`, die Ablage und `PUT /api/canon-links/{id}` bleiben unverändert, die Auswahl geschieht nur in der Oberfläche. Ursache ist ein Wunsch des Eigentümers zur Bedienung eines gerade fertigen Schritts, kein Mangel der Architektur. Befund wie in 11.26 und 11.29: Phase 11 wächst aus Wünschen des Eigentümers; die Pflichtfrage am Phasenende bewertet das.
+
+### Phase 12: Fremde Figuren, Quellen und Weltenbauer – Typ: UMSETZUNG
+
+**Ziel:** Figuren aus SillyTavern/Chub-Karten sauber als (Gast-)Figuren übernehmen, ohne vorhandene Welten zu verändern; den Abruf fremder Quellen einmal grundsätzlich entscheiden; die aus Phase 11 übernommenen offenen Punkte erledigen.
+
+**Abschlusskriterium:** Schritte 12.1–12.15 `[ERLEDIGT]`, `[VERWORFEN]` mit ADR oder `[VERSCHOBEN]` mit Ziel-Schritt.
+
+**Ursprünglicher Schrittplan:** 15 Schritte, festgehalten am 2026-12-10 (ADR-136, nach Vorschlag der getrennten Instanz). Wucherungs-Schwelle: mehr als 30 Schritte (Faktor 2 und mindestens 5 mehr). Ein fester Puffer für Wünsche ist nicht vereinbart (Befund U.5 der Bewertung; Frage an den Eigentümer beim Abschluss von 12.1).
+
+**Reihenfolge (ADR-136):** 12.3 beginnt sofort, parallel zu 12.1 (das an Zügen des Eigentümers hängt); 12.4 und 12.5 nach 12.3 mit Probe des Eigentümers an einer echten Karte; 12.6 und 12.12 erst nach 12.2; 12.7–12.11 und 12.14 als Ausgleichsarbeit.
+
+**Pflichtfrage am Phasenende:** ADR „Weiterbauen, umbauen oder neu aufsetzen" – Nummer wird beim Phasenabschluss vergeben
+
+#### 12.1: Phase 11 abschließen und Dokumente nachziehen
+
+- **Status:** ⚪ OFFEN – nach Abschluss von 11.18, 11.28 und 11.30
+- **Phasentyp-Kontext:** UMSETZUNG (Dokumentation)
+- **Abhängigkeiten:** 11.18, 11.28, 11.30
+- **Freigabepflichtig:** nein
+- **Empfohlene Klasse:** Routine – Archivierung und Logbuch (Abschnitt 0); Reifegrad-Zeilen Entscheidung.
+- **Zu tun:** Vision-Abgleich der Phase 11 (Vorlage in `docs/research/bewertung-phase-11.md`), Phasen-Bilanz, Archiv `docs/archiv/fahrplan-phase-11.md`, Logbuch-Verdichtung, `architecture.md` Abschnitt 9 und Modulzeilen nachziehen, Onboarding-Prüfung; Frage nach einem Wunsch-Puffer.
+- **Akzeptanzkriterien:** Phase 11 archiviert, Drift-Prüfung ohne Befund.
+- **Betroffene Module:** keine (Doku)
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Doku
+
+#### 12.2: Abruf fremder Quellen entscheiden
+
+- **Status:** ⚪ OFFEN
+- **Phasentyp-Kontext:** UMSETZUNG (Vorlage)
+- **Abhängigkeiten:** keine
+- **Freigabepflichtig:** ja – Architektur (1), Sicherheit (6)
+- **Empfohlene Klasse:** Entscheidung – Eskalations-Auslöser 1.
+- **Zu tun:** Ort und Grenzen ausgehender Abrufe (Bilder von Karten-Adressen, später Recherche V.44): Modul, Hostliste oder Prüfregeln, Größen, Weiterleitungen, Nachtrag Bedrohungsmodell; Vorlage getrennt prüfen.
+- **Akzeptanzkriterien:** ADR mit Freigabe des Eigentümers; Bedrohungsmodell-Nachtrag getrennt geprüft.
+- **Betroffene Module:** api (Vorlage)
+- **Reifegrad-Wirkung:** Bedrohungsmodell-Nachtrag
+- **Artefakte:** ADR, `docs/architecture.md`
+
+#### 12.3: Figurenkarte als Figur übernehmen (Teil 1, ADR-137)
+
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-10)
+- **Phasentyp-Kontext:** UMSETZUNG
+- **Abhängigkeiten:** ADR-136, ADR-137; Mockup `mockup-11.32.html` (Projektordner `charakter-import/`, vom Eigentümer freigegeben)
+- **Freigabepflichtig:** ja – API additiv (5), ändert ADR-065 Regel 1 für Karten; entschieden mit ADR-137
+- **Empfohlene Klasse:** Entscheidung – ADR (Auslöser 1); Bau danach Routine.
+- **Anforderungen (ab Klasse M):** FR-030
+- **Zu tun:** `canon.importers.sillytavern`: Karte in Teile zerlegen (Eigenschaften nach Beschriftung mit Abschnittsvorschlag, Lorebook, Szenen, Beispieldialoge, Bildadressen) und aus den gewählten Teilen einen Figureneintrag im Import-Format bauen (`{{user}}`-Ersatz, Lorebook als „Hintergrund“, Dialoge als „Sprechproben“); `api`: zwei additive Endpunkte; `ui`: eigene Seite nach Erkennen der Karte, Ziel Gast-Figur in der Sammlung „Fremde Figuren“ oder Figur einer Welt, Porträt aus der PNG-Karte über den vorhandenen Bild-Upload.
+- **Akzeptanzkriterien:** Tests für Zerlegen, Zuordnen, Verwerfen und Bauen; Komponenten-Test der Seite; Bildschirmfotos 1280/390; Probe des Eigentümers mit der Mikayla-Karte.
+- **Betroffene Module:** canon, api, ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Code, Tests, ADR
+
+#### 12.4: Lorebook als Weltregel, Szenen als Geschichten (Teil 2)
+
+- **Status:** ⚪ OFFEN
+- **Abhängigkeiten:** 12.3
+- **Freigabepflichtig:** nein – Mockup freigegeben, nutzt vorhandene Endpunkte (Import, Geschichte anlegen, Gast-Verbindung)
+- **Empfohlene Klasse:** Routine – klar spezifiziert.
+- **Zu tun:** Weltregel (zusammengefasst oder einzeln, Kategorie Regel vorgeschlagen) in eine gewählte Welt; gewählte Szenen als neue Geschichten mit der Figur als Gast.
+- **Betroffene Module:** ui (ggf. canon)
+
+#### 12.5: KI-Übertragung ins Deutsche und abhängige Stellen (Teil 3)
+
+- **Status:** ⚪ OFFEN
+- **Abhängigkeiten:** 12.3
+- **Freigabepflichtig:** ja – neue KI-Aufgabe, API additiv (5)
+- **Empfohlene Klasse:** Entscheidung – neue KI-Aufgabe.
+- **Zu tun:** Anfrage in `context`, Ablauf in `api.flows`; Kosten vorher; Verwerfen einer Eigenschaft entfernt abhängige Stellen in Figur, Lorebook, Szenen und Dialogen; Probe an drei echten Karten.
+- **Betroffene Module:** context, api, ui
+
+#### 12.6: Bilder der Karte von Adressen laden (Teil 4)
+
+- **Status:** ⚪ OFFEN – nach 12.2
+- **Abhängigkeiten:** 12.2, 12.3
+- **Freigabepflichtig:** ja – Sicherheit (6); getrennte Prüfung Pflicht
+- **Empfohlene Klasse:** Entscheidung – Kategorie 6.
+- **Zu tun:** nach der Regel aus 12.2 Bilder von Karten-Adressen holen, prüfen und als Figurenbilder speichern.
+- **Betroffene Module:** api, ui
+
+#### 12.7 bis 12.13: aus Phase 11 übernommen
+
+Inhalt, Akzeptanzkriterien und Klassen wie bei 11.9 bis 11.15 (dort im Wortlaut), Status ⚪ OFFEN. 12.8 ist vor Beginn neu zu fassen, weil ADR-134 einen Zuschlag auf die Längengrenze eingeführt hat; 12.12 erst nach 12.2; 12.11 und 12.13: Priorität beim Start mit dem Eigentümer klären, sonst `[VERWORFEN]` mit ADR.
+
+#### 12.14: Abgleich-Ansicht entlasten
+
+- **Status:** ⚪ OFFEN
+- **Empfohlene Klasse:** Routine – Refactoring innerhalb eines Moduls.
+- **Zu tun:** `ui/src/views/LinkAlign.tsx` (805 Zeilen, zwei `eslint-disable`) und `LinkBox.tsx` aufteilen (Befund 2 der Bewertung).
+- **Betroffene Module:** ui
+
+#### 12.15: Planung der nächsten Ausbaustufe
+
+- **Status:** ⚪ OFFEN
+- **Empfohlene Klasse:** Entscheidung – Planung mit Pflichtfrage.
+- **Zu tun:** Landeplatz für V.21, V.54, V.55, V.59, 11.7, 11.8 (Empfehlung der Bewertung: V.55 verwerfen, V.21 entscheiden).
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 
@@ -2133,8 +2258,8 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.59: Neuen Bildanbieter wählen (nach dem Ende von Runware)
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (angelegt 2026-12-08, ADR-129)
-- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-129)
+- **Status:** ⏸️ VERSCHOBEN → 12.15 (vorher 11.16, ADR-136) (angelegt 2026-12-08, ADR-129)
+- **Landeplatz (nur VERSCHOBEN):** 12.15 (ADR-136; vorher 11.16, ADR-129)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 11.18
 - **Freigabepflichtig:** ja – neuer externer Dienst (Kategorie 3), Schlüssel und gegebenenfalls Inhaltsvorgabe (Kategorie 6)
@@ -2201,8 +2326,8 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.55: MOSS Image nutzbar machen
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (Planung der nächsten Ausbaustufe; bei 10.11 erneut zurückgestellt 2026-11-08, ADR-118)
-- **Landeplatz (nur VERSCHOBEN):** 11.16 (ADR-118)
+- **Status:** ⏸️ VERSCHOBEN → 12.15 (vorher 11.16, ADR-136) (Planung der nächsten Ausbaustufe; bei 10.11 erneut zurückgestellt 2026-11-08, ADR-118)
+- **Landeplatz (nur VERSCHOBEN):** 12.15 (ADR-136; vorher 11.16, ADR-118)
 - **Phasentyp-Kontext:** UMSETZUNG (mit Vorlage zu Beginn)
 - **Abhängigkeiten:** 10.8
 - **Freigabepflichtig:** ja – dritter Bildanbieter (Kategorie 3) bzw. Inhaltsvorgabe (Kategorie 6)
@@ -2421,7 +2546,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### V.21: Veröffentlichung (öffentlicher Link zum Lesen)
 
-- **Status:** ⏸️ VERSCHOBEN → 11.16 (Planung der nächsten Ausbaustufe; bei 10.11 erneut zurückgestellt 2026-11-08, ADR-118)
+- **Status:** ⏸️ VERSCHOBEN → 12.15 (vorher 11.16, ADR-136) (Planung der nächsten Ausbaustufe; bei 10.11 erneut zurückgestellt 2026-11-08, ADR-118)
 - **Landeplatz (nur VERSCHOBEN):** 7.8 (Eigentümer 2026-10-12 in 7.4: „Als V-Schritt vormerken“, ADR-071) – weiter 2026-10-13: 8.13 (ADR-081) – weiter 2026-10-18: 9.15 (ADR-090) – weiter 2026-11-05: 10.11 (ADR-105)
 - **Phasentyp-Kontext:** offen
 - **Abhängigkeiten:** 7.4

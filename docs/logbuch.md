@@ -29,6 +29,20 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 22:55 – [ADR-ANGELEGT] ADR-136 Pflichtfrage (Phase 12) und ADR-137 Figurenkarte als Figur (12.3)
+
+- **Bewertung:** getrennte Instanz (Unteragent Sonnet, nur lesend, ca. 19 Minuten) → `docs/research/bewertung-phase-11.md` mit Stellungnahme. Kein Architekturschaden; Empfehlung gezielt klein umbauen.
+- **Entscheidung des Eigentümers:** „Phase 12, Import in 4 Teilen“ (Karte). Phase 11 läuft mit 11.18, 11.28, 11.30 aus; 11.9–11.15 → 12.7–12.13; Import als 12.3–12.6; Abruf fremder Quellen vorab in 12.2.
+- **Reaktiv-Quote:** 7 / 10 (ADR-128 bis ADR-137), weiter über der Schwelle; Reflexion ist die Pflichtfrage selbst. ADR-137 ist nicht reaktiv, weil in der Neuplanung vorgesehen – offen benannt.
+- **Reibung:** Die Bewertung meldete eine „fremde, nicht eingecheckte Änderung an `docs/logbuch.md`“ – das war der eigene `[SESSIONSTART]`-Eintrag dieser Session, noch nicht committet.
+
+### 2026-12-10 22:30 – [SESSIONSTART] 11.32 Figurenkarten als Figur importieren
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext. Kontextgröße nicht abfragbar (Regel „Sessiongröße“ entfällt).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
+- **Auftrag:** Eigentümer: SillyTavern/Chub-Karte wird erkannt, aber nur als Welt-Material übernommen (ADR-065). Mockup `mockup-11.32.html` (Projektordner `charakter-import/`) in vier Runden abgestimmt (Gast-Figur als Standard, Lorebook in die Figur, Weltregel nur auf Wahl, Eigenschaften einzeln verwerfen samt abhängigen Stellen, Bilder der Karte auf Wahl laden) und mit „freigabe“ abgenommen.
+- **STOPP Phasen-Wucherung:** 11.32 und die nötige Reflexion zur Reaktiv-Quote (8 / 10) brächten Phase 11 auf 33 Schritte, über die Schwelle 32 (`CLAUDE.md` Abschnitt 8, Kriterium 9). Vor dem Bau: Neuplanung, Vision-Abgleich, Pflichtfrage mit getrennter Instanz.
+
 ### 2026-12-10 19:20 – [GELÖST] 11.30 gebaut: Widersprüche einzeln entscheiden
 
 - **Gebaut:** Anfrage nennt je Widerspruch Thema, Satz im Eintrag und Aussage je Fassung; `api.flows.linking` liest sie als `conflicts` (Grundlage ergänzt, wenn die KI sie nicht nennt); Vorschau mit Auswahl je Widerspruch, markierten Stellen hinter dem Textfeld, Zähler und „Alle auf Vorschlag der KI zurück“.
