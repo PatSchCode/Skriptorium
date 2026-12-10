@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, describeError, type CatalogModel, type ModelList } from "../api";
 import { formatCents, formatContext, formatPrice, shortName } from "../models";
+import { thinkingLabel } from "../thinking";
 import { ErrorText } from "./Common";
 
 /** Price limits per proposal in US dollars; `null` is "beliebig". */
@@ -208,8 +209,8 @@ export function ModelManager({
         </ul>
         <div className="model-manager-foot">
           <span className="note">
-            Kosten je Vorschlag geschätzt: 30.000 Token ein, 500 aus. „denkt
-            vor“: Wartezeit nicht gemessen.
+            Kosten je Vorschlag geschätzt: 30.000 Token ein, 500 aus, ohne
+            Denk-Token. Die Denk-Stufe stellst du in den Einstellungen ein.
           </span>
           <button type="button" onClick={onClose}>
             Fertig
@@ -285,7 +286,13 @@ function ModelRow({
           {model.thinking === "lange" && (
             <span className="badge warn">denkt lange</span>
           )}
-          {model.thinking === "vor" && <span className="badge">denkt vor</span>}
+          <span className="badge">
+            {model.thinking_levels.length === 0
+              ? model.thinking_level === null
+                ? "denkt nicht"
+                : "denkt immer"
+              : `denkt: ${thinkingLabel(model.thinking_level)}`}
+          </span>
           {model.moderated && <span className="badge bad">moderiert</span>}
           {model.checked && <span className="badge good">geprüft</span>}
         </div>

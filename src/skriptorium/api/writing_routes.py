@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from skriptorium.ai_gateway import CatalogModel
+from skriptorium.ai_gateway import CatalogModel, ThinkingChoice
 from skriptorium.ai_gateway.catalog import CHECKED_MODELS, SLOW_MODELS
 from skriptorium.api.context import Services, ServicesDep, current_session
 from skriptorium.api.favorites import TASKS, Task
@@ -39,6 +39,7 @@ from skriptorium.api.flows import (
 from skriptorium.api.image_routes import Selectable
 from skriptorium.context import DEFAULT_LENGTH, HitsQuery, Length
 from skriptorium.manuscript import Chapter, Story
+from skriptorium.storage import InvalidInput
 
 router = APIRouter(prefix="/api", dependencies=[Depends(current_session)])
 
@@ -63,6 +64,12 @@ class CatalogEntry(BaseModel):
     checked: bool
     # Accepts images, for "Von der KI beschreiben lassen" (step 7.13).
     reads_images: bool
+    # Thinking (step 11.28, ADR-134): levels to choose from ("off", "on", OpenRouter's efforts,
+    # from low to high; empty: nothing to choose), the level in force (``None``: does not think)
+    # and the preset level.
+    thinking_levels: list[str]
+    thinking_level: str | None
+    thinking_preset: str | None
 
 
 class ModelList(BaseModel):
@@ -85,6 +92,13 @@ class FavoritesIn(BaseModel):
     """The new favorites in the order of the selection field."""
 
     favorites: list[str]
+
+
+class ThinkingIn(BaseModel):
+    """A thinking level for one model (ADR-134); ``None`` means the preset."""
+
+    model: str = Field(min_length=1, max_length=200)
+    level: str | None = None
 
 
 class TasksIn(BaseModel):
@@ -232,6 +246,23 @@ async def set_task_models(body: TasksIn, found: ServicesDep) -> ModelList:
         return model in found.catalog
 
     found.favorites.set_tasks(body.tasks, allowed)
+    return _model_list(found)
+
+
+@router.put("/models/denken")
+async def set_thinking(body: ThinkingIn, found: ServicesDep) -> ModelList:
+    """Save the thinking level of a model (ADR-134); it must be one the catalog offers.
+
+    A level equal to the preset is not stored, so a later change of the preset applies.
+    """
+    await found.catalog.refresh()
+    choice = found.catalog.thinking(body.model)
+    if choice is None:
+        raise InvalidInput(f"Modell nicht im Katalog: {body.model}")
+    if body.level is not None and body.level not in choice.levels:
+        raise InvalidInput(f"Stufe passt nicht zum Modell: {body.level}")
+    level = None if body.level == choice.preset else body.level
+    found.favorites.set_thinking(body.model, level)
     return _model_list(found)
 
 
@@ -497,12 +528,14 @@ def _model_list(found: Services) -> ModelList:
         default=DEFAULT_MODEL,
         favorites=favorites,
         tasks={task: saved.get(task) for task in TASKS},
-        catalog=[_entry(model) for model in found.catalog.models()],
+        catalog=[
+            _entry(model, found.catalog.thinking(model.id)) for model in found.catalog.models()
+        ],
         catalog_available=found.catalog.available,
     )
 
 
-def _entry(model: CatalogModel) -> CatalogEntry:
+def _entry(model: CatalogModel, choice: ThinkingChoice | None) -> CatalogEntry:
     thinking: Literal["lange", "vor"] | None = None
     if model.id in SLOW_MODELS:
         thinking = "lange"
@@ -520,4 +553,7 @@ def _entry(model: CatalogModel) -> CatalogEntry:
         thinking=thinking,
         checked=model.id in CHECKED_MODELS,
         reads_images=model.reads_images,
+        thinking_levels=list(choice.levels) if choice is not None else [],
+        thinking_level=choice.level if choice is not None else None,
+        thinking_preset=choice.preset if choice is not None else None,
     )

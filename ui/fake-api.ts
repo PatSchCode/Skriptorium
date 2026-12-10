@@ -242,6 +242,9 @@ export function catalogModel(
     thinking: null,
     checked: false,
     reads_images: false,
+    thinking_levels: [],
+    thinking_level: null,
+    thinking_preset: null,
     ...changes,
   };
 }

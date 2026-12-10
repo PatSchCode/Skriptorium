@@ -16,7 +16,7 @@
 <!-- ANCHOR:teil-a-adr-uebersicht -->
 ## Teil A: ADR-Übersicht
 
-Stand 2026-12-08 (ADR-001 bis ADR-129). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
+Stand 2026-12-10 (ADR-001 bis ADR-134). Aus welchem Schritt ein ADR stammt, steht in seinem Eintrag (Feld „Phasentyp-Kontext“) und in der Spalte „Kurztitel“; die frühere Aufzählung je ADR steht im Archiv [`docs/archiv/decisions-reaktiv-verlauf.md`](archiv/decisions-reaktiv-verlauf.md). Sortiert nach Nummer; Mindest-Lektüre bei Sessionstart.
 
 | ADR | Datum | Status | Klassifikation | Themen | Kategorie | Kurztitel |
 |---|---|---|---|---|---|---|
@@ -153,12 +153,13 @@ Stand 2026-12-08 (ADR-001 bis ADR-129). Aus welchem Schritt ein ADR stammt, steh
 | 131 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE, MODUL | Datenmodell, Architektur, API | Kanon-Einträge über Welten abgleichen: Gruppen verknüpfter Einträge unter `system/`, Abweichung angezeigt, Angleichen mit Vorschau (11.20) |
 | 132 | 2026-12-09 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Eintrag in andere Welten kopieren (verknüpft), Änderungen ohne KI nachziehen, Abgleich vereinfachen (11.22) |
 | 133 | 2026-12-09 | Aktiv | REAKTIV | MODUL | Architektur | Kontext-Auswahl nach der Szene: feste Anteile (Kanon 35 %, Fundstellen 10 %), Rangfolge per Volltext ohne KI, feste Reihenfolge für den Cache (11.25, V.61) |
+| 134 | 2026-12-10 | Aktiv | REAKTIV | DATENMODELL, SCHNITTSTELLE | Datenmodell, API | Vorab-Denken je Modell einstellbar: Stufen aus dem Katalog, Feld `denken` in `system/modelle.md`, Zuschlag auf die Längengrenze (11.28) |
 
 ### Reaktiv-Quote
 
 Anzahl `[REAKTIV]`-ADRs / Gesamtzahl der letzten 10 ADRs (Bezugsgröße nach `docs/project-context.md` Abschnitt 6).
 
-- **Aktueller Wert:** 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
+- **Aktueller Wert:** 6 / 10 (60 %) über ADR-125 bis ADR-134 – **über der Schwelle** (30 %); Reflexions-Schritt 11.29 vor dem Bau von 11.28 (Ergebnis dort). Reaktiv: ADR-134 (Vorab-Denken je Modell, 11.28: Wunsch des Eigentümers nach dem Versuch 11.27; Feld in `system/modelle.md` und Erweiterung von `ModelCatalog`, keine Modulgrenze berührt), ADR-133, ADR-132, ADR-131, ADR-130, ADR-129. Nicht reaktiv: ADR-125 bis ADR-128. Vorheriger Wert: 6 / 10 (60 %) über ADR-124 bis ADR-133 – **über der Schwelle** (30 %); Reflexions-Schritt 11.26 vor dem Bau von 11.25 (Ergebnis dort). Reaktiv: ADR-133 (Kontext-Auswahl nach der Szene, 11.25: Entscheidung des Eigentümers nach dem Versuch V.61, in der Planung von Phase 11 nicht vorgesehen; Änderung innerhalb des Moduls `context`, keine Modulgrenze berührt), ADR-132 (Eintrag in andere Welten kopieren, 11.22), ADR-131 (11.20), ADR-130 (11.19), ADR-129 (11.18), ADR-124 (11.5). Nicht reaktiv: ADR-125 bis ADR-128 (Begründungen siehe vorheriger Wert). Vorheriger Wert: 5 / 10 (50 %) über ADR-123 bis ADR-132 – **über der Schwelle** (30 %); Reflexions-Schritt 11.23 vor dem Bau von 11.22 (Ergebnis dort). Reaktiv: ADR-132 (Eintrag in andere Welten kopieren, 11.22: Rückmeldung des Eigentümers nach der Probe von 11.20 – „sehr fummelig“ – und neuer Wunsch, bewährte Einträge zu verteilen; baut auf `canon.links` auf, ohne Umbau), ADR-131, ADR-130, ADR-129, ADR-124 (Begründungen wie zuvor). Nicht reaktiv: ADR-128, ADR-127, ADR-126, ADR-125, ADR-123. Vorheriger Wert: 4 / 10 (40 %) über ADR-122 bis ADR-131, Begründungen im Verlauf (Archiv) und in 11.21.
 - **Schwellenwert (in `project-context.md` festgelegt):** 30 % `[REAKTIV]`-Anteil über die letzten 10 ADRs (Klasse M).
 - **Bei Überschreitung:** STOPP, Reflexion in `fahrplan.md` ergänzen, prüfen ob Architektur-Refactoring nötig ist.
 
@@ -3173,6 +3174,32 @@ Alle Einträge ADR-001 bis ADR-009 entstanden in Modus 2 (Projektinitialisierung
 - **Konfidenz zum Zeitpunkt:** hoch für die Kanon-Treue (Versuch, außerhalb der Spannweite); mittel für die Gewichte (an einer synthetischen Welt eingestellt) und für die Kosten in echten Geschichten.
 - **Umkehrbarkeit:** billig – Werte und eine Rangfolge im Modul `context`; `FINDINGS_SHARE = 0` und Kategorie-Reihenfolge stellen das Alte her.
 - **Konsequenzen:** Schritte 11.25 und Reflexion 11.26 angelegt (26 Schritte, Schwelle 32 unberührt); V.61 erledigt. Reaktiv-Quote 6 / 10 (60 %).
+- **Abgeleitete Regel:** keine
+
+---
+
+#### ADR-134: Vorab-Denken je Modell einstellbar – Stufen aus dem Katalog, Zuschlag auf die Längengrenze (11.28)
+
+- **Datum:** 2026-12-10
+- **Entscheider:** Eigentümer („Thinking sollte für alle Modelle per Schalter oder Regler einstellbar sein“; Mockup `mockup-11.28.html` mit „Freigabe“ abgenommen, damit Wahl „Je Modell, für alle Aufgaben“)
+- **Status:** Aktiv
+- **Tags:** `[REAKTIV]` `[DATENMODELL]` `[SCHNITTSTELLE]`
+- **Phasentyp-Kontext:** UMSETZUNG (Phase 11, Schritt 11.28) – reaktiv: Wunsch des Eigentümers nach dem Versuch 11.27 (Gemma 4 mit Denken ohne Kanon-Widersprüche), in der Planung von Phase 11 nicht vorgesehen
+- **Reifegrad-Wirkung:** keine – neues Feld in `system/modelle.md` neben `favoriten` und `aufgaben` (ADR-055, ADR-096), Erweiterung von `ModelCatalog` in `ai_gateway`, additive Route
+- **Kategorie:** Datenmodell (4: neues Feld `denken`), API (5: rein additiv – neue Felder in `GET /api/models`, neue Route `PUT /api/models/denken`). Keine neue Abhängigkeit, keine Sicherheitswirkung (Kosten bleiben durch die Ausgabengrenze des Schlüssels begrenzt).
+- **Kontext:** Bisher legte der Server das Vorab-Denken fest: grok-4.6, grok-4.7 und qwen3.8-max auf der niedrigsten Stufe (Denkpflicht), andere Modelle mit Denkpflicht auf der niedrigsten angebotenen Stufe, alle übrigen aus (ADR-010, ADR-055). 11.27 zeigte: Gemma 4 31B hält mit Denken den Kanon wie grok-4.6. Der Katalog von OpenRouter (Stand 2026-12-10, 474 Modelle) nennt je Modell `reasoning.mandatory` und `supported_efforts` (`minimal` bis `max`, `none` = abschaltbar); etwa 104 Modelle denken nicht. Messung 2026-12-10 (kurze Szene, je 2 Läufe): grok-4.6 erstes Textstück bei „niedrig“ nach 2–3 s, „mittel“ 5–15 s, „hoch“ 5–24 s, „sehr hoch“ 3–33 s, 110–1.500 Denk-Token; Gemma 31B mit Denken 12–24 s statt 0,5 s, ca. 700 Denk-Token. Denk-Token zählen zur Längengrenze `max_tokens`: Gemma mit Denken lieferte bei 600 Token keinen Text, grok-4.6 „hoch“ wurde abgeschnitten.
+- **Optionen:** A je Modell für alle Aufgaben; B je Aufgabe neben „Modell je Aufgabe“; C wie A, dazu beim Schreiben für einen Vorschlag änderbar. Gewählt: A.
+- **Entscheidung:**
+  - **Stufen je Modell aus dem Katalog:** Modell mit Stufen → Regler über die angebotenen Stufen, „aus“ nur ohne Denkpflicht; abschaltbares Modell ohne Stufen → Schalter an/aus; Denkpflicht ohne Stufen → „denkt immer“; ohne `reasoning` → „denkt nicht“. Werte: `off`, `on` und die Stufen von OpenRouter (`minimal`, `low`, `medium`, `high`, `xhigh`, `max`); deutsch angezeigt (aus, an, minimal, niedrig, mittel, hoch, sehr hoch, maximal).
+  - **Voreinstellung unverändert:** ohne gespeicherte Wahl gilt das Bisherige (feste Modellreihenfolge, sonst Pflicht → niedrigste Stufe, sonst aus).
+  - **Ablage:** `system/modelle.md`, Feld `denken`: Modell-Kennung → Wert; eine Wahl gleich der Voreinstellung wird nicht gespeichert. Gespeichert wird nur eine Stufe, die das Modell laut Katalog anbietet; ohne geladenen Katalog wird die Änderung abgelehnt, gespeicherte Werte gelten weiter.
+  - **Wirkung:** `ModelCatalog` liest die gespeicherte Wahl über eine übergebene Funktion (keine Abhängigkeit von `ai_gateway` auf `api`) und gibt sie als `ModelConfig.reasoning` an alle Aufgaben weiter.
+  - **Zuschlag auf die Längengrenze:** Bei eingeschaltetem Denken erhöht der OpenRouter-Adapter `max_tokens` um einen Zuschlag je Stufe (minimal 1.024, niedrig 2.048, an und mittel 4.096, hoch 8.192, sehr hoch und maximal 16.384). Berechnet werden nur die tatsächlich erzeugten Token.
+  - **Oberfläche:** Karte „Vorab-Denken je Modell“ in den Einstellungen unter „Modell je Aufgabe“ (Favoriten und Modelle der Aufgaben); unter jeder Wahl Wartezeit und Kosten (gemessen für grok-4.6 und Gemma 4 31B, sonst geschätzt aus Denk-Token × Ausgabepreis); beim Schreiben „denkt: (Stufe) · ändern“ neben dem Modell; in „Modelle verwalten“ ein Kennzeichen mit der Stufe („denkt lange“ bleibt für grok-4.7).
+- **Vision-Frage, die entschied:** „Willst du je Modell selbst bestimmen, wie lange es vor dem Schreiben nachdenkt – wissend, dass es Zeit und Geld kostet?“ → ja, je Modell für alle Aufgaben.
+- **Konfidenz zum Zeitpunkt:** hoch für Ablage und Wirkung (Muster aus ADR-096); mittel für Zuschläge und Schätzwerte (eine kurze Messung, große Streuung).
+- **Umkehrbarkeit:** billig – Feld `denken` leeren stellt das Bisherige her.
+- **Konsequenzen:** Schritte 11.28 und Reflexion 11.29 angelegt (29 Schritte, Schwelle 32 unberührt). Reaktiv-Quote 6 / 10 (60 %).
 - **Abgeleitete Regel:** keine
 
 ---

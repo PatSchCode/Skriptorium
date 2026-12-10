@@ -69,6 +69,7 @@ export type {
   MonthUsage,
   StoryUsage,
   TaskModels,
+  ThinkingLevel,
   UsageGroup,
   UsageStats,
   UsageTotals,

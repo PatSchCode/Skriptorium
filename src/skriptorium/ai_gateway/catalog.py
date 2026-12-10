@@ -5,7 +5,8 @@ with text output and holds them for an hour. If the list cannot be loaded, the f
 :data:`DEFAULT_MODELS` stays usable. The catalog is a mapping of model identifiers to
 :class:`ModelConfig` and can stand in wherever a model order is expected: proven settings from
 :data:`DEFAULT_MODELS` come first, other models get their reasoning setting from the catalog
-(mandatory reasoning → lowest offered effort, otherwise off).
+(mandatory reasoning → lowest offered effort, otherwise off). Since step 11.28 (ADR-134) a thinking
+level chosen by the owner replaces that setting where the model offers it.
 """
 
 import logging
@@ -17,7 +18,15 @@ from typing import Final
 
 import httpx2
 
-from skriptorium.ai_gateway.models import DEFAULT_MODELS, ModelConfig
+from skriptorium.ai_gateway.models import (
+    DEFAULT_MODELS,
+    EFFORTS,
+    OFF,
+    ON,
+    ModelConfig,
+    level_of,
+    reasoning_for,
+)
 
 URL: Final = "https://openrouter.ai/api/v1/models"
 # Size of one proposal for the cost estimate: the context budget in, a medium proposal out.
@@ -52,6 +61,23 @@ class CatalogModel:
     lowest_effort: str | None
     # Accepts images as input (step 7.13, ADR-074).
     reads_images: bool = False
+    # Thinking (step 11.28, ADR-134): whether the model thinks at all, its efforts from the
+    # lowest to the highest, and whether it switches off with the effort "none".
+    reasons: bool = False
+    efforts: tuple[str, ...] = ()
+    effort_none: bool = False
+
+    @property
+    def thinking_levels(self) -> tuple[str, ...]:
+        """Levels the owner can choose: "off" unless mandatory, then the efforts or "on"."""
+        if not self.reasons:
+            return ()
+        choices = self.efforts or (() if self.reasoning_mandatory else (ON,))
+        return choices if self.reasoning_mandatory else (OFF, *choices)
+
+    def with_level(self, level: str) -> ModelConfig:
+        """The setting of ``level``, one of :attr:`thinking_levels`."""
+        return ModelConfig(reasoning=reasoning_for(level, effort_none=self.effort_none))
 
     @property
     def estimated_cost(self) -> float | None:
@@ -72,6 +98,19 @@ class CatalogModel:
         return ModelConfig(reasoning=MappingProxyType({"effort": self.lowest_effort}))
 
 
+@dataclass(frozen=True)
+class ThinkingChoice:
+    """The thinking of one model: offered levels, the level in force and the preset level.
+
+    ``levels`` is empty if nothing can be chosen; ``level`` is then ``None`` for a model that
+    does not think and "on" for one that always thinks without levels.
+    """
+
+    levels: tuple[str, ...]
+    level: str | None
+    preset: str | None
+
+
 class ModelCatalog(Mapping[str, ModelConfig]):
     """Selectable models: the fixed model order plus, once loaded, the catalog of OpenRouter."""
 
@@ -81,11 +120,17 @@ class ModelCatalog(Mapping[str, ModelConfig]):
         transport: httpx2.AsyncBaseTransport | None = None,
         clock: Callable[[], float] = time.monotonic,
         known: Mapping[str, ModelConfig] = DEFAULT_MODELS,
+        thinking: Callable[[str], str | None] | None = None,
     ) -> None:
-        """``transport`` replaces the network and ``clock`` the time in tests."""
+        """``transport`` replaces the network and ``clock`` the time in tests.
+
+        ``thinking`` returns the level the owner chose for a model, ``None`` for the preset
+        (step 11.28); it can also be set later with :meth:`use_thinking`.
+        """
         self._transport = transport
         self._clock = clock
         self._known = known
+        self._thinking = thinking
         self._models: dict[str, CatalogModel] = {}
         self._loaded_at: float | None = None
         self._next_attempt = 0.0
@@ -128,11 +173,49 @@ class ModelCatalog(Mapping[str, ModelConfig]):
         found = self._models.get(model)
         return found is not None and found.reads_images
 
+    def use_thinking(self, thinking: Callable[[str], str | None]) -> None:
+        """Read the chosen thinking level per model from ``thinking`` (step 11.28)."""
+        self._thinking = thinking
+
+    def thinking(self, model: str) -> ThinkingChoice | None:
+        """Levels, level in force and preset of ``model``; ``None`` if not in the loaded catalog."""
+        found = self._models.get(model)
+        if found is None:
+            return None
+        preset = self._preset(model)
+        levels = found.thinking_levels
+        if not levels:
+            return ThinkingChoice((), ON if found.reasons else None, None)
+        chosen = self._chosen(model)
+        default = level_of(preset.reasoning)
+        default = default if default in levels else levels[0]
+        return ThinkingChoice(levels, chosen if chosen in levels else default, default)
+
     def __getitem__(self, model: str) -> ModelConfig:
+        """The chosen thinking level if the model offers it, otherwise the preset setting.
+
+        Without a loaded catalog a chosen level still applies to the fixed model order, since it
+        was checked against the catalog when it was saved.
+        """
+        preset = self._preset(model)
+        chosen = self._chosen(model)
+        if chosen is None:
+            return preset
+        found = self._models.get(model)
+        if found is not None:
+            return found.with_level(chosen) if chosen in found.thinking_levels else preset
+        return ModelConfig(
+            reasoning=reasoning_for(chosen), ignored_providers=preset.ignored_providers
+        )
+
+    def _preset(self, model: str) -> ModelConfig:
         """Proven setting from the fixed order, otherwise the one derived from the catalog."""
         if model in self._known:
             return self._known[model]
         return self._models[model].config
+
+    def _chosen(self, model: str) -> str | None:
+        return self._thinking(model) if self._thinking is not None else None
 
     def __iter__(self) -> Iterator[str]:
         """The fixed order first, then the catalog models not in it."""
@@ -176,11 +259,10 @@ def _model(item: dict[str, object]) -> CatalogModel | None:
     pricing = _mapping(item.get("pricing"))
     top = _mapping(item.get("top_provider"))
     reasoning = _mapping(item.get("reasoning"))
-    efforts = [
-        effort
-        for effort in _list(reasoning.get("supported_efforts"))
-        if isinstance(effort, str) and effort != "none"
+    offered = [
+        effort for effort in _list(reasoning.get("supported_efforts")) if isinstance(effort, str)
     ]
+    efforts = [effort for effort in offered if effort != "none"]
     name = item.get("name")
     context = item.get("context_length")
     return CatalogModel(
@@ -195,6 +277,9 @@ def _model(item: dict[str, object]) -> CatalogModel | None:
         # OpenRouter lists the efforts from highest to lowest.
         lowest_effort=efforts[-1] if efforts else None,
         reads_images="image" in _list(architecture.get("input_modalities")),
+        reasons=bool(reasoning) or "reasoning" in _list(item.get("supported_parameters")),
+        efforts=tuple(effort for effort in EFFORTS if effort in efforts),
+        effort_none="none" in offered,
     )
 
 

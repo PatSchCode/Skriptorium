@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup 11.28 – Vorab-Denken je Modell</title>
+    <style>
+      :root {
+        --page: #efeae0;
+        --surface: #fffdf8;
+        --text: #1f2328;
+        --muted: #5c5647;
+        --line: #ddd5c6;
+        --accent: #8a6d3b;
+        --warn: #8a4b0f;
+        --warnbg: #fbf0dc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 1.2rem;
+        margin: 0 0 4px;
+      }
+      .legend {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin: 0 0 16px;
+      }
+      .tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin: 24px 0 6px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .card h2 {
+        font-size: 1.05rem;
+        margin: 0;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0;
+      }
+      .new {
+        outline: 2px dashed var(--accent);
+        outline-offset: 3px;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+        column-gap: 16px;
+        row-gap: 14px;
+        align-items: start;
+      }
+      .rows .name b {
+        display: block;
+      }
+      .rows .name small {
+        color: var(--muted);
+        font-size: 0.8rem;
+        word-break: break-all;
+      }
+      .seg {
+        display: inline-flex;
+        flex-wrap: wrap;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .seg span {
+        padding: 4px 10px;
+        font-size: 0.85rem;
+        border-right: 1px solid var(--line);
+      }
+      .seg span:last-child {
+        border-right: 0;
+      }
+      .seg .on {
+        background: var(--accent);
+        color: #fff;
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+      .knob {
+        width: 38px;
+        height: 22px;
+        border-radius: 11px;
+        background: #cfc6b4;
+        position: relative;
+        display: inline-block;
+      }
+      .knob::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .knob.on {
+        background: var(--accent);
+      }
+      .knob.on::after {
+        left: 19px;
+      }
+      .fixed {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .effect {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+      .hint {
+        background: var(--warnbg);
+        color: var(--warn);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        margin: 6px 0 0;
+      }
+      .task {
+        display: grid;
+        grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: center;
+      }
+      .sel {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 8px;
+        background: #fff;
+        font-size: 0.9rem;
+        display: inline-block;
+      }
+      .composer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 0.9rem;
+      }
+      .chipline {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .chipline a {
+        color: var(--accent);
+      }
+      .badge {
+        font-size: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1px 8px;
+        background: #fff;
+        margin-right: 4px;
+      }
+      .mrow {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr) 5.5rem;
+        gap: 10px;
+        align-items: start;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .mrow .cost {
+        text-align: right;
+        font-size: 0.9rem;
+      }
+      .mrow .cost small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      @media (max-width: 600px) {
+        .rows,
+        .task {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 4px;
+        }
+        .rows .name {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Mockup 11.28 – Vorab-Denken je Modell</h1>
+      <p class="legend">
+        Gestrichelt = neu. Die Stufen kommen aus dem Katalog von OpenRouter
+        (Stand 10.12.2026). Voreinstellung wie heute: Modelle mit Denkpflicht
+        auf der niedrigsten Stufe, alle anderen aus.
+      </p>
+
+      <p class="tag">
+        1 · Einstellungen – neue Karte unter „Modell je Aufgabe“
+      </p>
+      <section class="card new">
+        <h2>Vorab-Denken je Modell</h2>
+        <p class="note">
+          Das Modell denkt nach, bevor es schreibt. Das kann Widersprüche zum
+          Kanon verringern, kostet aber Zeit und Geld: Denk-Token werden wie
+          Ausgabe berechnet. Gilt für alle Aufgaben, in denen das Modell läuft.
+        </p>
+        <div class="rows">
+          <div class="name">
+            <b>Grok 4.6</b><small>x-ai/grok-4.6 · denkt immer</small>
+          </div>
+          <div>
+            <span class="seg"
+              ><span class="on">niedrig</span><span>mittel</span
+              ><span>hoch</span><span>sehr hoch</span></span
+            >
+            <p class="effect">
+              Text beginnt nach ca. 2–3 s · ca. 0,063 $ je Vorschlag
+              (Voreinstellung). Gemessen bei „hoch“: 5–24 s, bis ca. +0,006 $.
+            </p>
+          </div>
+
+          <div class="name">
+            <b>Gemma 4 31B</b><small>google/gemma-4-31b-it</small>
+          </div>
+          <div>
+            <span class="switch"><span class="knob on"></span> an</span>
+            <p class="hint">
+              Gerade eingeschaltet. Gemessen am 10.12.: der Text beginnt nach
+              ca. 12–24 s statt nach 0,5 s; je Vorschlag ca. +700 Denk-Token,
+              ca. 0,0065 $ statt 0,0062 $. Im Versuch 11.27 hielt Gemma damit
+              den Kanon wie grok-4.6.
+            </p>
+          </div>
+
+          <div class="name">
+            <b>Qwen 3.8 Max</b
+            ><small>qwen/qwen3.8-max-0902 · denkt immer</small>
+          </div>
+          <div>
+            <span class="seg"
+              ><span class="on">minimal</span><span>niedrig</span
+              ><span>mittel</span><span>hoch</span><span>sehr hoch</span></span
+            >
+            <p class="effect">
+              Wartezeit nicht gemessen · ca. 0,063 $ je Vorschlag
+            </p>
+          </div>
+
+          <div class="name">
+            <b>DeepSeek V4.1 Flash</b
+            ><small>deepseek/deepseek-v4.1-flash</small>
+          </div>
+          <div>
+            <span class="seg"
+              ><span>aus</span><span>niedrig</span><span class="on">hoch</span
+              ><span>maximal</span></span
+            >
+            <p class="hint">
+              Geschätzt: je Vorschlag bis ca. +1.000 Denk-Token, ca. +0,0005 $
+              zu 0,004 $. Wartezeit nicht gemessen.
+            </p>
+          </div>
+
+          <div class="name">
+            <b>Mistral Large 3</b><small>mistralai/mistral-large-2512</small>
+          </div>
+          <div><span class="fixed">denkt nicht – keine Einstellung</span></div>
+        </div>
+        <p class="note">
+          Gezeigt werden deine Favoriten und die Modelle aus „Modell je
+          Aufgabe“. Jede Änderung wird sofort gespeichert und gilt auf allen
+          Geräten.
+        </p>
+      </section>
+
+      <p class="tag">2 · Schreiben – unter dem Modell steht die Stufe</p>
+      <section class="card">
+        <div class="composer">
+          <span class="sel">Grok 4.6 ▾</span>
+          <span class="chipline new"
+            >denkt: niedrig · <a href="#">ändern</a></span
+          >
+          <span style="flex: 1"></span>
+          <span class="btn">Vorschlag</span>
+        </div>
+        <p class="note">
+          „ändern“ führt zur Karte in den Einstellungen. Während das Modell
+          denkt, steht wie heute „denkt vor …“.
+        </p>
+      </section>
+
+      <p class="tag">
+        3 · Modelle verwalten – Kennzeichen mit der eingestellten Stufe
+      </p>
+      <section class="card">
+        <div class="mrow">
+          <span>★</span>
+          <div>
+            <b>Google: Gemma 4 31B</b>
+            <small class="note">google/gemma-4-31b-it</small>
+            <div class="note">
+              google · Kontext 262 Tsd. · 0,20 $ / 0,40 $ je 1 Mio. Token
+            </div>
+            <div>
+              <span class="badge new">denkt: an</span
+              ><span class="badge">ohne Moderation</span>
+            </div>
+          </div>
+          <div class="cost">0,6 ct<small>je Vorschlag</small></div>
+        </div>
+        <div class="mrow">
+          <span>☆</span>
+          <div>
+            <b>Mistral: Large 3</b>
+            <small class="note">mistralai/mistral-large-2512</small>
+            <div class="note">
+              mistralai · Kontext 262 Tsd. · 0,50 $ / 1,50 $ je 1 Mio. Token
+            </div>
+            <div><span class="badge new">denkt nicht</span></div>
+          </div>
+          <div class="cost">1,6 ct<small>je Vorschlag</small></div>
+        </div>
+        <p class="note">
+          Die heutigen Kennzeichen „denkt vor“ und „denkt lange“ gehen darin
+          auf; „denkt lange“ bleibt für grok-4.7 als Warnung.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>

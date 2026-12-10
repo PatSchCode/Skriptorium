@@ -29,6 +29,18 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-10 12:05 – [ADR-ANGELEGT] ADR-134: Vorab-Denken je Modell (11.28); Reflexion 11.29
+
+- **Anlass:** Eigentümer: „Thinking sollte für alle Modelle per Schalter oder Regler einstellbar sein“. Mockup `mockup-11.28.html` (Projektordner `vorab-denken/`) mit Wahlkarte; der Eigentümer schrieb „Freigabe“ zum Mockup, die Karte blieb ungedrückt – als empfohlene Wahl „Je Modell, für alle Aufgaben“ gelesen.
+- **Katalog (2026-12-10):** 474 Modelle; `reasoning.supported_efforts` von `minimal` bis `max`, `none` = abschaltbar; grok-4.6 Pflicht mit low–xhigh, qwen3.8-max Pflicht mit minimal–xhigh, Gemma 4 nur an/aus; ca. 104 Modelle ohne Denken.
+- **Messung (0,13 $):** grok-4.6 erstes Textstück low 2–3 s, medium 5–15 s, high 5–24 s, xhigh 3–33 s (110–1.500 Denk-Token, große Streuung); Gemma 31B an 12–24 s statt 0,5 s (~700 Denk-Token). **Reibung/Fund:** `max_tokens` schließt Denk-Token ein – Gemma an mit 600 Token ohne Text, grok high mit 600 abgeschnitten → Zuschlag auf die Längengrenze in ADR-134.
+- **Reaktiv-Quote:** 6 / 10 (ADR-125 bis ADR-134), über der Schwelle; Reflexion 11.29: kein Umbau.
+
+### 2026-12-10 11:40 – [SESSIONSTART] 11.28 Vorab-Denken je Modell
+
+- **Modell:** Opus 5.5 (Entscheidungs-Klasse), Quelle Systemkontext; keine Sitzungsabfrage verfügbar, Kontextgröße nicht feststellbar (Regel „Sessiongröße“ entfällt).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
+
 ### 2026-12-10 11:30 – [SESSIONENDE] 11.27 Gemma 4 ausgewertet
 
 - **Läufe:** Cloud-Session mit OpenRouter-Schlüssel; Produktstand (Auswahl A, 30k), je Modell 63 Schritte: grok-4.6 2,16 $, Gemma 4 31B 0,14 $, 26B A4B 0,12 $; Genre-Szenen aus 1.5 mit beiden Gemma-Varianten (16 Texte, 0,02 $). Anbieter auf fp8/bf16 ohne Datenspeicherung beschränkt (nur im Spike).
