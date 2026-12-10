@@ -122,6 +122,10 @@ describe("Character card as a figure (step 12.3)", () => {
     ).toBeDefined();
 
     await user.click(screen.getByRole("checkbox", { name: "Age" }));
+    expect(
+      screen.getByText(/1 Eigenschaft abgewählt\. Sie kann/),
+    ).toBeDefined();
+    await user.click(screen.getByRole("radio", { name: /Stellen lassen/ }));
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Abschnitt für Job" }),
       "Weiteres",

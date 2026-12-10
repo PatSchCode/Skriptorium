@@ -204,6 +204,8 @@ export const NO_TASK_MODELS: TaskModels = {
   chatauslese: null,
   chatauslese_ausweich: null,
   abgleich: null,
+  kartenuebertragung: null,
+  kartenuebertragung_ausweich: null,
 };
 
 /**

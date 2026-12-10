@@ -76,6 +76,49 @@ export interface FigureChoice {
   user_word: string;
 }
 
+/** Which part of a card one transfer request carries (step 12.5, ADR-138). */
+export type CardPartKind = "eigenschaften" | "lorebook" | "dialoge" | "szene";
+
+/** One block of a card part: label (may be empty) and text. */
+export interface CardBlock {
+  label: string;
+  text: string;
+}
+
+export interface CardPart {
+  part: CardPartKind;
+  blocks: CardBlock[];
+}
+
+/** What a transfer does: translate into German and/or remove passages of discarded traits. */
+export interface TransferOrder {
+  figure: string;
+  translate: boolean;
+  removed: string[];
+  model: string;
+}
+
+/** Requests and cost of carrying a card over; `null` costs if the prices are unknown. */
+export interface CardTransferEstimate {
+  model: string;
+  estimate: {
+    requests: number;
+    low_usd: number | null;
+    high_usd: number | null;
+  };
+}
+
+/** The blocks of one part in their order; `dropped`: nothing is left after the removal. */
+export interface CardTransferAnswer {
+  blocks: { label: string; text: string; dropped: boolean }[];
+  /** Blocks the answer left out; they stay as they were sent. */
+  missing: number;
+  input_tokens: number;
+  output_tokens: number;
+  cost_usd: number | null;
+  failure: string | null;
+}
+
 export interface ImportPreview {
   world: string;
   introduction: string;
@@ -105,6 +148,21 @@ export const transferApi = {
       `${worldPath(world)}/import/sillytavern/figure`,
       figure,
     ) as Promise<{ markdown: string }>,
+  estimateCardTransfer: (
+    world: string,
+    parts: CardPart[],
+    order: TransferOrder,
+  ) =>
+    request(
+      "POST",
+      `${worldPath(world)}/import/sillytavern/transfer/estimate`,
+      { ...order, parts },
+    ) as Promise<CardTransferEstimate>,
+  transferCardPart: (world: string, part: CardPart, order: TransferOrder) =>
+    request("POST", `${worldPath(world)}/import/sillytavern/transfer`, {
+      ...order,
+      part,
+    }) as Promise<CardTransferAnswer>,
   previewImport: (world: string, markdown: string) =>
     request("POST", `${worldPath(world)}/import/preview`, {
       markdown,

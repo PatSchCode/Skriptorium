@@ -81,6 +81,19 @@ const TASKS: readonly {
     kind: "text",
   },
   {
+    task: "kartenuebertragung",
+    label: "Figurenkarten übertragen",
+    note: "ohne eigenes Modell das des Weltenbauers",
+    kind: "text",
+  },
+  {
+    task: "kartenuebertragung_ausweich",
+    label: "Figurenkarten: Ausweichmodell",
+    note: "nur für Teile, die das Modell ablehnt",
+    kind: "text",
+    none: "kein Ausweichmodell",
+  },
+  {
     task: "bilderzeugung",
     label: "Bilder erzeugen",
     note: "Bildmodelle",

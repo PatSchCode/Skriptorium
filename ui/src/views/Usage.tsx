@@ -23,6 +23,7 @@ const KINDS: Record<string, string> = {
   figurenassistent: "Figuren-Assistent",
   chatauslese: "Chats auslesen",
   abgleich: "Kanon abgleichen",
+  kartenuebertragung: "Karten übertragen",
 };
 
 /** What the details below the table show: a world or one of its stories. */

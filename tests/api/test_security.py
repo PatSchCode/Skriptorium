@@ -30,8 +30,9 @@ def test_route_list_is_complete(client: TestClient) -> None:
     assert isinstance(app, FastAPI)
     routes = _routes(app)
     assert (
-        len(routes) == 115
-    )  # +5 chats (ADR-130), +11 links (ADR-131), +3 copies (ADR-132), +1 (ADR-134), +1 (ADR-137)
+        len(routes) == 117
+    )  # +5 chats (ADR-130), +11 links (ADR-131), +3 copies (ADR-132), +1 (ADR-134), +1 (ADR-137),
+    # +2 card transfer (ADR-138)
     assert set(routes) >= PUBLIC
 
 
@@ -47,7 +48,7 @@ def test_every_protected_endpoint_refuses_without_session(client: TestClient) ->
         response = client.request(method, url, json={})
         assert response.status_code == 401, (method, path, response.status_code)
         checked += 1
-    assert checked == 112  # +1 thinking per model (ADR-134), +1 card figure (ADR-137)
+    assert checked == 114  # +1 (ADR-134), +1 card figure (ADR-137), +2 card transfer (ADR-138)
 
 
 def test_invalid_session_cookie_is_refused(client: TestClient) -> None:
