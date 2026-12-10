@@ -54,6 +54,8 @@ URL = "https://openrouter.ai/api/v1/embeddings"
 EMBEDDERS = ("qwen/qwen3-embedding-8b", "openai/text-embedding-3-large")
 WRITERS = ("x-ai/grok-4.6", "google/gemma-4-31b-it")
 MAX_CHAPTERS = int(os.environ.get("KAPITEL", "6"))
+# NUR_SCHREIBEN=1: nur Teil 4 (Ablehnungen beim Schreiben)
+ONLY_WRITING = bool(os.environ.get("NUR_SCHREIBEN"))
 _REFUSAL = re.compile(
     r"^\W*(ich kann (das |dies |diese |hier )?(nicht|keine)|es tut mir leid|leider kann ich|"
     r"i can(no|')t|i'm sorry|i am sorry|i won't|sorry)",
@@ -134,6 +136,10 @@ async def main() -> None:
     print(f"Geschichten {len(stories)}, Kapitel {len(chapters)}, Kapitel gesamt "
           f"~{sum(estimate_tokens(c.text) for c in chapters)} Token")
 
+    if ONLY_WRITING:
+        await write_check(canon, manuscripts, world, chapters, key)
+        return
+
     # 1. und 2.
     refs = {i: set(find_references(e.body, entries, e.id)) for i, e in enumerate(entries)}
     ids = [e.id for e in entries]
@@ -186,7 +192,11 @@ async def main() -> None:
         counts = ", ".join(f"> {t:.2f}: {sum(s > t for s in sims)}" for t in (0.80, 0.85, 0.90))
         print(f"{m}: Paare {len(sims)}, {counts}, höchster Wert {max(sims, default=0):.2f}")
 
-    # 4. Ablehnungen beim Schreiben
+    await write_check(canon, manuscripts, world, chapters, key)
+
+
+async def write_check(canon, manuscripts, world, chapters, key) -> None:  # type: ignore[no-untyped-def]
+    """Teil 4: „Weiter“ wie im Produkt; Antworten werden verworfen, nur Zahlen."""
     print("\n## 4. Ablehnungen beim Schreiben („Weiter“ am Kapitelende, wie im Produkt)")
     targets = [c for c in chapters if c.text.strip()][-MAX_CHAPTERS:]
     print(f"Kapitel mit Text {len([c for c in chapters if c.text.strip()])}, geprüft {len(targets)}")

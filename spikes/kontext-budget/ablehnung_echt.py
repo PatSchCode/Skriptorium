@@ -1,8 +1,10 @@
 """Versuch V.62, Zusatz: Lehnen die Embedding-Modelle echte Kanon-Texte ab? Nur Zahlen.
 
 Läuft im Server-Container (``docker exec -i <container> python - < ablehnung_echt.py``) und
-liest den Kanon einer Welt (``WELT``, Vorgabe „Phantom“) über ``CanonService``. Jeder Eintrag
-(Name, Aliasse, Text) und die Weltbeschreibung gehen einzeln an jedes Modell aus ``MODELLE``.
+liest den Kanon einer Welt (``WELT``, Vorgabe „Phantom“) über ``CanonService``: jeder Eintrag
+(Name, Aliasse, Text) und die Weltbeschreibung. Mit ``QUELLE=kapitel`` stattdessen alle Kapitel
+aller Geschichten der Welt, zerlegt in Stellen wie im Produkt. Die Texte gehen in Bündeln zu 16
+an jedes Modell aus ``MODELLE``; scheitert ein Bündel, geht jeder Text einzeln.
 
 Vorgabe des Eigentümers (2026-12-10): Wer das Skript ausführt, liest die Texte nicht. Deshalb
 gibt es ausschließlich Zahlen aus – Anzahl Texte, angenommen, abgelehnt, HTTP-Codes und
@@ -24,6 +26,8 @@ import httpx2
 
 from skriptorium.api.settings import Settings
 from skriptorium.canon import CanonService
+from skriptorium.context import relevance
+from skriptorium.manuscript import ManuscriptService
 from skriptorium.storage import DocumentStore
 
 URL = "https://openrouter.ai/api/v1/embeddings"
@@ -34,12 +38,23 @@ _CODE = re.compile(r"^[a-z0-9_]{1,40}$")
 
 
 def texts(world_name: str) -> list[str]:
-    canon = CanonService(DocumentStore(Settings.from_environment().data_dir))
+    store = DocumentStore(Settings.from_environment().data_dir)
+    canon = CanonService(store)
     worlds = [w for w in canon.list_worlds() if w.name.strip().casefold() == world_name.casefold()]
     if len(worlds) != 1:
         print(f"Welten mit diesem Namen: {len(worlds)} – abgebrochen")
         sys.exit(1)
     world = worlds[0]
+    if os.environ.get("QUELLE") == "kapitel":
+        # Kapitel aller Geschichten, zerlegt wie im Produkt (relevance._passages, ADR-133)
+        manuscripts = ManuscriptService(store)
+        return [
+            p
+            for story in manuscripts.list_stories(world.id)
+            for chapter in manuscripts.list_chapters(world.id, story.id)
+            for p in relevance._passages(chapter.text)
+            if p.strip()
+        ]
     out = [world.description] if world.description.strip() else []
     for entry in canon.list_entries(world.id):
         out.append("\n".join([" ".join([entry.name, *entry.aliases]), entry.body]).strip())
@@ -54,49 +69,60 @@ def _code(body: object) -> str:
 
 
 async def check(client: httpx2.AsyncClient, key: str, model: str, items: list[str]) -> None:
-    accepted = refused = 0
+    """Bündel zu 16; scheitert ein Bündel, wird jeder Text einzeln geschickt und gezählt."""
+    n = {"angenommen": 0, "abgelehnt": 0, "wiederholt": 0, "token": 0}
     codes: Counter[str] = Counter()
-    retries = 0
-    tokens = 0
     cost = 0.0
-    for text in items:
+
+    async def send(inputs: list[str]) -> bool:
+        nonlocal cost
         for attempt in range(4):
             try:
                 response = await client.post(
                     URL,
                     headers={"Authorization": f"Bearer {key}"},
-                    json={"model": model, "input": [text]},
+                    json={"model": model, "input": inputs},
                 )
             except Exception as exc:  # noqa: BLE001 – nur der Typname wird gezählt
                 codes[f"netz:{type(exc).__name__}"] += 1
-                retries += 1
+                n["wiederholt"] += 1
                 continue
             try:
                 body = response.json()
             except ValueError:
                 body = {}
             data = body.get("data") if isinstance(body, dict) else None
-            if response.status_code == 200 and data and data[0].get("embedding"):
-                accepted += 1
+            if (
+                response.status_code == 200
+                and data
+                and len(data) == len(inputs)
+                and all(d.get("embedding") for d in data)
+            ):
                 usage = body.get("usage") or {}
-                tokens += int(usage.get("prompt_tokens") or usage.get("total_tokens") or 0)
+                n["token"] += int(usage.get("prompt_tokens") or usage.get("total_tokens") or 0)
                 cost += float(usage.get("cost") or 0.0)
-                break
-            codes[f"{response.status_code}:{_code(body)}"] += 1
+                return True
+            codes[f"{'buendel' if len(inputs) > 1 else 'einzeln'}:{response.status_code}:{_code(body)}"] += 1
             if response.status_code == 402:
                 print(f"{model}: Guthaben leer (402) – abgebrochen")
-                return
+                sys.exit(1)
             if response.status_code in (429, 500, 502, 503) and attempt < 3:
-                retries += 1
+                n["wiederholt"] += 1
                 await asyncio.sleep(2 * (attempt + 1))
                 continue
-            refused += 1
-            break
-        else:
-            refused += 1
+            return False
+        return False
+
+    for start in range(0, len(items), 16):
+        batch = items[start : start + 16]
+        if await send(batch):
+            n["angenommen"] += len(batch)
+            continue
+        for text in batch:
+            n["angenommen" if await send([text]) else "abgelehnt"] += 1
     print(
-        f"{model}: Texte {len(items)}, angenommen {accepted}, abgelehnt {refused}, "
-        f"Wiederholungen {retries}, Codes {dict(codes) or '{}'}, Token {tokens}, "
+        f"{model}: Texte {len(items)}, angenommen {n['angenommen']}, abgelehnt {n['abgelehnt']}, "
+        f"Wiederholungen {n['wiederholt']}, Codes {dict(codes) or '{}'}, Token {n['token']}, "
         f"Kosten {cost:.5f} $"
     )
 
