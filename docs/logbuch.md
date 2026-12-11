@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 03:05 – [GELÖST] 12.3/12.5: „du“ für {{user}} und Eigenschaften in eckigen Klammern
+
+- **Befund:** Abgleich der Karte „Emma“ (vom Eigentümer hochgeladen) mit dem gespeicherten Eintrag am Server (nur lesend): vollständig übernommen und übertragen, aber (1) das Wort „du“ für `{{user}}` wurde nach der Übertragung stur eingesetzt („in dus Haus“, „wenn du immer noch nicht nachgibt“), weil der Rahmen die KI den Platzhalter stehen lassen hieß; (2) die Form `[Appearance= "brown hair", …]` wurde nicht als Beschriftung erkannt, die vier Zeilen wurden ein Block. Begrüßung nicht übernommen (nicht angekreuzt), Tags und Notiz wie vorgesehen weg.
+- **Behebung (auf Anweisung des Eigentümers):** Beim Übertragen bekommt die KI das gewählte Wort und setzt es grammatisch passend ein (gebeugt, Verben in der passenden Person); ohne Übertragung bleibt das Einsetzen beim Bauen, dann wird `{{user}}'s` zu „dein“ bzw. Wort + „s“ (Server und Oberfläche gleich). `[Bezeichnung= …]` und `[Bezeichnung: …]` sind je eine beschriftete Eigenschaft, Werte in Anführungszeichen werden eine schlichte Liste. Neues optionales Feld `user_word` an `…/transfer` und `…/transfer/estimate` (additiv).
+- **Probe mit der Karte selbst** (grok-4.6, 15 Eigenschaften): 13 s, nichts fehlend, ca. 0,009 $; „in dein Haus“, „dass du gesagt hast, es gehöre dir“, „deine Grenzen“, „wenn du immer noch nicht nachgibst“; Persönlichkeit, Aussehen, Kleidung, Eigenschaften als eigene Zeilen in den Abschnitten Wesen bzw. Aussehen.
+- Der gespeicherte Eintrag „Emma“ bleibt unverändert; neu importieren oder von Hand korrigieren.
+
 ### 2026-12-11 02:50 – [GELÖST] 12.5: Zwischenüberschriften einer Karte brachen die Übertragung ab
 
 - **Befund:** Die erste echte Karte des Eigentümers nach dem Einspielen (englisch, 133 Eigenschaften, PNG) ließ sich nicht ins Deutsche übertragen: `POST …/transfer/estimate` und `…/transfer` antworteten 422. Ursache: Die Karte gliedert ihre Beschreibung mit Zwischenüberschriften („APPEARANCE“, „PERSONALITY“ …). Diese werden beschriftete Eigenschaften ohne Text; `BlockIn.text` verlangte aber mindestens ein Zeichen, und `build_card_transfer` wies leere Blöcke ab.

@@ -364,7 +364,16 @@ export async function applyExtras(
   return said;
 }
 
-/** `{{user}}` as the author chose it; left as it is when no word was given. */
+/**
+ * `{{user}}` as the author chose it; left as it is when no word was given. The possessive
+ * `{{user}}'s` becomes "dein" for "du", otherwise the word with "s" (as on the server).
+ */
 function replaceUser(text: string, word: string): string {
-  return word === "" ? text : text.replace(/\{\{user\}\}/gi, word);
+  if (word === "") {
+    return text;
+  }
+  const owner = word.toLowerCase() === "du" ? "dein" : `${word}s`;
+  return text
+    .replace(/\{\{\s*user\s*\}\}['\u2019]s\b/gi, owner)
+    .replace(/\{\{\s*user\s*\}\}/gi, word);
 }

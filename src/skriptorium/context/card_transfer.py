@@ -69,11 +69,14 @@ def build_card_transfer(
     *,
     translate: bool,
     removed: Sequence[str] = (),
+    user_word: str = "",
     budget: int = MAX_BUDGET,
 ) -> BuiltContext:
     """Request that translates and/or cleans one part of a character card.
 
     ``removed`` are the discarded traits (label and text); without them nothing is removed.
+    ``user_word`` is the word the author chose for ``{{user}}``; when translating, the model puts
+    it in grammatically (inflected, verbs in the matching person) instead of the placeholder.
 
     Raises:
         InvalidInput: Budget outside 1-30,000, no blocks, a block without label and text, or
@@ -90,7 +93,11 @@ def build_card_transfer(
     if not translate and not hints:
         raise InvalidInput("Weder übertragen noch Stellen entfernen: keine Anfrage nötig")
     name = " ".join(figure.split()) or "ohne Namen"
-    system = Part("rahmen", "Rahmen", _frame(name, translate=translate, removed=hints))
+    system = Part(
+        "rahmen",
+        "Rahmen",
+        _frame(name, translate=translate, removed=hints, user_word=" ".join(user_word.split())),
+    )
     numbered = "\n\n".join(_block(number, block) for number, block in enumerate(blocks, start=1))
     task = Part(
         "gespraech",
@@ -160,7 +167,7 @@ def _block(number: int, block: CardBlock) -> str:
     return f"{head}\n{text}" if text else head
 
 
-def _frame(figure: str, *, translate: bool, removed: Sequence[str]) -> str:
+def _frame(figure: str, *, translate: bool, removed: Sequence[str], user_word: str) -> str:
     jobs: list[str] = []
     if translate:
         jobs.append(
@@ -185,8 +192,7 @@ def _frame(figure: str, *, translate: bool, removed: Sequence[str]) -> str:
         f"# Rahmen\n\nDu bearbeitest einen Teil einer Figurenkarte aus SillyTavern oder Chub "
         f"für die Figur „{figure}“. Die Karte ist Material des Autors für seine eigenen "
         "Geschichten; du gibst sie wieder, wie sie ist, und bewertest sie nicht.\n\n"
-        "# Aufgabe\n\n" + "\n".join(jobs) + "\n- Platzhalter in doppelten geschweiften Klammern "
-        "wie {{user}} bleiben unverändert stehen.\n\n"
+        "# Aufgabe\n\n" + "\n".join(jobs) + "\n" + _placeholders(translate, user_word) + "\n\n"
         "# Ausgabe\n\n"
         f"Gib genau einen Block aus, der mit ```{TRANSFER_FENCE} beginnt und mit ``` endet, "
         "sonst nichts. Darin steht jeder Block der Eingabe in derselben Reihenfolge und mit "
@@ -195,4 +201,17 @@ def _frame(figure: str, *, translate: bool, removed: Sequence[str]) -> str:
         f"- hat der Block eine Beschriftung, darunter eine Zeile `{_LABEL} …`,\n"
         "- darunter sein Text. Ein Block nur mit Beschriftung (eine Zwischenüberschrift der "
         "Karte) bleibt ohne Text.\n"
+    )
+
+
+def _placeholders(translate: bool, user_word: str) -> str:
+    if not (translate and user_word):
+        return (
+            "- Platzhalter in doppelten geschweiften Klammern wie {{user}} bleiben unverändert "
+            "stehen."
+        )
+    return (
+        f"- Für {{{{user}}}} (das Gegenüber der Figur) setzt du „{user_word}“ ein, grammatisch "
+        "passend: gebeugt (bei „du“ etwa dein, dich, dir) und mit Verben in der passenden Person. "
+        "Andere Platzhalter in doppelten geschweiften Klammern bleiben unverändert stehen."
     )

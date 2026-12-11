@@ -77,6 +77,7 @@ class TransferEstimateIn(BaseModel):
     translate: bool
     removed: _Removed = []
     model: _Model | None = None
+    user_word: Annotated[str, Field(max_length=200)] = ""
 
 
 class TransferEstimateOut(BaseModel):
@@ -94,6 +95,7 @@ class TransferIn(BaseModel):
     translate: bool
     removed: _Removed = []
     model: _Model | None = None
+    user_word: Annotated[str, Field(max_length=200)] = ""
 
 
 @router.post("/{world_id}/import/sillytavern/transfer/estimate")
@@ -113,6 +115,7 @@ async def estimate_transfer(
         translate=body.translate,
         removed=body.removed,
         model=info,
+        user_word=body.user_word,
     )
     return TransferEstimateOut(model=model, estimate=result)
 
@@ -132,6 +135,7 @@ async def transfer_card_part(world_id: str, body: TransferIn, found: ServicesDep
         model=body.model or _preset(found),
         models=found.catalog,
         record=found.usage.recorder(world_id),
+        user_word=body.user_word,
     )
 
 

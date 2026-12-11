@@ -10,12 +10,14 @@ Cutting:
   and five words, no sentence marks). Following lines and list lines belong to the property
   before; a paragraph without label after a blank line is a property of its own, named after its
   first words, in the section of the one before. ``personality`` and ``scenario`` become
-  properties too.
+  properties too. A bracketed line ``[Label= "a", "b"]`` or ``[Label: a, b]`` (a common card
+  format) is a property of its own, its quoted values as a plain list.
 - Each label proposes a section by word lists (``_SECTION_WORDS``); otherwise "Weiteres".
 - Greetings become scenes without HTML; their images, the field ``avatar`` and the images in
   the creator's notes are listed as addresses. Nothing is loaded.
 - Example dialogues are split at ``<START>``.
-- ``{{char}}`` becomes the name everywhere; ``{{user}}`` stays until the figure is built.
+- ``{{char}}`` becomes the name everywhere; ``{{user}}`` stays until the figure is built. Then
+  the possessive ``{{user}}'s`` becomes "dein" for the word "du", otherwise the word with "s".
 
 Building: properties under their sections in the order of the figure's template, then
 "Weiteres"; the lorebook as section "Hintergrund" and the dialogues as "Sprechproben", both on
@@ -65,6 +67,11 @@ MAX_TOTAL: Final = 400_000
 _LABEL: Final = re.compile(r"^[ \t]*([^\W\d_][\w '\u2019()/&+-]{0,39}?)[ \t]*:[ \t]*(.*)$")
 # A Markdown heading names a property too; the second group stays empty.
 _HEADING_LABEL: Final = re.compile(r"^[ \t]*#{1,6}[ \t]+([^#\n]{1,40}?)[ \t#]*()$")
+# A bracketed property of the form ``[Label= "a", "b"]`` or ``[Label: a, b]``.
+_BRACKET_LABEL: Final = re.compile(
+    r"^[ \t]*\[[ \t]*([^\W\d_][\w '\u2019/&+-]{0,39}?)[ \t]*[=:][ \t]*(.*?)[ \t]*\][ \t]*$"
+)
+_QUOTED: Final = re.compile(r'"([^"]*)"')
 _LIST_LINE: Final = re.compile(r"^[ \t]*(?:[-*•]|\d+[.)])[ \t]+")
 _IMAGE: Final = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 _MD_IMAGE: Final = re.compile(r"!\[[^\]]*\]\(\s*([^)\s]+)")
@@ -72,6 +79,7 @@ _MD_IMAGE_WHOLE: Final = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _TAG: Final = re.compile(r"<[^>]*>")
 _START: Final = re.compile(r"<START>", re.IGNORECASE)
 _USER: Final = re.compile(r"\{\{\s*user\s*\}\}|<user>", re.IGNORECASE)
+_USER_POSSESSIVE: Final = re.compile(r"(?:\{\{\s*user\s*\}\}|<user>)['\u2019]s\b", re.IGNORECASE)
 _BLANKS: Final = re.compile(r"\n{3,}")
 # A line ending like this closes its paragraph; the next line without label starts a property.
 _ENDS_SENTENCE: Final = re.compile(r"[.!?…)\"”*]\s*$")
@@ -332,8 +340,19 @@ def _traits(description: str) -> list[CardTrait]:
         if not line.strip():
             blank = True
             continue
-        match = _LABEL.match(line) or _HEADING_LABEL.match(line)
+        bracket = _BRACKET_LABEL.match(line)
+        match = bracket or _LABEL.match(line) or _HEADING_LABEL.match(line)
         starts = match is not None and len(match.group(1).split()) <= _LABEL_WORDS
+        if bracket is not None and starts:
+            if lines or labelled:
+                close()
+            label, labelled = bracket.group(1).strip(), True
+            section = section_for(label)
+            lines = [_unquoted(bracket.group(2))] if bracket.group(2).strip() else []
+            # A bracketed property is one line; what follows starts a property of its own.
+            close()
+            lines, labelled, blank = [], False, False
+            continue
         if starts and match is not None:
             if lines or labelled:
                 close()
@@ -354,6 +373,12 @@ def _traits(description: str) -> list[CardTrait]:
     if lines or labelled:
         close()
     return traits
+
+
+def _unquoted(values: str) -> str:
+    """``"a", "b"`` as ``a, b``; values without quotes stay as they are."""
+    quoted = _QUOTED.findall(values)
+    return ", ".join(value.strip() for value in quoted) if quoted else values.strip()
 
 
 def _first_words(line: str) -> str:
@@ -385,4 +410,7 @@ def _strings(value: object) -> list[str]:
 
 
 def _user(text: str, word: str) -> str:
-    return _USER.sub(lambda _: word, text) if word.strip() else text
+    if not word.strip():
+        return text
+    owner = "dein" if word.strip().casefold() == "du" else f"{word}s"
+    return _USER.sub(lambda _: word, _USER_POSSESSIVE.sub(lambda _: owner, text))

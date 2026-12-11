@@ -121,6 +121,7 @@ type Order = {
   translate: boolean;
   removed: string[];
   model: string;
+  user_word: string;
 };
 
 describe("Carrying a card over by AI (step 12.5)", () => {
@@ -198,6 +199,7 @@ describe("Carrying a card over by AI (step 12.5)", () => {
       text: "She was born with wings and she hides them.",
     });
     expect(sent[0]?.removed).toEqual([]);
+    expect(sent[0]?.user_word).toBe("du");
     const built = calls.find((call) => call.path.endsWith("/figure"))?.body as {
       traits: { label: string; text: string }[];
       lore: { name: string }[];
@@ -286,6 +288,7 @@ describe("Carrying a card over by AI (step 12.5)", () => {
     ]);
     expect(sent[0]).toMatchObject({
       translate: false,
+      user_word: "du",
       removed: ["She was born with wings and she hides them."],
     });
     const built = calls.find((call) => call.path.endsWith("/figure"))?.body as {

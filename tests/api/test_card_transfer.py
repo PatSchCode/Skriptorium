@@ -139,6 +139,14 @@ def test_a_heading_of_the_card_is_carried_over_by_its_label(
     assert kept["blocks"][0] == {"label": "APPEARANCE", "text": "", "dropped": False}
 
 
+def test_the_word_for_user_goes_to_the_model(writer: TestClient, provider: FakeProvider) -> None:
+    order = {"part": PART, "translate": True, "user_word": "du"}
+    estimate = writer.post(f"{TRANSFER}/estimate", json={**order, "parts": [PART]})
+    assert estimate.status_code == 200, estimate.text
+    writer.post(TRANSFER, json=order)
+    assert "setzt du „du“ ein" in provider.requests[-1].messages[0].content
+
+
 @pytest.mark.parametrize(
     "body",
     [

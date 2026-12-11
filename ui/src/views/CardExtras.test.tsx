@@ -32,7 +32,7 @@ const CARD: CharacterCard = {
     { name: "Zoll", keys: [], text: "Der Zoll schläft." },
   ],
   scenes: [
-    { text: "*Mira wartet auf {{user}}.*", image: null },
+    { text: "*Mira wartet auf {{user}} vor {{user}}'s Tür.*", image: null },
     { text: "*Mira zählt Münzen.*", image: null },
     { text: "*Mira schläft.*", image: null },
   ],
@@ -116,7 +116,7 @@ describe("Lorebook as a rule and scenes as stories (step 12.4)", () => {
         .getAllByRole("checkbox", { name: /Szene \d übernehmen/ })
         .map((box) => (box as HTMLInputElement).checked),
     ).toEqual([false, false, false]);
-    expect(screen.getByText("ca. 4 Wörter")).toBeDefined();
+    expect(screen.getByText("ca. 7 Wörter")).toBeDefined();
     await take(user);
     await screen.findByText(/ist jetzt in „Fremde Figuren“/);
     expect(
@@ -188,7 +188,7 @@ describe("Lorebook as a rule and scenes as stories (step 12.4)", () => {
     );
     expect(chapter?.body).toEqual({
       title: "Am Kai",
-      text: "*Mira wartet auf du.*",
+      text: "*Mira wartet auf du vor dein Tür.*",
     });
     const guests = calls.filter((call) => call.path.endsWith("/guests"));
     expect(guests.map((call) => call.body)).toEqual([

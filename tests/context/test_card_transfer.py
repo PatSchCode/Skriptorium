@@ -94,3 +94,15 @@ def test_answers_without_or_with_an_open_block() -> None:
     assert transferred_blocks("```karte\n=== Block 1 ===\nText ohne Ende") == {
         1: TransferredBlock("", "Text ohne Ende", dropped=False)
     }
+
+
+def test_translating_puts_the_word_for_user_in_grammatically() -> None:
+    built = build_card_transfer("eigenschaften", "Emma", BLOCKS, translate=True, user_word="  du ")
+    system = built.messages[0].content
+    assert "Für {{user}} (das Gegenüber der Figur) setzt du „du“ ein" in system
+    assert "dein, dich, dir" in system
+    assert "Andere Platzhalter" in system
+    kept = build_card_transfer(
+        "eigenschaften", "Emma", BLOCKS, translate=False, removed=["Age: 31"], user_word="du"
+    )
+    assert "{{user}} bleiben unverändert" in kept.messages[0].content

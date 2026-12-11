@@ -119,6 +119,7 @@ Alle nutzerrelevanten Änderungen werden hier festgehalten. Format angelehnt an 
 
 ### Behoben (nach v1.0.0)
 
+- Figurenkarten: „du“ für {{user}} grammatisch richtig, Eigenschaften in eckigen Klammern erkannt (2026-12-11, Schritte 12.3 und 12.5): Beim Übertragen ins Deutsche setzt die KI das Wort für {{user}} gebeugt ein („in dein Haus“, „wenn du nachgibst“) statt es stur zu ersetzen („in dus Haus“). Ohne Übertragung wird „{{user}}'s“ zu „dein“. Zeilen wie `[Appearance= "brown hair", "brown eyes"]` werden je eine Eigenschaft mit Beschriftung und landen im passenden Abschnitt.
 - Figurenkarten mit Zwischenüberschriften ließen sich nicht ins Deutsche übertragen (2026-12-11, Schritt 12.5): Gliedert eine Karte ihre Beschreibung mit Überschriften wie „APPEARANCE“ oder „PERSONALITY“, brach die Übertragung mit einem Fehler ab. Solche Überschriften werden jetzt mit übertragen und bleiben ohne Text.
 - Reiter „Anfragen“ (2026-11-08, Schritt 11.3, ADR-120): Enthält eine Nachricht an die KI eine Zeile, die wie eine der Trennzeilen der Anfrage-Datei aussieht, wird sie nicht mehr in zwei Nachrichten geteilt. Die aufbewahrten Anfragen stehen nicht mehr im Suchindex – er wächst nicht mehr mit jeder Anfrage.
 

@@ -209,3 +209,56 @@ def test_too_much_is_refused() -> None:
 
 def test_protect_lifts_headings_to_the_given_level() -> None:
     assert _protect("# A\ntext", 4) == "#### A\ntext"
+
+
+def test_bracketed_properties_are_labelled_with_plain_values() -> None:
+    """``[Label= "a", "b"]`` is a common card format (found with a real card, 2026-12-11)."""
+    description = "\n".join(
+        [
+            "({{char}} is 18 years old)",
+            '[Personality= "carefree", "teasing"]',
+            '[Appearance= "brown hair", "brown eyes"]',
+            "[Clothing: unkempt clothes]",
+            "[Traits=]",
+            "After the brackets.",
+        ]
+    )
+    card = read_card_file(_card(description=description, personality="", scenario="")).card
+    assert card is not None
+    assert [(t.label, t.text, t.section, t.labelled) for t in card.traits] == [
+        ("„(Mira is 18 years old)“", "(Mira is 18 years old)", "Weiteres", False),
+        ("Personality", "carefree, teasing", "Wesen", True),
+        ("Appearance", "brown hair, brown eyes", "Aussehen", True),
+        ("Clothing", "unkempt clothes", "Aussehen", True),
+        ("Traits", "", "Wesen", True),
+        ("„After the brackets.“", "After the brackets.", "Wesen", False),
+    ]
+
+
+RIGHT_QUOTE = "\N{RIGHT SINGLE QUOTATION MARK}"
+
+
+@pytest.mark.parametrize(
+    ("word", "built"),
+    [
+        ("du", "Likes: dein bed and du, dein house"),
+        ("Patrick", "Likes: Patricks bed and Patrick, Patricks house"),
+    ],
+)
+def test_the_possessive_of_user_reads_as_german(word: str, built: str) -> None:
+    markdown = figure_markdown(
+        "Mira",
+        [],
+        [
+            FigurePart(
+                "Likes",
+                f"{{{{user}}}}'s bed and {{{{user}}}}, {{{{ user }}}}{RIGHT_QUOTE}s house",
+                "Wesen",
+                True,
+            )
+        ],
+        [],
+        [],
+        word,
+    )
+    assert built in markdown

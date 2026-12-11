@@ -96,6 +96,8 @@ export interface TransferOrder {
   translate: boolean;
   removed: string[];
   model: string;
+  /** The word for `{{user}}`; when translating, the AI puts it in grammatically. */
+  user_word: string;
 }
 
 /** Requests and cost of carrying a card over; `null` costs if the prices are unknown. */
