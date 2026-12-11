@@ -118,7 +118,9 @@ describe("Character card as a figure (step 12.3)", () => {
       screen.getByRole("img", { name: "Porträt von Mira Ostwind" }),
     ).toHaveProperty("src", "data:image/png;base64,S0FSVEU=");
     expect(
-      screen.getByText(/Bilder, die die Karte nur als Adresse enthält/),
+      screen.getByRole("button", {
+        name: "Vorschau laden (1 Bild von example.org)",
+      }),
     ).toBeDefined();
 
     await user.click(screen.getByRole("checkbox", { name: "Age" }));
@@ -256,6 +258,54 @@ describe("Character card as a figure (step 12.3)", () => {
     ).toBe(false);
     await user.click(screen.getByRole("button", { name: "Übernehmen" }));
     expect(await screen.findByText(/Das Porträt fehlt: Zu groß/)).toBeDefined();
+  });
+
+  it("takes a ticked picture of the card along (12.6)", async () => {
+    const guests = "/api/worlds/fremde-figuren";
+    const { calls } = fakeApi({
+      [`POST ${BASE}/import/sillytavern`]: ok(MATERIAL),
+      "GET /api/worlds": ok([SALZMARK, GUESTS]),
+      "POST /api/import/image": ok({
+        content: "QklMRA==",
+        media_type: "image/png",
+      }),
+      [`POST ${guests}/import/sillytavern/figure`]: ok({ markdown: "# F\n" }),
+      [`POST ${guests}/import/preview`]: ok(previewOf("fremde-figuren")),
+      [`POST ${guests}/import`]: ok({
+        created: ["mira-ostwind"],
+        overwritten: [],
+        skipped: [],
+      }),
+      [`POST ${guests}/entries/mira-ostwind/images`]: ok({}),
+    });
+    const user = userEvent.setup();
+    render(<Import world="salzmark" onImported={vi.fn()} />);
+    await user.upload(screen.getByLabelText("Datei"), PNG);
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Vorschau laden (1 Bild von example.org)",
+      }),
+    );
+    await user.click(
+      await screen.findByRole("checkbox", { name: "Szenenbild" }),
+    );
+    await user.click(
+      screen.getByRole("checkbox", { name: /Bild der Karte als/ }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Weiter zur Vorschau" }),
+    );
+    await screen.findByText("Vorschau: 1 Einträge");
+    await user.click(screen.getByRole("button", { name: "Übernehmen" }));
+    expect(
+      await screen.findByText(/1 Bild der Karte ist dabei\./),
+    ).toBeDefined();
+    expect(calls.filter((call) => call.path.endsWith("/images"))).toHaveLength(
+      1,
+    );
+    expect(
+      calls.find((call) => call.path === "/api/import/image")?.body,
+    ).toEqual({ url: "https://example.org/a.png" });
   });
 
   it("says when nothing was taken over and keeps the portrait out when unticked", async () => {

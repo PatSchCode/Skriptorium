@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 02:30 – [GELÖST] 12.6 Bilder der Karte von Adressen gebaut
+
+- **Was:** Abruf nach ADR-139 (`api/remote_images.py`, Endpunkt `POST /api/import/image`, keine neue Abhängigkeit) und Abschnitt „Bilder“ auf der Seite der Figurenkarte. Eigentümer: Einspielen erst nach 12.6 („wir warten mit 12.6“, auf Rückfrage bestätigt).
+- **Offene Frage aus ADR-139 geklärt (Konfidenz „mittel“):** `httpx2` verbindet zu einer festgehaltenen Adresse und prüft das Zertifikat gegen den Namen über die Anfrage-Erweiterung `sni_hostname` und einen eigenen `Host` – ohne Umweg. Probe mit eigenem TLS-Server auf 127.0.0.1 und selbst ausgestelltem Zertifikat für `bilder.test`: Name passend → 200, SNI kam als `bilder.test` an; anderer Name → `CERTIFICATE_VERIFY_FAILED … Hostname mismatch`.
+- **Lesart „nur auf Klick, je Bild“:** Ein Klick auf „Vorschau laden“ (wie im Mockup) löst für jedes Bild einen eigenen Abruf aus, jeder einzeln geprüft und gemeldet; ohne Klick geht nichts hinaus.
+- **Reibung:** Die `MockTransport` von `httpx2` liest den Inhalt vorab, `aiter_raw` meldet dann `StreamConsumed`; Tests nutzen eine eigene Transportklasse, die den Inhalt ungelesen lässt. Die E2E-Tests liefen gegen einen alten Bau der Oberfläche, bis `vite build` neu lief; zwei Tests legten beide eine Welt „Westmark“ an.
+- **Prüfungen:** pytest 1.604 grün, Abdeckung 99 % (Abrufmodul 100 %); vitest 760+ grün mit Schwellen; tsc, eslint, prettier sauber; E2E 22 grün, darunter neu 12.6 mit zwei echten Ablehnungen durch den Server (127.0.0.1, localhost). Bildschirmfotos `charakter-import/seite-12.6-1280.png` und `-390.png` im Projektordner.
+
 ### 2026-12-11 01:30 – [ADR-ANGELEGT] ADR-139 Bilder von fremden Adressen (12.2)
 
 - **Entscheidung:** Eigentümer wählte „Jede öffentliche https-Adresse“, nachdem er fragte, ob das mit erhöhtem Schutz geht; vorgelegt waren drei Schutzstufen, umgesetzt wird Stufe 1 (Prüfregeln im Server) plus Neukodieren im Browser über das vorhandene `shrinkImage`. Ausschlaggebend: wechselnde Kartenquellen (chub.ai → `avatars.charhub.io`, character-tavern.com → `ct-cards.storage.character-tavern.com`, charactercard.com, dazu Bildhoster der Ersteller), eine Hostliste müsste ständig nachgetragen werden. Zusatzwunsch: jeder abgelehnte Abruf mit verständlichem Grund, Rest läuft weiter.

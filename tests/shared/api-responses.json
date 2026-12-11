@@ -2419,6 +2419,14 @@
       "failure": null
     }
   },
+  "fetchCardImage": {
+    "route": "POST /api/import/image",
+    "type": "RemoteImage",
+    "body": {
+      "content": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6B",
+      "media_type": "image/png"
+    }
+  },
   "previewImport": {
     "route": "POST /api/worlds/die-salzmark/import/preview",
     "type": "ImportPreview",

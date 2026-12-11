@@ -592,6 +592,12 @@ def _transfer(rec: _Recorder, provider: FakeProvider) -> None:
             f"{WORLD}/import/sillytavern/transfer",
             {"figure": "Mira Ostwind", "part": part, "translate": True, "removed": ["Hates: Salz"]},
         )
+    rec.post(
+        "fetchCardImage",
+        "RemoteImage",
+        "/api/import/image",
+        {"url": "https://bilder.example/mira.png"},
+    )
     material = (
         translated["markdown"]
         + "\n# Sonstiges\n\n## Kael\nDoppelt.\n\n## Treibgut\nAliasse: Strandgut\nOhne Heimat.\n"

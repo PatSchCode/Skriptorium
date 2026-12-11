@@ -88,6 +88,7 @@ export type {
   ImportItem,
   ImportPreview,
   ImportResult,
+  RemoteImage,
   TraitSection,
   TransferOrder,
   TranslatedMaterial,
