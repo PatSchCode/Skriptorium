@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 01:30 – [ADR-ANGELEGT] ADR-139 Bilder von fremden Adressen (12.2)
+
+- **Entscheidung:** Eigentümer wählte „Jede öffentliche https-Adresse“, nachdem er fragte, ob das mit erhöhtem Schutz geht; vorgelegt waren drei Schutzstufen, umgesetzt wird Stufe 1 (Prüfregeln im Server) plus Neukodieren im Browser über das vorhandene `shrinkImage`. Ausschlaggebend: wechselnde Kartenquellen (chub.ai → `avatars.charhub.io`, character-tavern.com → `ct-cards.storage.character-tavern.com`, charactercard.com, dazu Bildhoster der Ersteller), eine Hostliste müsste ständig nachgetragen werden. Zusatzwunsch: jeder abgelehnte Abruf mit verständlichem Grund, Rest läuft weiter.
+- **Getrennte Prüfung:** eigene Instanz mit anderem Modell, nur ADR, Bedrohungsmodell und Code-Stellen: „freigabefähig nach Änderungen“, 6 mittlere und 3 niedrige Befunde, alle in ADR-139 und den Nachtrag eingearbeitet (u. a. kein Proxy aus der Umgebung, IPv6 mit eingebetteter IPv4, harte Gesamtfrist, Gleichzeitigkeit).
+- **Beobachtung:** Bild-Grenzen sind 12 MB und 4.096 Pixel (`storage/images.py`), nicht 5 MB wie im älteren Text des Bedrohungsmodells zu ADR-072 – dort beim nächsten Nachziehen prüfen.
+
 ### 2026-12-11 00:10 – [GELÖST] 12.5 KI-Übertragung und abhängige Stellen gebaut (Teil 3)
 
 - **Auftrag:** Eigentümer wählte auf der Entscheidungskarte „Eigene Aufgabe mit Ausweichmodell“ (ADR-138).
