@@ -69,7 +69,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 12.3 | Figurenkarte als Figur übernehmen (Teil 1) | in Arbeit seit 2026-12-10 (ADR-137) | KI |
 | 🟠 | 12.4 | Lorebook als Weltregel, Szenen als Geschichten (Teil 2) | gebaut 2026-12-10, PR offen | KI |
 | 🟠 | 12.5 | KI-Übertragung ins Deutsche, abhängige Stellen (Teil 3) | gebaut 2026-12-10 (ADR-138), PR offen | KI |
-| 🟠 | 12.6 | Bilder der Karte von Adressen laden (Teil 4) | gebaut 2026-12-11 (ADR-139), getrennte Prüfung und PR offen | KI |
+| 🟠 | 12.6 | Bilder der Karte von Adressen laden (Teil 4) | gebaut und getrennt geprüft 2026-12-11 (ADR-139), PR offen | du – merge |
 | ⚪ | 12.7 | Großansicht und Meldungen bei Bildern (aus 11.9) | offen | KI |
 | ⚪ | 12.8 | Obergrenze der Antwortlänge, neu gefasst (aus 11.10) | offen | KI |
 | ⚪ | 12.9 | Favoriten ohne Anbieter, „Wesen:“ (aus 11.11) | offen | KI |
@@ -833,7 +833,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 12.6: Bilder der Karte von Adressen laden (Teil 4)
 
-- **Status:** 🟠 IN ARBEIT seit 2026-12-11 – gebaut nach ADR-139: Modul `api/remote_images.py` (eine Prüfung der Adresse, einmal aufgelöst und festgehalten, Verbindung zur geprüften Adresse mit Name für `Host` und Zertifikat, Client ohne Umgebung, Weiterleitungen je Schritt geprüft, harte Frist 15 s, 12 MB beim Lesen gezählt, 3 gleichzeitig, 30 je Minute, Format aus den Bytes), Endpunkt `POST /api/import/image`, Abschnitt „Bilder“ auf der Seite der Figurenkarte (`ui/src/views/CardPictures.tsx`: „Vorschau laden“ holt jedes Bild einzeln, abgelehnte mit Grund, Angekreuzte werden nach Neukodieren im Browser Figurenbilder; ohne PNG-Porträt ist das Porträt der Adresse vorgewählt, sonst nichts). Offen: getrennte Prüfung des Codes (Definition of Done), PR, Probe mit einer echten Karte nach dem Einspielen.
+- **Status:** 🟠 IN ARBEIT seit 2026-12-11 – gebaut nach ADR-139: Modul `api/remote_images.py` (eine Prüfung der Adresse, einmal aufgelöst und festgehalten, Verbindung zur geprüften Adresse mit Name für `Host` und Zertifikat, Client ohne Umgebung, Weiterleitungen je Schritt geprüft, harte Frist 15 s, 12 MB beim Lesen gezählt, 3 gleichzeitig, 30 je Minute, Format aus den Bytes), Endpunkt `POST /api/import/image`, Abschnitt „Bilder“ auf der Seite der Figurenkarte (`ui/src/views/CardPictures.tsx`: „Vorschau laden“ holt jedes Bild einzeln, abgelehnte mit Grund, Angekreuzte werden nach Neukodieren im Browser Figurenbilder; ohne PNG-Porträt ist das Porträt der Adresse vorgewählt, sonst nichts). Getrennte Prüfung des Codes 2026-12-11 „freigabefähig nach Änderungen“, 8 Befunde behoben (ADR-139, Abschnitt Prüfung). Offen: Merge, Einspielen (nach 12.6, Wort des Eigentümers), Probe mit einer echten Karte.
 - **Abweichung vom Mockup 11.32:** Bilder zu Szenen gehen nur als Figurenbilder mit, nicht zusätzlich ins Manuskript der Geschichte (der Schritt nennt nur Figurenbilder); als Vorschlag notiert, kein Bau ohne Freigabe. Statt „Nur Porträt“ gibt es „Alle“ und „Keine“.
 - **Abhängigkeiten:** 12.2, 12.3
 - **Freigabepflichtig:** ja – Sicherheit (6); getrennte Prüfung Pflicht

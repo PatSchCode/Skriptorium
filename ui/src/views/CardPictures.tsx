@@ -1,4 +1,4 @@
-import { api, describeError, type CharacterCard } from "../api";
+import { api, ApiError, describeError, type CharacterCard } from "../api";
 import { base64, shrinkImage } from "../files";
 
 /**
@@ -79,7 +79,8 @@ export function hostsOf(pictures: CardPicture[]): string {
 
 /**
  * Fetches every picture not yet there, at most three at once; `update` gets each new state.
- * After loading, the portrait is ticked when the card brings no PNG portrait of its own.
+ * After loading, the portrait is ticked when the card brings no PNG portrait of its own. Once the
+ * server's limit per minute is used up (429), no further picture is asked for; they stay open.
  */
 export async function loadPictures(
   pictures: CardPicture[],
@@ -90,9 +91,10 @@ export async function loadPictures(
     .map((picture, at) => ({ picture, at }))
     .filter(({ picture }) => picture.state.kind !== "da");
   let next = 0;
+  let limited = false;
   async function worker(): Promise<void> {
     for (;;) {
-      const item = waiting[next];
+      const item = limited ? undefined : waiting[next];
       next += 1;
       if (item === undefined) {
         return;
@@ -105,6 +107,7 @@ export async function loadPictures(
           chosen: item.picture.kind === "portrait" && !withPngPortrait,
         });
       } catch (reason: unknown) {
+        limited ||= reason instanceof ApiError && reason.status === 429;
         update(item.at, {
           state: { kind: "abgelehnt", message: describeError(reason) },
           chosen: false,

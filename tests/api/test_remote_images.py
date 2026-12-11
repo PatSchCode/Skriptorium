@@ -149,6 +149,19 @@ def test_international_name_goes_out_as_ascii() -> None:
     assert net.requests[0].headers["host"] == "xn--bcher-kva.example"
 
 
+def test_transport_takes_no_certificates_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # With the environment trusted, a missing file here would already fail to load.
+    monkeypatch.setenv("SSL_CERT_FILE", "/gibt/es/nicht.pem")
+    monkeypatch.setenv("SSL_CERT_DIR", "/gibt/es/nicht")
+
+    async def run() -> None:
+        await default_transport().aclose()
+
+    asyncio.run(run())
+
+
 def test_client_reads_nothing_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:9")
     monkeypatch.setenv("ALL_PROXY", "http://127.0.0.1:9")
@@ -228,6 +241,11 @@ def test_default_port_written_out_is_fine() -> None:
         "2002:7f00:1::",
         "2001:0:4136:e378:8000:63bf:3fff:fdd2",
         "ff02::1",
+        "::7f00:1",
+        "::127.0.0.1",
+        "::ffff:0:7f00:1",
+        "fec0::1",
+        "5f00::1",
         "kein-ip",
     ],
 )
@@ -430,6 +448,76 @@ def test_one_hard_deadline_over_everything(monkeypatch: pytest.MonkeyPatch) -> N
     with pytest.raises(Refused) as caught:
         asyncio.run(images.fetch("https://bilder.example/a.png"))
     assert caught.value.reason == "keine_antwort"
+
+
+def test_deadline_covers_a_dripping_body_and_redirects(monkeypatch: pytest.MonkeyPatch) -> None:
+    import skriptorium.api.remote_images as module
+
+    monkeypatch.setattr(module, "TOTAL_SECONDS", 0.2)
+
+    class Drip(httpx2.AsyncByteStream):
+        async def __aiter__(self) -> AsyncIterator[bytes]:
+            yield png()
+            for _ in range(100):
+                await asyncio.sleep(0.01)
+                yield b"\0"
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path != "/d.png":
+            return httpx2.Response(302, headers={"location": "/d.png"})
+        return httpx2.Response(200, stream=Drip())
+
+    assert refused(FakeNet(answer), "https://bilder.example/a.png") == "keine_antwort"
+
+
+def test_waiting_for_a_free_slot_counts_against_the_deadline(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import skriptorium.api.remote_images as module
+
+    monkeypatch.setattr(module, "TOTAL_SECONDS", 0.1)
+
+    async def slow_lookup(host: str) -> Sequence[str]:
+        await asyncio.sleep(0.08)
+        return [PUBLIC]
+
+    images = RemoteImages(FakeClock(), slow_lookup, FakeNet(image()).transport)
+
+    async def run() -> list[object]:
+        jobs = (images.fetch("https://bilder.example/a.png") for _ in range(6))
+        return await asyncio.gather(*jobs, return_exceptions=True)
+
+    results = asyncio.run(run())
+    assert sum(isinstance(result, FetchedImage) for result in results) == 3
+    late = [result for result in results if isinstance(result, Refused)]
+    assert [result.reason for result in late] == ["keine_antwort"] * 3
+
+
+def test_ipv4_first_and_the_next_address_when_one_is_unreachable() -> None:
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.host == PUBLIC:
+            raise httpx2.ConnectError("Netz nicht erreichbar")
+        return httpx2.Response(200, content=png())
+
+    names = {"bilder.example": [PUBLIC_V6, PUBLIC, PUBLIC]}
+    net = FakeNet(answer, names)
+    assert fetch(net, "https://bilder.example/a.png").kind == "png"
+    assert [request.url.host for request in net.requests] == [PUBLIC, PUBLIC_V6]
+    for request in net.requests:
+        assert request.headers["host"] == "bilder.example"
+
+
+def test_unexpected_errors_of_the_network_layer_become_fehler(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def broken(_: httpx2.Request) -> httpx2.Response:
+        raise OSError("geheimes Detail 10.0.0.9")
+
+    caplog.set_level(logging.INFO, logger="skriptorium.api.remote_images")
+    assert refused(FakeNet(broken), "https://bilder.example/a.png") == "fehler"
+    assert [record.getMessage() for record in caplog.records] == [
+        "Bildabruf bilder.example: fehler"
+    ]
 
 
 # --- limits ---

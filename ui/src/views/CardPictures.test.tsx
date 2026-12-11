@@ -224,6 +224,37 @@ describe("Pictures of a card by address (step 12.6)", () => {
   });
 });
 
+describe("The limit per minute", () => {
+  it("stops asking once the server says 429 and leaves the rest open", async () => {
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => {
+        calls += 1;
+        return Promise.resolve(
+          json(429, {
+            detail: "Zu viele Abrufe in kurzer Zeit, bitte gleich noch einmal.",
+          }),
+        );
+      }),
+    );
+    let pictures = cardPictures(CARD);
+    await loadPictures(pictures, true, (at, change) => {
+      pictures = pictures.map((each, index) =>
+        index === at ? { ...each, ...change } : each,
+      );
+    });
+    expect(calls).toBe(3);
+    expect(pictures.map((picture) => picture.state.kind)).toEqual([
+      "abgelehnt",
+      "abgelehnt",
+      "abgelehnt",
+      "offen",
+      "offen",
+    ]);
+  });
+});
+
 function Harness({ start }: { start: CardPicture[] }) {
   const [pictures, setPictures] = useState(start);
   const [loading, setLoading] = useState(false);

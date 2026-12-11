@@ -82,9 +82,13 @@ _HEADERS: Final = {
 }
 _HOST: Final = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*")
 _FORBIDDEN_CHARS: Final = re.compile(r"[\x00-\x20\x7f\\]")
-# IPv6 ranges that carry an IPv4 address inside; it is not checked there, so they are refused.
+# Only global unicast IPv6 (2000::/3) is accepted; inside it, and before it, the ranges that carry
+# an IPv4 address are refused, because that address is not checked there.
+_GLOBAL_UNICAST: Final = ipaddress.IPv6Network("2000::/3")
 _EMBEDDED_IPV4: Final = (
+    ipaddress.IPv6Network("::/96"),
     ipaddress.IPv6Network("::ffff:0:0/96"),
+    ipaddress.IPv6Network("::ffff:0:0:0/96"),
     ipaddress.IPv6Network("64:ff9b::/96"),
     ipaddress.IPv6Network("64:ff9b:1::/48"),
     ipaddress.IPv6Network("2002::/16"),
@@ -114,6 +118,14 @@ class Refused(Exception):  # noqa: N818 - name follows the error names of the ap
         return MESSAGES[self.reason]
 
 
+class _Unreachable(Refused):
+    """One checked address could not be reached; the next one may be tried."""
+
+    def __init__(self) -> None:
+        """Always the reason ``keine_antwort``."""
+        super().__init__("keine_antwort")
+
+
 @dataclass(frozen=True)
 class FetchedImage:
     """A checked picture: its format, as read from the bytes, and the bytes."""
@@ -137,8 +149,12 @@ async def system_resolver(host: str) -> list[str]:
 
 
 def default_transport() -> httpx2.AsyncBaseTransport:
-    """A plain transport: certificates checked, no retries, HTTP/1.1."""
-    return httpx2.AsyncHTTPTransport(retries=0)
+    """A plain transport: certificates checked against the system list only, no retries.
+
+    ``trust_env=False`` here too, so ``SSL_CERT_FILE`` and ``SSL_CERT_DIR`` cannot add a
+    certificate the server would then trust (rule 3a).
+    """
+    return httpx2.AsyncHTTPTransport(retries=0, trust_env=False)
 
 
 def new_client(transport: httpx2.AsyncBaseTransport) -> httpx2.AsyncClient:
@@ -181,17 +197,21 @@ class RemoteImages:
         self._count()
         host = "-"
         try:
-            async with self._at_once:
-                url = _checked(address)
-                host = url.raw_host.decode("ascii")
-                async with asyncio.timeout(TOTAL_SECONDS):
-                    image = await self._follow(url)
+            url = _checked(address)
+            host = url.raw_host.decode("ascii")
+            # One deadline over everything, waiting for a free slot included (rule 5).
+            async with asyncio.timeout(TOTAL_SECONDS), self._at_once:
+                image = await self._follow(url)
         except Refused as refused:
             _log.info("Bildabruf %s: %s", host, refused.reason)
             raise
         except TimeoutError:
             _log.info("Bildabruf %s: keine_antwort", host)
             raise Refused("keine_antwort") from None
+        except Exception:
+            # Whatever else the network layer raises: a plain reason, no text of the client.
+            _log.info("Bildabruf %s: fehler", host)
+            raise Refused("fehler") from None
         _log.info("Bildabruf %s: ok, %d Bytes", host, len(image.data))
         return image
 
@@ -206,15 +226,26 @@ class RemoteImages:
 
     async def _follow(self, url: httpx2.URL) -> FetchedImage:
         for step in range(MAX_REDIRECTS + 1):
-            target = await self._pinned(url) if step == 0 else await self._redirected(url)
-            async with new_client(self._transport()) as client:
-                found = await _get(client, url, target)
+            targets = await self._pinned(url) if step == 0 else await self._redirected(url)
+            found = await self._first_reachable(url, targets)
             if isinstance(found, FetchedImage):
                 return found
             url = found
         raise Refused("zu_viele_umleitungen")
 
-    async def _redirected(self, url: httpx2.URL) -> str:
+    async def _first_reachable(
+        self, url: httpx2.URL, targets: Sequence[str]
+    ) -> FetchedImage | httpx2.URL:
+        """Try the checked addresses in turn; only one that cannot be reached passes on."""
+        for target in targets:
+            try:
+                async with new_client(self._transport()) as client:
+                    return await _get(client, url, target)
+            except _Unreachable:
+                continue
+        raise Refused("keine_antwort")
+
+    async def _redirected(self, url: httpx2.URL) -> list[str]:
         try:
             return await self._pinned(url)
         except Refused as refused:
@@ -222,15 +253,16 @@ class RemoteImages:
                 raise Refused("umleitung_gesperrt") from None
             raise
 
-    async def _pinned(self, url: httpx2.URL) -> str:
-        """Resolve the host once; every address must be public, the first one is used."""
+    async def _pinned(self, url: httpx2.URL) -> list[str]:
+        """Resolve the host once; every address must be public. IPv4 first, because a server
+        without IPv6 would otherwise give up on the first address."""
         found = await self._resolver(url.raw_host.decode("ascii"))
         if not found:
             raise Refused("unbekannt")
         for each in found:
             if not _public(each):
                 raise Refused("eigenes_netz")
-        return found[0]
+        return sorted(dict.fromkeys(found), key=lambda each: ":" in each)
 
 
 def _checked(address: str, base: httpx2.URL | None = None) -> httpx2.URL:
@@ -275,7 +307,9 @@ def _public(text: str) -> bool:
     if not address.is_global or address.is_multicast:
         return False
     if isinstance(address, ipaddress.IPv6Address):
-        return not any(address in network for network in _EMBEDDED_IPV4)
+        return address in _GLOBAL_UNICAST and not any(
+            address in network for network in _EMBEDDED_IPV4
+        )
     return True
 
 
@@ -295,7 +329,9 @@ async def _get(
     except httpx2.TimeoutException:
         raise Refused("keine_antwort") from None
     except httpx2.ConnectError as error:
-        raise Refused("zertifikat" if _certificate(error) else "keine_antwort") from None
+        if _certificate(error):
+            raise Refused("zertifikat") from None
+        raise _Unreachable from None
     except httpx2.HTTPError:
         raise Refused("fehler") from None
     try:
