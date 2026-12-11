@@ -150,7 +150,12 @@ export function CardImport({
   const removed = removeDependent ? removedTraits(card, use) : [];
   const needsAi = translate || removed.length > 0;
   const slots = cardParts(card, use);
-  const order = { figure: card.name, translate, removed };
+  const order = {
+    figure: card.name,
+    translate,
+    removed,
+    user_word: userWord.trim(),
+  };
   const estimateKey = JSON.stringify([
     choice.chosenModel,
     order,

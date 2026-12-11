@@ -10,7 +10,7 @@ import base64
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from skriptorium.ai_gateway import ModelProvider
 from skriptorium.api.context import Services, ServicesDep, current_session
@@ -42,10 +42,19 @@ _Removed = Annotated[
 
 
 class BlockIn(BaseModel):
-    """One block of a card part: label (may be empty) and text."""
+    """One block of a card part: label and text, one of them may be empty.
+
+    A heading of a card ("APPEARANCE") has a label and no text; its label is translated too.
+    """
 
     label: Annotated[str, Field(max_length=200)] = ""
-    text: Annotated[str, Field(min_length=1, max_length=MAX_BLOCK_CHARS)]
+    text: Annotated[str, Field(max_length=MAX_BLOCK_CHARS)] = ""
+
+    @model_validator(mode="after")
+    def _not_empty(self) -> BlockIn:
+        if not self.label.strip() and not self.text.strip():
+            raise ValueError("Ein Block braucht Beschriftung oder Text")
+        return self
 
 
 class PartIn(BaseModel):
@@ -68,6 +77,7 @@ class TransferEstimateIn(BaseModel):
     translate: bool
     removed: _Removed = []
     model: _Model | None = None
+    user_word: Annotated[str, Field(max_length=200)] = ""
 
 
 class TransferEstimateOut(BaseModel):
@@ -85,6 +95,7 @@ class TransferIn(BaseModel):
     translate: bool
     removed: _Removed = []
     model: _Model | None = None
+    user_word: Annotated[str, Field(max_length=200)] = ""
 
 
 @router.post("/{world_id}/import/sillytavern/transfer/estimate")
@@ -104,6 +115,7 @@ async def estimate_transfer(
         translate=body.translate,
         removed=body.removed,
         model=info,
+        user_word=body.user_word,
     )
     return TransferEstimateOut(model=model, estimate=result)
 
@@ -123,6 +135,7 @@ async def transfer_card_part(world_id: str, body: TransferIn, found: ServicesDep
         model=body.model or _preset(found),
         models=found.catalog,
         record=found.usage.recorder(world_id),
+        user_word=body.user_word,
     )
 
 

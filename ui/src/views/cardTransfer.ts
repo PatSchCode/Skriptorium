@@ -173,6 +173,7 @@ export function slotKey(slot: PartSlot, order: TransferOrder): string {
     order.translate,
     order.removed,
     order.model,
+    order.user_word,
     slot.part,
   ]);
 }

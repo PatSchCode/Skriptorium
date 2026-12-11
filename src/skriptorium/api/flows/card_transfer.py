@@ -103,6 +103,7 @@ def estimate(
     translate: bool,
     removed: Sequence[str],
     model: CatalogModel | None,
+    user_word: str = "",
 ) -> TransferEstimate:
     """Estimate requests and cost of carrying ``parts`` over with ``model``.
 
@@ -114,7 +115,7 @@ def estimate(
     _check(parts, removed)
     if not parts or not (translate or any(text.strip() for text in removed)):
         return TransferEstimate(0, 0.0, 0.0)
-    built = [_built(figure, part, translate, removed) for part in parts]
+    built = [_built(figure, part, translate, removed, user_word) for part in parts]
     if model is None or model.input_price is None or model.output_price is None:
         return TransferEstimate(len(parts), None, None)
     read = sum(context.estimated_tokens for context in built)
@@ -134,6 +135,7 @@ async def transfer_part(
     model: str,
     models: Mapping[str, ModelConfig],
     record: UsageRecorder | None = None,
+    user_word: str = "",
 ) -> TransferAnswer:
     """Translate and/or clean one part of a card.
 
@@ -143,7 +145,7 @@ async def transfer_part(
     if model not in models:
         raise InvalidInput(f"Unbekanntes Modell: {model}")
     _check((part,), removed)
-    built = _built(figure, part, translate, removed)
+    built = _built(figure, part, translate, removed, user_word)
     messages = tuple(Message(message.role, message.content) for message in built.messages)
     request = CompletionRequest(model, messages, _output_room((part,)), TEMPERATURE)
     text, usage, outcome = await _ask(provider, request, record)
@@ -157,7 +159,13 @@ async def transfer_part(
     missing = 0
     for number, sent in enumerate(part.blocks, start=1):
         answered = found.get(number)
-        if answered is None or not (answered.text or answered.dropped):
+        # A heading of the card (label, no text) is answered by its label alone.
+        heading = not sent.text.strip()
+        if (
+            answered is None
+            or (heading and not (answered.label or answered.dropped))
+            or (not heading and not (answered.text or answered.dropped))
+        ):
             missing += 1
             blocks.append(TransferredBlock(sent.label, sent.text, dropped=False))
             continue
@@ -180,9 +188,11 @@ def _check(parts: Sequence[TransferPart], removed: Sequence[str]) -> None:
 
 
 def _built(
-    figure: str, part: TransferPart, translate: bool, removed: Sequence[str]
+    figure: str, part: TransferPart, translate: bool, removed: Sequence[str], user_word: str
 ) -> BuiltContext:
-    return build_card_transfer(part.part, figure, part.blocks, translate=translate, removed=removed)
+    return build_card_transfer(
+        part.part, figure, part.blocks, translate=translate, removed=removed, user_word=user_word
+    )
 
 
 def _text_tokens(part: TransferPart) -> int:
