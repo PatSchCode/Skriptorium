@@ -824,7 +824,7 @@ Festgehalten am 2026-09-26 in Modus 2 Schritt 6 (Klasse M, ADR-001: fünf Phasen
 
 #### 12.5: KI-Übertragung ins Deutsche und abhängige Stellen (Teil 3)
 
-- **Status:** 🟠 IN ARBEIT (seit 2026-12-10) – freigegeben mit ADR-138 (eigene Aufgabe mit Ausweichmodell); gebaut und geprüft 2026-12-10 (Server, Oberfläche, Komponenten- und e2e-Test, Probe mit der Mikayla-Karte über grok-4.6, Bildschirmfotos `seite-12.5-*.png`); offen: Merge, Einspielen, Probe an zwei weiteren echten Karten (eine von drei erledigt), Ausweichmodell an einer echten Ablehnung
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-10) – freigegeben mit ADR-138 (eigene Aufgabe mit Ausweichmodell); gebaut und geprüft 2026-12-10 (Server, Oberfläche, Komponenten- und e2e-Test, Probe mit der Mikayla-Karte über grok-4.6, Bildschirmfotos `seite-12.5-*.png`); eingespielt 2026-12-11 (a3f8212); zweite echte Karte deckte 2026-12-11 auf, dass Zwischenüberschriften (Eigenschaft ohne Text) die Übertragung mit 422 abbrachen – behoben (Beschriftung oder Text genügt), Probe mit dieser Karte grün; offen: Merge und Einspielen der Behebung, Probe an einer dritten echten Karte, Ausweichmodell an einer echten Ablehnung
 - **Abhängigkeiten:** 12.3
 - **Freigabepflichtig:** ja – neue KI-Aufgabe, API additiv (5)
 - **Empfohlene Klasse:** Entscheidung – neue KI-Aufgabe.

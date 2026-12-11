@@ -2396,8 +2396,8 @@
       "model": "deepseek/deepseek-v3.2",
       "estimate": {
         "requests": 1,
-        "low_usd": 9.408600000000001e-5,
-        "high_usd": 0.000891686
+        "low_usd": 0.00010159700000000001,
+        "high_usd": 0.000899197
       }
     }
   },

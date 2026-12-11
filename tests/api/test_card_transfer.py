@@ -109,6 +109,36 @@ def test_blocks_the_answer_leaves_out_stay_as_sent(
     assert body["blocks"][0]["label"] == "Age"
 
 
+def test_a_heading_of_the_card_is_carried_over_by_its_label(
+    writer: TestClient, provider: FakeProvider
+) -> None:
+    """Card headings like "APPEARANCE" have a label and no text (found with a real card)."""
+    part = {
+        "part": "eigenschaften",
+        "blocks": [{"label": "APPEARANCE", "text": ""}, {"label": "Age", "text": "31"}],
+    }
+    estimate = writer.post(f"{TRANSFER}/estimate", json={"parts": [part], "translate": True})
+    assert estimate.status_code == 200, estimate.text
+    provider.chunks = (
+        "```karte\n=== Block 1 ===\nBeschriftung: AUSSEHEN\n"
+        "=== Block 2 ===\nBeschriftung: Alter\n31\n```",
+    )
+    body = writer.post(TRANSFER, json={"part": part, "translate": True}).json()
+    assert body["missing"] == 0
+    assert [(block["label"], block["text"]) for block in body["blocks"]] == [
+        ("AUSSEHEN", ""),
+        ("Alter", "31"),
+    ]
+    sent = provider.requests[-1].messages[1].content
+    assert "=== Block 1 ===\nBeschriftung: APPEARANCE\n\n=== Block 2 ===" in sent
+    provider.chunks = (
+        "```karte\n=== Block 1 ===\n\n=== Block 2 ===\nBeschriftung: Alter\n31\n```",
+    )
+    kept = writer.post(TRANSFER, json={"part": part, "translate": True}).json()
+    assert kept["missing"] == 1
+    assert kept["blocks"][0] == {"label": "APPEARANCE", "text": "", "dropped": False}
+
+
 @pytest.mark.parametrize(
     "body",
     [
@@ -118,6 +148,7 @@ def test_blocks_the_answer_leaves_out_stay_as_sent(
         {"part": {"part": "szene", "blocks": []}, "translate": True},
         {"part": {"part": "szene", "blocks": [{"text": "x" * 24_001}]}, "translate": True},
         {"part": PART, "translate": True, "removed": ["x"] * 101},
+        {"part": {"part": "szene", "blocks": [{"label": " ", "text": " "}]}, "translate": True},
     ],
 )
 def test_bad_orders_are_refused(

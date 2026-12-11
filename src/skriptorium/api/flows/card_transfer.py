@@ -157,7 +157,13 @@ async def transfer_part(
     missing = 0
     for number, sent in enumerate(part.blocks, start=1):
         answered = found.get(number)
-        if answered is None or not (answered.text or answered.dropped):
+        # A heading of the card (label, no text) is answered by its label alone.
+        heading = not sent.text.strip()
+        if (
+            answered is None
+            or (heading and not (answered.label or answered.dropped))
+            or (not heading and not (answered.text or answered.dropped))
+        ):
             missing += 1
             blocks.append(TransferredBlock(sent.label, sent.text, dropped=False))
             continue

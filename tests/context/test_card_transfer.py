@@ -51,7 +51,7 @@ def test_removing_lists_the_discarded_traits_and_keeps_the_language() -> None:
     ("blocks", "translate", "removed", "message"),
     [
         ((), True, (), "keine Blöcke"),
-        ((CardBlock("A", " "),), True, (), "leer"),
+        ((CardBlock(" ", " "),), True, (), "leer"),
         (BLOCKS, False, (" ",), "keine Anfrage"),
     ],
 )

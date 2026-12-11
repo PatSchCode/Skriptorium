@@ -76,13 +76,15 @@ def build_card_transfer(
     ``removed`` are the discarded traits (label and text); without them nothing is removed.
 
     Raises:
-        InvalidInput: Budget outside 1-30,000, no blocks, an empty block, or nothing to do.
+        InvalidInput: Budget outside 1-30,000, no blocks, a block without label and text, or
+            nothing to do.
         ContextTooLarge: The part does not fit the budget.
     """
     check_budget(budget)
     if not blocks:
         raise InvalidInput("Der Teil hat keine Blöcke")
-    if any(not block.text.strip() for block in blocks):
+    # A heading of the card has a label and no text; a block with neither is empty.
+    if any(not block.text.strip() and not block.label.strip() for block in blocks):
         raise InvalidInput("Ein Block ist leer")
     hints = [" ".join(text.split())[:REMOVED_HINT_CHARS] for text in removed if text.strip()]
     if not translate and not hints:
@@ -154,7 +156,8 @@ def _block(number: int, block: CardBlock) -> str:
     head = f"=== Block {number} ==="
     if label:
         head += f"\n{_LABEL} {label}"
-    return f"{head}\n{block.text.strip()}"
+    text = block.text.strip()
+    return f"{head}\n{text}" if text else head
 
 
 def _frame(figure: str, *, translate: bool, removed: Sequence[str]) -> str:
@@ -190,5 +193,6 @@ def _frame(figure: str, *, translate: bool, removed: Sequence[str]) -> str:
         "derselben Nummer:\n\n"
         "- eine Zeile `=== Block N ===`,\n"
         f"- hat der Block eine Beschriftung, darunter eine Zeile `{_LABEL} …`,\n"
-        "- darunter sein Text.\n"
+        "- darunter sein Text. Ein Block nur mit Beschriftung (eine Zwischenüberschrift der "
+        "Karte) bleibt ohne Text.\n"
     )

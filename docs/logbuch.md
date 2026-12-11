@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 02:50 – [GELÖST] 12.5: Zwischenüberschriften einer Karte brachen die Übertragung ab
+
+- **Befund:** Die erste echte Karte des Eigentümers nach dem Einspielen (englisch, 133 Eigenschaften, PNG) ließ sich nicht ins Deutsche übertragen: `POST …/transfer/estimate` und `…/transfer` antworteten 422. Ursache: Die Karte gliedert ihre Beschreibung mit Zwischenüberschriften („APPEARANCE“, „PERSONALITY“ …). Diese werden beschriftete Eigenschaften ohne Text; `BlockIn.text` verlangte aber mindestens ein Zeichen, und `build_card_transfer` wies leere Blöcke ab.
+- **Behebung:** Ein Block braucht Beschriftung *oder* Text (Prüfung im Modell und im Kontextbau). Ein Block nur mit Beschriftung geht als Kopf ohne Textzeile an die KI, der Rahmen sagt, dass er ohne Text bleibt. Beim Zurücklesen fehlt so ein Block nur, wenn weder Beschriftung noch „weg“ kommt. Tests: Überschrift wird über die Beschriftung übertragen, leere Antwort lässt sie stehen und zählt als fehlend; Block mit leerer Beschriftung und leerem Text → 422.
+- **Probe mit der Karte selbst** (grok-4.6, erste 40 Eigenschaften): 39 s, nichts fehlend, ca. 0,025 $; Überschriften als „ERSCHEINUNGSBILD“, „PERSÖNLICHKEIT“ usw. übertragen, ohne Text. Die ganze Karte ergibt 2 Teile.
+- **Lehre:** Die Mikayla-Karte hatte keine Zwischenüberschriften; eine zweite echte Karte deckte die Lücke auf – genau dafür steht die Probe an mehreren Karten in der DoD von 12.5.
+
 ### 2026-12-11 02:25 – [BEOBACHTUNG] Eingespielt `a3f8212` (12.3–12.6)
 
 - **Einspielen** auf Anweisung des Eigentümers („Ja, a3f8212 einspielen“), vom Mac nach Runbook Abschnitt 7: vorher `9d46c05`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; healthy ab 01:24:39 UTC. Von außen: `/api/health` und Startseite 200, `POST /api/import/image` ohne Anmeldung 401 (ohne Origin vorher 403).
