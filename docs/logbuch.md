@@ -29,6 +29,14 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 17:30 – [GELÖST] 12.3–12.6 abgeschlossen: Probe am Server
+
+- **Eigentümer:** Emma nach `cff6ff0` neu importiert, „wesentlich brauchbarer“. Probe am Server auf sein „Ja“ (16:26–16:28 UTC, über den Mac, im Container mit den Diensten der App, Stand `cff6ff0`).
+- **12.6:** Alle 16 Bilder der Mikayla-Karte von charhub geholt (Porträt, 12 Szenen, 3 Notizen; PNG, 45 KB bis 2,4 MB, bis 2048×1024), 18 Abrufe in ca. 4 s; `https://localhost/…` → eigenes_netz, `http://…` → nur_https.
+- **12.4:** Probe-Welt: Figur über Import, Weltregel mit zwei Abschnitten, Geschichte mit Szene als Kapitel 1 – zurückgelesen. Gast in derselben Welt vom Server richtig abgelehnt („Gast-Verbindungen führen in eine andere Welt“); mit zwei Probe-Welten Gast verknüpft und im Schreibkontext (ContextBuilder, ohne KI) als „Figur, Gast aus der Welt …“ aufgelöst, mit und ohne `@`. Probe-Welten archiviert und gelöscht, Weltenzahl 6 vorher und nachher.
+- **12.5:** drei echte Karten. Ausweichmodell bei echter Ablehnung nicht erzwingbar – nur durch Tests belegt; mit dem Eigentümer so abgestimmt.
+- **Beobachtung:** Der Text einer importierten Figur beginnt mit einer Zeile aus einem Null-Breite-Leerzeichen (`_entry_markdown`, damit der Import den Eintrag nicht als Gruppe liest); unsichtbar, ca. 1 Token in Anfragen. Absicht, keine Änderung.
+
 ### 2026-12-11 03:32 – [BEOBACHTUNG] Eingespielt `cff6ff0` (Behebungen 12.3/12.5)
 
 - **Einspielen** auf Anweisung des Eigentümers („Einspielen“, Stand `cff6ff0` = PR #268), vom Mac nach Runbook Abschnitt 7: vorher `a3f8212`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; neu gestartet 02:30 UTC, healthy, REVISION `cff6ff0`. Von außen: `/api/health` und Startseite 200, `…/import/sillytavern/transfer` ohne Anmeldung 403. Daten nicht angefasst.
