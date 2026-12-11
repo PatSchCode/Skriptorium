@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 03:32 – [BEOBACHTUNG] Eingespielt `cff6ff0` (Behebungen 12.3/12.5)
+
+- **Einspielen** auf Anweisung des Eigentümers („Einspielen“, Stand `cff6ff0` = PR #268), vom Mac nach Runbook Abschnitt 7: vorher `a3f8212`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; neu gestartet 02:30 UTC, healthy, REVISION `cff6ff0`. Von außen: `/api/health` und Startseite 200, `…/import/sillytavern/transfer` ohne Anmeldung 403. Daten nicht angefasst.
+- **Offen:** Neuer Import der Karte „Emma“ durch den Eigentümer; Probe an einer dritten Karte und einer echten Ablehnung (12.5).
+
 ### 2026-12-11 03:05 – [GELÖST] 12.3/12.5: „du“ für {{user}} und Eigenschaften in eckigen Klammern
 
 - **Befund:** Abgleich der Karte „Emma“ (vom Eigentümer hochgeladen) mit dem gespeicherten Eintrag am Server (nur lesend): vollständig übernommen und übertragen, aber (1) das Wort „du“ für `{{user}}` wurde nach der Übertragung stur eingesetzt („in dus Haus“, „wenn du immer noch nicht nachgibt“), weil der Rahmen die KI den Platzhalter stehen lassen hieß; (2) die Form `[Appearance= "brown hair", …]` wurde nicht als Beschriftung erkannt, die vier Zeilen wurden ein Block. Begrüßung nicht übernommen (nicht angekreuzt), Tags und Notiz wie vorgesehen weg.
