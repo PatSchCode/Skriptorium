@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-11 02:25 – [BEOBACHTUNG] Eingespielt `a3f8212` (12.3–12.6)
+
+- **Einspielen** auf Anweisung des Eigentümers („Ja, a3f8212 einspielen“), vom Mac nach Runbook Abschnitt 7: vorher `9d46c05`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; healthy ab 01:24:39 UTC. Von außen: `/api/health` und Startseite 200, `POST /api/import/image` ohne Anmeldung 401 (ohne Origin vorher 403).
+- **Probe Bildabruf im Container** (nur lesend, ohne Anmeldung): öffentliches PNG (python.org-Logo) geholt, 15.770 Bytes; `https://localhost/…` → `eigenes_netz`; `http://…` → `nur_https`. Der Container darf ausgehend Bilder laden, die Sperren greifen.
+- **Offen:** Probe des Eigentümers mit einer echten Karte (12.3–12.6); danach Schritte abschließen.
+
 ### 2026-12-11 02:30 – [GELÖST] 12.6 Bilder der Karte von Adressen gebaut
 
 - **Was:** Abruf nach ADR-139 (`api/remote_images.py`, Endpunkt `POST /api/import/image`, keine neue Abhängigkeit) und Abschnitt „Bilder“ auf der Seite der Figurenkarte. Eigentümer: Einspielen erst nach 12.6 („wir warten mit 12.6“, auf Rückfrage bestätigt).
