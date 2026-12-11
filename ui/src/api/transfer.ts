@@ -126,6 +126,12 @@ export interface ImportPreview {
   not_taken_over: string[];
 }
 
+/** A picture of a card fetched by the server, base64-encoded (step 12.6, ADR-139). */
+export interface RemoteImage {
+  content: string;
+  media_type: string;
+}
+
 export interface ImportResult {
   created: string[];
   overwritten: string[];
@@ -163,6 +169,12 @@ export const transferApi = {
       ...order,
       part,
     }) as Promise<CardTransferAnswer>,
+  /**
+   * Fetches one picture a card names by address; the server checks address, target and
+   * picture (ADR-139). A refusal comes back as an error with a plain German sentence.
+   */
+  fetchCardImage: (url: string) =>
+    request("POST", "/api/import/image", { url }) as Promise<RemoteImage>,
   previewImport: (world: string, markdown: string) =>
     request("POST", `${worldPath(world)}/import/preview`, {
       markdown,

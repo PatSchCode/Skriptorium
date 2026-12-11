@@ -27,6 +27,7 @@ from skriptorium.ai_gateway import (
 from skriptorium.api import create_app
 from skriptorium.api.access import PasswordHasher, PwnedUnavailable
 from skriptorium.api.context import Services
+from skriptorium.api.remote_images import Refused, RemoteImages
 from skriptorium.api.settings import Settings
 from tests.image_samples import png
 
@@ -277,6 +278,25 @@ def images() -> FakeImages:
     return FakeImages(image=png(1024, 1536))
 
 
+class _OneChunk(httpx2.AsyncByteStream):
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        yield self.data
+
+
+def _picture_server(_: httpx2.Request) -> httpx2.Response:
+    return httpx2.Response(200, stream=_OneChunk(png(2, 3)))
+
+
+async def _fake_lookup(host: str) -> Sequence[str]:
+    """Only ``bilder.example`` exists, at a public address; no real name lookup in tests."""
+    if host != "bilder.example":
+        raise Refused("unbekannt")
+    return ["93.184.215.14"]
+
+
 @pytest.fixture
 def client(
     data_dir: Path,
@@ -295,6 +315,9 @@ def client(
         catalog=catalog,
         image_provider_factory=lambda _: images,
         image_catalog=ImageCatalog(transport=httpx2.MockTransport(fake_image_server)),
+        remote_images=RemoteImages(
+            clock, _fake_lookup, lambda: httpx2.MockTransport(_picture_server)
+        ),
     )
     with TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}) as test_client:
         yield test_client

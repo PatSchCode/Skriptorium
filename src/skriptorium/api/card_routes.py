@@ -1,10 +1,12 @@
-"""Endpoints for carrying a character card over by AI (roadmap step 12.5, ADR-138).
+"""Endpoints for carrying a character card over by AI (roadmap step 12.5, ADR-138) and for
+fetching the pictures a card names as addresses (step 12.6, ADR-139).
 
 The interface leads the run: it asks for the estimate, then sends one part of the card after the
 other and, if a part is refused, that part once to the fallback model. The routes stay thin
 (ADR-020); nothing here stores anything, the result goes into the import preview.
 """
 
+import base64
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -25,10 +27,13 @@ from skriptorium.api.flows.card_transfer import (
     estimate,
     transfer_part,
 )
+from skriptorium.api.remote_images import MAX_ADDRESS, Refused
 from skriptorium.context import CardBlock, CardPart
 from skriptorium.storage import InvalidInput
+from skriptorium.storage.images import IMAGE_SUFFIXES, MEDIA_TYPES
 
 router = APIRouter(prefix="/api/worlds", dependencies=[Depends(current_session)])
+remote = APIRouter(prefix="/api/import", dependencies=[Depends(current_session)])
 
 _Model = Annotated[str, Field(min_length=1, max_length=200)]
 _Removed = Annotated[
@@ -131,3 +136,38 @@ def _preset(found: Services) -> str:
     """The model of the task ``kartenuebertragung``; without one that of the world builder."""
     weltenbau = found.favorites.preset("weltenbau", found.catalog, DEFAULT_MODEL)
     return found.favorites.preset("kartenuebertragung", found.catalog, weltenbau)
+
+
+class RemoteImageIn(BaseModel):
+    """The address of one picture named in a card."""
+
+    # A little room above the limit, so that a too long address gets the plain sentence.
+    url: Annotated[str, Field(min_length=1, max_length=MAX_ADDRESS * 2)]
+
+
+class RemoteImageOut(BaseModel):
+    """The checked picture, base64-encoded, with the type read from its bytes."""
+
+    content: str
+    media_type: str
+
+
+@remote.post("/image")
+async def fetch_remote_image(body: RemoteImageIn, found: ServicesDep) -> RemoteImageOut:
+    """Fetch one picture by address following ADR-139; nothing is stored.
+
+    A refusal answers 422 with the plain sentence of rule 10, the limit per minute 429.
+    """
+    try:
+        image = await found.remote_images.fetch(body.url)
+    except Refused as refused:
+        code = (
+            status.HTTP_429_TOO_MANY_REQUESTS
+            if refused.reason == "zu_viele_abrufe"
+            else status.HTTP_422_UNPROCESSABLE_CONTENT
+        )
+        raise HTTPException(code, refused.message) from None
+    return RemoteImageOut(
+        content=base64.b64encode(image.data).decode("ascii"),
+        media_type=MEDIA_TYPES[IMAGE_SUFFIXES[image.kind]],
+    )

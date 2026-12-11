@@ -1292,6 +1292,84 @@ test("a PNG character card becomes a guest figure with its portrait (12.3)", asy
   expect(ilka?.body).toContain("du: Wohin?");
 });
 
+test("pictures of a card are fetched by the server, refused ones with a reason (12.6)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Torland");
+  await area(page, "Import").click();
+  // One address the real server cannot reach in a test; it is answered here with a picture.
+  // The other two go to the server and are refused by its rules (ADR-139).
+  const picture = solidPng(30, 40, [40, 120, 90]);
+  await page.route("**/api/import/image", async (route) => {
+    const body = route.request().postDataJSON() as { url: string };
+    if (body.url === "https://bilder.example/szene.png") {
+      await route.fulfill({
+        json: { content: picture.toString("base64"), media_type: "image/png" },
+      });
+    } else {
+      await route.continue();
+    }
+  });
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "Wenna.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Wenna",
+          description: "Age: 40\nAppearance: Narbe am Kinn.",
+          personality: "",
+          scenario: "",
+          first_mes:
+            "*Wenna wartet am Tor.* ![](https://bilder.example/szene.png)",
+          mes_example: "",
+          alternate_greetings: [],
+          creator_notes:
+            "![](https://127.0.0.1/intern.png) ![](https://localhost/auch.png)",
+          creator: "",
+          tags: [],
+        },
+      }),
+    ),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Wenna" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: /^Vorschau laden \(3 Bilder von / })
+    .click();
+  await expect(
+    page.getByText(
+      "2 Bilder wurden nicht geholt, der Grund steht jeweils dabei.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Zeigt auf eine Adresse im eigenen Netz, aus Sicherheitsgründen gesperrt.",
+    ),
+  ).toHaveCount(2);
+  await page.getByRole("checkbox", { name: "Szene 1", exact: true }).check();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(page.getByText(/1 Bild der Karte ist dabei\./)).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren");
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests?.id ?? ""}/entries`)
+  ).json()) as { name: string; images: string[] }[];
+  expect(entries.find((entry) => entry.name === "Wenna")?.images).toHaveLength(
+    1,
+  );
+});
+
 test("a card's lorebook becomes a rule and its greeting a story with the guest (12.4)", async ({
   page,
 }) => {

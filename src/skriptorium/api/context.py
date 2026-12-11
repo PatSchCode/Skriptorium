@@ -22,6 +22,7 @@ from skriptorium.api.access import (
 )
 from skriptorium.api.favorites import Favorites
 from skriptorium.api.image_recipes import ImageRecipes
+from skriptorium.api.remote_images import RemoteImages
 from skriptorium.api.usage import UsageLog
 from skriptorium.canon import CanonService
 from skriptorium.context import ContextBuilder
@@ -53,6 +54,8 @@ class Services:
     images: ImageProvider | None
     # The owner's image recipes (step 11.6, ADR-126).
     image_recipes: ImageRecipes
+    # Pictures fetched from addresses in character cards (step 12.6, ADR-139).
+    remote_images: RemoteImages
 
 
 def services(request: Request) -> Services:

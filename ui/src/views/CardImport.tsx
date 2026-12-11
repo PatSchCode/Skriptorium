@@ -27,6 +27,12 @@ import {
   type TransferredCard,
 } from "./cardTransfer";
 import { LanguageChoice, RemovalChoice } from "./CardTransfer";
+import {
+  addPictures,
+  cardPictures,
+  loadPictures,
+  PictureChoice,
+} from "./CardPictures";
 import { ErrorText } from "./Common";
 import { ImportReview } from "./ImportReview";
 import { useModelChoice } from "./useModelChoice";
@@ -94,6 +100,8 @@ export function CardImport({
   const [withLore, setWithLore] = useState(true);
   const [withDialogs, setWithDialogs] = useState(true);
   const [withPortrait, setWithPortrait] = useState(portrait !== null);
+  const [pictures, setPictures] = useState(() => cardPictures(card));
+  const [loadingPictures, setLoadingPictures] = useState(false);
   const [extras, setExtras] = useState(() => initialExtras(card, world));
   // Preselected for an English card (mockup 11.32); a German one stays as it is.
   const [translate, setTranslate] = useState(() => looksEnglish(card));
@@ -302,6 +310,10 @@ export function CardImport({
       } catch (reason: unknown) {
         picture = ` Das Porträt fehlt: ${describeError(reason)}`;
       }
+    }
+    if (taken !== undefined) {
+      const more = await addPictures(pictures, destination, taken);
+      picture += more === "" ? "" : ` ${more}`;
     }
     // A figure that was kept as it is still gets the stories and the rule.
     const figure = taken ?? result.skipped[0];
@@ -615,15 +627,30 @@ export function CardImport({
         </section>
       )}
 
+      {pictures.length > 0 && (
+        <PictureChoice
+          pictures={pictures}
+          loading={loadingPictures}
+          onLoad={() => {
+            setLoadingPictures(true);
+            void loadPictures(pictures, portrait !== null, (at, change) => {
+              setPictures((current) =>
+                current.map((each, index) =>
+                  index === at ? { ...each, ...change } : each,
+                ),
+              );
+            }).finally(() => {
+              setLoadingPictures(false);
+            });
+          }}
+          onChange={setPictures}
+        />
+      )}
+
       <section className="card">
-        <h2>Noch nicht in diesem Schritt</h2>
+        <h2>Wird nicht übernommen</h2>
         <ul className="note">
-          {card.images.length > 0 && (
-            <li>
-              Bilder, die die Karte nur als Adresse enthält (
-              {card.images.length}), werden noch nicht geholt.
-            </li>
-          )}
+          {pictures.length > 0 && <li>Bilder, die du nicht ankreuzt</li>}
           <li>
             Notizen des Erstellers und Schlagwörter werden nicht übernommen.
           </li>
