@@ -29,10 +29,117 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-12 01:05 – [GELÖST] 11.28 abgeschlossen: Abnahme des Eigentümers
+
+- **Eigentümer (2026-12-12):** „Denken pro Modell einstellen … passt.“ Damit ist 11.28 mit Nachbesserung (#258 `b0e51fd`, #260 `9426f55`, beide eingespielt) erledigt.
+- **Offen geblieben:** nichts für 11.28. Die Widersprüche (11.30) hat der Eigentümer noch nicht geprobt – eigener Schritt.
+
+### 2026-12-11 17:30 – [GELÖST] 12.3–12.6 abgeschlossen: Probe am Server
+
+- **Eigentümer:** Emma nach `cff6ff0` neu importiert, „wesentlich brauchbarer“. Probe am Server auf sein „Ja“ (16:26–16:28 UTC, über den Mac, im Container mit den Diensten der App, Stand `cff6ff0`).
+- **12.6:** Alle 16 Bilder der Mikayla-Karte von charhub geholt (Porträt, 12 Szenen, 3 Notizen; PNG, 45 KB bis 2,4 MB, bis 2048×1024), 18 Abrufe in ca. 4 s; `https://localhost/…` → eigenes_netz, `http://…` → nur_https.
+- **12.4:** Probe-Welt: Figur über Import, Weltregel mit zwei Abschnitten, Geschichte mit Szene als Kapitel 1 – zurückgelesen. Gast in derselben Welt vom Server richtig abgelehnt („Gast-Verbindungen führen in eine andere Welt“); mit zwei Probe-Welten Gast verknüpft und im Schreibkontext (ContextBuilder, ohne KI) als „Figur, Gast aus der Welt …“ aufgelöst, mit und ohne `@`. Probe-Welten archiviert und gelöscht, Weltenzahl 6 vorher und nachher.
+- **12.5:** drei echte Karten. Ausweichmodell bei echter Ablehnung nicht erzwingbar – nur durch Tests belegt; mit dem Eigentümer so abgestimmt.
+- **Beobachtung:** Der Text einer importierten Figur beginnt mit einer Zeile aus einem Null-Breite-Leerzeichen (`_entry_markdown`, damit der Import den Eintrag nicht als Gruppe liest); unsichtbar, ca. 1 Token in Anfragen. Absicht, keine Änderung.
+
+### 2026-12-11 03:32 – [BEOBACHTUNG] Eingespielt `cff6ff0` (Behebungen 12.3/12.5)
+
+- **Einspielen** auf Anweisung des Eigentümers („Einspielen“, Stand `cff6ff0` = PR #268), vom Mac nach Runbook Abschnitt 7: vorher `a3f8212`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; neu gestartet 02:30 UTC, healthy, REVISION `cff6ff0`. Von außen: `/api/health` und Startseite 200, `…/import/sillytavern/transfer` ohne Anmeldung 403. Daten nicht angefasst.
+- **Offen:** Neuer Import der Karte „Emma“ durch den Eigentümer; Probe an einer dritten Karte und einer echten Ablehnung (12.5).
+
+### 2026-12-11 03:05 – [GELÖST] 12.3/12.5: „du“ für {{user}} und Eigenschaften in eckigen Klammern
+
+- **Befund:** Abgleich der Karte „Emma“ (vom Eigentümer hochgeladen) mit dem gespeicherten Eintrag am Server (nur lesend): vollständig übernommen und übertragen, aber (1) das Wort „du“ für `{{user}}` wurde nach der Übertragung stur eingesetzt („in dus Haus“, „wenn du immer noch nicht nachgibt“), weil der Rahmen die KI den Platzhalter stehen lassen hieß; (2) die Form `[Appearance= "brown hair", …]` wurde nicht als Beschriftung erkannt, die vier Zeilen wurden ein Block. Begrüßung nicht übernommen (nicht angekreuzt), Tags und Notiz wie vorgesehen weg.
+- **Behebung (auf Anweisung des Eigentümers):** Beim Übertragen bekommt die KI das gewählte Wort und setzt es grammatisch passend ein (gebeugt, Verben in der passenden Person); ohne Übertragung bleibt das Einsetzen beim Bauen, dann wird `{{user}}'s` zu „dein“ bzw. Wort + „s“ (Server und Oberfläche gleich). `[Bezeichnung= …]` und `[Bezeichnung: …]` sind je eine beschriftete Eigenschaft, Werte in Anführungszeichen werden eine schlichte Liste. Neues optionales Feld `user_word` an `…/transfer` und `…/transfer/estimate` (additiv).
+- **Probe mit der Karte selbst** (grok-4.6, 15 Eigenschaften): 13 s, nichts fehlend, ca. 0,009 $; „in dein Haus“, „dass du gesagt hast, es gehöre dir“, „deine Grenzen“, „wenn du immer noch nicht nachgibst“; Persönlichkeit, Aussehen, Kleidung, Eigenschaften als eigene Zeilen in den Abschnitten Wesen bzw. Aussehen.
+- Der gespeicherte Eintrag „Emma“ bleibt unverändert; neu importieren oder von Hand korrigieren.
+
+### 2026-12-11 02:50 – [GELÖST] 12.5: Zwischenüberschriften einer Karte brachen die Übertragung ab
+
+- **Befund:** Die erste echte Karte des Eigentümers nach dem Einspielen (englisch, 133 Eigenschaften, PNG) ließ sich nicht ins Deutsche übertragen: `POST …/transfer/estimate` und `…/transfer` antworteten 422. Ursache: Die Karte gliedert ihre Beschreibung mit Zwischenüberschriften („APPEARANCE“, „PERSONALITY“ …). Diese werden beschriftete Eigenschaften ohne Text; `BlockIn.text` verlangte aber mindestens ein Zeichen, und `build_card_transfer` wies leere Blöcke ab.
+- **Behebung:** Ein Block braucht Beschriftung *oder* Text (Prüfung im Modell und im Kontextbau). Ein Block nur mit Beschriftung geht als Kopf ohne Textzeile an die KI, der Rahmen sagt, dass er ohne Text bleibt. Beim Zurücklesen fehlt so ein Block nur, wenn weder Beschriftung noch „weg“ kommt. Tests: Überschrift wird über die Beschriftung übertragen, leere Antwort lässt sie stehen und zählt als fehlend; Block mit leerer Beschriftung und leerem Text → 422.
+- **Probe mit der Karte selbst** (grok-4.6, erste 40 Eigenschaften): 39 s, nichts fehlend, ca. 0,025 $; Überschriften als „ERSCHEINUNGSBILD“, „PERSÖNLICHKEIT“ usw. übertragen, ohne Text. Die ganze Karte ergibt 2 Teile.
+- **Lehre:** Die Mikayla-Karte hatte keine Zwischenüberschriften; eine zweite echte Karte deckte die Lücke auf – genau dafür steht die Probe an mehreren Karten in der DoD von 12.5.
+
+### 2026-12-11 02:25 – [BEOBACHTUNG] Eingespielt `a3f8212` (12.3–12.6)
+
+- **Einspielen** auf Anweisung des Eigentümers („Ja, a3f8212 einspielen“), vom Mac nach Runbook Abschnitt 7: vorher `9d46c05`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit; healthy ab 01:24:39 UTC. Von außen: `/api/health` und Startseite 200, `POST /api/import/image` ohne Anmeldung 401 (ohne Origin vorher 403).
+- **Probe Bildabruf im Container** (nur lesend, ohne Anmeldung): öffentliches PNG (python.org-Logo) geholt, 15.770 Bytes; `https://localhost/…` → `eigenes_netz`; `http://…` → `nur_https`. Der Container darf ausgehend Bilder laden, die Sperren greifen.
+- **Offen:** Probe des Eigentümers mit einer echten Karte (12.3–12.6); danach Schritte abschließen.
+
+### 2026-12-11 02:30 – [GELÖST] 12.6 Bilder der Karte von Adressen gebaut
+
+- **Was:** Abruf nach ADR-139 (`api/remote_images.py`, Endpunkt `POST /api/import/image`, keine neue Abhängigkeit) und Abschnitt „Bilder“ auf der Seite der Figurenkarte. Eigentümer: Einspielen erst nach 12.6 („wir warten mit 12.6“, auf Rückfrage bestätigt).
+- **Offene Frage aus ADR-139 geklärt (Konfidenz „mittel“):** `httpx2` verbindet zu einer festgehaltenen Adresse und prüft das Zertifikat gegen den Namen über die Anfrage-Erweiterung `sni_hostname` und einen eigenen `Host` – ohne Umweg. Probe mit eigenem TLS-Server auf 127.0.0.1 und selbst ausgestelltem Zertifikat für `bilder.test`: Name passend → 200, SNI kam als `bilder.test` an; anderer Name → `CERTIFICATE_VERIFY_FAILED … Hostname mismatch`.
+- **Lesart „nur auf Klick, je Bild“:** Ein Klick auf „Vorschau laden“ (wie im Mockup) löst für jedes Bild einen eigenen Abruf aus, jeder einzeln geprüft und gemeldet; ohne Klick geht nichts hinaus.
+- **Reibung:** Die `MockTransport` von `httpx2` liest den Inhalt vorab, `aiter_raw` meldet dann `StreamConsumed`; Tests nutzen eine eigene Transportklasse, die den Inhalt ungelesen lässt. Die E2E-Tests liefen gegen einen alten Bau der Oberfläche, bis `vite build` neu lief; zwei Tests legten beide eine Welt „Westmark“ an.
+- **Getrennte Prüfung des Codes:** eigene Instanz (anderes Modell, nur Diff, ADR, Bedrohungsmodell): „freigabefähig nach Änderungen“, 2 mittlere und 6 niedrige Befunde, alle behoben (IPv6 nur aus `2000::/3` plus weitere Bereiche mit eingebetteter IPv4; Transport ohne `SSL_CERT_FILE`; Frist auch über das Warten auf einen freien Platz; IPv4 zuerst und nächste Adresse bei Unerreichbarkeit; unerwartete Ausnahmen → „fehler“; Oberfläche hält nach 429 an) und in ADR-139 nachgezogen.
+- **Prüfungen:** pytest 1.614 grün, Abdeckung 99 % (Abrufmodul 100 %); vitest 760+ grün mit Schwellen; tsc, eslint, prettier sauber; E2E 22 grün, darunter neu 12.6 mit zwei echten Ablehnungen durch den Server (127.0.0.1, localhost). Bildschirmfotos `charakter-import/seite-12.6-1280.png` und `-390.png` im Projektordner.
+
+### 2026-12-11 01:30 – [ADR-ANGELEGT] ADR-139 Bilder von fremden Adressen (12.2)
+
+- **Entscheidung:** Eigentümer wählte „Jede öffentliche https-Adresse“, nachdem er fragte, ob das mit erhöhtem Schutz geht; vorgelegt waren drei Schutzstufen, umgesetzt wird Stufe 1 (Prüfregeln im Server) plus Neukodieren im Browser über das vorhandene `shrinkImage`. Ausschlaggebend: wechselnde Kartenquellen (chub.ai → `avatars.charhub.io`, character-tavern.com → `ct-cards.storage.character-tavern.com`, charactercard.com, dazu Bildhoster der Ersteller), eine Hostliste müsste ständig nachgetragen werden. Zusatzwunsch: jeder abgelehnte Abruf mit verständlichem Grund, Rest läuft weiter.
+- **Getrennte Prüfung:** eigene Instanz mit anderem Modell, nur ADR, Bedrohungsmodell und Code-Stellen: „freigabefähig nach Änderungen“, 6 mittlere und 3 niedrige Befunde, alle in ADR-139 und den Nachtrag eingearbeitet (u. a. kein Proxy aus der Umgebung, IPv6 mit eingebetteter IPv4, harte Gesamtfrist, Gleichzeitigkeit).
+- **Beobachtung:** Bild-Grenzen sind 12 MB und 4.096 Pixel (`storage/images.py`), nicht 5 MB wie im älteren Text des Bedrohungsmodells zu ADR-072 – dort beim nächsten Nachziehen prüfen.
+
+### 2026-12-11 00:10 – [GELÖST] 12.5 KI-Übertragung und abhängige Stellen gebaut (Teil 3)
+
+- **Auftrag:** Eigentümer wählte auf der Entscheidungskarte „Eigene Aufgabe mit Ausweichmodell“ (ADR-138).
+- **Stand:** `context/card_transfer.py` baut je Kartenteil (Eigenschaften, Lorebook, Beispieldialoge, je Szene) eine Anfrage mit nummerierten Blöcken: übertragen ins Deutsche und/oder Stellen der verworfenen Eigenschaften entfernen; Antwort im Block ```` ```karte ````, `ENTFÄLLT` für Leeres. `api/flows/card_transfer.py` und `api/card_routes.py`: `POST …/import/sillytavern/transfer` und `…/transfer/estimate` (additiv), Verbrauch als `kartenuebertragung`, Modell der Aufgabe, sonst Weltenbau. Oberfläche: Abschnitt „Sprache“ (bei englischer Karte „Ins Deutsche übertragen“ vorgewählt, sonst „Englisch lassen“) mit Modell, Ausweichmodell und Kostenschätzung; nach dem Abwählen einer Eigenschaft die Wahl „Stellen mit entfernen“ / „Stellen lassen“. Der Lauf startet mit „Weiter zur Vorschau“, ein Teil nach dem anderen; ein abgelehnter Teil geht einmal an das Ausweichmodell, sonst bleibt er wie in der Karte und wird genannt. Bezahlte Antworten werden auf der Seite behalten, ein zweiter Klick fragt nur Geändertes. `FallbackSelect` aus `ChatImport.tsx` in eine eigene Datei gezogen.
+- **Abweichung vom Mockup:** Das Mockup zeigte nach dem Abwählen schon vorab, wo das Merkmal sonst vorkommt. Das bräuchte eine eigene Suchanfrage; stattdessen nennt die Seite nach dem Lauf, was entfallen ist und welche Szenen abgewählt wurden.
+- **Probe:** Mikayla-Karte mit grok-4.6, Lauf über die echte Seite: 3 Teile in 49 s, Schätzung 0,026–0,040 $. Nummerierung in allen Teilen gehalten, Maße metrisch („1,57 m“), Eigennamen geblieben, Beschriftungen übertragen; nach Abwahl von „futa“ entfielen alle vier Lorebook-Einträge, einer von vier Dialogen und „Fantasies“. Ein Probelauf direkt am Ablauf mit vier Teilen kostete 0,037 $.
+- **Prüfläufe:** pytest 1522 grün, Abdeckung 99 %; vitest 752 grün (7 neue), drei e2e-Tests zu Karten grün (einer neu); ruff, mypy, tsc, eslint, prettier grün. Bildschirmfotos 1280/390 vor und nach dem Lauf.
+- **Reibungen:** (1) Erste Teilgrenze 80.000 Zeichen hätte die Ausgabe (höchstens ca. 16.000 Token) gesprengt – jetzt 24.000 Zeichen je Teil, die Oberfläche teilt größere an Blockgrenzen. (2) `pytest --cov=<einzelnes Modul>` scheiterte in yaml beim Anmelden – nur mit der Gesamtabdeckung messen. (3) Route ohne KI-Anbieter muss 503 vor der Weltprüfung liefern (Test `test_without_provider`). (4) Settings-Test zählte elf Aufgaben, jetzt 13.
+
+### 2026-12-10 23:55 – [GELÖST] 12.4 Weltregel und Szenen als Geschichten gebaut (Teil 2)
+
+- **Auftrag:** Eigentümer nach Merge von #263: „nicht einspielen, weiter bauen“.
+- **Stand:** `ui/src/views/CardExtras.tsx`: Lorebook zusätzlich als Weltregel (nie vorgewählt; Welt wählbar, zusammengefasst mit Abschnitt je Lorebook-Eintrag oder einzeln, Kategorie Regel vorgeschlagen) und Einstiegsszenen je als neue Geschichte (Roman, Szene als Kapitel 1, Titel änderbar, Figur als Gast, wenn sie in einer anderen Welt liegt). Läuft nach dem Übernehmen der Figur über vorhandene Endpunkte (Eintrag anlegen, Geschichte anlegen, Kapitel speichern, Gast einbinden); ein Fehler hält die übrigen nicht auf. Kein neuer Endpunkt, kein ADR.
+- **Prüfläufe:** vitest 745 grün (6 neue), neuer e2e-Test (Regel in der Welt, Geschichte mit Gast-Verbindung und Kapiteltext mit ersetztem `{{user}}`); tsc, eslint, prettier grün. Bildschirmfotos mit der Mikayla-Karte bei 1280/390.
+- **Reibung:** `getByLabel("Titel der Szene 1")` traf auch Szene 10–12 – `exact: true` im Probeskript.
+
+### 2026-12-10 23:20 – [GELÖST] 12.3 Figurenkarte als Figur gebaut (Teil 1)
+
+- **Stand:** Server zerlegt die Karte (Eigenschaften nach Beschriftung mit Abschnittsvorschlag, Lorebook, Szenen, Dialoge, Bildadressen) und baut aus der Auswahl einen Figureneintrag (`POST …/import/sillytavern/figure`, additiv). Oberfläche `CardImport.tsx`: Gast-Figur in „Fremde Figuren“ (wird beim ersten Mal angelegt) oder Figur einer Welt, Eigenschaft je Zeile abwählbar und verschiebbar, Lorebook als „Hintergrund“, Dialoge als „Sprechproben“, Porträt aus der PNG-Karte über den vorhandenen Bild-Upload; „Stattdessen als Welt-Material“ behält den Weg von ADR-065.
+- **Prüfläufe:** pytest 1499 grün, Abdeckung 99 %; vitest 739 grün (8 neue), neuer e2e-Test mit erzeugter PNG-Karte (Porträt kommt an, abgewählte Eigenschaft fehlt); ruff, mypy, tsc, eslint, prettier grün. Bildschirmfotos der echten Seite mit der Mikayla-Karte bei 1280/390 im Projektordner `charakter-import/`.
+- **Reibungen:** (1) Kontrakt-Test: `CardScene.image` ist `null`, nicht leer – Typ in `transfer.ts` nachgezogen. (2) Routenzähler in `test_security.py` (+1). (3) mypy im Pre-Commit lehnte `a == b == c` über verschiedene Tupeltypen ab. (4) Ein Eintrag ohne Aliasse, der mit einer Unterüberschrift beginnt, bekommt das unsichtbare Schutzzeichen von ADR-065 vorangestellt – gewollt, sonst wäre er eine Gruppe. (5) Bildschirmfoto „fullPage“ erfasst den eigenen Scrollbereich der Seite nicht; hohes Fenster statt dessen.
+- **Offen für DoD:** Probe des Eigentümers mit der Mikayla-Karte nach dem Einspielen.
+
+### 2026-12-10 22:55 – [ADR-ANGELEGT] ADR-136 Pflichtfrage (Phase 12) und ADR-137 Figurenkarte als Figur (12.3)
+
+- **Bewertung:** getrennte Instanz (Unteragent Sonnet, nur lesend, ca. 19 Minuten) → `docs/research/bewertung-phase-11.md` mit Stellungnahme. Kein Architekturschaden; Empfehlung gezielt klein umbauen.
+- **Entscheidung des Eigentümers:** „Phase 12, Import in 4 Teilen“ (Karte). Phase 11 läuft mit 11.18, 11.28, 11.30 aus; 11.9–11.15 → 12.7–12.13; Import als 12.3–12.6; Abruf fremder Quellen vorab in 12.2.
+- **Reaktiv-Quote:** 7 / 10 (ADR-128 bis ADR-137), weiter über der Schwelle; Reflexion ist die Pflichtfrage selbst. ADR-137 ist nicht reaktiv, weil in der Neuplanung vorgesehen – offen benannt.
+- **Reibung:** Die Bewertung meldete eine „fremde, nicht eingecheckte Änderung an `docs/logbuch.md`“ – das war der eigene `[SESSIONSTART]`-Eintrag dieser Session, noch nicht committet.
+
+### 2026-12-10 22:30 – [SESSIONSTART] 11.32 Figurenkarten als Figur importieren
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext. Kontextgröße nicht abfragbar (Regel „Sessiongröße“ entfällt).
+- **Umgebung:** Cloud-Session (`Linux x86_64`, `CLAUDE_CODE_REMOTE=true`); `OPENROUTER_API_KEY` gesetzt, openrouter.ai 200; kein SSH-Client → kein Einspielen von hier.
+- **Auftrag:** Eigentümer: SillyTavern/Chub-Karte wird erkannt, aber nur als Welt-Material übernommen (ADR-065). Mockup `mockup-11.32.html` (Projektordner `charakter-import/`) in vier Runden abgestimmt (Gast-Figur als Standard, Lorebook in die Figur, Weltregel nur auf Wahl, Eigenschaften einzeln verwerfen samt abhängigen Stellen, Bilder der Karte auf Wahl laden) und mit „freigabe“ abgenommen.
+- **STOPP Phasen-Wucherung:** 11.32 und die nötige Reflexion zur Reaktiv-Quote (8 / 10) brächten Phase 11 auf 33 Schritte, über die Schwelle 32 (`CLAUDE.md` Abschnitt 8, Kriterium 9). Vor dem Bau: Neuplanung, Vision-Abgleich, Pflichtfrage mit getrennter Instanz.
+
+### 2026-12-10 19:20 – [GELÖST] 11.30 gebaut: Widersprüche einzeln entscheiden
+
+- **Gebaut:** Anfrage nennt je Widerspruch Thema, Satz im Eintrag und Aussage je Fassung; `api.flows.linking` liest sie als `conflicts` (Grundlage ergänzt, wenn die KI sie nicht nennt); Vorschau mit Auswahl je Widerspruch, markierten Stellen hinter dem Textfeld, Zähler und „Alle auf Vorschlag der KI zurück“.
+- **Reibung:** Eine Legende sitzt auf der oberen Rahmenlinie ihres `fieldset` – die Trennlinie zwischen zwei Widersprüchen lief durch die Überschrift; jetzt Linie unten am vorigen. Beim Zurücksetzen mehrerer Widersprüche ging eine Stelle verloren, weil ihr Anker (Text davor) die gerade ersetzte Stelle enthielt; jetzt werden die Anker der anderen Widersprüche nach jeder Änderung neu genommen.
+- **Probe gegen OpenRouter (ca. 0,02 $):** drei Fassungen „Der Leuchtturm“, grok-4.6 und Gemma 4 31B liefern die Form, alle Sätze wörtlich im Text; Gemma nannte die Grundlage nicht → Regel in ADR-135, Anfrage verlangt sie ausdrücklich. Danach grok-4.6 erneut: Grundlage genannt.
+- **Prüfungen:** pytest 1.484 grün; vitest 731 grün (Zweige 94,3 %, Grenze 94 %); ruff, mypy, eslint, tsc, prettier grün. Bildschirmfotos 1280/390 an der echten Seite (Server mit Probe-Welten, Antwort der KI vorgegeben).
+
 ### 2026-12-10 19:00 – [GELÖST] 11.28 Nachbesserung eingespielt (`9426f55`)
 
 - **Einspielen:** `9426f55` (#260, Modell und Denkaufwand am Schreibfeld, nur Oberfläche) auf „Ja, 9426f55 einspielen“ des Eigentümers, CI grün; vom Mac als Archiv genau dieses Commits (nicht der neuere `main` mit #259). Vorher am Server `b0e51fd`, altes Image als `skriptorium:vorher`, alter Code in `app.vorher`. Container healthy, `REVISION` = `9426f55`.
 - **Prüfungen von außen:** `/api/health` 200. `PUT /api/models/denken` ohne Anmeldung: ohne `Origin` 403, mit passender `Origin` 401. Das ausgelieferte JS enthält „Modell wählen“. Einstellungen des Eigentümers nicht angefasst.
+
+### 2026-12-10 18:55 – [ADR-ANGELEGT] ADR-135: Widersprüche einzeln entscheiden (11.30); Reflexion 11.31
+
+- **Anlass:** Eigentümer möchte bei angezeigten Widersprüchen selbst auswählen, was gilt. Mockup `mockup-11.30.html` (Projektordner `widersprueche/` und `kanon-abgleich/`) mit „ok freigabe“ abgenommen. Nummer 11.29 war schon vergeben (Reflexion), Mockup daher 11.30.
+- **Reaktiv-Quote:** 7 / 10 (ADR-126 bis ADR-135), über der Schwelle; Reflexion 11.31: kein Umbau.
+
+### 2026-12-10 18:40 – [SESSIONSTART] 11.30 Widersprüche beim Zusammenführen einzeln entscheiden
+
+- **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.
+- **Auftrag:** Eigentümer: bei Widersprüchen im Zusammenführen je Widerspruch auswählen, welches Ergebnis genutzt wird; zuerst Mockup (1280 und 390).
 
 ### 2026-12-10 17:20 – [GELÖST] V.62 Ablehnungstest an allen Kapiteln von „Phantom“
 

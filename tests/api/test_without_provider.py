@@ -49,6 +49,10 @@ def test_models_are_not_called_without_a_key(keyless: TestClient, path: str) -> 
     [
         ("chats/read", {"section": "Text", "number": 1, "total": 1}),
         ("chats/merge", {"name": "Kael", "versions": ["## Kael", "## Kael"]}),
+        (
+            "import/sillytavern/transfer",
+            {"part": {"part": "lorebook", "blocks": [{"text": "x"}]}, "translate": True},
+        ),
     ],
 )
 def test_chats_are_not_read_without_a_key(

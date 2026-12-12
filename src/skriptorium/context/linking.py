@@ -8,7 +8,9 @@ requests help to bring them in line:
   reason and a short note per version. Its answer is plain lines (``RATING_LINES``).
 - **Merging:** the versions become one complete entry in the import format of the world
   builder (ADR-064). Where they contradict each other the basis wins; the contradictions are
-  named after the block, not in it, so they are shown in the preview and never stored.
+  named after the block, not in it, so they are shown in the preview and never stored. Each
+  names the sentence the entry holds and what every version says, so the author can choose per
+  contradiction (step 11.30, ADR-135).
 
 Only the entries go along, each with the name of its world; neither world description nor
 rules, because the merged entry is meant for all of them. Nothing is stored here.
@@ -32,8 +34,11 @@ from skriptorium.context.parts import (
 )
 from skriptorium.context.worldbuilder import GROUPS, PROPOSAL_FENCE, section_rules
 
-# Heading of the contradictions after the proposal block.
+# Heading of the contradictions after the proposal block, and the lines of one contradiction
+# (step 11.30, ADR-135): its topic, the sentence the entry holds, and what each version says.
 CONTRADICTIONS: Final = "Widersprüche:"
+CONFLICT_TOPIC: Final = "- Thema:"
+CONFLICT_TAKEN: Final = "  Im Eintrag:"
 RATING_LINES: Final = ("Vorschlag:", "Begründung:", "Fassung")
 
 
@@ -166,7 +171,13 @@ def _merge_frame() -> str:
         f"{section_rules()}"
         "- Sachlich, im Präsens. Keine Tabellen, kein HTML.\n\n"
         f"Danach, nur wenn sich Fassungen widersprechen, eine Zeile `{CONTRADICTIONS}` und "
-        "darunter je Widerspruch eine Zeile mit `- `: worum es geht, was die Fassungen sagen "
-        "und was du übernommen hast. Gibt es keinen Widerspruch, endet die Antwort mit dem "
-        "Block.\n"
+        "darunter je Widerspruch diese Zeilen, damit der Autor ihn selbst entscheiden kann:\n\n"
+        f"{CONFLICT_TOPIC} <worum es geht, wenige Wörter>\n"
+        f"{CONFLICT_TAKEN} <der Satz, wörtlich und vollständig so, wie er im Eintrag steht>\n"
+        "  Fassung <Nummer>: <was diese Fassung dazu sagt, als ganzer Satz, der an derselben "
+        "Stelle im Eintrag stehen könnte>\n\n"
+        "- Je Fassung, die etwas dazu sagt, eine Zeile `Fassung <Nummer>:`, auch für die "
+        "Grundlage; Fassungen, die nichts dazu sagen, lässt du weg.\n"
+        f"- Hast du nichts übernommen, schreibst du hinter `{CONFLICT_TAKEN.strip()}` nichts.\n"
+        "Gibt es keinen Widerspruch, endet die Antwort mit dem Block.\n"
     )

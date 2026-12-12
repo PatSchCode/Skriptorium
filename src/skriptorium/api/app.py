@@ -29,6 +29,7 @@ from skriptorium.ai_gateway import (
 from skriptorium.api import (
     auth_routes,
     canon_routes,
+    card_routes,
     chat_routes,
     image_routes,
     link_routes,
@@ -49,6 +50,7 @@ from skriptorium.api.access.pwned import BreachedPasswordCheck
 from skriptorium.api.context import Services
 from skriptorium.api.favorites import Favorites
 from skriptorium.api.image_recipes import ImageRecipes
+from skriptorium.api.remote_images import RemoteImages
 from skriptorium.api.settings import Settings
 from skriptorium.api.usage import UsageLog
 from skriptorium.canon import CanonService
@@ -102,6 +104,7 @@ def create_app(
     catalog: ModelCatalog | None = None,
     image_provider_factory: ImageProviderFactory | None = None,
     image_catalog: ImageCatalog | None = None,
+    remote_images: RemoteImages | None = None,
 ) -> FastAPI:
     """Build the FastAPI application.
 
@@ -117,6 +120,8 @@ def create_app(
         image_provider_factory: Creates the image provider (step 7.12); OpenRouter with the key
             from the environment if missing, ``None`` without a key.
         image_catalog: Image models; OpenRouter's list if missing.
+        remote_images: Fetches pictures named in cards (ADR-139); tests pass a resolver and a
+            transport of their own.
     """
     _configure_logging()
     settings = settings or Settings.from_environment()
@@ -159,6 +164,7 @@ def create_app(
         image_catalog=image_catalog,
         images=images,
         image_recipes=ImageRecipes(store),
+        remote_images=remote_images or RemoteImages(now),
     )
 
     @app.get("/api/health")
@@ -172,6 +178,8 @@ def create_app(
     app.include_router(manuscript_routes.router)
     app.include_router(writing_routes.router)
     app.include_router(chat_routes.router)
+    app.include_router(card_routes.router)
+    app.include_router(card_routes.remote)
     app.include_router(link_routes.router)
     app.include_router(image_routes.router)
     app.include_router(recipe_routes.router)

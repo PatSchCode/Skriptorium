@@ -344,6 +344,7 @@ describe("aligning a group", () => {
       category: "figur",
       body: "Fährmann aus dem Nebel, wortkarg.",
       contradictions: ["Herkunft: Salzmark sagt Küste, Nebelland sagt Moor"],
+      conflicts: [],
       cost: COST,
     };
     const { calls } = routes({
@@ -369,6 +370,90 @@ describe("aligning a group", () => {
       within(preview).getByRole("button", { name: "Verwerfen" }),
     );
     expect(screen.queryByRole("region", { name: "Vorschau" })).toBeNull();
+  });
+
+  it("lets the author choose per contradiction before saving (step 11.30)", async () => {
+    const merged: LinkMerged = {
+      name: "Kael",
+      aliases: [],
+      category: "figur",
+      body: "Fährmann aus dem Nebel. Er kommt aus dem Moor. Er schweigt.",
+      contradictions: [],
+      conflicts: [
+        {
+          topic: "Herkunft",
+          taken: "Er kommt aus dem Moor.",
+          versions: [
+            { index: 0, text: "Er kommt von der Küste." },
+            { index: 1, text: "Er kommt aus dem Moor." },
+          ],
+        },
+      ],
+      cost: COST,
+    };
+    const { calls } = routes({
+      "POST /api/canon-links/a1b2c3d4/merge": ok(merged),
+      "PUT /api/canon-links/a1b2c3d4": ok(group({ differs: false })),
+    });
+    const user = userEvent.setup();
+    render(<LinkAlign groupId="a1b2c3d4" onBack={vi.fn()} />);
+    await rateNow(user);
+    await screen.findByText("Vorschlag der KI: Nebelland");
+    await user.click(
+      screen.getByRole("button", { name: "Vorschau erstellen" }),
+    );
+    const preview = await screen.findByRole("region", { name: "Vorschau" });
+    const choices = within(preview).getByRole("group", { name: /Herkunft/ });
+    expect(within(choices).getByText("Vorschlag der KI")).toBeTruthy();
+    expect(
+      within(choices).getByRole<HTMLInputElement>("radio", {
+        name: /Nebelland/,
+      }).checked,
+    ).toBe(true);
+    expect(
+      within(preview).getByText("1 Widerspruch · 0 von dir entschieden"),
+    ).toBeTruthy();
+
+    await user.click(
+      within(choices).getByRole("radio", { name: /Die Salzmark/ }),
+    );
+    const text = within(preview).getByLabelText<HTMLTextAreaElement>("Text");
+    expect(text.value).toBe(
+      "Fährmann aus dem Nebel. Er kommt von der Küste. Er schweigt.",
+    );
+    expect(within(choices).getByText("deine Wahl")).toBeTruthy();
+
+    await user.click(within(choices).getByRole("radio", { name: /Weglassen/ }));
+    expect(text.value).toBe("Fährmann aus dem Nebel. Er schweigt.");
+    await user.type(
+      within(choices).getByRole("textbox", {
+        name: "Eigener Text zu Herkunft",
+      }),
+      "Niemand weiß es.",
+    );
+    expect(text.value).toBe(
+      "Fährmann aus dem Nebel. Niemand weiß es. Er schweigt.",
+    );
+
+    await user.click(
+      within(preview).getByRole("button", {
+        name: "Alle auf Vorschlag der KI zurück",
+      }),
+    );
+    expect(text.value).toBe(merged.body);
+    await user.click(
+      within(choices).getByRole("radio", { name: /Die Salzmark/ }),
+    );
+    await user.click(
+      within(preview).getByRole("button", { name: "Speichern" }),
+    );
+    await waitFor(() => {
+      expect(calls.some((call) => call.method === "PUT")).toBe(true);
+    });
+    const put = calls.find((call) => call.method === "PUT");
+    expect((put?.body as { body: string }).body).toBe(
+      "Fährmann aus dem Nebel. Er kommt von der Küste. Er schweigt.",
+    );
   });
 
   it("goes back when the last but one entry leaves the group", async () => {
@@ -574,6 +659,7 @@ describe("aligning a group: other ways and failures", () => {
           category: null,
           body: "Neu.",
           contradictions: [],
+          conflicts: [],
           cost: COST,
         };
         if (round === 1) {

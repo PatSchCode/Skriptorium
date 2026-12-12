@@ -31,6 +31,37 @@ def test_translates_a_card_for_the_import_field(logged_in: TestClient) -> None:
     ]
 
 
+def test_a_card_comes_with_its_parts_and_builds_a_figure(logged_in: TestClient) -> None:
+    logged_in.post("/api/worlds", json={"name": "Die Salzmark", "description": ""})
+    card = logged_in.post(PATH, json={"content": _encoded("karte-v2.json")}).json()["card"]
+    assert card["name"] == "Mira Ostwind"
+    assert card["scenes"][0]["text"].startswith("*Mira lehnt")
+    response = logged_in.post(
+        f"{PATH}/figure",
+        json={
+            "name": card["name"],
+            "traits": [
+                {"label": t["label"], "text": t["text"], "section": t["section"]}
+                for t in card["traits"]
+            ],
+            "dialogs": list(card["dialogs"]),
+            "user_word": "Ich",
+        },
+    )
+    assert response.status_code == 200, response.text
+    markdown = response.json()["markdown"]
+    assert markdown.startswith("# Figuren\n\n## Mira Ostwind\n")
+    assert "### Sprechproben\nIch: Hast du die Ware?" in markdown
+    assert logged_in.get("/api/worlds/die-salzmark/entries").json() == []
+    wrong = logged_in.post(
+        f"{PATH}/figure",
+        json={"name": "Mira", "traits": [{"label": "x", "text": "y", "section": "Ort"}]},
+    )
+    assert wrong.status_code == 422
+    missing = logged_in.post("/api/worlds/fehlt/import/sillytavern/figure", json={"name": "Mira"})
+    assert missing.status_code == 404
+
+
 def test_refuses_broken_input_without_echoing_it(logged_in: TestClient) -> None:
     logged_in.post("/api/worlds", json={"name": "Die Salzmark", "description": ""})
     not_base64 = logged_in.post(PATH, json={"content": "GEHEIM!!"})

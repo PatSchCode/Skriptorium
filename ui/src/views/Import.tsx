@@ -4,9 +4,11 @@ import {
   describeError,
   type ImportPreview,
   type ImportResult,
+  type CharacterCard,
   type TranslatedMaterial,
 } from "../api";
 import { base64 } from "../files";
+import { CardImport } from "./CardImport";
 import { ErrorText, Field } from "./Common";
 import { ChatImport } from "./ChatImport";
 import { ImportReview } from "./ImportReview";
@@ -16,8 +18,9 @@ const SILLYTAVERN = /\.(png|json)$/i;
 
 /**
  * Import Markdown world material: preview, adjust categories and conflicts, take over. A file
- * from SillyTavern is translated into Markdown by the server first (step 6.8, ADR-065); chats
- * from TypingMind are read by the AI into Markdown (step 11.19, ADR-130).
+ * from SillyTavern is translated into Markdown by the server first (step 6.8, ADR-065); a
+ * character card gets its own page and becomes a figure (step 12.3, ADR-137); chats from
+ * TypingMind are read by the AI into Markdown (step 11.19, ADR-130).
  */
 export function Import({
   world,
@@ -37,6 +40,14 @@ export function Import({
     origin: string;
     notes: string[];
   } | null>(null);
+  // A recognised character card with what it needs for its own page (step 12.3).
+  const [card, setCard] = useState<{
+    card: CharacterCard;
+    material: TranslatedMaterial;
+    fileName: string;
+    portrait: { content: string; file: Blob } | null;
+  } | null>(null);
+  const [cardDone, setCardDone] = useState<string | null>(null);
 
   async function loadPreview(text: string) {
     setError(null);
@@ -54,24 +65,76 @@ export function Import({
       return;
     }
     setTranslated(null);
+    setCard(null);
+    setCardDone(null);
     if (!SILLYTAVERN.test(file.name)) {
       setMarkdown(await file.text());
       return;
     }
     setError(null);
     let material: TranslatedMaterial;
+    let content: string;
     try {
-      material = await api.translateSillyTavern(world, await base64(file));
+      content = await base64(file);
+      material = await api.translateSillyTavern(world, content);
     } catch (reason: unknown) {
       setError(describeError(reason));
       return;
     }
+    if (material.card) {
+      setPreview(null);
+      setResult(null);
+      setCard({
+        card: material.card,
+        material,
+        fileName: file.name,
+        portrait: /\.png$/i.test(file.name) ? { content, file } : null,
+      });
+      return;
+    }
+    await takeAsMaterial(material, file.name);
+  }
+
+  /** The translated Markdown into the field and on to the usual preview (ADR-065). */
+  async function takeAsMaterial(material: TranslatedMaterial, name: string) {
     setMarkdown(material.markdown);
     setTranslated({
-      origin: `Aus „${file.name}“ übersetzt.`,
+      origin: `Aus „${name}“ übersetzt.`,
       notes: material.not_taken_over,
     });
     await loadPreview(material.markdown);
+  }
+
+  if (card !== null) {
+    return (
+      <section className="card">
+        <h2>Figur importieren</h2>
+        <CardImport
+          world={world}
+          card={card.card}
+          fileName={card.fileName}
+          portrait={card.portrait}
+          onApplied={(message) => {
+            setCard(null);
+            setCardDone(message);
+            onImported();
+          }}
+          onAsMaterial={() => {
+            setCard(null);
+            void takeAsMaterial(card.material, card.fileName);
+          }}
+        />
+        <button
+          type="button"
+          className="link"
+          onClick={() => {
+            setCard(null);
+          }}
+        >
+          Abbrechen
+        </button>
+      </section>
+    );
   }
 
   return (
@@ -120,6 +183,11 @@ export function Import({
         </button>
       </form>
       <ErrorText message={error} />
+      {cardDone !== null && (
+        <p className="ok" role="status">
+          {cardDone}
+        </p>
+      )}
       <ChatImport
         world={world}
         onResult={(text, note) => {

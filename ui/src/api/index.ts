@@ -76,11 +76,24 @@ export type {
   WorldUsage,
 } from "./models";
 export type {
+  CardBlock,
+  CardLore,
+  CardPart,
+  CardPartKind,
+  CardTrait,
+  CardTransferAnswer,
+  CardTransferEstimate,
+  CharacterCard,
+  FigureChoice,
   ImportItem,
   ImportPreview,
   ImportResult,
+  RemoteImage,
+  TraitSection,
+  TransferOrder,
   TranslatedMaterial,
 } from "./transfer";
+export { TRAIT_SECTIONS } from "./transfer";
 export type {
   ChatAnswer,
   ChatEstimate,
@@ -95,6 +108,8 @@ export type {
   CopyTarget,
   EntryRef,
   LinkCandidate,
+  LinkConflict,
+  LinkConflictVersion,
   LinkCost,
   LinkEstimate,
   LinkGroup,

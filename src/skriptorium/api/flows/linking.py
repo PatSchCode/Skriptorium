@@ -6,8 +6,9 @@
    ``ai_gateway`` answers which version is the better basis, with a reason; the interface
    preselects it, the author may choose another.
 3. To merge, ``context`` builds the merge request with the chosen basis; the answer is one entry
-   in the import format and, apart from it, the contradictions. Taking the basis over as it is
-   needs no request.
+   in the import format and, apart from it, the contradictions, each with the sentence the
+   entry holds and what every version says, so the author chooses per contradiction in the
+   preview (step 11.30, ADR-135). Taking the basis over as it is needs no request.
 4. Nothing is stored before the author saves the preview; then ``canon`` writes the same entry
    into each chosen world.
 
@@ -35,6 +36,8 @@ from skriptorium.api.flows.writing import error_kind
 from skriptorium.api.usage import Kind
 from skriptorium.canon import Category, EntryRef, proposed_entry
 from skriptorium.context import (
+    CONFLICT_TAKEN,
+    CONFLICT_TOPIC,
     CONTRADICTIONS,
     BuiltContext,
     ContextBuilder,
@@ -57,6 +60,7 @@ UsageRecorder = Callable[[Kind, str, Usage | None, str], None]
 _PROPOSAL: Final = re.compile(r"^\s*Vorschlag:\s*(?:Fassung\s*)?(\d+)", re.MULTILINE)
 _REASON: Final = re.compile(r"^\s*Begründung:\s*(.+)$", re.MULTILINE)
 _NOTE: Final = re.compile(r"^\s*Fassung\s+(\d+)\s*:\s*(.+)$", re.MULTILINE)
+_CONFLICT_VERSION: Final = re.compile(r"^Fassung\s+(\d+)\s*:\s*(.*)$")
 
 
 @dataclass(frozen=True)
@@ -82,9 +86,28 @@ class Rating:
 
 
 @dataclass(frozen=True)
+class ConflictVersion:
+    """What one version (0-based index into the merged entries) says on a contradiction."""
+
+    index: int
+    text: str
+
+
+@dataclass(frozen=True)
+class Conflict:
+    """One contradiction the author can decide (step 11.30, ADR-135): its topic, the sentence the
+    merged entry holds (empty if it holds none) and what the versions say."""
+
+    topic: str
+    taken: str
+    versions: tuple[ConflictVersion, ...]
+
+
+@dataclass(frozen=True)
 class Merged:
     """The merged entry (empty name if the answer held none) and the contradictions, which are
-    shown but never stored."""
+    shown but never stored: ``conflicts`` in the form the author can decide, ``contradictions``
+    the lines the AI wrote in another form."""
 
     name: str
     aliases: tuple[str, ...]
@@ -92,6 +115,7 @@ class Merged:
     body: str
     contradictions: tuple[str, ...]
     cost: Cost
+    conflicts: tuple[Conflict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -148,11 +172,17 @@ async def merge(
     if cost.failure:
         return Merged("", (), None, "", (), cost)
     entry = proposed_entry(proposal_block(text))
-    contradictions = _contradictions(text)
+    conflicts, contradictions = _contradictions(text, len(versions), basis)
     if entry is None:
-        return Merged("", (), None, "", contradictions, cost)
+        return Merged("", (), None, "", contradictions, cost, conflicts)
     return Merged(
-        entry.name, entry.aliases, entry.category, entry.body.strip(), contradictions, cost
+        entry.name,
+        entry.aliases,
+        entry.category,
+        entry.body.strip(),
+        contradictions,
+        cost,
+        conflicts,
     )
 
 
@@ -189,16 +219,52 @@ def _rating(text: str, count: int, cost: Cost) -> Rating:
     return Rating(basis, reason.group(1).strip() if reason else "", tuple(notes), cost)
 
 
-def _contradictions(text: str) -> tuple[str, ...]:
-    """The lines under ``Widersprüche:`` after the last proposal block."""
+def _contradictions(
+    text: str, count: int, basis: int
+) -> tuple[tuple[Conflict, ...], tuple[str, ...]]:
+    """The contradictions under ``Widersprüche:`` after the last proposal block: those in the
+    asked form (topic, sentence in the entry, one line per version), and every other line.
+
+    Where the AI named no line for the basis, the sentence it took over stands for the basis,
+    since the basis wins contradictions."""
     end = text.rfind("```")
     after = text[end + 3 :] if end >= 0 else ""
     start = after.find(CONTRADICTIONS)
     if start < 0:
-        return ()
-    lines = after[start + len(CONTRADICTIONS) :].splitlines()
-    found = [line.strip().removeprefix("- ").strip() for line in lines]
-    return tuple(line for line in found if line)
+        return (), ()
+    conflicts: list[Conflict] = []
+    other: list[str] = []
+    topic_mark = CONFLICT_TOPIC.removeprefix("- ")
+    taken_mark = CONFLICT_TAKEN.strip()
+    for raw in after[start + len(CONTRADICTIONS) :].splitlines():
+        line = raw.strip().removeprefix("- ").strip()
+        version = _CONFLICT_VERSION.match(line)
+        if not line:
+            continue
+        if line.startswith(topic_mark):
+            conflicts.append(Conflict(line.removeprefix(topic_mark).strip(), "", ()))
+        elif conflicts and line.startswith(taken_mark):
+            last = conflicts[-1]
+            taken = line.removeprefix(taken_mark).strip()
+            conflicts[-1] = Conflict(last.topic, taken, last.versions)
+        elif conflicts and version is not None:
+            number = int(version.group(1))
+            said = version.group(2).strip()
+            last = conflicts[-1]
+            if 1 <= number <= count and said:
+                versions = (*last.versions, ConflictVersion(number - 1, said))
+                conflicts[-1] = Conflict(last.topic, last.taken, versions)
+        else:
+            other.append(line)
+    named = tuple(_with_basis(conflict, basis) for conflict in conflicts if conflict.topic)
+    return named, tuple(other)
+
+
+def _with_basis(conflict: Conflict, basis: int) -> Conflict:
+    if not conflict.taken or any(version.index == basis for version in conflict.versions):
+        return conflict
+    versions = (ConflictVersion(basis, conflict.taken), *conflict.versions)
+    return Conflict(conflict.topic, conflict.taken, versions)
 
 
 def _built(build: Callable[[], BuiltContext]) -> BuiltContext:

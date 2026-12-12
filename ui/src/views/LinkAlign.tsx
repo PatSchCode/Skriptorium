@@ -8,11 +8,14 @@ import {
   type CanonEntry,
   type Category,
   type EntryRef,
+  type LinkConflict,
   type LinkGroup,
   type LinkRating,
 } from "../api";
 import { useLoad } from "../useLoad";
 import { ErrorText, Field } from "./Common";
+import { ConflictChoice, MarkedText, resetAll } from "./ConflictChoice";
+import { initialState, type ConflictState } from "./conflicts";
 import { StateBadge, categoryLabel } from "./CanonLinks";
 import { ModelManager } from "./ModelManager";
 import { ModelSelect } from "./ModelSelect";
@@ -22,6 +25,12 @@ type Way = "ki" | "fassung";
 
 interface Preview extends AlignedEntry {
   contradictions: string[];
+  /** The contradictions to decide, with what is chosen (step 11.30, ADR-135). */
+  conflicts: LinkConflict[];
+  states: (ConflictState | null)[];
+  /** World names of the merged entries by index, and the index of the basis. */
+  names: string[];
+  basis: number;
 }
 
 interface Rated {
@@ -176,6 +185,10 @@ export function LinkAlign({
         category: basisEntry.category,
         body: basisEntry.body,
         contradictions: [],
+        conflicts: [],
+        states: [],
+        names: [],
+        basis: 0,
       });
       return;
     }
@@ -196,6 +209,16 @@ export function LinkAlign({
           category: merged.category ?? basisEntry?.category ?? "figur",
           body: merged.body,
           contradictions: merged.contradictions,
+          conflicts: merged.conflicts,
+          states: merged.conflicts.map((conflict) =>
+            initialState(merged.body, conflict),
+          ),
+          names: refs.map(
+            (ref) =>
+              members.find((member) => key(member) === key(ref))?.world_name ??
+              ref.world,
+          ),
+          basis: index,
         });
       }
     } catch (reason: unknown) {
@@ -676,18 +699,44 @@ function PreviewForm({
         </select>
       </Field>
       <Field label="Text">
-        <textarea
-          rows={14}
-          value={preview.body}
-          onChange={(event) => {
-            onChange({ ...preview, body: event.target.value });
-          }}
-        />
+        {preview.conflicts.length === 0 ? (
+          <textarea
+            rows={14}
+            value={preview.body}
+            onChange={(event) => {
+              onChange({ ...preview, body: event.target.value });
+            }}
+          />
+        ) : (
+          <MarkedText
+            decisions={preview}
+            onChange={(body) => {
+              onChange({ ...preview, body });
+            }}
+          />
+        )}
       </Field>
+      {preview.conflicts.length > 0 && (
+        <p className="note">
+          Markiert: die Stellen, an denen sich die Fassungen widersprechen.
+        </p>
+      )}
+      <ConflictChoice
+        decisions={preview}
+        names={preview.names}
+        basis={preview.basis}
+        onChange={(decided) => {
+          onChange({ ...preview, ...decided });
+        }}
+      />
       {preview.contradictions.length > 0 && (
         <div className="link-rating">
           <p>
-            <b>Widersprüche (werden nicht gespeichert):</b>
+            <b>
+              {preview.conflicts.length > 0
+                ? "Weitere Hinweise der KI (werden nicht gespeichert):"
+                : "Widersprüche (werden nicht gespeichert):"}
+            </b>
           </p>
           <ul>
             {preview.contradictions.map((line) => (
@@ -712,6 +761,19 @@ function PreviewForm({
         <button type="button" onClick={onDiscard}>
           Verwerfen
         </button>
+        {preview.states.some(
+          (state) => state !== null && state.choice !== state.proposed,
+        ) && (
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              onChange({ ...preview, ...resetAll(preview) });
+            }}
+          >
+            Alle auf Vorschlag der KI zurück
+          </button>
+        )}
       </div>
     </section>
   );

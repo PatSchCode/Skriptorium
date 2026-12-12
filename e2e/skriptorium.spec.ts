@@ -1,6 +1,10 @@
 import { crc32, deflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
-import type { ModelList } from "../ui/src/api";
+import type {
+  CardTransferAnswer,
+  CardTransferEstimate,
+  ModelList,
+} from "../ui/src/api";
 import { E2E_PASSWORD } from "./global-setup";
 
 async function login(page: Page, password = E2E_PASSWORD) {
@@ -123,6 +127,8 @@ async function withImageModel(page: Page) {
         chatauslese: null,
         chatauslese_ausweich: null,
         abgleich: null,
+        kartenuebertragung: null,
+        kartenuebertragung_ausweich: null,
       },
       catalog: [
         {
@@ -1201,4 +1207,353 @@ test("the picture dialog comes into view below a long chapter on a wide screen (
     /Absatz 80 über die Fähre und den Nebel\.\s*!\[Ysolde\]\(bild:bild-[0-9a-f]{12}\.jpg\)/,
   );
   await expect(page.locator("img.manuscript-picture")).toBeInViewport();
+});
+
+/** A PNG character card: a one-colour image with the card as base64 in a tEXt chunk "chara". */
+function cardPng(card: unknown): Buffer {
+  const image = solidPng(40, 60, [120, 90, 160]);
+  const name = Buffer.from("tEXt", "ascii");
+  const data = Buffer.concat([
+    Buffer.from("chara\0", "latin1"),
+    Buffer.from(
+      Buffer.from(JSON.stringify(card), "utf8").toString("base64"),
+      "latin1",
+    ),
+  ]);
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const check = Buffer.alloc(4);
+  check.writeUInt32BE(crc32(Buffer.concat([name, data])));
+  // Before the closing IEND chunk (12 bytes).
+  const end = image.length - 12;
+  return Buffer.concat([
+    image.subarray(0, end),
+    length,
+    name,
+    data,
+    check,
+    image.subarray(end),
+  ]);
+}
+
+test("a PNG character card becomes a guest figure with its portrait (12.3)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Gegenwart");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "Ilka.png",
+    mimeType: "image/png",
+    buffer: cardPng({
+      spec: "chara_card_v2",
+      spec_version: "2.0",
+      data: {
+        name: "Ilka",
+        description:
+          "Age: 31\nAppearance: groß, kurze graue Haare.\nLikes: Kaffee, Regen.",
+        personality: "ruhig, genau",
+        scenario: "",
+        first_mes: "*Ilka sieht von ihrer Karte auf.*",
+        mes_example: "<START>\n{{user}}: Wohin?\n{{char}}: Nach Norden.",
+        alternate_greetings: [],
+        creator: "",
+        tags: [],
+      },
+    }),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Ilka" }),
+  ).toBeVisible();
+  await page.getByRole("checkbox", { name: "Likes" }).uncheck();
+  await page.getByRole("radio", { name: /Stellen lassen/ }).check();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(
+      /Ilka ist jetzt in „Fremde Figuren“.*Das Porträt ist dabei\./,
+    ),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren");
+  expect(guests).toBeDefined();
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests?.id ?? ""}/entries`)
+  ).json()) as { name: string; body: string; images: string[] }[];
+  const ilka = entries.find((entry) => entry.name === "Ilka");
+  expect(ilka?.images).toHaveLength(1);
+  expect(ilka?.body).toContain("Age: 31");
+  expect(ilka?.body).not.toContain("Kaffee");
+  expect(ilka?.body).toContain("du: Wohin?");
+});
+
+test("pictures of a card are fetched by the server, refused ones with a reason (12.6)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Torland");
+  await area(page, "Import").click();
+  // One address the real server cannot reach in a test; it is answered here with a picture.
+  // The other two go to the server and are refused by its rules (ADR-139).
+  const picture = solidPng(30, 40, [40, 120, 90]);
+  await page.route("**/api/import/image", async (route) => {
+    const body = route.request().postDataJSON() as { url: string };
+    if (body.url === "https://bilder.example/szene.png") {
+      await route.fulfill({
+        json: { content: picture.toString("base64"), media_type: "image/png" },
+      });
+    } else {
+      await route.continue();
+    }
+  });
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "Wenna.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Wenna",
+          description: "Age: 40\nAppearance: Narbe am Kinn.",
+          personality: "",
+          scenario: "",
+          first_mes:
+            "*Wenna wartet am Tor.* ![](https://bilder.example/szene.png)",
+          mes_example: "",
+          alternate_greetings: [],
+          creator_notes:
+            "![](https://127.0.0.1/intern.png) ![](https://localhost/auch.png)",
+          creator: "",
+          tags: [],
+        },
+      }),
+    ),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Wenna" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: /^Vorschau laden \(3 Bilder von / })
+    .click();
+  await expect(
+    page.getByText(
+      "2 Bilder wurden nicht geholt, der Grund steht jeweils dabei.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Zeigt auf eine Adresse im eigenen Netz, aus Sicherheitsgründen gesperrt.",
+    ),
+  ).toHaveCount(2);
+  await page.getByRole("checkbox", { name: "Szene 1", exact: true }).check();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(page.getByText(/1 Bild der Karte ist dabei\./)).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren");
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests?.id ?? ""}/entries`)
+  ).json()) as { name: string; images: string[] }[];
+  expect(entries.find((entry) => entry.name === "Wenna")?.images).toHaveLength(
+    1,
+  );
+});
+
+test("a card's lorebook becomes a rule and its greeting a story with the guest (12.4)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Nordmark");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "jorin.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Jorin",
+          description: "Age: 40",
+          personality: "",
+          scenario: "",
+          first_mes: "*{{char}} hebt die Laterne für {{user}}.*",
+          mes_example: "",
+          alternate_greetings: ["*{{char}} schläft.*"],
+          creator: "",
+          tags: [],
+          character_book: {
+            entries: [
+              {
+                keys: ["eis"],
+                content: "Das Eis trägt im Winter.",
+                name: "Eis",
+                enabled: true,
+              },
+              {
+                keys: ["wolf"],
+                content: "Wölfe meiden Feuer.",
+                name: "Wölfe",
+                enabled: true,
+              },
+            ],
+          },
+        },
+      }),
+      "utf8",
+    ),
+  });
+  await expect(
+    page.getByRole("heading", { name: "Figurenkarte erkannt: Jorin" }),
+  ).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: /Zusätzlich als Weltregel/ })
+    .check();
+  await page.getByLabel("Name des Eintrags").fill("Nordmark-Regeln");
+  await page.getByRole("checkbox", { name: "Szene 1 übernehmen" }).check();
+  await page.getByLabel("Titel der Szene 1").fill("Die Laterne");
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(/In „Nordmark“ neu: „Nordmark-Regeln“\./),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Geschichten in „Nordmark“ mit Jorin: „Die Laterne“\./),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const nordmark = worlds.find((world) => world.name === "Nordmark")?.id ?? "";
+  const guests = worlds.find((world) => world.name === "Fremde Figuren")?.id;
+  const entries = (await (
+    await page.request.get(`/api/worlds/${nordmark}/entries`)
+  ).json()) as { name: string; category: string; body: string }[];
+  const rule = entries.find((entry) => entry.name === "Nordmark-Regeln");
+  expect(rule?.category).toBe("regel");
+  expect(rule?.body).toContain("Wölfe meiden Feuer.");
+  expect(entries.some((entry) => entry.name === "Jorin")).toBe(false);
+  const stories = (await (
+    await page.request.get(`/api/worlds/${nordmark}/stories`)
+  ).json()) as {
+    id: string;
+    title: string;
+    guest_links: { world: string; entry: string }[];
+  }[];
+  const laterne = stories.find((story) => story.title === "Die Laterne");
+  expect(laterne?.guest_links).toEqual([
+    expect.objectContaining({ world: guests, entry: "jorin" }),
+  ]);
+  const chapters = (await (
+    await page.request.get(
+      `/api/worlds/${nordmark}/stories/${laterne?.id ?? ""}/chapters`,
+    )
+  ).json()) as { text: string }[];
+  expect(chapters[0]?.text).toBe("*Jorin hebt die Laterne für du.*");
+});
+
+test("an English card is carried over into German by the AI (12.5)", async ({
+  page,
+}) => {
+  await withImageModel(page);
+  await page.route("**/import/sillytavern/transfer/estimate", async (route) => {
+    const json: CardTransferEstimate = {
+      model: "x-ai/grok-4.6",
+      estimate: { requests: 2, low_usd: 0.004, high_usd: 0.009 },
+    };
+    await route.fulfill({ json });
+  });
+  await page.route("**/import/sillytavern/transfer", async (route) => {
+    const order = route.request().postDataJSON() as {
+      part: { part: string };
+      removed: string[];
+    };
+    const blocks: CardTransferAnswer["blocks"] =
+      order.part.part === "eigenschaften"
+        ? [
+            { label: "Alter", text: "40", dropped: false },
+            { label: "Mag", text: "Tee am Feuer.", dropped: false },
+          ]
+        : [{ label: "", text: "", dropped: true }];
+    const json: CardTransferAnswer = {
+      blocks,
+      missing: 0,
+      input_tokens: 300,
+      output_tokens: 60,
+      cost_usd: 0.002,
+      failure: order.removed.length === 1 ? null : "ungueltig",
+    };
+    await route.fulfill({ json });
+  });
+  await login(page);
+  await createWorld(page, "Westmark");
+  await area(page, "Import").click();
+  await page.getByLabel("Datei", { exact: true }).setInputFiles({
+    name: "rhea.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        spec: "chara_card_v2",
+        spec_version: "2.0",
+        data: {
+          name: "Rhea",
+          description:
+            "Age: 40\nLikes: Tea by the fire, and she is fond of the sea.\nSecret: She is a ghost.",
+          personality: "",
+          scenario: "",
+          first_mes: "",
+          mes_example: "<START>\n{{user}}: Are you a ghost?\n{{char}}: Yes.",
+          alternate_greetings: [],
+          creator: "",
+          tags: [],
+        },
+      }),
+      "utf8",
+    ),
+  });
+  await expect(
+    page.getByRole("radio", { name: /Ins Deutsche übertragen/ }),
+  ).toBeChecked();
+  await expect(
+    page.getByText("2 Anfragen; geschätzt 0,004 $ bis 0,009 $."),
+  ).toBeVisible();
+  await page.getByRole("checkbox", { name: "Secret" }).uncheck();
+  await expect(
+    page.getByRole("radio", { name: /Stellen mit entfernen/ }),
+  ).toBeChecked();
+  await page.getByRole("button", { name: "Weiter zur Vorschau" }).click();
+  await expect(page.getByText("Vorschau: 1 Einträge")).toBeVisible();
+  await expect(
+    page.getByText("Entfallen bei den Beispieldialogen: Dialog 1."),
+  ).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Alter" })).toBeVisible();
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(
+    page.getByText(/Rhea ist jetzt in „Fremde Figuren“/),
+  ).toBeVisible();
+
+  const worlds = (await (await page.request.get("/api/worlds")).json()) as {
+    id: string;
+    name: string;
+  }[];
+  const guests = worlds.find((world) => world.name === "Fremde Figuren")?.id;
+  const entries = (await (
+    await page.request.get(`/api/worlds/${guests ?? ""}/entries`)
+  ).json()) as { name: string; body: string }[];
+  const rhea = entries.find((entry) => entry.name === "Rhea");
+  expect(rhea?.body).toContain("Alter: 40");
+  expect(rhea?.body).toContain("Mag: Tee am Feuer.");
+  expect(rhea?.body).not.toContain("ghost");
 });

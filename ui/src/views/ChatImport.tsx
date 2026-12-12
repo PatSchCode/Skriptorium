@@ -6,10 +6,11 @@ import {
   type ChatEstimate,
   type ModelList,
 } from "../api";
-import { optionLabel, taskModel } from "../models";
+import { taskModel } from "../models";
 import { ChatProgress, type Run } from "./ChatProgress";
 import { runnerFor, type LoadedChat } from "./chatRunner";
 import { ErrorText, Field } from "./Common";
+import { FallbackSelect } from "./FallbackSelect";
 import { ModelManager } from "./ModelManager";
 import { ModelSelect } from "./ModelSelect";
 import { useModelChoice } from "./useModelChoice";
@@ -278,53 +279,11 @@ export function ChatImport({
   );
 }
 
-/** The fallback model for refused requests, saved as the task "chatauslese_ausweich". */
 /** Whether the run stopped at a section or entry that can be left out. */
 function skippable(run: Run): boolean {
   return run.groups === null
     ? !run.skipRest && run.read < run.steps.length
     : run.merged.length < run.groups.length;
-}
-
-function FallbackSelect({
-  list,
-  saved,
-  disabled,
-  onChoose,
-}: {
-  list: ModelList;
-  saved: string;
-  disabled: boolean;
-  onChoose: (value: string) => void;
-}) {
-  const ids =
-    list.favorites.includes(saved) || saved === ""
-      ? list.favorites
-      : [...list.favorites, saved];
-  return (
-    <label className="compact">
-      <span>Bei Ablehnung</span>{" "}
-      <select
-        aria-label="Ausweichmodell bei Ablehnung"
-        value={saved}
-        disabled={disabled}
-        onChange={(event) => {
-          onChoose(event.target.value);
-        }}
-      >
-        <option value="">kein Ausweichmodell</option>
-        {ids.map((id) => (
-          <option key={id} value={id}>
-            {optionLabel(
-              list.catalog.find((entry) => entry.id === id),
-              id,
-              list.favorites.includes(id),
-            )}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
 }
 
 function chatLabel(loaded: LoadedChat): string {
