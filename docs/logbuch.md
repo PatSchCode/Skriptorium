@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-12 01:05 – [GELÖST] 11.28 abgeschlossen: Abnahme des Eigentümers
+
+- **Eigentümer (2026-12-12):** „Denken pro Modell einstellen … passt.“ Damit ist 11.28 mit Nachbesserung (#258 `b0e51fd`, #260 `9426f55`, beide eingespielt) erledigt.
+- **Offen geblieben:** nichts für 11.28. Die Widersprüche (11.30) hat der Eigentümer noch nicht geprobt – eigener Schritt.
+
 ### 2026-12-11 17:30 – [GELÖST] 12.3–12.6 abgeschlossen: Probe am Server
 
 - **Eigentümer:** Emma nach `cff6ff0` neu importiert, „wesentlich brauchbarer“. Probe am Server auf sein „Ja“ (16:26–16:28 UTC, über den Mac, im Container mit den Diensten der App, Stand `cff6ff0`).
@@ -121,6 +126,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Probe gegen OpenRouter (ca. 0,02 $):** drei Fassungen „Der Leuchtturm“, grok-4.6 und Gemma 4 31B liefern die Form, alle Sätze wörtlich im Text; Gemma nannte die Grundlage nicht → Regel in ADR-135, Anfrage verlangt sie ausdrücklich. Danach grok-4.6 erneut: Grundlage genannt.
 - **Prüfungen:** pytest 1.484 grün; vitest 731 grün (Zweige 94,3 %, Grenze 94 %); ruff, mypy, eslint, tsc, prettier grün. Bildschirmfotos 1280/390 an der echten Seite (Server mit Probe-Welten, Antwort der KI vorgegeben).
 
+### 2026-12-10 19:00 – [GELÖST] 11.28 Nachbesserung eingespielt (`9426f55`)
+
+- **Einspielen:** `9426f55` (#260, Modell und Denkaufwand am Schreibfeld, nur Oberfläche) auf „Ja, 9426f55 einspielen“ des Eigentümers, CI grün; vom Mac als Archiv genau dieses Commits (nicht der neuere `main` mit #259). Vorher am Server `b0e51fd`, altes Image als `skriptorium:vorher`, alter Code in `app.vorher`. Container healthy, `REVISION` = `9426f55`.
+- **Prüfungen von außen:** `/api/health` 200. `PUT /api/models/denken` ohne Anmeldung: ohne `Origin` 403, mit passender `Origin` 401. Das ausgelieferte JS enthält „Modell wählen“. Einstellungen des Eigentümers nicht angefasst.
+
 ### 2026-12-10 18:55 – [ADR-ANGELEGT] ADR-135: Widersprüche einzeln entscheiden (11.30); Reflexion 11.31
 
 - **Anlass:** Eigentümer möchte bei angezeigten Widersprüchen selbst auswählen, was gilt. Mockup `mockup-11.30.html` (Projektordner `widersprueche/` und `kanon-abgleich/`) mit „ok freigabe“ abgenommen. Nummer 11.29 war schon vergeben (Reflexion), Mockup daher 11.30.
@@ -164,6 +174,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Modell:** Opus 5.5 (`claude-opus-5-5`), Entscheidungs-Klasse; Quelle: Systemkontext.
 - **Auftrag:** Eigentümer: Versuch „A gegen A mit Embeddings“, bisherige Testgeschichten nutzen; Wahl „Beide vergleichen“ (Qwen3 Embedding 8B, OpenAI Text Embedding 3 Large); Vorgabe: keine hohe Ablehnungsrate der Embedding-Modelle.
 - **Stand:** Variante E als `spikes/kontext-budget/bedeutung.py` gebaut. Sie ersetzt im Spike nur `relevance._scores` des Produkts (ADR-133); die alten Varianten in `auswahl.py` passen nicht mehr auf den Produktstand (`_filler_parts` hat seit 11.25 einen dritten Parameter) und bleiben als Stand von V.61. Vergleichsgrundlage sind die grok-4.6-Ketten aus 11.27 (`ergebnisse/modell-grok-4.6`, Produktstand, Vorab-Denken unverändert niedrigste Stufe). Probe ohne Anbieter mit falschen Vektoren: Auswahl ändert sich, abgelehnte Texte werden einzeln wiederholt und gezählt.
+
+### 2026-12-10 12:45 – [GELÖST] 11.28 eingespielt (`b0e51fd`)
+
+- **Einspielen:** `b0e51fd` (Merge #258, ADR-134) auf „Ja“ des Eigentümers, CI grün; vom Mac als Archiv genau dieses Commits (nicht der neuere `main` mit #257). Vorher am Server `a7cfd1d`, altes Image als `skriptorium:vorher`, alter Code in `app.vorher`. Container healthy, `REVISION` = `b0e51fd`.
+- **Prüfungen von außen:** `/api/health` 200. `PUT /api/models/denken` ohne Anmeldung: mit passender `Origin` 401; ohne `Origin` 403 (Herkunftsprüfung greift vor der Anmeldung – erwartet, kein Fehler).
+- **Prüfung im Container (ohne KI-Anfrage, nichts geschrieben):** Katalog geladen, Einstellungen des Eigentümers gelesen: grok-4.6 Stufen low–xhigh, Stufe low (Voreinstellung), `reasoning` = `{"effort": "low"}`; Gemma 4 31B an/aus, Stufe aus (Voreinstellung).
 
 ### 2026-12-10 12:05 – [ADR-ANGELEGT] ADR-134: Vorab-Denken je Modell (11.28); Reflexion 11.29
 
