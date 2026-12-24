@@ -44,7 +44,7 @@ Auswahl nach der Regel „ausgereifte Linie" (`CLAUDE.md` Abschnitt 15, „Versi
   - uvicorn 0.52 (0.52.4) — Verifiziert: 2026-09-26, Quelle: PyPI (0.53/0.54 ohne Fehlerkorrektur-Version)
   - httpx2 2.18 (2.18.1, gepinnt `<2.19`; seit 2026-12-08 statt httpx 0.28.1, ADR-127) — Verifiziert: 2026-12-08, Quelle: PyPI, pydantic.dev/docs/httpx2; Python 3.14 deklariert; Kopie von httpx 0.28.1 mit neuem Namen, Zertifikate über das Betriebssystem (`truststore`)
   - React und react-dom 19.2 (19.2.8) — Verifiziert: 2026-09-26, Quelle: npm-Registry, react.dev/versions
-  - Vite 8.3 (8.3.4, seit 2026-10-21 wegen Sicherheitsfund, D.20; vorher 8.3.1) und @vitejs/plugin-react 6.1 (6.1.1) — Verifiziert: 2026-09-26, Quelle: npm-Registry, vite.dev/releases
+  - Vite 8.4 (8.4.6, seit 2026-12-24 wegen Sicherheitsfund GHSA-p4f5-76q4-ffq7; vorher 8.3.4 seit 2026-10-21, D.20; davor 8.3.1) und @vitejs/plugin-react 6.1 (6.1.1) — Verifiziert: 2026-09-26, Quelle: npm-Registry, vite.dev/releases
   - PyYAML 6.0 (6.0.3, gepinnt `<7`) — Verifiziert: 2026-09-26, Quelle: PyPI; Dateikopf in `storage` (ADR-016)
   - React Router 7.18 (7.18.7 seit 2026-12-08 wegen Sicherheitsfund, D.35; vorher 7.18.4; gepinnt `<7.19`) — Verifiziert: 2026-10-08, Quelle: npm-Registry, remix.run-Blog zu v8; Linie 8 erst ab 2026-12-17 mindestreif (ADR-046, D.15)
   - CodeMirror 6 (@codemirror/state 6.7.6, view 6.43.13, autocomplete 6.20.3, lang-markdown 6.5.2) — Verifiziert: 2026-09-26, Quelle: npm-Registry
@@ -210,7 +210,7 @@ Pflichtkategorien: `CLAUDE.md` Abschnitt 15. Toolwahl nach den Skeletten unter `
 - **Security-Scanner:** nicht anwendbar als eigenes Werkzeug, Begründung: kein etabliertes Standard-Werkzeug für React-Oberflächen; abgedeckt durch `eslint`-Regeln (z. B. Verbot von `dangerouslySetInnerHTML` ohne Begründung) und `npm audit`
 - **Dependency-Audit:** `npm audit --audit-level=high`
 - **Test-Runner:** `vitest` mit Coverage (Komponenten-Tests mit jsdom und Testing Library); End-to-End mit Playwright gegen den echten Server (`npx playwright test`, ADR-019)
-- **Versionen (ADR-015):** Python: ruff 0.16.9, mypy 2.4.1 (seit 2026-12-08, ADR-127), bandit 1.9.4, pip-audit 2.10.1, pytest 9.1.1, pytest-cov 7.1.0, pre-commit 4.6.2; TypeScript: eslint 10.9.1, typescript-eslint 8.70.1, eslint-plugin-react-hooks 7.1.1, prettier 3.9.9, vitest 4.1.11 – Nachweise in `docs/research/versions-verifikation.md`
+- **Versionen (ADR-015):** Python: ruff 0.16.9, mypy 2.4.1 (seit 2026-12-08, ADR-127), bandit 1.9.4, pip-audit 2.10.1, pytest 9.1.1, pytest-cov 7.1.0, pre-commit 4.6.2; TypeScript: eslint 10.17.0, typescript-eslint 8.77.0 (beide seit 2026-12-24 wegen Sicherheitsfunden in minimatch), eslint-plugin-react-hooks 7.1.1, prettier 3.9.9, vitest 4.1.11 – Nachweise in `docs/research/versions-verifikation.md`
 - **Naming-Konvention:** camelCase für Variablen und Funktionen, PascalCase für Typen, Klassen und React-Komponenten
 
 #### Bash (Hilfsskripte in `scripts/`)
