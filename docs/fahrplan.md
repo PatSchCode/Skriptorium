@@ -96,6 +96,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ✅ | D.30 | Absenderadresse hinter dem Pangolin-Traefik belegen | erledigt 2026-12-08 – echte Adresse kommt an, gefälschter Kopf ohne Wirkung | – |
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
 | ⚪ | D.37 | Runware-Reste im Betrieb entfernen (ADR-129) | offen – nach dem Einspielen von 11.18 | du |
+| 🟠 | D.38 | Wortvorschläge der iPhone-Tastatur löschen das angefangene Wort | in Arbeit – gebaut 2026-12-24, PR offen | du: nach dem Einspielen am iPhone mit Gboard proben |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
@@ -1313,6 +1314,23 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 - **Reifegrad-Wirkung:** keine
 - **Artefakte:** Logbuch
 - **Notizen:** Angelegt 2026-12-08 mit ADR-129.
+
+#### D.38: Wortvorschläge der iPhone-Tastatur löschen das angefangene Wort
+
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-24) – Behebung gebaut und getestet; offen: Merge, Einspielen (auf Anweisung), Probe des Eigentümers am iPhone mit Gboard
+- **Phasentyp-Kontext:** STABILISIERUNG
+- **Abhängigkeiten:** keine
+- **Frist:** keine
+- **Freigabepflichtig:** nein – Fehlerbehebung innerhalb des Moduls ui, ohne neue Abhängigkeit
+- **Empfohlene Klasse:** Routine – Fehlerbehebung ohne Architekturwirkung.
+- **Eingangskriterien:** Meldung des Eigentümers 2026-12-24: iPhone, aktuelles iOS, Gboard; nach dem Antippen eines Wortvorschlags fehlt das Wort; „im Prinzip in jedem Feld“, nur im Skriptorium
+- **Anforderungen (ab Klasse M):** FR-019 (Bedienung auf dem Smartphone)
+- **Zu tun:** Die beiden CodeMirror-Felder (Anweisung samt Weltenbauer, Manuskript) schrieben einen veralteten `value` von React in den Editor zurück, wenn zwischen Löschen und Einfügen gerendert wurde. Gemeinsamer Hook `ui/src/views/useEditorText.ts`: Ein `value`, den der Editor selbst gemeldet hat, ersetzt den Text nicht mehr.
+- **Akzeptanzkriterien:** Komponenten- und e2e-Test, die ohne die Behebung rot sind; Probe des Eigentümers in Schreibfeld, Manuskript und einem einfachen Feld (z. B. Welt-Beschreibung).
+- **Betroffene Module:** ui
+- **Reifegrad-Wirkung:** keine
+- **Artefakte:** Code, Tests, `CHANGELOG.md`
+- **Notizen:** Belegt ist der Fehler im Nachbau (Chromium, Löschen und Einfügen in getrennten Browser-Aufgaben ohne Pause), nicht auf einem iPhone mit Gboard. Einfache Felder (Kapiteltitel, Welt-Beschreibung) verloren im Nachbau nichts; tritt der Fehler dort nach dem Einspielen weiter auf, gibt es eine zweite Ursache.
 
 #### D.36: Neuen Runware-Schlüssel auf dem Server eintragen
 
