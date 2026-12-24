@@ -29,6 +29,20 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-24 16:10 – [GELÖST] D.39: roter Dependency-Audit in PR #272
+
+- Neue Meldungen, nicht durch den PR entstanden: vite 8.3.4 (kritisch, nur Entwicklungsserver im Netz) und parse5 8.0.1 (hoch, über jsdom). Wie D.35 in der gepinnten Linie behoben: vite 8.3.8, parse5 8.1.1. Audit ab `high` ohne Befund, alle Prüfungen lokal grün; `npm ci` auch mit Node 26 geprüft.
+- **Lizenz-Beobachtung:** Die Lock-Datei führt jetzt `tslib` (0BSD, freizügiger als MIT, nicht in der Liste erlaubter Lizenzen) als optionale Abhängigkeit der WebAssembly-Fassung von rolldown; auf unseren Plattformen wird es nicht installiert. Ob 0BSD in die Liste soll, entscheidet der Eigentümer bei Gelegenheit.
+
+### 2026-12-24 15:10 – [GELÖST] D.38: Feld schrieb veralteten Text zurück (Wortvorschläge, Gboard)
+
+- **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kein SSH zum VPS, kein iPhone. Kontextgröße nicht abgefragt.
+- **Meldung des Eigentümers:** iPhone, aktuelles iOS, Gboard: Nach dem Antippen eines Wortvorschlags fehlt das Wort; „im Prinzip in jedem Feld“, nur im Skriptorium.
+- **Ursache im Nachbau (Chromium):** `InstructionEditor` und `ManuscriptEditor` verglichen in einem Effekt den Editor-Text mit `value` und ersetzten ihn bei Abweichung. Rendert React zwischen zwei schnellen Eingaben, ist `value` ein älterer Stand; das Feld nahm die neuere Eingabe zurück. „Der Hafenm“ + Vorschlag „Hafenmeister“ ergab im Manuskript „Der Ha“, im Schreibfeld „Der HaHafenmeister“ (je 4 von 4 Läufen bei Eingaben in direkt folgenden Browser-Aufgaben; ab 1 ms Pause 0 von 4).
+- **Behebung:** `useEditorText.ts` merkt sich gemeldete Texte und übergeht ihr spätes Echo; nur fremde Texte (Vorschlag übernommen, Feld geleert) ersetzen den Inhalt.
+- **Prüfungen:** Komponententests und e2e-Test D.38 ohne Behebung rot, mit Behebung grün; vitest 765 grün, e2e 23 grün.
+- **Nicht belegt:** dass Gboard auf dem iPhone genau diese Folge sendet. Einfache Felder (Kapiteltitel, Welt-Beschreibung) verloren im Nachbau nichts, der Eigentümer nennt aber „jedes Feld“ → Probe nach dem Einspielen.
+
 ### 2026-12-12 01:05 – [GELÖST] 11.28 abgeschlossen: Abnahme des Eigentümers
 
 - **Eigentümer (2026-12-12):** „Denken pro Modell einstellen … passt.“ Damit ist 11.28 mit Nachbesserung (#258 `b0e51fd`, #260 `9426f55`, beide eingespielt) erledigt.

@@ -5,6 +5,7 @@ import { EditorView, keymap } from "@codemirror/view";
 import { useEffect, useRef } from "react";
 import { placePicture } from "../pictures";
 import { picturePreviews } from "./picturePreviews";
+import { useEditorText } from "./useEditorText";
 
 /**
  * Markdown editor for the manuscript (CodeMirror 6). Shows the Markdown source only; it never
@@ -38,17 +39,22 @@ export function ManuscriptEditor({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
-  const onChangeRef = useRef(onChange);
   const onSelectRef = useRef(onSelect);
   const onEndRef = useRef(onEnd);
   const initialValue = useRef(value);
   const initialSource = useRef(pictureSrc);
+  const report = useEditorText(view, value, onChange, (editor, text) => {
+    editor.dispatch({
+      changes: { from: 0, to: editor.state.doc.length, insert: text },
+      selection: EditorSelection.cursor(text.length),
+    });
+    onEndRef.current?.();
+  });
 
   useEffect(() => {
-    onChangeRef.current = onChange;
     onSelectRef.current = onSelect;
     onEndRef.current = onEnd;
-  }, [onChange, onSelect, onEnd]);
+  }, [onSelect, onEnd]);
 
   useEffect(() => {
     if (host.current === null) {
@@ -70,7 +76,7 @@ export function ManuscriptEditor({
           EditorView.contentAttributes.of({ "aria-label": label }),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) {
-              onChangeRef.current(update.state.doc.toString());
+              report(update.state.doc.toString());
             }
             if (update.selectionSet || update.docChanged) {
               const { from, to } = update.state.selection.main;
@@ -86,18 +92,7 @@ export function ManuscriptEditor({
       editor.destroy();
       view.current = null;
     };
-  }, [label]);
-
-  useEffect(() => {
-    const editor = view.current;
-    if (editor !== null && editor.state.doc.toString() !== value) {
-      editor.dispatch({
-        changes: { from: 0, to: editor.state.doc.length, insert: value },
-        selection: EditorSelection.cursor(value.length),
-      });
-      onEndRef.current?.();
-    }
-  }, [value]);
+  }, [label, report]);
 
   useEffect(() => {
     const editor = view.current;
