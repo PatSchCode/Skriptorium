@@ -44,6 +44,13 @@ def test_upload_lists_chats_with_sections_and_stores_nothing(writer: TestClient)
     assert first["tokens"] > 0
     assert first["sections"][0].startswith("**Autor:**\nErfinde eine Inselgruppe")
     assert "Denk-Inhalte der KI: 2" in body["not_taken_over"]
+    # The system message comes apart, as sections of its own (owner, 2026-12-24).
+    assert first["system_sections"] == [
+        "**Systemanweisung:**\nDu bist ein Erzähler. Heute ist {local_date}.\n\n"
+        "**Systemanweisung:**\nWerkzeug-Hinweis"
+    ]
+    assert first["system_tokens"] > 0
+    assert all("Systemanweisung" not in section for section in first["sections"])
     assert writer.get(f"{WORLD}/entries").json() == before
 
 

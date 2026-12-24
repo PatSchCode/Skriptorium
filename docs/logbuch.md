@@ -29,6 +29,12 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-24 15:55 – [BEOBACHTUNG] 11.19: Systemanweisungen wählbar
+
+- Rückmeldung des Eigentümers: In Systemanweisungen der TypingMind-Chats steht wichtiger Kanon; „zumindest optional“ übernehmen. Gebaut als Nachtrag zu ADR-130: Importer liefert Systemanweisung und `system`-Nachrichten getrennt, Server schneidet sie in eigene Abschnitte (`system_sections`), Haken „Systemanweisungen mit auslesen“ (aus voreingestellt), Rahmen ergänzt.
+- Server-Tests mit echter Pwned-Prüfung scheitern in der Cloud-Session wie zuvor nur am fehlenden Netz.
+- Paket-Funde: Ein eigener Commit hob Vite auf 8.4.6 und eslint/typescript-eslint an; nach dem Merge von #272 (D.39, Vite 8.3.8 in der gepinnten Linie) gilt dessen Stand – Pakete und Lock-Datei von main übernommen. Audit ab `high` ohne Befund; 8 mittlere Funde (minimatch, semver über eslint/typescript-eslint) bleiben.
+
 ### 2026-12-24 16:10 – [GELÖST] D.39: roter Dependency-Audit in PR #272
 
 - Neue Meldungen, nicht durch den PR entstanden: vite 8.3.4 (kritisch, nur Entwicklungsserver im Netz) und parse5 8.0.1 (hoch, über jsdom). Wie D.35 in der gepinnten Linie behoben: vite 8.3.8, parse5 8.1.1. Audit ab `high` ohne Befund, alle Prüfungen lokal grün; `npm ci` auch mit Node 26 geprüft.

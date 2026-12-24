@@ -8,7 +8,7 @@ import {
 } from "../api";
 import { taskModel } from "../models";
 import { ChatProgress, type Run } from "./ChatProgress";
-import { runnerFor, type LoadedChat } from "./chatRunner";
+import { runnerFor, runSections, type LoadedChat } from "./chatRunner";
 import { ErrorText, Field } from "./Common";
 import { FallbackSelect } from "./FallbackSelect";
 import { ModelManager } from "./ModelManager";
@@ -31,7 +31,7 @@ export function ChatImport({
   onResult: (markdown: string, note: string) => void;
 }) {
   const runner = runnerFor(world);
-  const { chats, chosen, notes, run, busy, error, result } =
+  const { chats, chosen, notes, withSystem, run, busy, error, result } =
     useSyncExternalStore(runner.subscribe, runner.get);
   // The estimate with the choice it was made for, so a stale one is not shown.
   const [estimated, setEstimated] = useState<{
@@ -48,8 +48,14 @@ export function ChatImport({
       ? ""
       : (taskModel(choice.modelList, "chatauslese_ausweich") ?? "");
   const selected = chats.filter((loaded) => chosen.includes(loaded.key));
-  const sections = selected.flatMap((loaded) => loaded.chat.sections);
-  const estimateKey = `${model}|${chosen.join(",")}`;
+  const sections = selected.flatMap((loaded) =>
+    runSections(loaded, withSystem),
+  );
+  const systemTokens = selected.reduce(
+    (sum, loaded) => sum + loaded.chat.system_tokens,
+    0,
+  );
+  const estimateKey = `${model}|${chosen.join(",")}|${String(withSystem)}`;
   const estimate = estimated?.key === estimateKey ? estimated.value : null;
 
   useEffect(() => {
@@ -63,10 +69,10 @@ export function ChatImport({
   }, [result, runner, onResult]);
 
   useEffect(() => {
-    const key = `${model}|${chosen.join(",")}`;
+    const key = `${model}|${chosen.join(",")}|${String(withSystem)}`;
     const parts = chats
       .filter((loaded) => chosen.includes(loaded.key))
-      .flatMap((loaded) => loaded.chat.sections);
+      .flatMap((loaded) => runSections(loaded, withSystem));
     if (model === "" || parts.length === 0) {
       return;
     }
@@ -86,7 +92,7 @@ export function ChatImport({
     return () => {
       current = false;
     };
-  }, [world, model, chats, chosen, runner]);
+  }, [world, model, chats, chosen, withSystem, runner]);
 
   useEffect(() => {
     if (!busy) {
@@ -187,6 +193,20 @@ export function ChatImport({
               {chatLabel(loaded)}
             </label>
           ))}
+          {systemTokens > 0 && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={withSystem}
+                onChange={(event) => {
+                  runner.setWithSystem(event.target.checked);
+                }}
+              />
+              Systemanweisungen mit auslesen (ca.{" "}
+              {systemTokens.toLocaleString("de-DE")} Token; oft steht dort
+              Kanon)
+            </label>
+          )}
         </fieldset>
       )}
       {notes.length > 0 && (
