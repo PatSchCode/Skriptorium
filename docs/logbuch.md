@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-24 17:05 – [BEOBACHTUNG] Eingespielt `4bcdec8` (D.38, D.39, Systemanweisungen)
+
+- **Einspielen** auf Anweisung des Eigentümers („4bcdec8 einspielen“), vom Mac nach Runbook Abschnitt 7, nach grüner CI (4 von 4): vorher `cff6ff0`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Unterbrechung ca. 1 min; Container healthy, REVISION `4bcdec8`, `/api/health` und Startseite von außen 200, keine Fehlerzeilen im Protokoll seit dem Start. Daten nicht angefasst. Enthält #271 und #272.
+- **Offen:** Probe des Eigentümers am iPhone mit Gboard (D.38) und mit „Systemanweisungen mit auslesen“ (11.19).
+
 ### 2026-12-24 15:55 – [BEOBACHTUNG] 11.19: Systemanweisungen wählbar
 
 - Rückmeldung des Eigentümers: In Systemanweisungen der TypingMind-Chats steht wichtiger Kanon; „zumindest optional“ übernehmen. Gebaut als Nachtrag zu ADR-130: Importer liefert Systemanweisung und `system`-Nachrichten getrennt, Server schneidet sie in eigene Abschnitte (`system_sections`), Haken „Systemanweisungen mit auslesen“ (aus voreingestellt), Rahmen ergänzt.

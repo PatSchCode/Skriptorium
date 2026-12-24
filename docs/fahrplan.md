@@ -97,7 +97,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | D.33 | Token der Pangolin-API rotieren (offengelegt 2026-12-08) | offen – bis 2026-12-15 | du |
 | ⚪ | D.37 | Runware-Reste im Betrieb entfernen (ADR-129) | offen – nach dem Einspielen von 11.18 | du |
 | ✅ | D.39 | Sicherheitsfunde vite und parse5 (Audit 2026-12-24) | erledigt 2026-12-24 (PR #272) | – |
-| 🟠 | D.38 | Wortvorschläge der iPhone-Tastatur löschen das angefangene Wort | in Arbeit – gebaut 2026-12-24, PR offen | du: nach dem Einspielen am iPhone mit Gboard proben |
+| 🟠 | D.38 | Wortvorschläge der iPhone-Tastatur löschen das angefangene Wort | in Arbeit – gebaut und eingespielt 2026-12-24 (`4bcdec8`) | du: am iPhone mit Gboard proben |
 | ⚪ | D.31 | Nachprüfung Reverse Proxy (Traefik 3.7 im Pangolin-Stack) | offen | KI – am 2027-02-01 |
 | ⚪ | D.32 | Tests ohne echte Anfrage an Pwned Passwords | offen – Vorschlag 2026-12-08 | KI |
 | ✅ | D.34 | Sicherheitsfunde filelock (Audit 2026-12-08) | erledigt 2026-12-08 (PR #243) | – |
@@ -1335,7 +1335,7 @@ Diese Schritte gehören zu keiner Phase; sie werden fällig durch ein Datum, ein
 
 #### D.38: Wortvorschläge der iPhone-Tastatur löschen das angefangene Wort
 
-- **Status:** 🟠 IN ARBEIT (seit 2026-12-24) – Behebung gebaut und getestet; offen: Merge, Einspielen (auf Anweisung), Probe des Eigentümers am iPhone mit Gboard
+- **Status:** 🟠 IN ARBEIT (seit 2026-12-24) – Behebung gebaut, getestet, gemergt und eingespielt (`4bcdec8`); offen: Probe des Eigentümers am iPhone mit Gboard
 - **Phasentyp-Kontext:** STABILISIERUNG
 - **Abhängigkeiten:** keine
 - **Frist:** keine
