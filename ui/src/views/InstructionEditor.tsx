@@ -18,6 +18,7 @@ import {
 import { useEffect, useRef } from "react";
 import { CATEGORIES, type CanonEntry } from "../api";
 import { mentionRanges, menuItems } from "../references";
+import { useEditorText } from "./useEditorText";
 
 /**
  * Instruction field with the `@` menu (step 3.5, FR-013): typing `@` offers the entries of the
@@ -49,7 +50,6 @@ export function InstructionEditor({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
-  const onChangeRef = useRef(onChange);
   const entriesRef = useRef(entries);
   const worldRef = useRef(world);
   const initialValue = useRef(value);
@@ -58,12 +58,12 @@ export function InstructionEditor({
   const editable = useRef(new Compartment());
   const marks = useRef(new Compartment());
   const initialEntries = useRef(entries);
+  const report = useEditorText(view, value, onChange, replaceText);
 
   useEffect(() => {
-    onChangeRef.current = onChange;
     entriesRef.current = entries;
     worldRef.current = world;
-  }, [onChange, entries, world]);
+  }, [entries, world]);
 
   useEffect(() => {
     if (host.current === null) {
@@ -96,7 +96,7 @@ export function InstructionEditor({
           }),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) {
-              onChangeRef.current(update.state.doc.toString());
+              report(update.state.doc.toString());
             }
           }),
         ],
@@ -107,16 +107,7 @@ export function InstructionEditor({
       editor.destroy();
       view.current = null;
     };
-  }, [labelledBy]);
-
-  useEffect(() => {
-    const editor = view.current;
-    if (editor !== null && editor.state.doc.toString() !== value) {
-      editor.dispatch({
-        changes: { from: 0, to: editor.state.doc.length, insert: value },
-      });
-    }
-  }, [value]);
+  }, [labelledBy, report]);
 
   useEffect(() => {
     view.current?.dispatch({
@@ -131,6 +122,13 @@ export function InstructionEditor({
   }, [entries]);
 
   return <div className="editor instruction" ref={host} />;
+}
+
+/** Put a text from outside into the field, e.g. the empty one after sending. */
+function replaceText(editor: EditorView, text: string): void {
+  editor.dispatch({
+    changes: { from: 0, to: editor.state.doc.length, insert: text },
+  });
 }
 
 const MENTION = Decoration.mark({ class: "cm-mention" });

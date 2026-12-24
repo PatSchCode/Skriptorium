@@ -1,5 +1,5 @@
 import { crc32, deflateSync } from "node:zlib";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import type {
   CardTransferAnswer,
   CardTransferEstimate,
@@ -1556,4 +1556,65 @@ test("an English card is carried over into German by the AI (12.5)", async ({
   expect(rhea?.body).toContain("Alter: 40");
   expect(rhea?.body).toContain("Mag: Tee am Feuer.");
   expect(rhea?.body).not.toContain("ghost");
+});
+
+test("a word suggestion replaces the started word in quick edits (D.38)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Tastatur");
+  const description = page.locator("textarea").first();
+  await area(page, "Welt").click();
+  await expect(description).toBeVisible();
+
+  /**
+   * As a keyboard like Gboard on the iPhone does it: delete the started word letter by letter,
+   * then insert the suggestion, each as its own task without a pause. The empty browser task
+   * between two edits is where React may render an older state.
+   */
+  const suggest = (field: Locator) =>
+    field.evaluate(async (element: HTMLElement) => {
+      const next = () =>
+        new Promise<void>((resolve) => {
+          const channel = new MessageChannel();
+          channel.port1.onmessage = () => {
+            resolve();
+          };
+          channel.port2.postMessage(null);
+        });
+      const edit = (command: string, text?: string) =>
+        // The only way to send an edit like a keyboard on the screen, without key presses (D.38).
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
+        document.execCommand(command, false, text);
+      element.focus();
+      for (const letter of "Der Hafenm") {
+        edit("insertText", letter);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      for (let i = 0; i < "Hafenm".length; i += 1) {
+        edit("delete");
+        await next();
+      }
+      edit("insertText", "Hafenmeister");
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    });
+
+  await suggest(description);
+  await expect(description).toHaveValue("Der Hafenmeister");
+
+  await area(page, "Geschichten").click();
+  await page.getByLabel("Titel").fill("Vorschlag");
+  await page.getByRole("button", { name: "Geschichte anlegen" }).click();
+  await addChapter(page, "Eins");
+  const title = page.getByLabel("Kapiteltitel");
+  await title.fill("");
+  await suggest(title);
+  await expect(title).toHaveValue("Der Hafenmeister");
+  for (const field of [
+    page.locator(".manuscript .cm-content"),
+    page.locator(".instruction .cm-content"),
+  ]) {
+    await suggest(field);
+    await expect(field).toHaveText("Der Hafenmeister");
+  }
 });
