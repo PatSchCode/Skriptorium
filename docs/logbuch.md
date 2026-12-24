@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-24 15:55 – [BEOBACHTUNG] 11.19: Systemanweisungen wählbar
+
+- Rückmeldung des Eigentümers: In Systemanweisungen der TypingMind-Chats steht wichtiger Kanon; „zumindest optional“ übernehmen. Gebaut als Nachtrag zu ADR-130: Importer liefert Systemanweisung und `system`-Nachrichten getrennt, Server schneidet sie in eigene Abschnitte (`system_sections`), Haken „Systemanweisungen mit auslesen“ (aus voreingestellt), Rahmen ergänzt.
+- Server-Tests mit echter Pwned-Prüfung scheitern in der Cloud-Session wie zuvor nur am fehlenden Netz.
+
 ### 2026-12-12 01:05 – [GELÖST] 11.28 abgeschlossen: Abnahme des Eigentümers
 
 - **Eigentümer (2026-12-12):** „Denken pro Modell einstellen … passt.“ Damit ist 11.28 mit Nachbesserung (#258 `b0e51fd`, #260 `9426f55`, beide eingespielt) erledigt.

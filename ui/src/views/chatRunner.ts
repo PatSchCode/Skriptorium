@@ -26,6 +26,8 @@ export interface ChatRunState {
   chats: LoadedChat[];
   chosen: string[];
   notes: string[];
+  /** Whether the system messages of the chats are read along (owner, 2026-12-24). */
+  withSystem: boolean;
   run: Run | null;
   busy: boolean;
   error: string | null;
@@ -49,6 +51,7 @@ const EMPTY: ChatRunState = {
   chats: [],
   chosen: [],
   notes: [],
+  withSystem: false,
   run: null,
   busy: false,
   error: null,
@@ -118,6 +121,10 @@ export class ChatRunner {
     this.set({
       chosen: on ? [...before, key] : before.filter((item) => item !== key),
     });
+  }
+
+  setWithSystem(on: boolean) {
+    this.set({ withSystem: on });
   }
 
   fail(error: string) {
@@ -194,14 +201,15 @@ export class ChatRunner {
     const selected = this.state.chats.filter((loaded) =>
       this.state.chosen.includes(loaded.key),
     );
-    const steps: Step[] = selected.flatMap((loaded) =>
-      loaded.chat.sections.map((section, index) => ({
+    const steps: Step[] = selected.flatMap((loaded) => {
+      const parts = runSections(loaded, this.state.withSystem);
+      return parts.map((section, index) => ({
         section,
         title: loaded.chat.title,
         part: index + 1,
-        parts: loaded.chat.sections.length,
-      })),
-    );
+        parts: parts.length,
+      }));
+    });
     await this.go(
       {
         chats: selected.length,
@@ -398,6 +406,13 @@ export function guardUnload(event: BeforeUnloadEvent) {
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeunload", guardUnload);
+}
+
+/** The sections of a chat for a run: its system messages first if they are read along. */
+export function runSections(loaded: LoadedChat, withSystem: boolean): string[] {
+  return withSystem
+    ? [...loaded.chat.system_sections, ...loaded.chat.sections]
+    : loaded.chat.sections;
 }
 
 /** How long the request just answered took; the run counts it as worked time. */

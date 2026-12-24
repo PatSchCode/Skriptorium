@@ -24,6 +24,8 @@ const LIST: ChatList = {
       messages: 5,
       tokens: 41000,
       sections: ["**Autor:**\nA", "**KI:**\nB"],
+      system_sections: [],
+      system_tokens: 0,
     },
     {
       id: "K2",
@@ -32,6 +34,8 @@ const LIST: ChatList = {
       messages: 2,
       tokens: 300,
       sections: ["**Autor:**\nC"],
+      system_sections: [],
+      system_tokens: 0,
     },
   ],
   not_taken_over: ["Denk-Inhalte der KI: 2"],
@@ -489,6 +493,76 @@ describe("Import with chats", () => {
     expect(
       within(note as HTMLElement).getByText(/Kosten 0,03 \$/),
     ).toBeDefined();
+  });
+});
+
+describe("ChatImport with system messages", () => {
+  it("reads the system messages along when chosen, first in their chat", async () => {
+    const onResult = vi.fn();
+    const withSystem: ChatList = {
+      chats: [
+        {
+          ...LIST.chats[1],
+          system_sections: ["**Systemanweisung:**\nDie Welt heißt Salzmark."],
+          system_tokens: 9,
+        } as ChatList["chats"][number],
+      ],
+      not_taken_over: [],
+    };
+    const { calls } = fakeApi({
+      "GET /api/models": ok(modelList(["x-ai/grok-4.7"])),
+      [`POST ${BASE}/import/typingmind`]: ok(withSystem),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+      [`POST ${BASE}/chats/read`]: ok(answer("")),
+      [`POST ${BASE}/chats/group`]: ok({ ready: "", groups: [] }),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={onResult} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    const box = await screen.findByLabelText(/Systemanweisungen mit auslesen/);
+    expect((box as HTMLInputElement).checked).toBe(false);
+    await user.click(box);
+    await waitFor(() => {
+      expect(
+        calls.filter((call) => call.path.endsWith("/chats/estimate")).at(-1)
+          ?.body,
+      ).toEqual({
+        sections: [
+          "**Systemanweisung:**\nDie Welt heißt Salzmark.",
+          "**Autor:**\nC",
+        ],
+        model: "x-ai/grok-4.7",
+      });
+    });
+    await user.click(screen.getByRole("button", { name: "Auslesen starten" }));
+    await waitFor(() => {
+      expect(onResult).toHaveBeenCalledTimes(1);
+    });
+    expect(
+      calls
+        .filter((call) => call.path.endsWith("/chats/read"))
+        .map(
+          (call) => (call.body as { section: string; total: number }).section,
+        ),
+    ).toEqual([
+      "**Systemanweisung:**\nDie Welt heißt Salzmark.",
+      "**Autor:**\nC",
+    ]);
+  });
+
+  it("offers no choice for chats without system messages", async () => {
+    fakeApi({
+      "GET /api/models": ok(modelList(["x-ai/grok-4.7"])),
+      [`POST ${BASE}/import/typingmind`]: ok(LIST),
+      [`POST ${BASE}/chats/estimate`]: ok(ESTIMATE),
+    });
+    const user = userEvent.setup();
+    render(<ChatImport world="salzmark" onResult={vi.fn()} />);
+    await user.upload(screen.getByLabelText("TypingMind-Datei"), file());
+    await screen.findByText(/geschätzt/);
+    expect(
+      screen.queryByLabelText(/Systemanweisungen mit auslesen/),
+    ).toBeNull();
   });
 });
 

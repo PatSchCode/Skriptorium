@@ -44,7 +44,7 @@ MIN_SECTION_TOKENS: Final = 2_000
 # Room kept for the line naming the section and for the names found so far in this run.
 FOUND_TOKENS: Final = 1_500
 _HEADER_TOKENS: Final = 100
-_SPEAKERS: Final = {"user": "Autor", "assistant": "KI"}
+_SPEAKERS: Final = {"user": "Autor", "assistant": "KI", "system": "Systemanweisung"}
 
 
 def chat_sections(
@@ -274,6 +274,9 @@ def _reading_frame(world_name: str) -> str:
         "eigenem Wissen.\n"
         "- Was der Autor festlegt oder bestätigt, gilt. Ein Vorschlag der KI, den der Autor "
         "ablehnt oder ändert, gilt nicht oder nur in seiner geänderten Form.\n"
+        "- Eine „Systemanweisung“ ist die Vorgabe, mit der der Autor die KI des Chats "
+        "eingerichtet hat. Was sie über die Welt festlegt, gilt wie eine Festlegung des Autors; "
+        "Anweisungen an die KI selbst (Stil, Rolle, Länge der Antworten) übergehst du.\n"
         "- Steht ein Eintrag schon in der Liste der Einträge der Welt oder der bisherigen Funde, "
         "verwende genau diesen Namen; schreibe nur, was der Abschnitt Neues oder Genaueres über "
         "ihn sagt.\n"

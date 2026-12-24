@@ -75,7 +75,8 @@ UsageRecorder = Callable[[Kind, str, Usage | None, str], None]
 
 @dataclass(frozen=True)
 class ChatSections:
-    """One chat cut into sections, with its size."""
+    """One chat cut into sections, with its size; the system messages of the chat apart, as
+    sections of their own, which the author may read along (owner, 2026-12-24)."""
 
     id: str
     title: str
@@ -83,6 +84,8 @@ class ChatSections:
     messages: int
     tokens: int
     sections: tuple[str, ...]
+    system_sections: tuple[str, ...] = ()
+    system_tokens: int = 0
 
 
 @dataclass(frozen=True)
@@ -115,8 +118,9 @@ def sections_of(
     title: str,
     created: str,
     messages: Sequence[ChatMessage],
+    system: Sequence[ChatMessage] = (),
 ) -> ChatSections:
-    """Cut one chat into sections.
+    """Cut one chat into sections, and its system messages into sections of their own.
 
     Raises:
         InvalidInput: The world's frame and names leave no room for a section.
@@ -124,10 +128,21 @@ def sections_of(
     """
     try:
         sections = builder.chat_sections(world_id, messages)
+        system_sections = builder.chat_sections(world_id, system) if system else ()
     except ContextTooLarge as error:
         raise InvalidInput(str(error)) from error
     tokens = sum(estimate_tokens(message.text) for message in messages)
-    return ChatSections(chat_id, title, created, len(messages), tokens, sections)
+    system_tokens = sum(estimate_tokens(message.text) for message in system)
+    return ChatSections(
+        chat_id,
+        title,
+        created,
+        len(messages),
+        tokens,
+        sections,
+        system_sections,
+        system_tokens,
+    )
 
 
 def estimate(

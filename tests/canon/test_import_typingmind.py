@@ -50,15 +50,44 @@ def test_reports_what_is_left_out_and_never_takes_it_over() -> None:
 
     assert export.not_taken_over == (
         "Denk-Inhalte der KI: 2",
-        "Systemanweisungen: 1",
+        "Systemanweisungen (nur mit „Systemanweisungen mit auslesen“): 2",
         "Verweise auf Figuren oder Agenten von TypingMind: 1",
         "Teile ohne Text (Bilder, Dateien, Werkzeugaufrufe): 1",
-        "Nachrichten anderer Rollen (System, Werkzeug): 1",
         "Chats ohne Text: 1",
     )
     text = " ".join(m.text for chat in export.chats for m in chat.messages)
     for left_out in ("Ich überlege", "QUJD", "Erzähler", "Werkzeug-Hinweis", "base64", "{local"):
         assert left_out not in text
+
+
+def test_keeps_system_messages_apart_for_reading_along() -> None:
+    export = read_typingmind(FIXTURE.read_bytes())
+
+    systems = [chat.system for chat in export.chats]
+    assert ChatMessage("system", "Du bist ein Erzähler. Heute ist {local_date}.") in [
+        message for system in systems for message in system
+    ]
+    assert ChatMessage("system", "Werkzeug-Hinweis") in [
+        message for system in systems for message in system
+    ]
+    assert all(message.role == "system" for system in systems for message in system)
+
+
+def test_other_roles_are_still_left_out() -> None:
+    data = {
+        "messages": [
+            {"role": "user", "content": "A"},
+            {"role": "tool", "content": "B"},
+            {"role": "system", "content": [{"type": "text", "text": "Die Welt heißt Salzmark."}]},
+        ]
+    }
+    export = read_typingmind(json.dumps(data).encode())
+
+    assert export.chats[0].system == (ChatMessage("system", "Die Welt heißt Salzmark."),)
+    assert export.not_taken_over == (
+        "Systemanweisungen (nur mit „Systemanweisungen mit auslesen“): 1",
+        "Nachrichten anderer Rollen (z. B. Werkzeug): 1",
+    )
 
 
 @pytest.mark.parametrize(

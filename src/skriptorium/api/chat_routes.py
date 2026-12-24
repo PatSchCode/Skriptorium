@@ -126,7 +126,15 @@ def read_typingmind(world_id: str, body: TypingMindFile, found: ServicesDep) -> 
     """The chats of a TypingMind export, cut into sections (ADR-130); stores nothing."""
     export = found.canon.read_typingmind(world_id, _decoded(body.content))
     chats = [
-        sections_of(found.context, world_id, chat.id, chat.title, chat.created, chat.messages)
+        sections_of(
+            found.context,
+            world_id,
+            chat.id,
+            chat.title,
+            chat.created,
+            chat.messages,
+            chat.system,
+        )
         for chat in export.chats
     ]
     return ChatList(chats=chats, not_taken_over=list(export.not_taken_over))

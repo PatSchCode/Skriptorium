@@ -16,6 +16,9 @@ export interface ChatSections {
   messages: number;
   tokens: number;
   sections: string[];
+  /** The system messages of the chat as sections of their own, read along on request. */
+  system_sections: string[];
+  system_tokens: number;
 }
 
 export interface ChatList {
