@@ -29,6 +29,11 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-24 16:10 – [GELÖST] D.39: roter Dependency-Audit in PR #272
+
+- Neue Meldungen, nicht durch den PR entstanden: vite 8.3.4 (kritisch, nur Entwicklungsserver im Netz) und parse5 8.0.1 (hoch, über jsdom). Wie D.35 in der gepinnten Linie behoben: vite 8.3.8, parse5 8.1.1. Audit ab `high` ohne Befund, alle Prüfungen lokal grün; `npm ci` auch mit Node 26 geprüft.
+- **Lizenz-Beobachtung:** Die Lock-Datei führt jetzt `tslib` (0BSD, freizügiger als MIT, nicht in der Liste erlaubter Lizenzen) als optionale Abhängigkeit der WebAssembly-Fassung von rolldown; auf unseren Plattformen wird es nicht installiert. Ob 0BSD in die Liste soll, entscheidet der Eigentümer bei Gelegenheit.
+
 ### 2026-12-24 15:10 – [GELÖST] D.38: Feld schrieb veralteten Text zurück (Wortvorschläge, Gboard)
 
 - **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kein SSH zum VPS, kein iPhone. Kontextgröße nicht abgefragt.
