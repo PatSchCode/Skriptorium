@@ -72,7 +72,7 @@ export function Setup({
       </Field>
       <PasswordNote />
       <ErrorText message={error} />
-      <button type="submit" disabled={busy}>
+      <button type="submit" className="primary" disabled={busy}>
         Passwort festlegen
       </button>
       <button type="button" className="link" onClick={onBack}>

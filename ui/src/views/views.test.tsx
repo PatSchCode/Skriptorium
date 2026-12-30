@@ -775,6 +775,13 @@ describe("Stories and chapters", () => {
     const user = userEvent.setup();
     render(<Stories world="salzmark" onOpen={onOpen} />);
     expect(await screen.findByText("Roman")).toBeDefined();
+    // With stories to choose from the form waits behind the button (step 12.17).
+    expect(screen.queryByLabelText("Titel")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(document.activeElement).toBe(screen.getByLabelText("Titel"));
+    await user.click(screen.getByRole("button", { name: "Abbrechen" }));
+    expect(screen.queryByLabelText("Titel")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Neue Geschichte" }));
     await user.type(screen.getByLabelText("Titel"), "Neu");
     await user.selectOptions(screen.getByLabelText("Form"), "fragment");
     await user.click(

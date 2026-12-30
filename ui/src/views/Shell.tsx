@@ -10,6 +10,7 @@ import {
 } from "react-router";
 import { api } from "../api";
 import {
+  asksToCreate,
   chapterPath,
   linkPath,
   NavigationContext,
@@ -287,10 +288,15 @@ function LinkAlignRoute() {
 
 /** Start: the worlds; a new world opens with its stories. */
 function WorldsRoute() {
+  const location = useLocation();
+  const create = asksToCreate(location.state);
   const navigate = useNavigate();
   const { refresh } = useNavigation();
   return (
     <Worlds
+      // "+ Welt" while the page is open already starts it anew with the form.
+      key={create ? location.key : "welten"}
+      create={create}
       onOpen={(world) => {
         refresh();
         void navigate(worldPath(world.id));
@@ -301,6 +307,8 @@ function WorldsRoute() {
 
 /** A world with the area from the address. */
 function WorldRoute({ area: fixed }: { area?: WorldArea }) {
+  const location = useLocation();
+  const create = asksToCreate(location.state);
   const params = useParams();
   const { world = "", entry } = params;
   const area = fixed ?? params.area ?? "";
@@ -321,7 +329,8 @@ function WorldRoute({ area: fixed }: { area?: WorldArea }) {
   }
   return (
     <WorldPage
-      key={found.id}
+      key={create ? location.key : found.id}
+      create={create}
       world={found}
       area={area as WorldArea}
       entry={entry ?? null}

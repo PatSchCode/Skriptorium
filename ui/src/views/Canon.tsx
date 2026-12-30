@@ -3,7 +3,7 @@ import { api, type GuestLink } from "../api";
 import { loadStoryEntries } from "../storyEntries";
 import { useLoad } from "../useLoad";
 import { CanonList } from "./CanonList";
-import { ErrorText } from "./Common";
+import { ErrorText, MoreMenu } from "./Common";
 import { EntryArticle } from "./EntryArticle";
 import { EntryForm } from "./EntryForm";
 import { ImportDialog } from "./ImportDialog";
@@ -79,8 +79,16 @@ export function Canon({
   }
 
   return (
-    <section className={compact ? "card canon-panel" : "card"}>
-      <div className="row">
+    <section
+      className={[
+        "card",
+        compact ? "canon-panel" : "canon-page",
+        detail ? "has-detail" : "",
+      ]
+        .filter((name) => name !== "")
+        .join(" ")}
+    >
+      <div className="row canon-head">
         <h2>Kanon</h2>
         <button
           type="button"
@@ -106,13 +114,15 @@ export function Canon({
           </button>
         )}
         {!compact && (
-          <a
-            className="button"
-            href={api.lorebookPath(world)}
-            download={`${world}.lorebook.json`}
-          >
-            ⇩ Lorebook für SillyTavern
-          </a>
+          <MoreMenu name="Kanon">
+            <a
+              className="button"
+              href={api.lorebookPath(world)}
+              download={`${world}.lorebook.json`}
+            >
+              ⇩ Lorebook für SillyTavern
+            </a>
+          </MoreMenu>
         )}
       </div>
       <ErrorText message={error} />

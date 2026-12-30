@@ -10,7 +10,7 @@ import {
 import { useNavigation } from "../paths";
 import { useLoad } from "../useLoad";
 import { ArchiveArea, counted, MoreActions } from "./Archive";
-import { ErrorText, Field } from "./Common";
+import { ErrorText, Field, ListHead } from "./Common";
 import { DeleteDialog } from "./DeleteDialog";
 
 /**
@@ -20,9 +20,12 @@ import { DeleteDialog } from "./DeleteDialog";
 export function Stories({
   world,
   onOpen,
+  create: startOpen = false,
 }: {
   world: string;
   onOpen: (story: Story) => void;
+  /** Start with the form for a new story open ("+ Geschichte" in the list on the left). */
+  create?: boolean;
 }) {
   const { revision, refresh } = useNavigation();
   const load = useCallback(() => api.stories(world), [world]);
@@ -38,6 +41,11 @@ export function Stories({
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const active = (data ?? []).filter((story) => !story.archived);
   const archived = (data ?? []).filter((story) => story.archived);
+
+  const [adding, setAdding] = useState(startOpen);
+  // Without anything to choose the form is what comes next, so it stands open.
+  const formOpen =
+    adding || (active.length === 0 && (data !== undefined || error !== null));
 
   function changed() {
     reload();
@@ -69,7 +77,14 @@ export function Stories({
   return (
     <div className="stack">
       <section className="card">
-        <h2>Geschichten</h2>
+        <ListHead
+          title="Geschichten"
+          add="Neue Geschichte"
+          open={formOpen}
+          onOpen={() => {
+            setAdding(true);
+          }}
+        />
         <ErrorText message={error} />
         {data !== undefined && active.length === 0 && (
           <p>Noch keine Geschichte.</p>
@@ -112,6 +127,59 @@ export function Stories({
         />
         <ErrorText message={deleteError} />
       </section>
+      {formOpen && (
+        <form className="card" onSubmit={(event) => void create(event)}>
+          <h2>Neue Geschichte</h2>
+          <Field label="Titel">
+            <input
+              value={title}
+              onChange={(event) => {
+                setTitle(event.target.value);
+              }}
+              required
+              autoFocus={adding}
+            />
+          </Field>
+          <Field label="Form">
+            <select
+              value={form}
+              onChange={(event) => {
+                setForm(event.target.value as Form);
+              }}
+            >
+              {FORMS.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Erzählperspektive (optional)">
+            <input
+              value={perspective}
+              onChange={(event) => {
+                setPerspective(event.target.value);
+              }}
+            />
+          </Field>
+          <ErrorText message={createError} />
+          <div className="row">
+            <button type="submit" className="primary">
+              Geschichte anlegen
+            </button>
+            {adding && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAdding(false);
+                }}
+              >
+                Abbrechen
+              </button>
+            )}
+          </div>
+        </form>
+      )}
       {deleting !== null && (
         <DeleteDialog
           heading={`„${deleting.preview.title}“ endgültig löschen?`}
@@ -129,42 +197,6 @@ export function Stories({
           <StoryConsequences preview={deleting.preview} />
         </DeleteDialog>
       )}
-      <form className="card" onSubmit={(event) => void create(event)}>
-        <h2>Neue Geschichte</h2>
-        <Field label="Titel">
-          <input
-            value={title}
-            onChange={(event) => {
-              setTitle(event.target.value);
-            }}
-            required
-          />
-        </Field>
-        <Field label="Form">
-          <select
-            value={form}
-            onChange={(event) => {
-              setForm(event.target.value as Form);
-            }}
-          >
-            {FORMS.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Erzählperspektive (optional)">
-          <input
-            value={perspective}
-            onChange={(event) => {
-              setPerspective(event.target.value);
-            }}
-          />
-        </Field>
-        <ErrorText message={createError} />
-        <button type="submit">Geschichte anlegen</button>
-      </form>
     </div>
   );
 }

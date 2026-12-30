@@ -29,6 +29,18 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-30 12:45 – [BEOBACHTUNG] 12.17: Übrige Seiten umgebaut
+
+- **Auftrag (Eigentümer, 2026-12-30):** „das neue Design gefällt mir“ (12.16) und „kannst umbauen“ für die übrigen Seiten.
+- **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kontextgröße nicht abgefragt.
+- **Vorgehen:** Grundbausteine (Karte, Feld, Knopf, Reiter, Liste, „⋯“) an ihrer Stelle in `ui/src/styles.css` geändert statt überdeckt; dazu ein kurzer Abschnitt „Calm pages (step 12.17)“.
+- **Reibung:** Der gewählte Kanon-Eintrag war weiß auf hell, und das Schreibfeld des Weltenbauers schob am Handy den Senden-Knopf aus dem Bild. Beides fiel erst auf den Bildschirmfotos auf: Die Breitenprüfung sah nur das Fenster an, die Seite scrollt aber in `main`. Der neue End-to-End-Test misst deshalb `main`.
+- **Nicht belegt:** Aussehen in Safari am iPhone.
+
+### 2026-12-30 12:20 – [BEOBACHTUNG] Eingespielt `515d039` (12.16)
+
+- **Einspielen** auf Anweisung des Eigentümers (Auswahl auf der Entscheidungskarte), vom Mac nach Runbook Abschnitt 7, nach grüner CI: vorher `4bcdec8`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Unterbrechung ca. 1 min; Container healthy, `/api/health` und Startseite 200, keine Fehlerzeilen seit dem Start.
+
 ### 2026-12-30 03:20 – [BEOBACHTUNG] 12.16: Schreibseite zur Probe umgebaut
 
 - **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kein SSH zum VPS, kein iPhone. Kontextgröße nicht abgefragt.

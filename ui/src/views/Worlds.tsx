@@ -3,14 +3,21 @@ import { api, describeError, type World, type WorldDeletion } from "../api";
 import { linkPath, useNavigation } from "../paths";
 import { useLoad } from "../useLoad";
 import { ArchiveArea, counted, MoreActions } from "./Archive";
-import { ErrorText, Field } from "./Common";
+import { ErrorText, Field, ListHead } from "./Common";
 import { DeleteDialog } from "./DeleteDialog";
 
 /**
  * List of worlds; choose one or create a new one. Archived worlds stand only in the area
  * "Archiv" below the list, from where they come back or are deleted for good (step 9.9).
  */
-export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
+export function Worlds({
+  onOpen,
+  create: startOpen = false,
+}: {
+  onOpen: (world: World) => void;
+  /** Start with the form for a new world open ("+ Welt" in the list on the left). */
+  create?: boolean;
+}) {
   const { revision, refresh } = useNavigation();
   const load = useCallback(() => api.worlds(), []);
   const { data, error, reload } = useLoad(load, revision);
@@ -26,6 +33,11 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const active = (data ?? []).filter((world) => !world.archived);
   const archived = (data ?? []).filter((world) => world.archived);
+
+  const [adding, setAdding] = useState(startOpen);
+  // Without anything to choose the form is what comes next, so it stands open.
+  const formOpen =
+    adding || (active.length === 0 && (data !== undefined || error !== null));
 
   function changed() {
     reload();
@@ -54,7 +66,14 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
   return (
     <div className="stack">
       <section className="card">
-        <h2>Welten</h2>
+        <ListHead
+          title="Welten"
+          add="Neue Welt"
+          open={formOpen}
+          onOpen={() => {
+            setAdding(true);
+          }}
+        />
         <ErrorText message={error} />
         {data !== undefined && active.length === 0 && (
           <p>Noch keine Welt angelegt.</p>
@@ -103,6 +122,46 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
         />
         <ErrorText message={deleteError} />
       </section>
+      {formOpen && (
+        <form className="card" onSubmit={(event) => void create(event)}>
+          <h2>Neue Welt</h2>
+          <Field label="Name">
+            <input
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+              }}
+              required
+              autoFocus={adding}
+            />
+          </Field>
+          <Field label="Beschreibung und Grundregeln">
+            <textarea
+              rows={4}
+              value={description}
+              onChange={(event) => {
+                setDescription(event.target.value);
+              }}
+            />
+          </Field>
+          <ErrorText message={createError} />
+          <div className="row">
+            <button type="submit" className="primary">
+              Welt anlegen
+            </button>
+            {adding && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAdding(false);
+                }}
+              >
+                Abbrechen
+              </button>
+            )}
+          </div>
+        </form>
+      )}
       {deleting !== null && (
         <DeleteDialog
           heading={`Welt „${deleting.preview.name}“ endgültig löschen?`}
@@ -120,29 +179,6 @@ export function Worlds({ onOpen }: { onOpen: (world: World) => void }) {
           <WorldConsequences preview={deleting.preview} />
         </DeleteDialog>
       )}
-      <form className="card" onSubmit={(event) => void create(event)}>
-        <h2>Neue Welt</h2>
-        <Field label="Name">
-          <input
-            value={name}
-            onChange={(event) => {
-              setName(event.target.value);
-            }}
-            required
-          />
-        </Field>
-        <Field label="Beschreibung und Grundregeln">
-          <textarea
-            rows={4}
-            value={description}
-            onChange={(event) => {
-              setDescription(event.target.value);
-            }}
-          />
-        </Field>
-        <ErrorText message={createError} />
-        <button type="submit">Welt anlegen</button>
-      </form>
     </div>
   );
 }
