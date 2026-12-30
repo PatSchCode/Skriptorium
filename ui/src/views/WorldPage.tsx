@@ -30,11 +30,14 @@ export function WorldPage({
   world,
   area,
   entry = null,
+  create = false,
 }: {
   world: World;
   area: WorldArea;
   /** Canon entry from the address, if one is open. */
   entry?: string | null;
+  /** Open the form for a new story. */
+  create?: boolean;
 }) {
   const navigate = useNavigate();
   const { refresh } = useNavigation();
@@ -59,6 +62,7 @@ export function WorldPage({
       {area === "geschichten" && (
         <Stories
           world={current.id}
+          create={create}
           onOpen={(story) => {
             refresh();
             void navigate(storyPath(current.id, story.id));
@@ -157,7 +161,9 @@ function WorldForm({
       </Field>
       <ErrorText message={error} />
       {saved && <p className="ok">Gespeichert.</p>}
-      <button type="submit">Speichern</button>
+      <button type="submit" className="primary">
+        Speichern
+      </button>
     </form>
   );
 }

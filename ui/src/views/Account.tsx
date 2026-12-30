@@ -12,6 +12,7 @@ import { PasswordNote } from "./PasswordNote";
 export function Account() {
   return (
     <div className="stack">
+      <h1 className="page-title">Konto</h1>
       <MonthCosts />
       <PasswordChange />
       <Sessions />
@@ -95,7 +96,9 @@ function PasswordChange() {
       <PasswordNote />
       <ErrorText message={error} />
       {done && <p className="ok">Passwort geändert.</p>}
-      <button type="submit">Passwort ändern</button>
+      <button type="submit" className="primary">
+        Passwort ändern
+      </button>
     </form>
   );
 }

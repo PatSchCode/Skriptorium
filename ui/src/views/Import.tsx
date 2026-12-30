@@ -178,7 +178,11 @@ export function Import({
             )}
           </div>
         )}
-        <button type="submit" disabled={markdown.trim() === ""}>
+        <button
+          type="submit"
+          className="primary"
+          disabled={markdown.trim() === ""}
+        >
           Vorschau
         </button>
       </form>

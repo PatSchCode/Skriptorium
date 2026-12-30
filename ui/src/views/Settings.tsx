@@ -144,6 +144,7 @@ export function Settings() {
 
   return (
     <div className="stack">
+      <h1 className="page-title">Einstellungen</h1>
       <section className="card" aria-label="Modell je Aufgabe">
         <h2>Modell je Aufgabe</h2>
         <p className="note">

@@ -158,7 +158,9 @@ export function EntryForm({
       </p>
       <ErrorText message={error} />
       <div className="row">
-        <button type="submit">Speichern</button>
+        <button type="submit" className="primary">
+          Speichern
+        </button>
         <button
           type="button"
           onClick={() => {

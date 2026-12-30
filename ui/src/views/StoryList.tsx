@@ -1,7 +1,13 @@
 import { useCallback, useRef, useState, type SyntheticEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { api, describeError, FORMS, type Story, type World } from "../api";
-import { chapterPath, storyPath, useNavigation, worldPath } from "../paths";
+import {
+  CREATE,
+  chapterPath,
+  storyPath,
+  useNavigation,
+  worldPath,
+} from "../paths";
 import { useLoad } from "../useLoad";
 import { ErrorText } from "./Common";
 
@@ -145,7 +151,12 @@ export function StoryList({
                   ))}
                   {!searching && (
                     <li>
-                      <Link className="add" to={worldPath(w.id)} onClick={onGo}>
+                      <Link
+                        className="add"
+                        to={worldPath(w.id)}
+                        state={CREATE}
+                        onClick={onGo}
+                      >
                         + Geschichte
                       </Link>
                     </li>
@@ -156,7 +167,7 @@ export function StoryList({
           );
         })}
       </ul>
-      <Link className="add foot" to="/" onClick={onGo}>
+      <Link className="add foot" to="/" state={CREATE} onClick={onGo}>
         + Welt
       </Link>
     </nav>

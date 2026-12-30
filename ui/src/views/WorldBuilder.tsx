@@ -4,6 +4,7 @@ import { sourceLabel, withoutLinks, withoutMarks } from "../citations";
 import { lastKanonBlock } from "../kanonBlock";
 import { formatCents, shortName, webSearchSurcharge } from "../models";
 import { ErrorText } from "./Common";
+import { Icon } from "./Icons";
 import { ModelManager } from "./ModelManager";
 import { ModelSelect } from "./ModelSelect";
 import { useModelChoice } from "./useModelChoice";
@@ -135,63 +136,74 @@ export function WorldBuilder({
         active={manuscript}
         onChange={setManuscript}
       />
-      <div className="wb-composer">
-        <span id={fieldLabel} className="sr-only">
-          Nachricht an den Weltenbauer
-        </span>
-        <Suspense fallback={<p>Eingabe lädt …</p>}>
-          <InstructionEditor
-            value={draft}
-            onChange={setDraft}
-            entries={entries}
-            world={world}
-            labelledBy={fieldLabel}
-            disabled={flow.busy}
-            example="Was soll entstehen oder besser werden? Mit @ einen Eintrag nennen."
-          />
-        </Suspense>
-        <div className="controls">
-          <ModelSelect
-            offered={choice.offered}
-            modelList={choice.modelList}
-            chosenModel={choice.chosenModel}
-            onChoose={choice.choose}
-            onManage={() => {
-              choice.setManaging(true);
-            }}
-            onModelList={choice.setSavedList}
-          />
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={webSearch}
-              disabled={flow.busy}
-              onChange={(event) => {
-                setWebSearch(event.target.checked);
+      <div className="wb-composer composer">
+        <div className="composer-field">
+          <div className="field">
+            <span id={fieldLabel} className="sr-only">
+              Nachricht an den Weltenbauer
+            </span>
+            <Suspense fallback={<p>Eingabe lädt …</p>}>
+              <InstructionEditor
+                value={draft}
+                onChange={setDraft}
+                entries={entries}
+                world={world}
+                labelledBy={fieldLabel}
+                disabled={flow.busy}
+                example="Was soll entstehen oder besser werden? Mit @ einen Eintrag nennen."
+              />
+            </Suspense>
+          </div>
+          <div className="controls">
+            <ModelSelect
+              offered={choice.offered}
+              modelList={choice.modelList}
+              chosenModel={choice.chosenModel}
+              onChoose={choice.choose}
+              onManage={() => {
+                choice.setManaging(true);
               }}
+              onModelList={choice.setSavedList}
             />
-            {surcharge === null
-              ? "mit Websuche (teurer, Preis unbekannt)"
-              : `mit Websuche (ca. +${surcharge})`}
-          </label>
-          <span className="spacer" />
-          {flow.busy && (
-            <button type="button" onClick={flow.stop}>
-              Abbrechen
-            </button>
-          )}
-          <button
-            type="button"
-            className="primary"
-            disabled={
-              flow.busy || draft.trim() === "" || choice.chosenModel === ""
-            }
-            onClick={submit}
-          >
-            Senden
-          </button>
+            <span className="spacer" />
+            {flow.busy && (
+              <button
+                type="button"
+                className="stop"
+                aria-label="Abbrechen"
+                title="Abbrechen"
+                onClick={flow.stop}
+              >
+                <Icon name="stop" />
+              </button>
+            )}
+            {!flow.busy && (
+              <button
+                type="button"
+                className="primary send round"
+                aria-label="Senden"
+                title="Senden"
+                disabled={draft.trim() === "" || choice.chosenModel === ""}
+                onClick={submit}
+              >
+                <Icon name="send" />
+              </button>
+            )}
+          </div>
         </div>
-        <p className="note">Beginnt mit dem Modell aus den Einstellungen.</p>
+        <label className="check note">
+          <input
+            type="checkbox"
+            checked={webSearch}
+            disabled={flow.busy}
+            onChange={(event) => {
+              setWebSearch(event.target.checked);
+            }}
+          />
+          {surcharge === null
+            ? "mit Websuche (teurer, Preis unbekannt)"
+            : `mit Websuche (ca. +${surcharge})`}
+        </label>
       </div>
     </section>
   );

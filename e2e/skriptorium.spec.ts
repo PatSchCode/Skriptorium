@@ -50,7 +50,14 @@ async function storySettings(page: Page) {
 
 /** Create a world on the start page and open it. */
 async function createWorld(page: Page, name: string) {
-  await page.getByLabel("Name").fill(name);
+  // With worlds to choose from the form waits behind the button (step 12.17).
+  const button = page.getByRole("button", { name: "Neue Welt" });
+  const field = page.getByLabel("Name");
+  await expect(button.or(field)).toBeVisible();
+  if (await button.isVisible()) {
+    await button.click();
+  }
+  await field.fill(name);
   await page.getByRole("button", { name: "Welt anlegen" }).click();
   await expect(page.getByRole("heading", { name })).toBeVisible();
 }
@@ -216,8 +223,7 @@ test("world, canon, import, story and manuscript survive a reload", async ({
   page,
 }) => {
   await login(page);
-  await page.getByLabel("Name").fill("Die Salzmark");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Salzmark");
   await expect(
     page.getByRole("heading", { name: "Die Salzmark" }),
   ).toBeVisible();
@@ -301,8 +307,7 @@ test("@ menu names an entry; taken-over AI text is appended and saved", async ({
     });
   });
   await login(page);
-  await page.getByLabel("Name").fill("Die Nebelküste");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Nebelküste");
   await area(page, "Kanon").click();
   await page.getByRole("button", { name: "Neuer Eintrag" }).click();
   await page.getByLabel("Name").fill("Mira");
@@ -363,8 +368,7 @@ test("a guest from another world is bound in and named with @", async ({
     });
   });
   await login(page);
-  await page.getByLabel("Name").fill("Das Frostreich");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Das Frostreich");
   await area(page, "Kanon").click();
   await page.getByRole("button", { name: "Neuer Eintrag" }).click();
   await page.getByLabel("Name").fill("Eiskönigin");
@@ -373,8 +377,7 @@ test("a guest from another world is bound in and named with @", async ({
   await expect(page.getByRole("button", { name: "Eiskönigin" })).toBeVisible();
 
   await bar(page, "Welten").click();
-  await page.getByLabel("Name").fill("Die Salzbucht");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Salzbucht");
   await area(page, "Geschichten").click();
   await page.getByLabel("Titel").fill("Gastspiel");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
@@ -406,8 +409,7 @@ test("a marked passage goes into the canon or into this story only", async ({
 }) => {
   // Step 3.8 (FR-015, FR-024): mark, suggest, choose the target, save – all real.
   await login(page);
-  await page.getByLabel("Name").fill("Das Aschenland");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Das Aschenland");
   await area(page, "Kanon").click();
   await page.getByRole("button", { name: "Neuer Eintrag" }).click();
   await page.getByLabel("Name").fill("Aschenfürst");
@@ -416,8 +418,7 @@ test("a marked passage goes into the canon or into this story only", async ({
   await expect(page.getByRole("button", { name: "Aschenfürst" })).toBeVisible();
 
   await bar(page, "Welten").click();
-  await page.getByLabel("Name").fill("Die Kreideküste");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Kreideküste");
   await area(page, "Kanon").click();
   await page.getByRole("button", { name: "Neuer Eintrag" }).click();
   await page.getByLabel("Name").fill("Tamsin");
@@ -496,8 +497,7 @@ test("the model of a story survives a reload; costs of the month are shown", asy
 }) => {
   // Step 3.9 (FR-018, ADR-023): no provider in this run, so the month has no requests.
   await login(page);
-  await page.getByLabel("Name").fill("Die Moorlande");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Moorlande");
   await area(page, "Geschichten").click();
   await page.getByLabel("Titel").fill("Nebelpfad");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
@@ -547,8 +547,7 @@ test("the thinking of the chosen model is set beside the instruction", async ({
     await route.fulfill({ status: 422, json: { detail: "nur geprobt" } });
   });
   await login(page);
-  await page.getByLabel("Name").fill("Die Denkmark");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Denkmark");
   await area(page, "Geschichten").click();
   await page.getByLabel("Titel").fill("Vorab");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
@@ -570,8 +569,7 @@ test("a default style is set for the story; a new chapter takes it over", async 
 }) => {
   // Step 5.6 (ADR-053): the default is copied into chapters created afterwards.
   await login(page);
-  await page.getByLabel("Name").fill("Die Nachtmark");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Nachtmark");
   await area(page, "Geschichten").click();
   await page.getByLabel("Titel").fill("Schattenspiel");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
@@ -624,8 +622,7 @@ test("a long chapter opens at its end with the writing area close by", async ({
 }) => {
   // Steps 5.9, 5.11 (FR-022): the chapter scrolls like a chat and opens at the end of the text.
   await login(page);
-  await page.getByLabel("Name").fill("Die Lange Nacht");
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, "Die Lange Nacht");
   await area(page, "Geschichten").click();
   await page.getByLabel("Titel").fill("Endlos");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
@@ -687,8 +684,7 @@ test("without a connection the installed app shows a notice and keeps no texts",
   ).toBe(true);
 
   // Open a chapter with text, so answers of the interface pass by the worker.
-  await page.getByLabel("Name").fill(`Funkstille ${String(Date.now())}`);
-  await page.getByRole("button", { name: "Welt anlegen" }).click();
+  await createWorld(page, `Funkstille ${String(Date.now())}`);
   await page.getByLabel("Titel").fill("Ohne Netz");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
   await addChapter(page, "Stille");
@@ -1653,4 +1649,61 @@ test("on a phone the instruction stays one line high and grows only with its tex
   ).toBeInViewport();
   await page.mouse.click(195, 40);
   await expect(page.getByLabel("Länge")).toBeHidden();
+});
+
+test("on a phone every page fits the width and offers targets of at least 44 px (12.17)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Die Weitmark");
+  await area(page, "Kanon").click();
+  await addEntry(page, { name: "Runa", text: "Händlerin aus dem Watt." });
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  // The rarer actions wait behind "⋯"; a tap beside them closes the panel.
+  const lorebook = page.getByRole("link", { name: /Lorebook/ });
+  await page.getByRole("button", { name: "← Liste" }).click();
+  await expect(lorebook).toBeHidden();
+  await page.getByLabel("Weitere Aktionen für Kanon").click();
+  await expect(lorebook).toBeInViewport();
+  await page.mouse.click(195, 700);
+  await expect(lorebook).toBeHidden();
+
+  const world = page
+    .url()
+    .replace(/^.*#/, "")
+    .replace(/\/kanon.*$/, "");
+  for (const address of [
+    "/",
+    `${world}/geschichten`,
+    `${world}/kanon`,
+    `${world}/karten`,
+    `${world}/import`,
+    `${world}/beschreibung`,
+    "/abgleich",
+    "/einstellungen",
+    "/verbrauch",
+    "/konto",
+  ]) {
+    await page.goto(`/#${address}`);
+    await expect(page.locator("main :is(h1, h2)").first()).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    // Fonts differ in width between devices, so the page has to bear a wider one too.
+    await page.addStyleTag({ content: "body { letter-spacing: 0.06em; }" });
+    const found = await page.evaluate(() => {
+      const main = document.querySelector("main");
+      return {
+        beside: main === null ? -1 : main.scrollWidth - main.clientWidth,
+        small: [
+          ...document.querySelectorAll(
+            "main button:not(.link), main a.button, main a.tab, main select",
+          ),
+        ]
+          .filter((item) => item.checkVisibility())
+          .filter((item) => item.getBoundingClientRect().height < 43.5)
+          .map((item) => item.textContent),
+      };
+    });
+    expect(found, address).toEqual({ beside: 0, small: [] });
+  }
 });

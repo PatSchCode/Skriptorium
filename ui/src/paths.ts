@@ -50,3 +50,11 @@ export function linkPath(group?: string) {
     ? "/abgleich"
     : `/abgleich/${encodeURIComponent(group)}`;
 }
+
+/** State of a link that opens a page with the form for a new item (step 12.17). */
+export const CREATE = { create: true } as const;
+
+/** Whether the address was opened by a link with `CREATE`. */
+export function asksToCreate(state: unknown): boolean {
+  return typeof state === "object" && state !== null && "create" in state;
+}

@@ -105,7 +105,7 @@ export function ImportReview({
         </tbody>
       </table>
       <ErrorText message={error} />
-      <button type="button" onClick={() => void apply()}>
+      <button type="button" className="primary" onClick={() => void apply()}>
         Übernehmen
       </button>
     </div>

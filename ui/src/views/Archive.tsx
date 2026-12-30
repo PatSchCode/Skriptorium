@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { describeError } from "../api";
-import { ErrorText } from "./Common";
+import { ErrorText, MoreMenu } from "./Common";
 
 /** One archived world or story in the area "Archiv". */
 export interface ArchivedItem {
@@ -97,12 +97,11 @@ export function MoreActions({
   }
 
   return (
-    <details className="more-actions">
-      <summary aria-label={`Weitere Aktionen für ${name}`}>⋯</summary>
+    <MoreMenu name={name}>
       <button type="button" className="ghost" onClick={() => void archive()}>
         Archivieren
       </button>
       <ErrorText message={error} />
-    </details>
+    </MoreMenu>
   );
 }

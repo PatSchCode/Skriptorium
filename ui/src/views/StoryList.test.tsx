@@ -130,14 +130,18 @@ describe("Shell (step 5.11)", () => {
     });
     const user = userEvent.setup();
     renderShell("/");
-    await user.type(await screen.findByLabelText("Name"), "Das Hohe Moor");
+    await user.click(await screen.findByRole("button", { name: "Neue Welt" }));
+    await user.type(screen.getByLabelText("Name"), "Das Hohe Moor");
     await user.click(screen.getByRole("button", { name: "Welt anlegen" }));
     await waitFor(() => {
       expect(screen.getByLabelText("Adresse").textContent).toBe(
         "/welt/moor/geschichten",
       );
     });
-    await user.type(await screen.findByLabelText("Titel"), "Nebelpfad");
+    await user.click(
+      await screen.findByRole("button", { name: "Neue Geschichte" }),
+    );
+    await user.type(screen.getByLabelText("Titel"), "Nebelpfad");
     await user.click(
       screen.getByRole("button", { name: "Geschichte anlegen" }),
     );

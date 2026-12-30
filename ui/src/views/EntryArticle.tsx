@@ -1,6 +1,7 @@
 import { api, CATEGORIES, type CanonEntry } from "../api";
 import { useState } from "react";
 import { appearanceOf, imageDescriptionOf } from "../imagePrompts";
+import { MoreMenu } from "./Common";
 import { LinkBox } from "./LinkBox";
 import { AppearanceExtract } from "./AppearanceExtract";
 import { FigureLooks } from "./FigureLooks";
@@ -45,7 +46,7 @@ export function EntryArticle({
       : { entries: entries.filter((entry) => entry.world === world), onOpen };
   return (
     <article>
-      <div className="row">
+      <div className="row entry-head">
         <h2>{current.name}</h2>
         {!guest && (
           <button
@@ -58,13 +59,15 @@ export function EntryArticle({
           </button>
         )}
         {!compact && !guest && current.category === "figur" && (
-          <a
-            className="button"
-            href={api.cardPath(world, current.id)}
-            download={`${current.id}.card.json`}
-          >
-            ⇩ Figurenkarte
-          </a>
+          <MoreMenu name={current.name}>
+            <a
+              className="button"
+              href={api.cardPath(world, current.id)}
+              download={`${current.id}.card.json`}
+            >
+              ⇩ Figurenkarte
+            </a>
+          </MoreMenu>
         )}
       </div>
       {guest && (

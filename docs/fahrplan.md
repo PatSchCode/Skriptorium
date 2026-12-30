@@ -60,7 +60,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 11.30 | Widersprüche beim Zusammenführen einzeln entscheiden | in Arbeit seit 2026-12-10 (ADR-135; Mockup freigegeben, gebaut, PR offen) | du: Merge |
 | ✅ | 11.31 | Reflexion zur Reaktiv-Quote (7/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
 
-**Phase 12: 4 von 17 erledigt** (ursprünglicher Schrittplan 15, ADR-136; 12.16 und 12.17 auf Wunsch des Eigentümers 2026-12-30).
+**Phase 12: 5 von 17 erledigt** (ursprünglicher Schrittplan 15, ADR-136; 12.16 und 12.17 auf Wunsch des Eigentümers 2026-12-30).
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -79,8 +79,8 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 12.13 | Namenshilfe (aus 11.15) | offen | KI |
 | ⚪ | 12.14 | Abgleich-Ansicht entlasten (`LinkAlign.tsx`) | offen | KI |
 | ⚪ | 12.15 | Planung der nächsten Ausbaustufe (V.21, V.54, V.55, V.59, 11.7, 11.8) | offen | KI |
-| 🔵 | 12.16 | Schreibseite ruhig und platzsparend (Handy zuerst) | gebaut zur Probe, PR offen | du: Ansehen |
-| ⚪ | 12.17 | Übrige Seiten in derselben Gestaltung | offen – nach Abnahme von 12.16 | KI |
+| ✅ | 12.16 | Schreibseite ruhig und platzsparend (Handy zuerst) | erledigt 2026-12-30 (#275, eingespielt `515d039`) | – |
+| 🔵 | 12.17 | Übrige Seiten in derselben Gestaltung | gebaut, PR offen | du: Ansehen |
 
 **Querschnitt (offen):**
 
@@ -864,7 +864,7 @@ Inhalt, Akzeptanzkriterien und Klassen wie bei 11.9 bis 11.15 (dort im Wortlaut)
 
 #### 12.16: Schreibseite ruhig und platzsparend (Handy zuerst)
 
-- **Status:** 🔵 WARTET-AUF-FREIGABE – zur Probe gebaut 2026-12-30, Bildschirmfotos zur Abnahme
+- **Status:** ✅ ERLEDIGT 2026-12-30 – PR #275, eingespielt `515d039`; Eigentümer: „das neue Design gefällt mir“. Das Schreiben mit der echten iPhone-Tastatur hat er noch nicht beurteilt; meldet er dort etwas, wird es ein eigener Schritt.
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Freigabepflichtig:** nein (nur `ui`, keine neue Abhängigkeit); Abnahme der Gestaltung durch den Eigentümer
 - **Empfohlene Klasse:** Routine – Oberfläche innerhalb eines Moduls.
@@ -873,14 +873,16 @@ Inhalt, Akzeptanzkriterien und Klassen wie bei 11.9 bis 11.15 (dort im Wortlaut)
 - **Akzeptanzkriterien:** Bei 390 × 844 px nimmt die Eingabe leer höchstens 10 % und mit langem Text höchstens 30 % der Höhe (vorher 34 % und 49 %); alle bisherigen Funktionen erreichbar; Komponenten- und End-to-End-Tests grün; Abnahme und Probe am iPhone durch den Eigentümer.
 - **Betroffene Module:** ui
 - **Reifegrad-Wirkung:** keine
-- **Notizen:** Platz für die Zeile „In der Szene“ (Vorschlag vom 2026-12-30, noch nicht entschieden) ist unter der Kopfzeile vorgesehen. Alte, überdeckte CSS-Regeln der Schreibseite nach der Abnahme entfernen.
+- **Notizen:** Platz für die Zeile „In der Szene“ (Vorschlag vom 2026-12-30, noch nicht entschieden) ist unter der Kopfzeile vorgesehen. Die in 12.16 überdeckten CSS-Regeln der Schreibseite sind mit 12.17 zum größten Teil entfernt.
 
 #### 12.17: Übrige Seiten in derselben Gestaltung
 
-- **Status:** ⚪ OFFEN – nach Abnahme von 12.16
+- **Status:** 🔵 WARTET-AUF-FREIGABE – gebaut 2026-12-30 auf Auftrag des Eigentümers („kannst umbauen“), Bildschirmfotos zur Abnahme
+- **Phasentyp-Kontext:** UMSETZUNG
+- **Freigabepflichtig:** nein (nur `ui`, keine neue Abhängigkeit, keine Schnittstelle); Abnahme der Gestaltung durch den Eigentümer
 - **Empfohlene Klasse:** Routine – Oberfläche innerhalb eines Moduls.
 - **Zu tun:** Welten, Geschichten, Kanon, Karten, Import, Einstellungen, Verbrauch und Konto nach den Regeln aus 12.16 (Flächen statt Rahmen, eine Hauptaktion, Selteneres hinter „＋“ oder in ein Blatt, Ziele ab 44 px); Weltenbauer mit demselben Schreibfeld. Regeln aus V.60 (eine Kante, Spalten) bleiben.
-- **Akzeptanzkriterien:** beim Start mit dem Eigentümer festzulegen; Seiten bei 390 und 1280 px geprüft
+- **Akzeptanzkriterien:** Jede Seite passt bei 390 px in die Breite, und Knöpfe, Reiter und Auswahlfelder sind dort mindestens 44 px hoch (End-to-End-Test 12.17); alle bisherigen Funktionen erreichbar; Seiten bei 390 und 1280 px sowie im dunklen Modus angesehen; Abnahme durch den Eigentümer
 - **Betroffene Module:** ui
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
