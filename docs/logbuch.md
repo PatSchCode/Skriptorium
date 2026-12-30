@@ -29,6 +29,15 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-30 03:20 – [BEOBACHTUNG] 12.16: Schreibseite zur Probe umgebaut
+
+- **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kein SSH zum VPS, kein iPhone. Kontextgröße nicht abgefragt.
+- **Eigentümer (2026-12-30):** Texteingabe am Handy „viel zu klotzig“, je nach Text „der halbe Bildschirm“; gewünscht sind mehr Dynamik, „Clean Spaces“ und Apple/Material Design als Vorbild.
+- **Messung (Chromium, 390 × 844 px, Höhe der Eingabe):** leer 287 → 67 px, langer Text (rund 290 Zeichen) 414 → 231 px. Der Befund des Eigentümers ist damit belegt (49 %).
+- **Grundlage:** Apple Human Interface Guidelines, „Toolbars“ und „Layout“ (eine hervorgehobene Aktion am Ende, wenige Gruppen, Seltenes hinter „Mehr“, schrittweises Aufdecken). Die Material-Seiten von Google ließen sich nicht auslesen, nur Berichte darüber.
+- **Entscheidung im Bau:** Das Feld wächst auf höchstens etwa fünf Zeilen, weil Safari die Seite bei offener Tastatur nicht verkleinert; ohne Cursor klappt es auf zwei Zeilen. „In den Kanon“ erscheint über dem Feld, sobald Text markiert ist, damit es bei zwei Klicks bleibt.
+- **Nicht belegt:** Verhalten mit echter Tastatur am iPhone.
+
 ### 2026-12-30 01:05 – [GELÖST] D.38 abgeschlossen: Probe am iPhone
 
 - **Eigentümer (2026-12-30):** „funktioniert hervorragend“ auf die Frage, ob das Wort bei Gboard-Vorschlägen jetzt in allen Feldern stehen bleibt. Damit ist die Behebung (PR #272, eingespielt `4bcdec8`) auch am Gerät bestätigt. Welche Felder er im Einzelnen geprobt hat, hat er nicht genannt.

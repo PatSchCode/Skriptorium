@@ -576,6 +576,7 @@ test("a default style is set for the story; a new chapter takes it over", async 
   await page.getByLabel("Titel").fill("Schattenspiel");
   await page.getByRole("button", { name: "Geschichte anlegen" }).click();
   await addChapter(page, "Eins");
+  await page.getByRole("button", { name: "Weitere Knöpfe" }).click();
   await expect(page.getByText("Schreibweise Kapitel 1:")).toBeVisible();
   await expect(page.getByText("keine", { exact: true })).toBeVisible();
 
@@ -590,6 +591,7 @@ test("a default style is set for the story; a new chapter takes it over", async 
   await expect(story.getByText("Gespeichert.")).toBeVisible();
 
   await addChapter(page, "Zwei");
+  await page.getByRole("button", { name: "Weitere Knöpfe" }).click();
   await expect(page.getByText("Schreibweise Kapitel 2:")).toBeVisible();
   await expect(page.getByText("düster · atemlos")).toBeVisible();
   const chapter = page.getByRole("region", {
@@ -604,6 +606,7 @@ test("a default style is set for the story; a new chapter takes it over", async 
   ).toHaveAttribute("aria-pressed", "true");
 
   await page.reload();
+  await page.getByRole("button", { name: "Weitere Knöpfe" }).click();
   await expect(page.getByText("düster · atemlos")).toBeVisible();
 });
 
@@ -652,7 +655,7 @@ test("a long chapter opens at its end with the writing area close by", async ({
     page.getByText("Absatz 1: Die Nacht", { exact: false }),
   ).not.toBeInViewport();
   await expect(
-    page.getByRole("button", { name: "In den Kanon" }),
+    page.getByRole("button", { name: "Weitere Knöpfe" }),
   ).toBeInViewport();
   await expect(page.getByLabel(/Anweisung an die KI/)).toBeInViewport();
 });
@@ -1102,7 +1105,7 @@ test("the AI describes a map; its text is added below the section the descriptio
 test("a picture from the canon goes into a chapter on a narrow screen and into the e-book (10.6)", async ({
   page,
 }) => {
-  // Narrow screens fold the tools behind "⋯"; "＋ Bild" must keep them open for its menu.
+  // The tools stand behind "＋"; "＋ Bild" must keep them open for its menu.
   await login(page);
   await createWorld(page, "Die Bildstadt");
   await area(page, "Kanon").click();
@@ -1198,6 +1201,7 @@ test("the picture dialog comes into view below a long chapter on a wide screen (
     ).join("\n\n"),
   );
 
+  await page.getByRole("button", { name: "Weitere Knöpfe" }).click();
   await page.getByRole("button", { name: "＋ Bild" }).click();
   await page.getByRole("menuitem", { name: "Aus dem Kanon …" }).click();
   const dialog = page.getByRole("group", { name: "Bild aus dem Kanon" });
@@ -1617,4 +1621,36 @@ test("a word suggestion replaces the started word in quick edits (D.38)", async 
     await suggest(field);
     await expect(field).toHaveText("Der Hafenmeister");
   }
+});
+
+test("on a phone the instruction stays one line high and grows only with its text (12.16)", async ({
+  page,
+}) => {
+  await login(page);
+  await createWorld(page, "Die Schmalmark");
+  await area(page, "Geschichten").click();
+  await page.getByLabel("Titel").fill("Enge");
+  await page.getByRole("button", { name: "Geschichte anlegen" }).click();
+  await addChapter(page, "Eins");
+  await page.getByLabel("Manuskript").click();
+  await page.keyboard.type("Der Wind stand.");
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const field = page.locator(".composer-field");
+  const height = async () => (await field.boundingBox())?.height ?? 0;
+  await expect.poll(height).toBeLessThan(70);
+  await page.getByLabel(/Anweisung an die KI/).click();
+  await page.keyboard.type("Der Nebel steigt über die Klippe. ".repeat(20));
+  await expect.poll(height).toBeGreaterThan(120);
+  expect(await height()).toBeLessThan(844 * 0.3);
+
+  // Everything else waits in the sheet behind "＋"; a tap beside it closes it again.
+  await expect(page.getByLabel("Länge")).toBeHidden();
+  await page.getByRole("button", { name: "Weitere Knöpfe" }).click();
+  await expect(page.getByLabel("Länge")).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: "Kapitel löschen …" }),
+  ).toBeInViewport();
+  await page.mouse.click(195, 40);
+  await expect(page.getByLabel("Länge")).toBeHidden();
 });

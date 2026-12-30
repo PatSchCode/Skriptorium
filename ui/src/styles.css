@@ -2684,11 +2684,6 @@ button.story-cover-add {
   gap: 0.25rem;
 }
 
-.view-tabs .chapter-delete {
-  margin-left: auto;
-  color: var(--danger);
-}
-
 .delete-dialog p,
 .delete-dialog ul {
   margin: 0;
@@ -4013,5 +4008,455 @@ button.model-option[aria-current="true"] > :first-child {
 
   .trait-row.head {
     display: none;
+  }
+}
+
+/* Quiet writing (step 12.16): text first, one field to write in, everything else one tap away.
+   Rules: one surface without frames, controls as light shapes without lines, one dark main
+   button, targets of at least 44 px on touch screens, the field grows with its text. */
+:root {
+  --fill: rgb(60 45 15 / 6%);
+  --float: 0 1px 2px rgb(40 30 10 / 6%), 0 6px 24px rgb(40 30 10 / 10%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fill: rgb(255 240 210 / 8%);
+    --float: 0 0 0 1px var(--line), 0 6px 24px rgb(0 0 0 / 40%);
+  }
+}
+
+:root[data-theme="dark"],
+:root[data-theme="black"] {
+  --fill: rgb(255 240 210 / 8%);
+  --float: 0 0 0 1px var(--line), 0 6px 24px rgb(0 0 0 / 40%);
+}
+
+main.writing {
+  background: var(--surface);
+}
+
+main.writing .chapter-bar {
+  border-bottom: none;
+}
+
+main.writing .view-tabs {
+  background: var(--surface);
+}
+
+main.writing .editor.manuscript {
+  box-shadow: none;
+}
+
+.chapter-bar button,
+.composer button {
+  border-radius: 999px;
+}
+
+.chapter-bar button.save {
+  border-color: transparent;
+  background: var(--fill);
+}
+
+/* Nothing to save: no button; "Gespeichert." stands there for a moment instead. */
+.chapter-bar button.save:disabled {
+  display: none;
+}
+
+.composer {
+  max-height: none;
+  overflow: visible;
+  border-top: none;
+  padding-top: 0.25rem;
+}
+
+/* The text fades out above the field instead of ending at a line. */
+.composer::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem 0 100%;
+  height: 1.5rem;
+  background: linear-gradient(transparent, var(--surface));
+  pointer-events: none;
+}
+
+.composer-sheet > .note,
+.composer-sheet > .suggest {
+  margin: 0;
+  padding: 0 0.75rem;
+}
+
+.composer-sheet > .context button {
+  min-height: 2.25rem;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.composer-sheet > .scene {
+  max-height: 40dvh;
+  overflow-y: auto;
+}
+
+.composer-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 1.6rem;
+  background: var(--surface);
+  box-shadow: var(--float);
+}
+
+.composer-field .editor.instruction,
+.composer-field .editor.instruction .cm-editor {
+  min-height: 0;
+  border: none;
+}
+
+.composer-field .editor.instruction .cm-editor.cm-focused {
+  outline: none;
+}
+
+.composer-field:focus-within {
+  box-shadow:
+    var(--float),
+    0 0 0 1px var(--field-line);
+}
+
+.composer-field .editor.instruction .cm-scroller {
+  max-height: 32dvh;
+  overflow-y: auto;
+  line-height: 1.45;
+}
+
+.composer-field .editor.instruction .cm-content {
+  padding: 0.6rem 0.75rem;
+}
+
+.composer-field .controls {
+  flex-wrap: nowrap;
+}
+
+.controls button.more-toggle,
+.controls button.stop,
+.controls button.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+}
+
+.controls button.more-toggle,
+.controls button.stop {
+  flex: none;
+  width: 2.75rem;
+  padding: 0;
+  background: var(--fill);
+}
+
+.controls button.send {
+  flex: none;
+  padding: 0 1.1rem;
+}
+
+.controls button.send.round {
+  padding: 0;
+}
+
+.controls.busy button.send {
+  display: none;
+}
+
+.controls .options,
+.controls .quick {
+  display: contents;
+}
+
+.sheet-head,
+.sheet-veil {
+  display: none;
+}
+
+.controls button.model-button,
+.controls button.thinking-button,
+.controls .compact select {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--fill);
+}
+
+.controls .extra {
+  display: none;
+}
+
+.controls.more .extra {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: min(30rem, 100%);
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--float);
+}
+
+.controls .tools {
+  flex-basis: auto;
+}
+
+.controls .chapter-delete {
+  color: var(--danger);
+}
+
+.model-popover,
+.thinking-popover {
+  border: none;
+  border-radius: 1.25rem;
+  box-shadow: var(--float);
+}
+
+@media (max-width: 56rem) {
+  .chapter-bar {
+    gap: 0.25rem;
+  }
+
+  .chapter-bar .menu-button,
+  .chapter-bar .side-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    color: var(--text);
+  }
+
+  .chapter-bar input.chapter-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+
+  .chapter-bar > .spacer {
+    display: none;
+  }
+
+  .chat-scroll {
+    padding: 0 0.6rem 0.6rem;
+  }
+
+  .chat-sheet > .proposal,
+  .chat-sheet > .note {
+    margin: 0 0.6rem;
+  }
+
+  .view-tabs {
+    top: 0;
+    margin: 0;
+    padding: 0.25rem 0.75rem 0.5rem;
+    transition: transform 0.2s ease-out;
+  }
+
+  .reading .view-tabs:not(:focus-within) {
+    transform: translateY(-110%);
+    pointer-events: none;
+  }
+
+  .editor.manuscript .cm-content {
+    padding: 0.75rem;
+  }
+
+  .chapter-length {
+    justify-content: flex-start;
+    padding: 0 0.6rem;
+  }
+
+  .composer {
+    padding: 0.25rem 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  /* One line: "＋", text, "Weiter"; a longer text takes the full width above the buttons. */
+  .composer-field {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 0.25rem;
+    padding: 0.3rem;
+  }
+
+  .composer-field > .field {
+    grid-area: 2 / 2;
+  }
+
+  .composer-field.long > .field {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .composer-field .controls {
+    display: contents;
+  }
+
+  .controls > .spacer {
+    display: none;
+  }
+
+  .controls > .note {
+    grid-area: 1 / 1 / auto / -1;
+    padding: 0.4rem 0.75rem 0;
+  }
+
+  .controls > button.more-toggle {
+    grid-area: 2 / 1;
+  }
+
+  .controls > button.send,
+  .controls > button.stop {
+    grid-area: 2 / 3;
+  }
+
+  .composer-field.long .controls > button {
+    grid-row: 3;
+  }
+
+  .composer-field .editor.instruction .cm-content {
+    padding: 0.6rem 0.4rem;
+  }
+
+  /* At most about five lines: the keyboard covers half of the screen, and Safari does not
+     shrink the page for it. Left alone, the field folds to two lines. */
+  .composer-field .editor.instruction .cm-scroller {
+    max-height: 8.5rem;
+  }
+
+  .composer-field:not(:focus-within) .editor.instruction .cm-scroller {
+    max-height: 4.3rem;
+  }
+
+  .controls .thinking-button .wide-only {
+    display: inline;
+  }
+
+  .controls .thinking-button .narrow-only {
+    display: none;
+  }
+
+  .composer-field.long .editor.instruction .cm-content {
+    padding: 0.6rem 0.8rem;
+  }
+
+  /* The sheet from the bottom with everything behind "＋". */
+  .controls .options {
+    display: none;
+  }
+
+  .controls.more .sheet-veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--veil);
+  }
+
+  .controls.more .options {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 16;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-height: 85dvh;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--surface);
+    animation: sheet-in 0.22s ease-out;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .sheet-head button {
+    min-height: 2.75rem;
+    border: none;
+    background: var(--fill);
+    font-size: 1rem;
+  }
+
+  .controls.more .quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .controls .quick button,
+  .controls .quick .compact select {
+    min-height: 2.75rem;
+  }
+
+  .controls .quick .compact {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .controls.more .extra {
+    position: static;
+    width: auto;
+    padding: 0;
+    order: 0;
+    gap: 1.1rem;
+    box-shadow: none;
+  }
+
+  .controls.more .tools {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 1rem;
+  }
+
+  .controls.more .tools button {
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .controls.more .tools button.chapter-delete {
+    color: var(--danger);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls.more .options {
+    animation: none;
+  }
+
+  .view-tabs {
+    transition: none;
   }
 }

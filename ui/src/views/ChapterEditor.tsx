@@ -147,6 +147,21 @@ export function ChapterEditor({
       },
     });
 
+  // A marked passage brings the button right above the instruction; without one it waits, locked,
+  // behind "＋" (step 12.16).
+  const canTake = canon.marked.trim() !== "" && canon.taking === null;
+  const takeButton = (
+    <button
+      type="button"
+      className="ghost"
+      disabled={!canTake}
+      title="Markierte Stelle in den Kanon oder nur in diese Geschichte"
+      onClick={canon.start}
+    >
+      In den Kanon
+    </button>
+  );
+
   return (
     <section
       className="chapter"
@@ -181,17 +196,10 @@ export function ChapterEditor({
         onNoted={() => {
           setNoted((value) => value + 1);
         }}
+        context={canTake && takeButton}
         tools={
           <>
-            <button
-              type="button"
-              className="ghost"
-              disabled={canon.marked.trim() === "" || canon.taking !== null}
-              title="Markierte Stelle in den Kanon oder nur in diese Geschichte"
-              onClick={canon.start}
-            >
-              In den Kanon
-            </button>
+            {!canTake && takeButton}
             <StoryPictureButton
               world={chapter.world}
               story={chapter.story}
@@ -210,6 +218,15 @@ export function ChapterEditor({
                 Kapitel abschließen
               </button>
             )}
+            {onDeleted !== undefined && (
+              <button
+                type="button"
+                className="ghost chapter-delete"
+                onClick={() => void remove()}
+              >
+                Kapitel löschen …
+              </button>
+            )}
           </>
         }
       >
@@ -218,7 +235,6 @@ export function ChapterEditor({
           view={view}
           hasSummary={hasSummary}
           onView={setView}
-          onDelete={onDeleted === undefined ? undefined : () => void remove()}
         />
         {view === "kurzfassung" && hasSummary && (
           <section className="card chapter-summary">
