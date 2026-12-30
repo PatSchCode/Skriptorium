@@ -7,21 +7,18 @@ import type { Chapter } from "../api";
 export type ChapterView = "manuskript" | "verlauf" | "anfragen" | "kurzfassung";
 
 /**
- * The tabs over a chapter; "Kurzfassung" exists once the chapter has one (steps 3.6, 6.2). At
- * the end, "Kapitel löschen …" when `onDelete` is given (step 9.9).
+ * The tabs over a chapter; "Kurzfassung" exists once the chapter has one (steps 3.6, 6.2).
  */
 export function ChapterTabs({
   chapter,
   view,
   hasSummary,
   onView,
-  onDelete,
 }: {
   chapter: Chapter;
   view: ChapterView;
   hasSummary: boolean;
   onView: (view: ChapterView) => void;
-  onDelete?: () => void;
 }) {
   return (
     <nav className="tabs view-tabs" aria-label="Ansicht des Kapitels">
@@ -72,15 +69,6 @@ export function ChapterTabs({
               </span>
             )
           )}
-        </button>
-      )}
-      {onDelete !== undefined && (
-        <button
-          type="button"
-          className="link chapter-delete"
-          onClick={onDelete}
-        >
-          Kapitel löschen …
         </button>
       )}
     </nav>

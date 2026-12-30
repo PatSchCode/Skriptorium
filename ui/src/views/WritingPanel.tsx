@@ -40,11 +40,13 @@ const InstructionEditor = lazy(() =>
 const NO_GUESTS: readonly GuestLink[] = [];
 
 /**
- * Grey example in the empty instruction field (step 4.15); not tied to any world. Since the
- * owner's finding after step 7.5 it explains the field instead of giving a story's example.
+ * Grey question in the empty instruction field (step 4.15), short since step 12.16 so the field
+ * stays one line high; "Weiter" on the button says what an empty field does.
  */
-const EXAMPLE_INSTRUCTION =
-  "Was soll als Nächstes geschehen? Leer lassen = einfach weiterschreiben. Mit @ holst du Figuren, Orte und mehr aus dem Kanon dazu.";
+const EXAMPLE_INSTRUCTION = "Wie geht es weiter?";
+
+/** From this length on the instruction gets the full width of the field (step 12.16). */
+const LONG_INSTRUCTION = 60;
 
 /**
  * Writing in turns with the AI (step 3.3, FR-008, FR-009): send an instruction or start a new
@@ -72,6 +74,7 @@ export function WritingPanel({
   onAccept,
   children,
   mode,
+  context,
   tools,
   endSignal = 0,
   onLookUp,
@@ -96,9 +99,11 @@ export function WritingPanel({
   onAccept: (text: string) => Promise<void>;
   /** The manuscript and what belongs to it; scrolls above the instruction. */
   children?: ReactNode;
-  /** Short line of the Figuren-Schreibweise above the instruction. */
+  /** Short lines of the Figuren-Schreibweise and the style, behind "＋". */
   mode?: ReactNode;
-  /** More buttons in the line of the instruction (e.g. "In den Kanon"). */
+  /** A button for what is marked in the text, right above the instruction. */
+  context?: ReactNode;
+  /** More buttons behind "＋" (e.g. "Kapitel abschließen"). */
   tools?: ReactNode;
   /** Changes when the end of the text should come into view (chapter opened, text taken over). */
   endSignal?: number;
@@ -231,7 +236,6 @@ export function WritingPanel({
               „Weiterschreiben“ – oder schreib selbst oben im Kapitel.
             </p>
           )}
-          {mode}
           {sceneOpen && (
             <SceneForm
               places={places}
@@ -245,22 +249,7 @@ export function WritingPanel({
               onGoal={setGoal}
             />
           )}
-          <div className="field">
-            <span id={instructionLabel} className="sr-only">
-              Anweisung an die KI (leer: einfach weiterschreiben; @ für Kanon)
-            </span>
-            <Suspense fallback={<p>Eingabe lädt …</p>}>
-              <InstructionEditor
-                value={instruction}
-                onChange={setInstruction}
-                entries={storyEntries}
-                world={world}
-                labelledBy={instructionLabel}
-                disabled={busy}
-                example={EXAMPLE_INSTRUCTION}
-              />
-            </Suspense>
-          </div>
+          {Boolean(context) && <div className="context">{context}</div>}
           <ReferenceNotes
             busy={busy}
             suggested={suggested}
@@ -279,29 +268,56 @@ export function WritingPanel({
             disabled={busy}
             onChange={setWithPictures}
           />
-          <ComposerControls
-            offered={choice.offered}
-            modelList={modelList}
-            chosenModel={chosenModel}
-            onChooseModel={choice.choose}
-            onManageModels={() => {
-              choice.setManaging(true);
-            }}
-            onModelList={choice.setSavedList}
-            length={length}
-            onLength={setLength}
-            sceneOpen={sceneOpen}
-            onSceneOpen={setSceneOpen}
-            tools={tools}
-            phase={phase}
-            seconds={flow.seconds}
-            busy={busy}
-            onStop={flow.stop}
-            onSend={() => {
-              void flow.send(newOrder());
-              setWithPictures(false);
-            }}
-          />
+          <div
+            className={
+              instruction.length > LONG_INSTRUCTION ||
+              instruction.includes("\n")
+                ? "composer-field long"
+                : "composer-field"
+            }
+          >
+            <div className="field">
+              <span id={instructionLabel} className="sr-only">
+                Anweisung an die KI (leer: einfach weiterschreiben; @ für Kanon)
+              </span>
+              <Suspense fallback={<p>Eingabe lädt …</p>}>
+                <InstructionEditor
+                  value={instruction}
+                  onChange={setInstruction}
+                  entries={storyEntries}
+                  world={world}
+                  labelledBy={instructionLabel}
+                  disabled={busy}
+                  example={EXAMPLE_INSTRUCTION}
+                />
+              </Suspense>
+            </div>
+            <ComposerControls
+              offered={choice.offered}
+              modelList={modelList}
+              chosenModel={chosenModel}
+              onChooseModel={choice.choose}
+              onManageModels={() => {
+                choice.setManaging(true);
+              }}
+              onModelList={choice.setSavedList}
+              length={length}
+              onLength={setLength}
+              sceneOpen={sceneOpen}
+              onSceneOpen={setSceneOpen}
+              mode={mode}
+              tools={tools}
+              empty={instruction.trim() === ""}
+              phase={phase}
+              seconds={flow.seconds}
+              busy={busy}
+              onStop={flow.stop}
+              onSend={() => {
+                void flow.send(newOrder());
+                setWithPictures(false);
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>

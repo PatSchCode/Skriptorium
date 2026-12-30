@@ -41,7 +41,14 @@ export function useChatScroll(
     if (area === null) {
       return;
     }
+    let last = area.scrollTop;
     const remember = () => {
+      // Reading on hides the tabs on small screens, scrolling back brings them again (12.16).
+      const top = area.scrollTop;
+      if (Math.abs(top - last) > 6 || top === 0) {
+        area.classList.toggle("reading", top > last && top > 0);
+        last = top;
+      }
       atEnd.current =
         area.scrollHeight - area.scrollTop - area.clientHeight < 48;
     };

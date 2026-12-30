@@ -562,6 +562,10 @@ describe("WritingPanel as a chat (step 5.11)", () => {
     await user.click(screen.getByRole("button", { name: "Werkzeug" }));
     expect(tool).toHaveBeenCalledOnce();
     expect(more.getAttribute("aria-expanded")).toBe("false");
+    // "Fertig" in the sheet of small screens closes it, too (step 12.16).
+    await user.click(more);
+    await user.click(screen.getByRole("button", { name: "Fertig" }));
+    expect(more.getAttribute("aria-expanded")).toBe("false");
   });
 
   it("follows the growing proposal only while the author is at the end", async () => {

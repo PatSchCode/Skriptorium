@@ -46,6 +46,9 @@ const PATHS = {
       <path d="M7 6a8 8 0 1 0 10 0" />
     </>
   ),
+  plus: <path d="M12 5v14M5 12h14" />,
+  send: <path d="M12 19V5M6 11l6-6 6 6" />,
+  stop: <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;

@@ -192,6 +192,7 @@ describe("models and thinking beside the instruction (step 11.30)", () => {
         onLength={vi.fn()}
         sceneOpen={false}
         onSceneOpen={vi.fn()}
+        empty={true}
         phase="idle"
         seconds={0}
         busy={false}

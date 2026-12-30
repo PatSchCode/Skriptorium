@@ -60,7 +60,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 11.30 | Widersprüche beim Zusammenführen einzeln entscheiden | in Arbeit seit 2026-12-10 (ADR-135; Mockup freigegeben, gebaut, PR offen) | du: Merge |
 | ✅ | 11.31 | Reflexion zur Reaktiv-Quote (7/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
 
-**Phase 12: 0 von 15 erledigt** (ursprünglicher Schrittplan 15, ADR-136).
+**Phase 12: 4 von 17 erledigt** (ursprünglicher Schrittplan 15, ADR-136; 12.16 und 12.17 auf Wunsch des Eigentümers 2026-12-30).
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -79,6 +79,8 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 12.13 | Namenshilfe (aus 11.15) | offen | KI |
 | ⚪ | 12.14 | Abgleich-Ansicht entlasten (`LinkAlign.tsx`) | offen | KI |
 | ⚪ | 12.15 | Planung der nächsten Ausbaustufe (V.21, V.54, V.55, V.59, 11.7, 11.8) | offen | KI |
+| 🔵 | 12.16 | Schreibseite ruhig und platzsparend (Handy zuerst) | gebaut zur Probe, PR offen | du: Ansehen |
+| ⚪ | 12.17 | Übrige Seiten in derselben Gestaltung | offen – nach Abnahme von 12.16 | KI |
 
 **Querschnitt (offen):**
 
@@ -859,6 +861,27 @@ Inhalt, Akzeptanzkriterien und Klassen wie bei 11.9 bis 11.15 (dort im Wortlaut)
 - **Status:** ⚪ OFFEN
 - **Empfohlene Klasse:** Entscheidung – Planung mit Pflichtfrage.
 - **Zu tun:** Landeplatz für V.21, V.54, V.55, V.59, 11.7, 11.8 (Empfehlung der Bewertung: V.55 verwerfen, V.21 entscheiden).
+
+#### 12.16: Schreibseite ruhig und platzsparend (Handy zuerst)
+
+- **Status:** 🔵 WARTET-AUF-FREIGABE – zur Probe gebaut 2026-12-30, Bildschirmfotos zur Abnahme
+- **Phasentyp-Kontext:** UMSETZUNG
+- **Freigabepflichtig:** nein (nur `ui`, keine neue Abhängigkeit); Abnahme der Gestaltung durch den Eigentümer
+- **Empfohlene Klasse:** Routine – Oberfläche innerhalb eines Moduls.
+- **Anforderungen:** FR-019, FR-022 – Wunsch des Eigentümers 2026-12-30 („Textblock viel zu klotzig“, „Clean Spaces“, Apple und Material Design als Vorbild)
+- **Zu tun:** Schreibfeld als eine Zeile, die mit dem Text wächst; Modell, Denken, Länge, Schreibweise und Werkzeuge hinter „＋“ (Handy: ein Blatt von unten); Kopfzeile ohne Rahmen, „Speichern“ nur bei Änderungen; Reiter weichen am Handy beim Lesen; Text ohne Kasten.
+- **Akzeptanzkriterien:** Bei 390 × 844 px nimmt die Eingabe leer höchstens 10 % und mit langem Text höchstens 30 % der Höhe (vorher 34 % und 49 %); alle bisherigen Funktionen erreichbar; Komponenten- und End-to-End-Tests grün; Abnahme und Probe am iPhone durch den Eigentümer.
+- **Betroffene Module:** ui
+- **Reifegrad-Wirkung:** keine
+- **Notizen:** Platz für die Zeile „In der Szene“ (Vorschlag vom 2026-12-30, noch nicht entschieden) ist unter der Kopfzeile vorgesehen. Alte, überdeckte CSS-Regeln der Schreibseite nach der Abnahme entfernen.
+
+#### 12.17: Übrige Seiten in derselben Gestaltung
+
+- **Status:** ⚪ OFFEN – nach Abnahme von 12.16
+- **Empfohlene Klasse:** Routine – Oberfläche innerhalb eines Moduls.
+- **Zu tun:** Welten, Geschichten, Kanon, Karten, Import, Einstellungen, Verbrauch und Konto nach den Regeln aus 12.16 (Flächen statt Rahmen, eine Hauptaktion, Selteneres hinter „＋“ oder in ein Blatt, Ziele ab 44 px); Weltenbauer mit demselben Schreibfeld. Regeln aus V.60 (eine Kante, Spalten) bleiben.
+- **Akzeptanzkriterien:** beim Start mit dem Eigentümer festzulegen; Seiten bei 390 und 1280 px geprüft
+- **Betroffene Module:** ui
 
 ### Querschnitt: datierte, ausgelöste und verschobene Schritte
 

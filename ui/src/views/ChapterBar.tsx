@@ -37,7 +37,12 @@ export function ChapterBar({
       />
       <span className="spacer" />
       {saved && <span className="ok">Gespeichert.</span>}
-      <button type="button" onClick={onSave} disabled={!canSave}>
+      <button
+        type="button"
+        className="save"
+        onClick={onSave}
+        disabled={!canSave}
+      >
         Speichern
       </button>
       {tools}

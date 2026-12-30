@@ -76,6 +76,15 @@ function renderForm(
   return { onStory, onDone, onCancel };
 }
 
+/** The button above the instruction; it is there once a passage is marked (step 12.16). */
+async function takeButton() {
+  return waitFor(() => {
+    const button = screen.getByRole("button", { name: "In den Kanon" });
+    expect(button).toHaveProperty("disabled", false);
+    return button;
+  });
+}
+
 describe("taking a marked passage into the canon (step 3.8)", () => {
   it("supplements the suggested entry in two clicks", async () => {
     const { calls } = fakeApi({
@@ -88,7 +97,7 @@ describe("taking a marked passage into the canon (step 3.8)", () => {
     expect(button).toHaveProperty("disabled", true);
 
     await mark(0, 28);
-    await user.click(button);
+    await user.click(await takeButton());
     const form = await screen.findByRole("region", { name: "In den Kanon" });
     expect(
       within(form).getByText("Kael fürchtet tiefes Wasser."),
@@ -124,9 +133,7 @@ describe("taking a marked passage into the canon (step 3.8)", () => {
     const user = userEvent.setup();
     render(<StoryPage story={STORY} />);
     await mark(0, 28);
-    await user.click(
-      await screen.findByRole("button", { name: "In den Kanon" }),
-    );
+    await user.click(await takeButton());
     await user.click(await screen.findByLabelText("Nur diese Geschichte"));
     await user.click(screen.getByRole("button", { name: "Eintragen" }));
 
@@ -324,9 +331,7 @@ describe("taking a marked passage into the canon (step 3.8)", () => {
     const user = userEvent.setup();
     render(<StoryPage story={STORY} />);
     await mark(0, 4);
-    await user.click(
-      await screen.findByRole("button", { name: "In den Kanon" }),
-    );
+    await user.click(await takeButton());
     expect(shown).toHaveBeenCalledWith({ block: "start" });
     expect(
       (shown.mock.contexts[0] as HTMLElement).querySelector(
