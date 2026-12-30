@@ -29,6 +29,13 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-30 13:30 – [BEOBACHTUNG] Eingespielt `a766f0b` (12.17)
+
+- **Einspielen** auf Anweisung des Eigentümers, vom Mac nach Runbook Abschnitt 7: vorher `515d039`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Von außen rund eine Minute 404, bis die erste Gesundheitsprüfung durch war. Danach Container healthy, `/api/health` 200, Anmeldeseite lädt, neue CSS-Datei ausgeliefert, keine Fehlerzeilen kurz nach dem Start.
+- **Reibung:** Die Auswahl auf der Entscheidungskarte genügte der Mac-Session nicht als Freigabe, erst ein geschriebenes „ja“ des Eigentümers.
+- **Offen:** Der Testbrowser meldete auf der Anmeldeseite „An unknown error occurred when fetching the script“, vermutlich zum Service Worker (`/sw.js`, Antwort 200, von 12.17 nicht geändert). Ursache nicht geklärt.
+- **Nicht belegt:** Seiten hinter der Anmeldung auf dem Server nicht angesehen.
+
 ### 2026-12-30 12:45 – [BEOBACHTUNG] 12.17: Übrige Seiten umgebaut
 
 - **Auftrag (Eigentümer, 2026-12-30):** „das neue Design gefällt mir“ (12.16) und „kannst umbauen“ für die übrigen Seiten.

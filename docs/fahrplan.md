@@ -60,7 +60,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | 🟠 | 11.30 | Widersprüche beim Zusammenführen einzeln entscheiden | in Arbeit seit 2026-12-10 (ADR-135; Mockup freigegeben, gebaut, PR offen) | du: Merge |
 | ✅ | 11.31 | Reflexion zur Reaktiv-Quote (7/10) | erledigt 2026-12-10 (kein Umbau nötig) | – |
 
-**Phase 12: 5 von 17 erledigt** (ursprünglicher Schrittplan 15, ADR-136; 12.16 und 12.17 auf Wunsch des Eigentümers 2026-12-30).
+**Phase 12: 6 von 17 erledigt** (ursprünglicher Schrittplan 15, ADR-136; 12.16 und 12.17 auf Wunsch des Eigentümers 2026-12-30).
 
 | | Schritt | Titel | Status | Nächster Zug |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ Phase 10 abgeschlossen 2026-11-08 (11 von 11 erledigt) – Details im Archiv [`d
 | ⚪ | 12.14 | Abgleich-Ansicht entlasten (`LinkAlign.tsx`) | offen | KI |
 | ⚪ | 12.15 | Planung der nächsten Ausbaustufe (V.21, V.54, V.55, V.59, 11.7, 11.8) | offen | KI |
 | ✅ | 12.16 | Schreibseite ruhig und platzsparend (Handy zuerst) | erledigt 2026-12-30 (#275, eingespielt `515d039`) | – |
-| 🔵 | 12.17 | Übrige Seiten in derselben Gestaltung | gebaut, PR offen | du: Ansehen |
+| ✅ | 12.17 | Übrige Seiten in derselben Gestaltung | erledigt 2026-12-30 (#276, eingespielt `a766f0b`) | – |
 
 **Querschnitt (offen):**
 
@@ -877,7 +877,7 @@ Inhalt, Akzeptanzkriterien und Klassen wie bei 11.9 bis 11.15 (dort im Wortlaut)
 
 #### 12.17: Übrige Seiten in derselben Gestaltung
 
-- **Status:** 🔵 WARTET-AUF-FREIGABE – gebaut 2026-12-30 auf Auftrag des Eigentümers („kannst umbauen“), Bildschirmfotos zur Abnahme
+- **Status:** ✅ ERLEDIGT 2026-12-30 – PR #276, eingespielt `a766f0b`; der Eigentümer hat nach Ansicht der Bildschirmfotos Merge und Einspielen gewählt. Aussehen in Safari am iPhone nicht geprüft; meldet er dort etwas, wird es ein eigener Schritt.
 - **Phasentyp-Kontext:** UMSETZUNG
 - **Freigabepflichtig:** nein (nur `ui`, keine neue Abhängigkeit, keine Schnittstelle); Abnahme der Gestaltung durch den Eigentümer
 - **Empfohlene Klasse:** Routine – Oberfläche innerhalb eines Moduls.
