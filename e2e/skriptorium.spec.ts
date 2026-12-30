@@ -1688,6 +1688,8 @@ test("on a phone every page fits the width and offers targets of at least 44 px 
     await page.goto(`/#${address}`);
     await expect(page.locator("main :is(h1, h2)").first()).toBeVisible();
     await page.waitForLoadState("networkidle");
+    // Fonts differ in width between devices, so the page has to bear a wider one too.
+    await page.addStyleTag({ content: "body { letter-spacing: 0.06em; }" });
     const found = await page.evaluate(() => {
       const main = document.querySelector("main");
       return {

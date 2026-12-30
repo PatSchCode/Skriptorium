@@ -35,6 +35,7 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 - **Umgebung:** Cloud-Session (Linux), Modell Opus 5.6 laut Systemkontext (Entscheidungs-Klasse, über der Empfehlung Routine; Abgabe ruht bis D.22). Kontextgröße nicht abgefragt.
 - **Vorgehen:** Grundbausteine (Karte, Feld, Knopf, Reiter, Liste, „⋯“) an ihrer Stelle in `ui/src/styles.css` geändert statt überdeckt; dazu ein kurzer Abschnitt „Calm pages (step 12.17)“.
 - **Reibung:** Der gewählte Kanon-Eintrag war weiß auf hell, und das Schreibfeld des Weltenbauers schob am Handy den Senden-Knopf aus dem Bild. Beides fiel erst auf den Bildschirmfotos auf: Die Breitenprüfung sah nur das Fenster an, die Seite scrollt aber in `main`. Der neue End-to-End-Test misst deshalb `main`.
+- **Reibung (CI zu PR #276):** Mit der breiteren Schrift des CI-Rechners schoben die fünf Reiter der Welt die Seite 17 px über den Rand. Jetzt lässt sich die Reiterzeile wischen; der Test misst mit gesperrter, also breiterer Schrift, und schlug damit vor der Behebung auch lokal fehl (26 px).
 - **Nicht belegt:** Aussehen in Safari am iPhone.
 
 ### 2026-12-30 12:20 – [BEOBACHTUNG] Eingespielt `515d039` (12.16)

@@ -4661,6 +4661,9 @@ input[type="file"]::file-selector-button {
     justify-content: space-between;
     gap: 0;
     margin: 0 -0.7rem 0.25rem;
+    /* With a wider font or larger text the row scrolls instead of the page. */
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .world-page > .tabs a.tab {
@@ -4670,6 +4673,7 @@ input[type="file"]::file-selector-button {
     box-sizing: border-box;
     padding: 0 0.7rem;
     font-size: 0.95rem;
+    flex: none;
   }
 
   /* An open entry has the page for itself; "← Liste" leads back. */
