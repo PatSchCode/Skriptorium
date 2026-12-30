@@ -29,6 +29,10 @@ Das Logbuch beginnt mit der ersten regulären Session nach dem Initialisierungs-
 <!-- ANCHOR:eintraege -->
 ## Einträge (neueste oben)
 
+### 2026-12-30 01:05 – [GELÖST] D.38 abgeschlossen: Probe am iPhone
+
+- **Eigentümer (2026-12-30):** „funktioniert hervorragend“ auf die Frage, ob das Wort bei Gboard-Vorschlägen jetzt in allen Feldern stehen bleibt. Damit ist die Behebung (PR #272, eingespielt `4bcdec8`) auch am Gerät bestätigt. Welche Felder er im Einzelnen geprobt hat, hat er nicht genannt.
+
 ### 2026-12-24 17:05 – [BEOBACHTUNG] Eingespielt `4bcdec8` (D.38, D.39, Systemanweisungen)
 
 - **Einspielen** auf Anweisung des Eigentümers („4bcdec8 einspielen“), vom Mac nach Runbook Abschnitt 7, nach grüner CI (4 von 4): vorher `cff6ff0`, Rückweg `skriptorium:vorher` und `app.vorher` liegen bereit. Unterbrechung ca. 1 min; Container healthy, REVISION `4bcdec8`, `/api/health` und Startseite von außen 200, keine Fehlerzeilen im Protokoll seit dem Start. Daten nicht angefasst. Enthält #271 und #272.
